@@ -6876,3 +6876,11 @@ body.c-mono .pz-side > section.pz-money .pz-accs button.on{background:#0B0B0D!im
 body.c-mono .pz-side > section.pz-money .pz-spark .sp-l{stroke:#0B0B0D}
 body.c-mono .pz-side > section.pz-money .pz-spark .sp-a{fill:rgba(11,11,13,.05)}
 body.c-mono .pz-side > section.pz-money .pz-spark .sp-d{fill:#EF3124;stroke:#fff}
+/* Мини-график: тонкая линия, заливка градиентом от линии вниз */
+.pz-spark .sp-a{fill:url(#pzSpG)!important}
+.pz-spark .sp-s0{stop-color:#EF3124;stop-opacity:.45}
+.pz-spark .sp-s1{stop-color:#EF3124;stop-opacity:0}
+.pz-spark .sp-l{stroke-width:1.5!important}
+.pz-spark .sp-d{r:3.5}
+body.c-mono .pz-spark .sp-s0{stop-color:#EF3124;stop-opacity:.22}
+body.c-mono .pz-side > section.pz-money .pz-spark .sp-a{fill:url(#pzSpG)!important}
