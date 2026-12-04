@@ -5882,3 +5882,47 @@ body.c-pulse .topbar .roles-thumb, body.c-pulse .topbar .roles button { border-r
 body.c-pulse .topbar .who-ic { border-radius: 100px !important; }
 body.c-pulse .topbar .who-logo { border-radius: 100px !important; }
 body.c-pulse .topbar .who-div { height: 24px; }
+
+/* ═══ «Пульс» · материалы: тонкое рифление, зерно-терраццо, металлическая фаска, стеклянные плитки ═══ */
+body.c-pulse {
+  --pz-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --pz-speck: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='1' seed='7'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 0 0 0 0 0 0 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .82 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+  --pz-rib: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 2px, rgba(255, 255, 255, .22) 2px 3px, rgba(0, 0, 0, .25) 3px 5px);
+}
+/* металлическая фаска по краю панелей */
+.pz > section:not(.pz-today):not(.pz-club) { border: 1px solid transparent !important;
+  background: linear-gradient(rgba(20, 14, 14, .72), rgba(14, 10, 10, .72)) padding-box,
+              linear-gradient(140deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .06) 30%, rgba(255, 255, 255, .02) 60%, rgba(239, 49, 36, .45)) border-box !important; }
+.pz > section.pz-ai { background: radial-gradient(70% 90% at 20% 50%, rgba(239, 49, 36, .24), transparent 70%) padding-box, linear-gradient(rgba(20, 14, 14, .72), rgba(14, 10, 10, .72)) padding-box,
+              linear-gradient(140deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .06) 30%, rgba(239, 49, 36, .5)) border-box !important; }
+/* зерно на всех панелях */
+.pz > section { position: relative; isolation: isolate; }
+.pz > section > * { position: relative; z-index: 1; }
+.pz > section::after { content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; background-image: var(--pz-grain); opacity: .06; mix-blend-mode: overlay; }
+/* тонкое рифлёное стекло с полосой света */
+body.c-pulse .page::after { background: var(--pz-rib), radial-gradient(70% 60% at 78% 20%, rgba(255, 80, 66, .75), rgba(181, 22, 13, .3) 55%, transparent 85%) !important; }
+.pz-today::before { background: var(--pz-rib), linear-gradient(180deg, rgba(255, 255, 255, .25), transparent 40%) !important; opacity: .7; }
+.pz-club::before { background: var(--pz-rib), linear-gradient(100deg, transparent 15%, rgba(239, 49, 36, .55) 55%, rgba(255, 110, 98, .95) 72%, rgba(239, 49, 36, .4) 90%) !important; }
+.pz-stage::before { background: var(--pz-rib), radial-gradient(60% 70% at 50% 55%, rgba(239, 49, 36, .35), transparent 75%) !important; }
+.pz-ai::before { background: var(--pz-rib), radial-gradient(60% 70% at 50% 50%, rgba(239, 49, 36, .65), transparent 75%) !important; }
+/* «Сегодня» — красная плитка-терраццо */
+.pz > section.pz-today::after { background-image: var(--pz-speck), var(--pz-grain); background-size: 160px, 220px; opacity: .22; mix-blend-mode: soft-light; }
+/* стеклянные плитки: строки дел, счётчики, чипсы */
+.pz-cats button { background: rgba(255, 255, 255, .03) !important; border-radius: 18px !important; margin: 0 !important; width: 100% !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), inset 0 -1px 0 rgba(0, 0, 0, .4), 0 6px 16px rgba(0, 0, 0, .25); }
+.pz-cats { gap: 8px !important; }
+.pz-cats button:hover { background: rgba(239, 49, 36, .1) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(0, 0, 0, .4), 0 10px 24px rgba(0, 0, 0, .3), 0 0 0 1px rgba(239, 49, 36, .3); }
+.pz-n { border-radius: 10px !important; background: rgba(255, 255, 255, .08) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -2px 4px rgba(0, 0, 0, .35); }
+.pz-n.hot { background: linear-gradient(180deg, #FF5A4E, #C3150B) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 4px rgba(0, 0, 0, .3), 0 0 16px rgba(239, 49, 36, .55) !important; }
+.pz-chip, .pz-seg, .pz-ask { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(0, 0, 0, .35) !important; }
+/* кнопки — объёмные стеклянные плитки */
+.pz-btn-white { background: linear-gradient(180deg, #FFFFFF, #E9E9EC) !important; box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0, 0, 0, .12), 0 12px 28px rgba(0, 0, 0, .35) !important; }
+.pz-today .pz-btn-red { background: linear-gradient(180deg, #FFFFFF, #F1E9E8) !important; box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0, 0, 0, .12), 0 12px 28px rgba(60, 0, 0, .45) !important; }
+.pz-cmd-go, .pz-mic-dot { background: linear-gradient(180deg, #FF5A4E, #C3150B) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 0 20px rgba(239, 49, 36, .5) !important; }
+/* сцена буста — стеклянная плитка с фаской и крапинкой */
+.pz-stage { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 -1px 0 rgba(0, 0, 0, .5); }
+.pz-stage::after { content: ''; position: absolute; inset: 0; z-index: -1; background-image: var(--pz-speck); background-size: 160px; opacity: .08; }
+/* шар — стекло с бликом и тонким рифлением */
+.pz-orb::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--pz-rib); opacity: .25; mix-blend-mode: overlay; }
+.pz-orb::before { content: ''; position: absolute; left: 18%; top: 12%; width: 36%; height: 22%; border-radius: 100px; background: radial-gradient(closest-side, rgba(255, 255, 255, .75), transparent); filter: blur(2px); }
+.pz > section > .pz-club-art { position: absolute !important; z-index: 0 !important; }
