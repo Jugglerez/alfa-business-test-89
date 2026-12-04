@@ -111,7 +111,9 @@
       </section>
 
       <section class="pz-ai" aria-labelledby="pz-a">
-        <i class="pz-orb" aria-hidden="true"></i>
+        <div class="pz-say" aria-label="Подсказка ассистента"><span class="pz-say-k"><i class="pz-orb-s" aria-hidden="true"></i>Альфа · только что</span>
+          <p class="pz-say-t">${dLabel(lowI)} на счёте останется <b>${short(min)}</b>${(w => w ? ` — после платежа «${esc(w.title)}»` : '')(ev.filter(e => e.day <= lowI && e.sum < 0).sort((a, b) => a.sum - b.sum)[0])}. Подсказать, что можно сдвинуть?</p>
+          <span class="pz-say-a"><button type="button" class="pz-chip" data-pz-ask="low">Показать</button><button type="button" class="pz-chip" data-pz-ask="tax">Налоги</button></span></div>
         <div class="pz-ai-b"><span class="pz-ai-k">Альфа-ассистент</span>
           <h2 id="pz-a" class="pz-ai-t">Следит за деньгами и подсказывает до того, как станет поздно</h2>
           <div class="pz-chips" role="list">${chips.map(([t, a]) => `<button type="button" class="pz-chip" role="listitem" ${a}>${t}</button>`).join('')}</div>

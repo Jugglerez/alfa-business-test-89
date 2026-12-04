@@ -6022,3 +6022,10 @@ body.c-pulse .viewer .dtip .ic,body.c-pulse .viewer .dtip svg{color:#ff8a80!impo
 /* Пульс · одна строка ассистента вместо поля + отдельной кнопки */
 .pz-cmd{grid-column:1/-1!important}
 .pz-cmd-i .pz-orb-s{display:block;width:24px;height:24px;margin:0}
+/* Пульс · вместо декоративного шара — живая подсказка ассистента */
+.pz-ai .pz-orb{display:none!important}
+.pz-say{position:relative;align-self:center;display:grid;gap:12px;max-width:360px;padding:24px;border-radius:24px 24px 24px 8px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.pz-say-k{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.56)}
+.pz-say-k .pz-orb-s{width:16px;height:16px;margin:0}
+.pz-say-t{margin:0;font-size:16px;line-height:24px;color:#fff;text-wrap:pretty}
+.pz-say-a{display:flex;gap:8px;flex-wrap:nowrap}
