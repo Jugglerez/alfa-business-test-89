@@ -3230,14 +3230,14 @@ function boostMap(owned, sel) {
         ${steps}
         <ellipse cx="${cx + 4}" cy="${y + 2}" rx="${top3 * .8}" ry="${top3 * K * .7}" fill="url(#isoShadow)" ${own ? '' : 'opacity=".6"'}/>
         ${!own ? '' : `<ellipse class="iso-glow" cx="${cx}" cy="${y - iw * .42}" rx="${iw * .55}" ry="${iw * .5}" fill="url(#isoG_${b.id})"/>`}
-        ${prize && !own ? `<image class="iso-prize-off" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
+        ${prize && !own ? `<image class="iso-prize-off" filter="url(#isoGray)" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
           : own ? `<image href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
           : `<g class="iso-mystery"><image class="iso-safe" data-ry="${cx < 375 ? .32 : cx > 385 ? -.32 : 0}" x="${cx - iw * .55}" y="${y - iw * .86}" width="${iw * 1.1}" height="${iw * 1.1}" preserveAspectRatio="xMidYMid meet"/>
              <image class="iso-hid" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" opacity="0"/></g>`}
       </g>`; };
     const rise = !isoRisen; isoRisen = true;
     return `<div class="br-iso2 ${rise ? '' : 'no-rise'}">
-      <svg viewBox="0 0 ${W} ${H}" class="iso-svg">${defs}${order.map(pillar).join('')}</svg>
+      <svg viewBox="0 0 ${W} ${H}" class="iso-svg"><defs><filter id="isoGray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.05"/><feFuncG type="linear" slope="1.05"/><feFuncB type="linear" slope="1.08"/></feComponentTransfer></filter></defs>${defs}${order.map(pillar).join('')}</svg>
       <div class="iso-tip" hidden></div>
     </div>`;
   }
