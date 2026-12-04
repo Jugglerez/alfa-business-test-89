@@ -65,16 +65,19 @@
     const next = ev.find(e => e.day > 0 && e.sum < 0);
     const chips = [['Подписать срочные', 'data-hot-open="1"'], ['Сколько уйдёт на налоги в декабре?', 'data-pz-ask="tax"'], ['Когда будет меньше всего денег?', 'data-pz-ask="low"'], ['Все бусты и бонусы', 'data-task-all="1"']];
     return `<div class="pz" data-pz>
+      <header class="pz-hero"><h1 class="pz-title">Деньги под контролем на месяц вперёд</h1>
+        <p class="pz-lead">Прогноз счёта, срочные дела и то, что ускорит бизнес, — на одном экране.</p>
+        <div class="pz-seg" role="tablist" aria-label="Период"><button type="button" role="tab">Неделя</button><button type="button" role="tab" class="on" aria-selected="true">Месяц</button><button type="button" role="tab">Квартал</button></div></header>
       <form class="pz-cmd" data-pz-form>
         <span class="pz-cmd-i">${icon('MagicWandLine24Icon', 20)}</span>
         <input class="pz-cmd-in" type="text" name="q" placeholder="Спросите или поручите: «оплати аренду», «что с деньгами в декабре»" aria-label="Ассистент Альфа-Бизнеса">
         <button class="pz-cmd-go" type="submit" aria-label="Отправить">${icon('ArrowUpLine24Icon', 20)}</button>
       </form>
-      <div class="pz-chips" role="list">${chips.map(([t, a]) => `<button type="button" class="pz-chip" role="listitem" ${a}>${t}</button>`).join('')}</div>
+      <button type="button" class="pz-ask" data-pz-focus="1"><i class="pz-orb-s" aria-hidden="true"></i>Спросить Альфу</button>
 
       <section class="pz-money" aria-labelledby="pz-h">
         <div class="pz-money-top">
-          <div class="pz-bal"><h1 id="pz-h" class="pz-k">На счетах сейчас</h1>
+          <div class="pz-bal"><span id="pz-h" class="pz-k">На счетах сейчас</span>
             <b class="pz-sum">${Math.floor(BAL).toLocaleString('ru-RU')}<span>,${String(Math.round(BAL % 1 * 100)).padStart(2, '0')} ₽</span></b>
             <span class="pz-fc">Через 30 дней — <b>≈ ${short(last)}</b>. Меньше всего денег будет ${dLabel(lowI).toLowerCase()}: <b>${short(min)}</b></span></div>
           <div class="pz-dp" aria-live="polite">${dayPanel(0, ev, s)}</div>
@@ -96,6 +99,13 @@
         ${cats.length ? `<ul class="pz-rows pz-cats">${cats.map(({ c, list }) => `<li><button type="button" data-open="${list[0].id}"><span><b>${esc(c.title)}</b><i>${list[0].due ? esc(list[0].due) : ''}</i></span><b class="pz-n ${list.some(d => d.hot) ? 'hot' : ''}">${list.length}</b></button></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
       </section>
 
+      <section class="pz-ai" aria-labelledby="pz-a">
+        <i class="pz-orb" aria-hidden="true"></i>
+        <div class="pz-ai-b"><span class="pz-ai-k">Альфа-ассистент</span>
+          <h2 id="pz-a" class="pz-ai-t">Следит за деньгами и подсказывает до того, как станет поздно</h2>
+          <div class="pz-chips" role="list">${chips.map(([t, a]) => `<button type="button" class="pz-chip" role="listitem" ${a}>${t}</button>`).join('')}</div>
+          <button type="button" class="pz-mic" data-pz-focus="1"><span class="pz-mic-dot" aria-hidden="true"></span>Нажмите и скажите — например, «оплати аренду»</button></div>
+      </section>
       <section class="pz-club" aria-labelledby="pz-b">
         <img class="pz-club-art ${owned < 7 ? 'off' : ''}" src="assets/boosts/prize.png" alt="">
         <h2 id="pz-b" class="pz-h2">Прокачка бизнеса</h2>
@@ -138,7 +148,7 @@
     if (k === 'low') window.__pzSet && window.__pzSet(s.indexOf(Math.min(...s)));
     if (k === 'tax') { const t = ev.filter(e => e.kind === 'tax'); window.__pzSet && t[0] && window.__pzSet(t[0].day); if (typeof toast === 'function') toast(`Налоги в декабре: ${rub(t.reduce((a, e) => a + e.sum, 0))} — ${t.map(e => e.title).join(', ')}`); }
   };
-  document.addEventListener('click', e => { const a = e.target.closest('[data-pz-ask]'); if (a) { e.preventDefault(); ask(a.dataset.pzAsk); } });
+  document.addEventListener('click', e => { const a = e.target.closest('[data-pz-ask]'); if (a) { e.preventDefault(); ask(a.dataset.pzAsk); } const f = e.target.closest('[data-pz-focus]'); if (f) { e.preventDefault(); const i = document.querySelector('.pz-cmd-in'); i && (i.scrollIntoView({ block: 'center', behavior: 'smooth' }), i.focus({ preventScroll: true })); } const sg = e.target.closest('.pz-seg button'); if (sg) { sg.parentElement.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === sg); b.setAttribute('aria-selected', b === sg); }); } });
   document.addEventListener('submit', e => {
     if (!e.target.matches('[data-pz-form]')) return; e.preventDefault();
     const q = (e.target.q.value || '').toLowerCase();

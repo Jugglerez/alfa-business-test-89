@@ -5727,3 +5727,119 @@ body.c-pulse .pz-rows b, body.c-pulse .pz-op-b b, body.c-pulse .pz-bcard b { fon
 @media (max-width: 768px) { body.c-pulse .pz-sum { font-size: 34px; line-height: 40px; } body.c-pulse .pz-club-n { font-size: 40px; line-height: 44px; } }
 .pz-bal { container-type: inline-size; min-width: 0; }
 body.c-pulse .pz-sum { font-size: min(56px, 10.4cqw); line-height: 1.08; }
+
+/* ═══ Вариант 5 · стиль «свечение» (по референсу Nexera, только в красных тонах Альфы) ═══ */
+body.c-pulse { --pz-bg: #0A0707; --pz-s1: rgba(255, 255, 255, .035); --pz-s2: rgba(255, 255, 255, .06); --pz-s3: rgba(255, 255, 255, .1);
+  --pz-edge: rgba(255, 255, 255, .08); --pz-red: #EF3124; --pz-red2: #FF4436; --pz-crim: #B5160D; --pz-wine: #4A0A07; }
+body.c-pulse .page { position: relative; isolation: isolate; }
+body.c-pulse .page::before { content: ''; position: absolute; inset: 0 0 auto; height: 1100px; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 50% at 78% 6%, rgba(239, 49, 36, .34), rgba(181, 22, 13, .12) 45%, transparent 75%),
+              radial-gradient(40% 40% at 8% 60%, rgba(181, 22, 13, .14), transparent 70%); }
+body.c-pulse .nav { background: rgba(10, 7, 7, .6) !important; }
+/* стеклянные панели */
+.pz > section { background: var(--pz-s1) !important; border: 1px solid var(--pz-edge); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+/* заголовок экрана */
+.pz-hero { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 24px; padding: 16px 0 8px; }
+.pz-title { margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 48px; line-height: 56px; font-weight: 600; letter-spacing: -.04em; color: #fff; }
+.pz-lead { grid-column: 1; margin: 0; font-size: 17px; line-height: 24px; color: var(--pz-ink2); }
+.pz-seg { grid-column: 2; grid-row: 1 / 3; align-self: center; display: flex; gap: 4px; padding: 4px; border-radius: 100px; background: var(--pz-s2); border: 1px solid var(--pz-edge); }
+.pz-seg button { height: 36px; padding: 0 18px; border: 0; border-radius: 100px; background: none; color: var(--pz-ink2); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.pz-seg button.on { background: rgba(255, 255, 255, .12); color: #fff; }
+/* строка поиска + «Спросить Альфу» */
+.pz-cmd { grid-column: 1 / 10; height: 56px; border-radius: 100px; background: var(--pz-s1) !important; border: 1px solid var(--pz-edge); }
+.pz-cmd:focus-within { box-shadow: 0 0 0 2px rgba(239, 49, 36, .7), 0 0 32px rgba(239, 49, 36, .25); }
+.pz-cmd-go { border-radius: 100px; width: 44px; height: 44px; }
+.pz-ask { grid-column: 10 / 13; height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border-radius: 100px; border: 1px solid rgba(239, 49, 36, .45); background: rgba(239, 49, 36, .1); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 200ms ease, box-shadow 200ms ease; }
+.pz-ask:hover { background: rgba(239, 49, 36, .18); box-shadow: 0 0 32px rgba(239, 49, 36, .3); }
+.pz-orb-s { width: 28px; height: 28px; border-radius: 100px; background: radial-gradient(circle at 35% 30%, #FF8A80, #EF3124 45%, #6E0B06 100%); box-shadow: 0 0 18px rgba(239, 49, 36, .8); }
+/* пульс денег: красная линия со свечением */
+.pz-line { stroke: #FF5A4E; filter: drop-shadow(0 0 6px rgba(239, 49, 36, .8)); }
+.pz-area { fill: rgba(239, 49, 36, .08); }
+.pz-ev.in line { stroke: rgba(255, 255, 255, .8); }
+.pz-legend .lg-in::before { background: rgba(255, 255, 255, .8); }
+.pz-mk-low { background: #fff; box-shadow: 0 0 0 4px rgba(239, 49, 36, .5), 0 0 18px rgba(239, 49, 36, .9); }
+.pz-dp { background: rgba(255, 255, 255, .05) !important; border: 1px solid var(--pz-edge); }
+/* кнопки — красные пилюли со свечением */
+.pz-btn { border-radius: 100px; }
+.pz-btn-red { background: var(--pz-red); box-shadow: 0 8px 32px rgba(239, 49, 36, .45); }
+.pz-btn-red:hover { box-shadow: 0 8px 40px rgba(239, 49, 36, .65); }
+.pz-n.hot { box-shadow: 0 0 16px rgba(239, 49, 36, .6); }
+/* ассистент с «шаром» */
+.pz-ai { grid-column: 1 / 9; grid-row: 5; position: relative; overflow: hidden; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: center; min-height: 320px;
+  background: radial-gradient(70% 90% at 20% 50%, rgba(239, 49, 36, .22), transparent 70%), rgba(255, 255, 255, .03) !important; }
+.pz-orb { width: 220px; height: 220px; border-radius: 100px; justify-self: center;
+  background: radial-gradient(circle at 34% 28%, #FF9A90 0%, #FF4436 22%, #C3150B 52%, #4A0A07 82%, #1A0403 100%);
+  box-shadow: 0 0 80px rgba(239, 49, 36, .55), inset -20px -30px 60px rgba(0, 0, 0, .5); animation: pzOrb 6s ease-in-out infinite; }
+@keyframes pzOrb { 50% { transform: translateY(-8px) scale(1.02); box-shadow: 0 0 110px rgba(239, 49, 36, .7), inset -20px -30px 60px rgba(0, 0, 0, .5); } }
+.pz-ai-b { display: grid; gap: 16px; align-content: center; min-width: 0; }
+.pz-ai-k { font-size: 14px; font-weight: 600; color: #FF6B60; }
+.pz-ai-t { margin: 0; font-family: 'Unbounded', 'Onest', sans-serif; font-size: 26px; line-height: 34px; font-weight: 600; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+.pz-ai .pz-chips { grid-column: auto; margin: 0; flex-wrap: nowrap; }
+.pz-chip { background: rgba(255, 255, 255, .06) !important; border: 1px solid var(--pz-edge) !important; color: #fff !important; }
+.pz-chip:hover { background: rgba(239, 49, 36, .2) !important; border-color: rgba(239, 49, 36, .5) !important; }
+.pz-mic { justify-self: start; display: inline-flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: var(--pz-ink2); font: inherit; font-size: 14px; cursor: pointer; }
+.pz-mic-dot { width: 44px; height: 44px; border-radius: 100px; background: var(--pz-red); box-shadow: 0 0 24px rgba(239, 49, 36, .7); position: relative; }
+.pz-mic-dot::after { content: ''; position: absolute; inset: 14px 17px; border-radius: 6px; background: #fff; }
+.pz-mic:hover { color: #fff; }
+/* прокачка — чёрная карточка с красными «полосами света» */
+.pz-club { grid-column: 9 / 13; grid-row: 5; background: #0B0303 !important; border-color: rgba(239, 49, 36, .25) !important; }
+.pz-club::before { content: ''; position: absolute; inset: 0; z-index: -2;
+  background: repeating-linear-gradient(90deg, rgba(239, 49, 36, 0) 0 10px, rgba(239, 49, 36, .55) 10px 12px, rgba(181, 22, 13, .2) 12px 22px),
+              linear-gradient(90deg, transparent 20%, rgba(239, 49, 36, .5) 70%, rgba(255, 90, 78, .8) 100%);
+  -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .6) 60%, transparent 100%); mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .6) 60%, transparent 100%); }
+.pz-club .pz-h2 { display: inline-flex; align-self: flex-start; padding: 6px 14px; border-radius: 100px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(8px); font-size: 13px !important; }
+.pz-club-bar { background: rgba(255, 255, 255, .16); } .pz-club-bar i { background: #FF4436; box-shadow: 0 0 12px rgba(239, 49, 36, .9); }
+.pz-club-art { right: -40px; top: 48px; width: 200px; height: 200px; }
+/* сетка */
+.pz-money { grid-row: 3 / 5; } .pz-today { grid-row: 3; } .pz-cases { grid-row: 4; }
+.pz-boosts { grid-row: 6; } .pz-ops { grid-column: 1 / -1; grid-row: 7; }
+.pz-bcard { background: rgba(255, 255, 255, .04) !important; border: 1px solid var(--pz-edge) !important; }
+.pz-bcard:hover { background: rgba(239, 49, 36, .08) !important; border-color: rgba(239, 49, 36, .35) !important; }
+.pz-bcard em, .pz-link { color: #FF6B60 !important; }
+@media (max-width: 1279px) {
+  .pz-cmd { grid-column: 1 / -1; } .pz-ask { grid-column: 1 / -1; }
+  .pz-ai, .pz-club { grid-column: 1 / -1; grid-row: auto; } .pz-ai { grid-template-columns: 180px minmax(0, 1fr); } .pz-orb { width: 160px; height: 160px; }
+}
+@media (max-width: 768px) {
+  .pz-hero { grid-template-columns: minmax(0, 1fr); } .pz-seg { grid-column: 1; grid-row: auto; justify-self: start; }
+  .pz-title { font-size: 30px; line-height: 36px; }
+  .pz-ai { grid-template-columns: minmax(0, 1fr); text-align: left; } .pz-orb { width: 120px; height: 120px; justify-self: start; }
+  .pz-ai-t { font-size: 20px; line-height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .pz-orb { animation: none; } }
+
+/* ═══ Вариант 5 · фактуры: рифлёное стекло, насыщенные красные поля, стеклянные подложки ═══ */
+/* рифлёное поле света за заголовком */
+body.c-pulse .page::after { content: ''; position: absolute; z-index: -1; pointer-events: none; top: 0; right: 0; width: 62%; height: 560px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 14px, rgba(255, 120, 108, .16) 14px 15px, rgba(255, 255, 255, 0) 15px 22px, rgba(0, 0, 0, .28) 22px 28px),
+    radial-gradient(70% 80% at 80% 10%, rgba(255, 68, 54, .55), rgba(181, 22, 13, .25) 50%, transparent 80%);
+  -webkit-mask: radial-gradient(90% 100% at 85% 0%, #000 30%, transparent 75%); mask: radial-gradient(90% 100% at 85% 0%, #000 30%, transparent 75%); }
+/* «Сегодня» — насыщенное красное поле с рифлением */
+.pz-today { position: relative; overflow: hidden; isolation: isolate; border-color: rgba(255, 90, 78, .35) !important;
+  background: linear-gradient(160deg, #F23A2C 0%, #C3150B 45%, #4A0A07 100%) !important; }
+.pz-today::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .0) 0 12px, rgba(255, 255, 255, .14) 12px 13px, rgba(0, 0, 0, .12) 13px 24px);
+  -webkit-mask: linear-gradient(200deg, #000 0%, transparent 70%); mask: linear-gradient(200deg, #000 0%, transparent 70%); }
+.pz-today .pz-h2 { color: #fff; }
+.pz-today .pz-rows button:hover { background: rgba(255, 255, 255, .1); }
+.pz-today .pz-rows i { color: rgba(255, 255, 255, .7); }
+.pz-today .pz-btn-red { background: rgba(255, 255, 255, .95); color: #B5160D; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.pz-today .pz-btn-red:hover { background: #fff; }
+.pz-today .pz-calm { color: rgba(255, 255, 255, .85); }
+/* ассистент: шар в рифлёном стекле */
+.pz-ai { isolation: isolate; }
+.pz-ai::before { content: ''; position: absolute; z-index: -1; inset: 0 auto 0 0; width: 48%; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 10px, rgba(255, 110, 98, .22) 10px 11px, rgba(255, 255, 255, 0) 11px 18px, rgba(0, 0, 0, .3) 18px 22px),
+              radial-gradient(60% 70% at 50% 50%, rgba(239, 49, 36, .55), transparent 75%);
+  -webkit-mask: radial-gradient(60% 70% at 50% 50%, #000 35%, transparent 75%); mask: radial-gradient(60% 70% at 50% 50%, #000 35%, transparent 75%); }
+.pz-orb { position: relative; z-index: 1; }
+/* стеклянные пилюли — рамка-блик */
+.pz-chip, .pz-ask, .pz-seg, .pz-club .pz-h2 { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+.pz > section { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+/* денежный блок: лёгкое красное свечение у минимума */
+.pz-money { position: relative; overflow: hidden; isolation: isolate; }
+.pz-money::before { content: ''; position: absolute; z-index: -1; right: -10%; bottom: -30%; width: 60%; height: 80%; pointer-events: none; background: radial-gradient(closest-side, rgba(239, 49, 36, .18), transparent); }
+.pz > section.pz-today { background: linear-gradient(160deg, #F23A2C 0%, #C3150B 45%, #4A0A07 100%) !important; border-color: rgba(255, 90, 78, .35); }
+.pz > section.pz-ai { background: radial-gradient(70% 90% at 20% 50%, rgba(239, 49, 36, .22), transparent 70%), rgba(255, 255, 255, .03) !important; }
+.pz > section.pz-club { background: #0B0303 !important; }
