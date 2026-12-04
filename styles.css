@@ -6955,3 +6955,10 @@ body.c-mono .pz-sugg{background:#fff;box-shadow:0 16px 40px rgba(11,11,13,.12)}
 @media (max-width:1100px){.pz > .pz-cmd{margin-bottom:64px!important}}
 .pz-sugg .pz-chip{color:#fff!important;background:rgba(255,255,255,.08)!important;border:0!important;height:36px;padding:0 14px;border-radius:32px;font-size:14px}
 body.c-mono .pz-sugg .pz-chip{color:#0B0B0D!important;background:#F2F3F5!important}
+/* Графит: быстрые действия — колонкой справа от «Сегодня» */
+body.c-mono .pz > .pz-cmd{margin-bottom:0!important}
+body.c-mono .pz > section.pz-today{grid-column:1 / 7!important}
+body.c-mono .pz > .pz-qa{grid-column:7 / 9;grid-row:3;align-self:stretch;flex-direction:column;flex-wrap:nowrap;gap:8px;overflow:visible}
+body.c-mono .pz-qa .pz-qa-b{flex:1 1 0;width:100%;min-height:48px;justify-content:flex-start;padding:0 16px;gap:12px;border-radius:16px}
+body.c-mono .pz-qa .pz-qa-b:last-of-type{flex:1 1 0}
+@media (max-width:1100px){body.c-mono .pz > section.pz-today{grid-column:1 / -1!important}body.c-mono .pz > .pz-qa{grid-column:1 / -1;grid-row:auto;flex-direction:row;overflow-x:auto}body.c-mono .pz-qa .pz-qa-b{flex:none;width:auto}}
