@@ -5972,3 +5972,5 @@ body.c-pulse .pz *, body.c-pulse .pz *::before, body.c-pulse .pz *::after { tran
 body.c-pulse, .pz { --pz-rib: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 22px, rgba(255,255,255,.07) 34px, rgba(0,0,0,.12) 46px, rgba(255,255,255,0) 58px, rgba(255,255,255,.04) 78px, rgba(0,0,0,.08) 96px, rgba(255,255,255,0) 118px); }
 .pz-orb::after { opacity: 0 !important; }
 .pz > section, .pz-seg, .pz-money, .pz-bcard, .pz-cmd, .pz-today, .pz-ai, .pz-club, .pz-ops { -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); }
+/* Пульс · рифление средней плотности */
+body.c-pulse, .pz { --pz-rib: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 5px, rgba(255,255,255,.12) 7px, rgba(0,0,0,.18) 9px 10px, rgba(255,255,255,0) 12px); }
