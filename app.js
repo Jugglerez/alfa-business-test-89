@@ -3213,13 +3213,13 @@ function boostMap(owned, sel) {
       // эллиптический уход в прозрачность: контур растворения повторяет дугу цилиндра
       const fade = `<radialGradient id="${fid}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${y0}" r="${fadeL}" gradientTransform="translate(${cx} ${y0}) scale(${(R1 * 1.25 / fadeL).toFixed(3)} 1) translate(${-cx} ${-y0})"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
         <mask id="m_${id}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${fid})"/></mask>`;
-      let y = y0, steps = '';
+      let y = y0, steps = ''; const lit = (prize || own) && concept === 'pulse', SD = lit ? 'url(#isoSideW)' : 'url(#isoSide)', TP = lit ? 'url(#isoTopW)' : 'url(#isoTop)';
       [.82 * R1, .64 * R1].forEach((r, i) => { const last = i === 1;
-        steps += cyl(cx, y, r, th, last ? (own ? `url(#isoC_${b.id})` : 'url(#isoSide)') : 'url(#isoSide)', last ? (own ? `url(#isoC_${b.id})` : '#E6E8ED') : 'url(#isoTop)',
+        steps += cyl(cx, y, r, th, last ? (own ? `url(#isoC_${b.id})` : SD) : SD, last ? (own ? `url(#isoC_${b.id})` : (lit ? '#F4F4F6' : '#E6E8ED')) : TP,
           last ? `
-            <path d="M${cx - r} ${y} L${cx - r} ${y - th} A${r} ${r * K} 0 0 0 ${cx + r} ${y - th} L${cx + r} ${y} A${r} ${r * K} 0 0 1 ${cx - r} ${y} Z" fill="url(#isoGS_${own ? b.id : 'gr'})" opacity=".95"/>
-            <path d="M${cx - r} ${y} A${r} ${r * K} 0 0 0 ${cx + r} ${y}" fill="none" stroke="${own ? (b.c2 || TV('--violet-600')) : '#C3C8D1'}" stroke-width="2" opacity=".55"/>
-            <ellipse cx="${cx}" cy="${y - th}" rx="${r}" ry="${r * K}" fill="url(#isoGT_${own ? b.id : 'gr'})"/>
+            <path d="M${cx - r} ${y} L${cx - r} ${y - th} A${r} ${r * K} 0 0 0 ${cx + r} ${y - th} L${cx + r} ${y} A${r} ${r * K} 0 0 1 ${cx - r} ${y} Z" fill="url(#isoGS_${own ? b.id : lit ? 'lt' : 'gr'})" opacity=".95"/>
+            <path d="M${cx - r} ${y} A${r} ${r * K} 0 0 0 ${cx + r} ${y}" fill="none" stroke="${lit ? '#fff' : own ? (b.c2 || TV('--violet-600')) : '#C3C8D1'}" stroke-width="2" opacity=".55"/>
+            <ellipse cx="${cx}" cy="${y - th}" rx="${r}" ry="${r * K}" fill="url(#isoGT_${own ? b.id : lit ? 'lt' : 'gr'})"/>
             <ellipse cx="${cx}" cy="${y - th}" rx="${r * .9}" ry="${r * K * .9}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
             <path d="M${cx - r * .62} ${y - th - r * K * .55} A${r * .7} ${r * K * .7} 0 0 1 ${cx + r * .1} ${y - th - r * K * .82}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>` : '');
         y -= th; });
@@ -3227,7 +3227,7 @@ function boostMap(owned, sel) {
       const lockBadge = lock ? `<g class="iso-lock"><circle cx="${cx}" cy="${y - 4}" r="14" fill="#fff"/><g transform="translate(${cx - 8} ${y - 12})" fill="#8792A1">${icon('LockClosedLine24Icon', 16).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/<path /g, '<path transform="scale(.667)" ')}</g></g>` : '';
       return `<defs>${fade}</defs><g class="iso-p ${own ? 'own' : ''} ${lock ? 'locked' : ''} ${sel === id ? 'on' : ''}" ${prize ? '' : `data-boost-sel="${id}"`} data-iso="${id}" aria-label="${esc(tip)}" style="--d:${order.indexOf(id) * 70}ms">
         <g mask="url(#m_${id})"><rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#${(prize || own) && concept === 'pulse' ? 'isoSideP' : 'isoSide'})"/>${(prize || own) && concept === 'pulse' ? `<rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoSideShade)"/>` : ''}</g>
-        <ellipse cx="${cx}" cy="${y0}" rx="${R1}" ry="${R1 * K}" fill="url(#isoTop)" stroke="#fff" stroke-width="1.5"/>
+        <ellipse cx="${cx}" cy="${y0}" rx="${R1}" ry="${R1 * K}" fill="${lit ? 'url(#isoTopW)' : 'url(#isoTop)'}" stroke="#fff" stroke-width="1.5"/>
         ${steps}
         <ellipse cx="${cx + 4}" cy="${y + 2}" rx="${top3 * .8}" ry="${top3 * K * .7}" fill="url(#isoShadow)" ${own ? '' : 'opacity=".6"'}/>
         ${!own ? '' : `<ellipse class="iso-glow" cx="${cx}" cy="${y - iw * .42}" rx="${iw * .55}" ry="${iw * .5}" fill="url(#isoG_${b.id})"/>`}
@@ -3238,7 +3238,7 @@ function boostMap(owned, sel) {
       </g>`; };
     const rise = !isoRisen; isoRisen = true;
     return `<div class="br-iso2 ${rise ? '' : 'no-rise'}">
-      <svg viewBox="0 0 ${W} ${H}" class="iso-svg"><defs><linearGradient id="isoSideP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#FFE3DF"/><stop offset=".55" stop-color="#EF3124"/><stop offset="1" stop-color="#5A0708"/></linearGradient><linearGradient id="isoSideShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient><filter id="isoGray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.05"/><feFuncG type="linear" slope="1.05"/><feFuncB type="linear" slope="1.08"/></feComponentTransfer></filter></defs>${defs}${order.map(pillar).join('')}</svg>
+      <svg viewBox="0 0 ${W} ${H}" class="iso-svg"><defs><linearGradient id="isoGS_lt" x1="0" x2="1"><stop offset="0" stop-color="#C9CCD3"/><stop offset=".2" stop-color="#fff"/><stop offset=".7" stop-color="#EEEFF2"/><stop offset="1" stop-color="#B8BCC5"/></linearGradient><radialGradient id="isoGT_lt" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E4E5EA"/></radialGradient><linearGradient id="isoSideW" x1="0" x2="1"><stop offset="0" stop-color="#C9CCD3"/><stop offset=".3" stop-color="#FFFFFF"/><stop offset=".65" stop-color="#EEEFF2"/><stop offset="1" stop-color="#B8BCC5"/></linearGradient><linearGradient id="isoTopW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E5EA"/></linearGradient><linearGradient id="isoSideP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#FFE3DF"/><stop offset=".55" stop-color="#EF3124"/><stop offset="1" stop-color="#5A0708"/></linearGradient><linearGradient id="isoSideShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient><filter id="isoGray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.05"/><feFuncG type="linear" slope="1.05"/><feFuncB type="linear" slope="1.08"/></feComponentTransfer></filter></defs>${defs}${order.map(pillar).join('')}</svg>
       <div class="iso-tip" hidden></div>
     </div>`;
   }
