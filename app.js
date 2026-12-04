@@ -3226,19 +3226,19 @@ function boostMap(owned, sel) {
       const iw = prize ? 112 : 66, top3 = .64 * R1;
       const lockBadge = lock ? `<g class="iso-lock"><circle cx="${cx}" cy="${y - 4}" r="14" fill="#fff"/><g transform="translate(${cx - 8} ${y - 12})" fill="#8792A1">${icon('LockClosedLine24Icon', 16).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/<path /g, '<path transform="scale(.667)" ')}</g></g>` : '';
       return `<defs>${fade}</defs><g class="iso-p ${own ? 'own' : ''} ${lock ? 'locked' : ''} ${sel === id ? 'on' : ''}" ${prize ? '' : `data-boost-sel="${id}"`} data-iso="${id}" aria-label="${esc(tip)}" style="--d:${order.indexOf(id) * 70}ms">
-        <g mask="url(#m_${id})"><rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoSide)"/></g>
+        <g mask="url(#m_${id})"><rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#${prize && concept === 'pulse' ? 'isoSideP' : 'isoSide'})"/>${prize && concept === 'pulse' ? `<rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoSideShade)"/>` : ''}</g>
         <ellipse cx="${cx}" cy="${y0}" rx="${R1}" ry="${R1 * K}" fill="url(#isoTop)" stroke="#fff" stroke-width="1.5"/>
         ${steps}
         <ellipse cx="${cx + 4}" cy="${y + 2}" rx="${top3 * .8}" ry="${top3 * K * .7}" fill="url(#isoShadow)" ${own ? '' : 'opacity=".6"'}/>
         ${!own ? '' : `<ellipse class="iso-glow" cx="${cx}" cy="${y - iw * .42}" rx="${iw * .55}" ry="${iw * .5}" fill="url(#isoG_${b.id})"/>`}
         ${prize && !own ? `<image class="iso-prize-off" filter="url(#isoGray)" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
           : own ? `<image href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
-          : `<g class="iso-mystery"><image class="iso-safe" data-ry="${cx < 375 ? .32 : cx > 385 ? -.32 : 0}" x="${cx - iw * .72}" y="${y - iw * 1.2}" width="${iw * 1.44}" height="${iw * 1.44}" preserveAspectRatio="xMidYMid meet"/>
+          : `<g class="iso-mystery"><ellipse class="iso-safe-sh" cx="${cx}" cy="${y + 1}" rx="${iw * .46}" ry="${iw * .13}" fill="url(#isoShadow)"/><image class="iso-safe" data-ry="${cx < 375 ? .32 : cx > 385 ? -.32 : 0}" x="${cx - iw * .72}" y="${y + 3 - iw * 1.256}" width="${iw * 1.44}" height="${iw * 1.44}" preserveAspectRatio="xMidYMid meet"/>
              <image class="iso-hid" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" opacity="0"/></g>`}
       </g>`; };
     const rise = !isoRisen; isoRisen = true;
     return `<div class="br-iso2 ${rise ? '' : 'no-rise'}">
-      <svg viewBox="0 0 ${W} ${H}" class="iso-svg"><defs><filter id="isoGray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.05"/><feFuncG type="linear" slope="1.05"/><feFuncB type="linear" slope="1.08"/></feComponentTransfer></filter></defs>${defs}${order.map(pillar).join('')}</svg>
+      <svg viewBox="0 0 ${W} ${H}" class="iso-svg"><defs><linearGradient id="isoSideP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#FFE3DF"/><stop offset=".55" stop-color="#EF3124"/><stop offset="1" stop-color="#5A0708"/></linearGradient><linearGradient id="isoSideShade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".18"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient><filter id="isoGray" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.05"/><feFuncG type="linear" slope="1.05"/><feFuncB type="linear" slope="1.08"/></feComponentTransfer></filter></defs>${defs}${order.map(pillar).join('')}</svg>
       <div class="iso-tip" hidden></div>
     </div>`;
   }

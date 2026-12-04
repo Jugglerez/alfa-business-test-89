@@ -6177,3 +6177,5 @@ body.c-pulse .pz-gam .br-iso2{position:relative;isolation:isolate}
 body.c-pulse .pz-gam .br-iso2::before{content:'';position:absolute;z-index:-1;left:50%;top:44%;width:72%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(239,49,36,.55),rgba(160,16,20,.28) 45%,rgba(90,8,10,.12) 70%,transparent);filter:blur(24px);pointer-events:none;animation:pzBreath 6s var(--pz-soft) infinite alternate}
 @keyframes pzBreath{from{opacity:.75;transform:translate(-50%,-50%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
 @media (prefers-reduced-motion:reduce){body.c-pulse .pz-gam .br-iso2::before{animation:none}}
+body.c-pulse .pz-gam .iso-safe-sh{opacity:1}
+body.c-pulse .pz-gam #isoShadow stop:first-child{stop-color:rgba(0,0,0,.75)}
