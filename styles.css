@@ -5988,3 +5988,23 @@ body.c-pulse, .pz { --pz-rib: repeating-linear-gradient(90deg, rgba(255,255,255,
 .pz-ev rect{transition:opacity .36s var(--pz-soft)}
 .pz-ev.out rect{fill:var(--pz-red)} .pz-ev.in rect{fill:rgba(255,255,255,.88)}
 .pz-chart .pz-zero{stroke:rgba(255,255,255,.14);stroke-width:1px;vector-effect:non-scaling-stroke}
+/* Пульс · лёгкие карточки бустов: одна поверхность, без вложенных подложек */
+.pz-bcard{background:rgba(255,255,255,.03)!important;border:0!important;box-shadow:none!important;padding:0 0 24px!important;border-radius:32px!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pz-bcard:hover{background:rgba(255,255,255,.06)!important;box-shadow:none!important;transform:translateY(-4px)!important}
+.pz-stage{background:none!important;box-shadow:none!important;border-radius:0!important;margin-bottom:8px!important}
+.pz-stage::after{display:none!important}
+.pz-stage::before{opacity:.55!important;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}
+.pz-bcard b,.pz-bcard span:not(.pz-stage),.pz-bcard em{padding:0 24px!important}
+
+/* Пульс · модалки в тёмной теме */
+body.c-pulse .viewer{--surface:#1a1314;--ink:rgba(255,255,255,.94);--ink-2:rgba(255,255,255,.62);--ink-3:rgba(255,255,255,.42);--fill:rgba(255,255,255,.08);--fill-2:rgba(255,255,255,.05);--fill-3:rgba(255,255,255,.1);--line:rgba(255,255,255,.1);--red-tint:rgba(239,49,36,.16);--red-line:rgba(239,49,36,.24);--violet-tint:rgba(137,126,255,.16);--k-status-muted-negative:rgba(239,49,36,.16);color:var(--ink)}
+body.c-pulse .viewer .sheet{background:#1a1314;color:var(--ink);border:0;box-shadow:0 32px 64px rgba(0,0,0,.5);border-radius:32px!important}
+body.c-pulse .viewer .scrim{background:rgba(0,0,0,.56);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.c-pulse .viewer .x:hover{background:rgba(255,255,255,.14);color:#fff}
+body.c-pulse .viewer .brow{background:rgba(255,255,255,.05)!important;border-color:transparent!important;box-shadow:none!important}
+body.c-pulse .viewer .brow:hover{background:rgba(255,255,255,.08)!important}
+body.c-pulse .viewer .dtip-pts{background:rgba(255,255,255,.12)!important;color:#fff!important}
+body.c-pulse .viewer [class*="tip"]:not(.dtip-pts){background-color:rgba(137,126,255,.14)}
+/* Пульс · монета льва: без подъёма по диагонали, только мягкий зум */
+.pz-club-art{transform:rotate(-8deg) scale(1)!important;transform-origin:60% 50%}
+.pz-club:hover .pz-club-art{transform:rotate(-8deg) scale(1.06)!important}
