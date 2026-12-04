@@ -6219,3 +6219,12 @@ body.c-pulse .pz-gam .bt-head.bt-head-v,body.c-pulse .pz-gam header.bt-head{back
 .pz > section.pz-boosts{position:relative;isolation:isolate}
 .pz > section.pz-boosts::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(assets/pz/ref/ribs.jpg) right top/auto 100% no-repeat;opacity:.35;-webkit-mask:linear-gradient(270deg,#000,transparent 45%);mask:linear-gradient(270deg,#000,transparent 45%);pointer-events:none}
 .pz > section.pz-ai::before{background-position:right -90px center!important;background-size:auto 150%!important;-webkit-mask:linear-gradient(90deg,transparent 70%,#000 92%)!important;mask:linear-gradient(90deg,transparent 70%,#000 92%)!important}
+/* Пульс · эмблемы команд — кадры из референсов; лишние фоновые фактуры убраны */
+.pz-mono{border-radius:50%!important;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 16px rgba(0,0,0,.4)!important}
+.pz-mono img{display:block;width:100%;height:100%;object-fit:cover}
+.pz-mono.lead{box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 32px rgba(239,49,36,.55)!important}
+.pz-pd.p1{background:radial-gradient(80% 70% at 50% 0,rgba(239,49,36,.22),transparent 75%),rgba(255,255,255,.06)!important}
+.pz-pd.p1 .pz-pd-r{color:#ff8a80!important}
+.pz-gam .league::before{display:none!important}
+.pz-gam .br-path{background:rgba(255,255,255,.04)!important}
+.pz > section.pz-boosts::after{display:none!important}

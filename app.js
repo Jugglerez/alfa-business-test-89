@@ -3391,35 +3391,7 @@ function leagueBlock(nOwned) {
   const P5 = concept === 'pulse';
   const mono = (t, gold) => {
     let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    const k = h % 8, u = 'em' + h.toString(36) + (gold ? 'g' : '');
-    const [hi, mid, lo] = gold ? ['#FFF1D6', '#FFB347', '#8A3A06'] : [['#FFE1D6', '#EF3124', '#3A0405'], ['#FFD9B8', '#FF6A2C', '#3A0A03'], ['#FFE6E0', '#FF4B3E', '#2A0204']][h % 3];
-    const D = `<defs>
-      <linearGradient id="${u}a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${mid}"/><stop offset="1" stop-color="${lo}" stop-opacity=".9"/></linearGradient>
-      <linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}" stop-opacity=".95"/><stop offset=".5" stop-color="${mid}" stop-opacity=".75"/><stop offset="1" stop-color="${lo}" stop-opacity=".35"/></linearGradient>
-      <radialGradient id="${u}r" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient>
-      <pattern id="${u}p" width="4" height="64" patternUnits="userSpaceOnUse"><rect width="4" height="64" fill="#000" fill-opacity=".0"/><rect width="1.4" height="64" fill="#fff" fill-opacity=".22"/><rect x="2.2" width="1.2" height="64" fill="#000" fill-opacity=".35"/></pattern>
-      <filter id="${u}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
-    </defs>`;
-    const rim = `stroke="${hi}" stroke-opacity=".7" stroke-width="1"`;
-    const F = [
-      // светящиеся пилюли стопкой
-      [0, 1, 2].map(i => `<rect x="10" y="${12 + i * 14}" width="44" height="14" rx="7" fill="url(#${u}a)" ${rim}/>`).join(''),
-      // наложенные стеклянные плитки
-      `<rect x="10" y="10" width="28" height="28" rx="8" fill="url(#${u}b)" ${rim}/><rect x="24" y="22" width="30" height="30" rx="8" fill="${mid}" fill-opacity=".35" ${rim}/><rect x="16" y="34" width="22" height="22" rx="6" transform="rotate(-18 27 45)" fill="url(#${u}b)" ${rim}/>`,
-      // кольцо из стеклянных дисков
-      [...Array(8)].map((_, i) => { const a = i / 8 * Math.PI * 2, x = 32 + Math.cos(a) * 18, y = 32 + Math.sin(a) * 12, w = 5 + Math.abs(Math.cos(a)) * 4; return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w.toFixed(1)}" ry="7" transform="rotate(${(a * 57).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#${u}b)" fill-opacity="${(.45 + .55 * ((Math.cos(a) + 1) / 2)).toFixed(2)}" ${rim}/>`; }).join(''),
-      // шар за рифлёным стеклом
-      `<circle cx="30" cy="32" r="20" fill="url(#${u}r)"/><rect x="30" y="8" width="26" height="48" rx="4" fill="url(#${u}p)"/><rect x="30" y="8" width="26" height="48" rx="4" fill="#fff" fill-opacity=".08" ${rim}/>`,
-      // наклонный стеклянный диск с внутренним светом
-      `<ellipse cx="32" cy="32" rx="22" ry="16" transform="rotate(-24 32 32)" fill="url(#${u}b)" ${rim}/><ellipse cx="26" cy="28" rx="8" ry="5" transform="rotate(-24 26 28)" fill="${hi}" fill-opacity=".55" filter="url(#${u}g)"/>`,
-      // рифлёная светящаяся плитка
-      `<rect x="12" y="10" width="40" height="44" rx="12" fill="url(#${u}r)"/><rect x="12" y="10" width="40" height="44" rx="12" fill="url(#${u}p)"/><rect x="12" y="10" width="40" height="44" rx="12" fill="none" ${rim}/>`,
-      // два пересекающихся стеклянных диска
-      `<circle cx="25" cy="30" r="16" fill="url(#${u}b)" ${rim}/><circle cx="39" cy="36" r="16" fill="${mid}" fill-opacity=".38" ${rim}/>`,
-      // шар из горизонтальных срезов
-      [...Array(7)].map((_, i) => { const y = 12 + i * 6.4, r = Math.sqrt(Math.max(0, 400 - (y - 32) ** 2)); return `<ellipse cx="32" cy="${y.toFixed(1)}" rx="${r.toFixed(1)}" ry="2.6" fill="url(#${u}a)" fill-opacity="${(1 - i * .09).toFixed(2)}"/>`; }).join('')
-    ][k];
-    return `<span class="pz-mono" aria-hidden="true"><svg viewBox="0 0 64 64">${D}<g filter="url(#${u}g)" opacity=".55">${F}</g>${F}</svg></span>`;
+    return `<span class="pz-mono ${gold ? 'lead' : ''}" aria-hidden="true"><img src="assets/pz/em/e${h % 8}.jpg" alt=""></span>`;
   };
   const pzPodium = tp => `<div class="pz-podium">${[1, 0, 2].map(i => tp[i] ? `<div class="pz-pd p${i + 1} ${tp[i].me ? 'me' : ''}"><span class="pz-pd-r">${i + 1}</span>${mono(tp[i].t, i === 0)}<b>${esc(tp[i].t)}</b><span class="pz-pd-s">${tp[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span></div>` : '').join('')}</div>`;
   const ava = (a, cls = 'lg-ava') => `<img class="${cls}" data-char="${a}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">`;
