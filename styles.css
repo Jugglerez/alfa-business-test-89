@@ -6228,3 +6228,6 @@ body.c-pulse .pz-gam .bt-head.bt-head-v,body.c-pulse .pz-gam header.bt-head{back
 .pz-gam .league::before{display:none!important}
 .pz-gam .br-path{background:rgba(255,255,255,.04)!important}
 .pz > section.pz-boosts::after{display:none!important}
+/* Пульс · баннер «Прокачки»: картинка без видимых границ, растворяется по краям */
+body.c-pulse .pz-gam .bt-head.bt-head-v,body.c-pulse .pz-gam header.bt-head{background:#0b0b0d!important;position:relative;isolation:isolate;overflow:hidden}
+body.c-pulse .pz-gam .bt-head::after{content:'';position:absolute;z-index:-1;top:0;bottom:0;right:0;width:62%;background:url(assets/pz/ref/discs.jpg) center/cover no-repeat;-webkit-mask:radial-gradient(120% 140% at 100% 50%,#000 35%,transparent 75%);mask:radial-gradient(120% 140% at 100% 50%,#000 35%,transparent 75%);pointer-events:none}
