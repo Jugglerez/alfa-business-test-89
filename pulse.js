@@ -119,7 +119,7 @@
         ${cats.length ? `<ul class="pz-rows pz-cats">${cats.map(({ c, list }) => `<li class="pz-cat" data-pz-cat>
           <div class="pz-cat-h" role="button" tabindex="0" aria-expanded="false"><span><b>${esc(c.title)}</b><i>${list[0].due ? esc(list[0].due) : 'без срока'}</i></span><b class="pz-n ${list.some(d => d.hot) ? 'hot' : ''}">${list.length}</b><span class="pz-chev" aria-hidden="true">${icon('chevron', 16)}</span></div>
           <div class="pz-opd-w"><div class="pz-cat-l">${list.slice(0, 4).map(d => `<button type="button" class="pz-cat-d" data-open="${d.id}"><span><b>${esc(d.party || d.title || '')}</b><i>${esc([d.kind, d.num].filter(Boolean).join(' '))}${d.due ? ' · ' + esc(d.due) : ''}</i></span>${d.sum ? `<b>${money(d.sum)}</b>` : ''}</button>`).join('')}
-            <div class="pz-cat-f"><span>${list.length > 4 ? `и ещё ${list.length - 4}` : ''}</span><button type="button" class="pz-mini" data-open="${list[0].id}">Открыть все · ${list.length}</button></div></div></div></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
+            ${list.length > 1 ? `<div class="pz-cat-f"><button type="button" class="pz-link-all" data-open="${list[0].id}">${list.length > 4 ? `Ещё ${list.length - 4} · ` : ''}Все ${list.length} ${plural(list.length, 'документ', 'документа', 'документов').replace(/^\d+ /, '')}${icon('chevron', 16)}</button></div>` : ''}</div></div></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
       </section>
 
       <section class="pz-money" aria-labelledby="pz-h">

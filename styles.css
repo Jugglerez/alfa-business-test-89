@@ -6551,3 +6551,14 @@ body.c-pulse .who-text{padding-right:8px}
 .pz > section.pz-aside::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-10%;aspect-ratio:16/9;background:url(assets/pz/ref/wave.jpg) center/100% 100% no-repeat;opacity:.9;-webkit-mask:linear-gradient(180deg,#000 55%,transparent 100%);mask:linear-gradient(180deg,#000 55%,transparent 100%)}
 .pz-aside .pz-agent{margin:96px 0 0!important}
 @media (max-width:1100px){.pz > section.pz-aside{grid-column:1 / -1;grid-row:auto}}
+/* Пульс · раскрытая группа дел: плоский список с разделителями, как в операциях */
+.pz-cat.open .pz-cat-l{margin:0 16px!important;padding:4px 0 8px!important;gap:0!important}
+.pz-cat-d{background:none!important;border-radius:0!important;padding:12px 0!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+.pz-cat-d:hover{background:none!important}
+.pz-cat-d:hover span b{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}
+.pz-cat-d:last-of-type{border-bottom:0!important}
+.pz-cat-f{justify-content:flex-end!important;padding:4px 0 0!important}
+.pz-link-all{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0;border:0;background:none;color:rgba(255,255,255,.72);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.pz-link-all:hover{color:#fff}
+.pz-link-all svg{width:16px;height:16px}
+.pz-cat-f{display:flex!important}.pz-cat-f .pz-link-all{width:auto!important;margin-left:auto!important;background:none!important;box-shadow:none!important;padding:0!important}
