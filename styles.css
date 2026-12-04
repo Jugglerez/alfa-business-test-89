@@ -7031,7 +7031,3 @@ body.c-mono .who .roles button[aria-selected="true"].on,body.c-mono .who .roles 
 .pz-wd span{font-size:12px;color:rgba(255,255,255,.5)!important}
 body.c-mono .pz > section.pz-today{display:flex!important;flex-direction:column}
 .pz-wd.now i{background:rgba(255,255,255,.12)}.pz-wd.now span{color:#fff!important;font-weight:600}
-/* Графит: фирменный красный — заголовок и главное действие */
-body.c-mono .pz-title{color:#EF3124!important}
-body.c-mono .pz-qa .pz-qa-b.main{background:#EF3124!important;color:#fff!important}
-body.c-mono .pz-qa .pz-qa-b.main:hover{background:#D62A1E!important}
