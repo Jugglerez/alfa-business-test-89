@@ -6769,3 +6769,90 @@ body.c-pulse .viewer .x,body.c-pulse .viewer.is-task .x,body.c-pulse .viewer.is-
 body.c-pulse .viewer .x svg,body.c-pulse .lg-x svg{color:#fff!important}
 body.c-pulse .viewer .x:hover,body.c-pulse .lg-x:hover{background:rgba(40,40,44,.85)!important}
 body.c-mono .pz > section.pz-club::before,body.c-mono .pz > section.pz-club::after,body.c-mono .pz-stage::before,body.c-mono .pz-stage::after,body.c-mono .pz > section.pz-today::before,body.c-mono .pz > section.pz-cases::before{display:none!important;background:none!important}
+
+/* ═══ «Графит» v2: светлая основа, белые плитки, два тёмных якоря, своя сетка ═══ */
+body.c-mono{background:#EDEEF0!important;color:#0B0B0D}
+body.c-mono main.shell::before{display:none!important}
+body.c-mono .page{background:#EDEEF0!important}
+body.c-mono .pz-title{color:#0B0B0D!important}
+body.c-mono .pz-lead{color:rgba(11,11,13,.56)!important}
+/* сетка: правая колонка разворачивается в общие плитки */
+body.c-mono .pz-side{display:contents!important}
+body.c-mono .pz > section.pz-today{grid-column:1 / 9!important;grid-row:3!important}
+body.c-mono .pz-side > section.pz-money{grid-column:9 / 13!important;grid-row:3!important;align-self:stretch!important}
+body.c-mono .pz > section.pz-cases{grid-column:1 / 6!important;grid-row:4!important;align-self:stretch!important}
+body.c-mono .pz-side > section.pz-pts{grid-column:6 / 9!important;grid-row:4!important;align-self:stretch!important}
+body.c-mono .pz-side > section.pz-aside{grid-column:9 / 13!important;grid-row:4!important;align-self:stretch!important}
+body.c-mono .pz > section.pz-club{grid-column:1 / 5!important;grid-row:5!important}
+body.c-mono .pz > section.pz-boosts{grid-column:5 / 13!important;grid-row:5!important}
+body.c-mono .pz > section.pz-ops{grid-column:1 / -1!important;grid-row:6!important}
+@media (max-width:1100px){body.c-mono :is(.pz,.pz-side) > section{grid-column:1 / -1!important;grid-row:auto!important}}
+/* белые плитки */
+body.c-mono :is(.pz,.pz-side) > section:not(.pz-money):not(.pz-aside){background:#fff!important;border:0!important;box-shadow:0 1px 2px rgba(11,11,13,.04),0 8px 24px rgba(11,11,13,.05)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#0B0B0D!important}
+body.c-mono :is(.pz,.pz-side) > section:not(.pz-money):not(.pz-aside) :is(b,h2,h3,span,p,em,div,strong,button){color:#0B0B0D}
+body.c-mono :is(.pz,.pz-side) > section:not(.pz-money):not(.pz-aside) :is(i,.pz-fc,.pz-muted,.pz-min,.pz-op-b i,.pz-k){color:rgba(11,11,13,.52)!important}
+body.c-mono .pz-rows li>button,body.c-mono .pz-cats .pz-cat,body.c-mono .pz-opr:not(.head),body.c-mono .pz-pts-next,body.c-mono .pz-boostline{background:#F5F6F7!important;border:0!important;box-shadow:none!important}
+body.c-mono .pz-rows li>button:hover,body.c-mono .pz-cats .pz-cat:hover,body.c-mono .pz-opr:not(.head):hover{background:#EEEFF1!important;transform:none!important}
+body.c-mono .pz-cats .pz-cat.open,body.c-mono .pz-opr.open{background:#EEEFF1!important}
+body.c-mono .pz-cat-d{border-bottom-color:rgba(11,11,13,.08)!important}
+body.c-mono .pz-cat-d:hover{background:rgba(11,11,13,.04)!important}
+body.c-mono .pz-chev{color:rgba(11,11,13,.4)!important}
+body.c-mono .pz-n{background:#EDEEF0!important;color:#0B0B0D!important;box-shadow:none!important}
+body.c-mono .pz-n.hot{background:#EF3124!important;color:#fff!important}
+body.c-mono .pz-opr .pz-ava{background:#EDEEF0!important;color:#0B0B0D!important}
+body.c-mono .pz-opf{background:#F1F2F4!important}
+body.c-mono .pz-opf button{color:rgba(11,11,13,.55)!important}
+body.c-mono .pz-opf button.on{background:#fff!important;color:#0B0B0D!important;box-shadow:0 1px 3px rgba(11,11,13,.12)}
+body.c-mono .pz-opf button i{color:rgba(11,11,13,.4)!important}
+body.c-mono .pz-st{color:rgba(11,11,13,.6)!important}
+body.c-mono .pz-st::before{background:rgba(11,11,13,.35)}
+body.c-mono .pz-st.hold::before{background:#EF3124}
+body.c-mono .pz-opd{border-top-color:rgba(11,11,13,.1)!important}
+body.c-mono .pz-mini{background:#EDEEF0!important;color:#0B0B0D!important}
+body.c-mono .pz-mini.main{background:#0B0B0D!important;color:#fff!important}
+body.c-mono .pz-link-all{color:#0B0B0D!important}
+/* «Сегодня»: срочное — красная кнопка */
+body.c-mono .pz-today [data-hot-open]{background:#EF3124!important;color:#fff!important}
+body.c-mono .pz-today [data-hot-open] :is(span,b){color:#fff!important}
+body.c-mono .pz > section > .pz-tab{color:#0B0B0D!important}
+/* тёмные якоря: баланс и ассистент */
+body.c-mono .pz-side > section.pz-money,body.c-mono .pz-side > section.pz-aside{background:#0B0B0D!important;border:0!important;box-shadow:0 16px 40px rgba(11,11,13,.18)!important}
+body.c-mono .pz-side > section.pz-aside::before{display:none!important}
+body.c-mono .pz-side > section.pz-aside{background:radial-gradient(80% 70% at 100% 0,rgba(137,126,255,.35),transparent 70%),#0B0B0D!important}
+body.c-mono .pz-aside .pz-agent{margin-top:0!important;background:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.c-mono .pz-accs{background:rgba(255,255,255,.08)!important}
+/* баллы на белом */
+body.c-mono .pz-rays line{stroke:rgba(11,11,13,.12)}
+body.c-mono .pz-pts{background:#fff!important}
+/* «Прокачка» и бусты */
+body.c-mono .pz > section.pz-club{background:#0B0B0D!important;color:#fff!important}
+body.c-mono .pz > section.pz-club :is(b,span,h2){color:#fff!important}
+body.c-mono .pz-club-bar{background:rgba(255,255,255,.14)!important}
+body.c-mono .pz-bcard{background:#F5F6F7!important;border:0!important}
+body.c-mono .pz-bcard span{color:rgba(11,11,13,.55)!important}
+body.c-mono .pz-bcard span.pz-gift{background:#EDEEF0!important;color:#0B0B0D!important}
+body.c-mono .pz-bcard span.pz-ppill,body.c-mono .pz-ppill{color:#fff!important}
+body.c-mono .pz-stage{background:none!important}
+/* строка ассистента и шапка */
+body.c-mono .pz-cmd{background:#fff!important;border:0!important;box-shadow:0 1px 2px rgba(11,11,13,.04),0 8px 24px rgba(11,11,13,.05)!important}
+body.c-mono .pz-cmd-in{color:#0B0B0D!important}
+body.c-mono .pz-cmd-in::placeholder{color:rgba(11,11,13,.45)}
+body.c-mono .pz-ai-ic{color:rgba(11,11,13,.5)!important}
+body.c-mono .pz-cmd-mic{background:#EDEEF0!important;color:#0B0B0D!important}
+body.c-mono .pz-cmd-go{background:#0B0B0D!important}
+body.c-mono .pz-cmd-go svg{color:#fff!important}
+body.c-mono .who{background:#fff!important;border:0!important;box-shadow:0 1px 2px rgba(11,11,13,.04),0 8px 24px rgba(11,11,13,.05)!important}
+body.c-mono .who *{color:#0B0B0D}
+body.c-mono .who .who-text i,body.c-mono .who .who-text span+span{color:rgba(11,11,13,.5)}
+body.c-mono .pz > section.pz-club,body.c-mono .pz > section.pz-club *{color:#fff!important}
+body.c-mono .pz > section.pz-club .pz-btn-white{color:#0B0B0D!important}
+body.c-mono .pz > section.pz-club .pz-k,body.c-mono .pz > section.pz-club .pz-h2{background:rgba(255,255,255,.1)!important}
+body.c-mono .pz > section.pz-club{box-shadow:0 16px 40px rgba(11,11,13,.18)!important}
+body.c-mono .who .who-text,body.c-mono .who .who-text *{color:#0B0B0D!important}
+body.c-mono .who .who-text > :last-child{color:rgba(11,11,13,.5)!important}
+body.c-mono .who [role=tab][aria-selected=true],body.c-mono .who .on{background:#0B0B0D!important;color:#fff!important}
+body.c-mono .who [role=tab][aria-selected=true] *,body.c-mono .who .on *{color:#fff!important}
+body.c-mono .who-guide{background:#F1F2F4!important}
+body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside){background:radial-gradient(60% 70% at 100% 50%,rgba(239,49,36,.35),transparent 70%),#0B0B0D!important}
+body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside) :is(b,h2,span,p,div){color:#fff!important}
+body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside) .pz-btn-white{color:#0B0B0D!important}
