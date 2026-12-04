@@ -80,8 +80,9 @@
         <p class="pz-lead">Прогноз счёта, срочные дела и то, что ускорит бизнес, — на одном экране.</p>
 </header>
       <form class="pz-cmd" data-pz-form>
-        <span class="pz-cmd-i"><i class="pz-a" aria-hidden="true">А</i></span>
+        <span class="pz-cmd-i" aria-hidden="true"><i class="pz-ai-ic">${icon('MagicWandLine24Icon', 20)}</i><span class="pz-wave"><i></i><i></i><i></i><i></i><i></i></span></span>
         <input class="pz-cmd-in" type="text" name="q" placeholder="Спросите или поручите Альфе: «оплати аренду», «что с деньгами в декабре»" aria-label="Спросить Альфу">
+        <button type="button" class="pz-cmd-mic" data-pz-mic="1" aria-label="Сказать голосом">${icon('MicLine24Icon', 20)}</button>
         <button class="pz-cmd-go" type="submit" aria-label="Отправить">${icon('ArrowUpLine24Icon', 20)}</button>
       </form>
 
@@ -117,7 +118,7 @@
         <div class="pz-ai-b"><span class="pz-ai-k">Альфа-ассистент</span>
           <h2 id="pz-a" class="pz-ai-t">Следит за деньгами и подсказывает до того, как станет поздно</h2>
           <div class="pz-chips" role="list">${chips.map(([t, a]) => `<button type="button" class="pz-chip" role="listitem" ${a}>${t}</button>`).join('')}</div>
-          <button type="button" class="pz-mic" data-pz-focus="1"><span class="pz-mic-dot" aria-hidden="true"></span>Нажмите и скажите — например, «оплати аренду»</button></div>
+          <button type="button" class="pz-mic" data-pz-mic="1"><span class="pz-mic-dot" aria-hidden="true"></span>Нажмите и скажите — например, «оплати аренду»</button></div>
       </section>
       <section class="pz-club" aria-labelledby="pz-b">
         <img class="pz-club-art ${owned < 7 ? 'off' : ''}" src="assets/boosts/prize.png?v=3" alt="">
@@ -164,6 +165,18 @@
     if (k === 'low') window.__pzSet && window.__pzSet(s.indexOf(Math.min(...s)));
     if (k === 'tax') { const t = ev.filter(e => e.kind === 'tax'); window.__pzSet && t[0] && window.__pzSet(t[0].day); if (typeof toast === 'function') toast(`Налоги в декабре: ${rub(t.reduce((a, e) => a + e.sum, 0))} — ${t.map(e => e.title).join(', ')}`); }
   };
+  const listen = () => {
+    const f = document.querySelector('[data-pz-form]'), inp = f && f.querySelector('.pz-cmd-in'); if (!f) return;
+    if (f.classList.contains('is-listening')) { f._sr && f._sr.stop(); return; }
+    f.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const ph = inp.placeholder, done = () => { f.classList.remove('is-listening'); inp.placeholder = ph; if (inp.value.trim()) f.requestSubmit(); };
+    f.classList.add('is-listening'); inp.value = ''; inp.placeholder = 'Слушаю… скажите, что сделать';
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) { try { const r = new SR(); f._sr = r; r.lang = 'ru-RU'; r.interimResults = true; r.onresult = ev => { inp.value = [...ev.results].map(x => x[0].transcript).join(' '); }; r.onerror = () => { f._sr = null; demo(); }; r.onend = () => { if (f._sr) { f._sr = null; done(); } }; r.start(); return; } catch (_) {} }
+    function demo() { const t = 'Что с деньгами в декабре'; let k = 0; const it = setInterval(() => { inp.value = t.slice(0, ++k); if (k >= t.length) { clearInterval(it); setTimeout(done, 400); } }, 45); }
+    setTimeout(demo, 900);
+  };
+  document.addEventListener('click', e => { if (e.target.closest('[data-pz-mic]')) { e.preventDefault(); listen(); return; } });
   document.addEventListener('click', e => { const a = e.target.closest('[data-pz-ask]'); if (a) { e.preventDefault(); ask(a.dataset.pzAsk); } const f = e.target.closest('[data-pz-focus]'); if (f) { e.preventDefault(); const i = document.querySelector('.pz-cmd-in'); i && (i.scrollIntoView({ block: 'center', behavior: 'smooth' }), i.focus({ preventScroll: true })); } const rg = e.target.closest('[data-pz-range]'); if (rg) { DAYS = +rg.dataset.pzRange; localStorage.setItem('pz-range', DAYS); const keep = scrollY; render(); scrollTo(0, keep); return; }
     const cm = e.target.closest('[data-pz-cmp]'); if (cm) { CMP = !CMP; localStorage.setItem('pz-cmp', CMP ? '1' : '0'); const keep = scrollY; render(); scrollTo(0, keep); return; }
     const sg = e.target.closest('.pz-seg button'); if (sg) { sg.parentElement.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === sg); b.setAttribute('aria-selected', b === sg); }); segThumb(); } });
