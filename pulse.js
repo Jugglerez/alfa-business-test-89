@@ -177,7 +177,7 @@
 
       <section class="pz-boosts" aria-labelledby="pz-u">
         <div class="pz-sec-h"><h2 id="pz-u" class="pz-h2">Ускорит ваш бизнес</h2><button type="button" class="pz-link" data-task-all="1">Все бусты</button></div>
-        ${tasks.length ? `<div class="pz-bcards">${tasks.slice(0, 3).map(t => `<button type="button" class="pz-bcard" data-task="${t.id}"><span class="pz-stage" aria-hidden="true"><img src="assets/pz/ac/${t.id}.png" alt=""></span><b>${esc(t.title)}</b><span>${esc(t.why.split('.')[0])}</span><span class="pz-bcard-f">${ptsPill(t.points)}<span class="pz-min">${t.min} мин</span></span></button>`).join('')}</div>` : '<p class="pz-calm">Все бусты подключены — вы «Супер Босс».</p>'}
+        ${tasks.length ? `<div class="pz-bcards">${tasks.slice(0, 3).map(t => `<button type="button" class="pz-bcard" data-task="${t.id}"><span class="pz-stage" aria-hidden="true"><img src="assets/pz/ac/${t.id}.png" alt=""></span><b>${esc(t.title)}</b><span>${esc(t.why.split('.')[0])}</span><span class="pz-bcard-f">${ptsPill(t.points)}<span class="pz-gift" title="Подарок в коллекцию бизнес-бустов">+${icon('GiftBoxLine24Icon', 16)}</span><span class="pz-min">${t.min} мин</span></span></button>`).join('')}</div>` : '<p class="pz-calm">Все бусты подключены — вы «Супер Босс».</p>'}
       </section>
 
       <section class="pz-ops" aria-labelledby="pz-o">
@@ -202,9 +202,30 @@
   /* Живой график: ведёте по графику — справа день, остаток и что в этот день происходит */
   const segThumb = () => { const seg = document.querySelector('.pz-seg'), on = seg && seg.querySelector('button.on'), th = seg && seg.querySelector('.pz-seg-thumb'); if (!on || !th) return; th.style.width = on.offsetWidth + 'px'; th.style.transform = `translateX(${on.offsetLeft}px)`; };
   addEventListener('resize', segThumb);
+  /* Начисление баллов: монетки вылетают из буста и летят в крутящуюся монету */
+  let lastPts = null, flyFrom = null;
+  document.addEventListener('click', e => { const t = e.target.closest('.pz [data-task]'); if (t) flyFrom = t.getBoundingClientRect(); }, true);
+  const COIN = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#897EFF"/><path fill="#fff" fill-rule="evenodd" d="M12.095 6c-1.178 0-1.544.714-1.858 1.623L7 17h2.146l.748-2.23h4.13l.694 2.23H17l-3.085-9.377C13.617 6.716 13.273 6 12.095 6zM13.427 12.888H10.52l1.466-4.445h.055l1.386 4.445z"/></svg>`;
+  const flyCoins = (from, to) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const tr = to.getBoundingClientRect(), tx = tr.left + tr.width / 2, ty = tr.top + tr.height / 2;
+    const fx = from ? from.left + from.width / 2 : innerWidth / 2, fy = from ? from.top + from.height / 3 : innerHeight * .7;
+    for (let k = 0; k < 10; k++) {
+      const c = document.createElement('i'); c.className = 'pz-flycoin'; c.innerHTML = COIN; document.body.appendChild(c);
+      const sx = fx + (Math.random() - .5) * 120, sy = fy + (Math.random() - .5) * 60, mx = (sx + tx) / 2 + (Math.random() - .5) * 160, my = Math.min(sy, ty) - 120 - Math.random() * 120;
+      c.animate([
+        { transform: `translate(${sx}px,${sy}px) scale(.4)`, opacity: 0 },
+        { transform: `translate(${sx}px,${sy - 30}px) scale(1)`, opacity: 1, offset: .15 },
+        { transform: `translate(${mx}px,${my}px) scale(1.1) rotate(${(Math.random() - .5) * 180}deg)`, opacity: 1, offset: .55 },
+        { transform: `translate(${tx}px,${ty}px) scale(.5)`, opacity: 0 }
+      ], { duration: 1100 + k * 60, delay: k * 70, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }).onfinish = () => c.remove();
+    }
+    setTimeout(() => { to.closest('.pz-pts')?.classList.add('pz-hit-pulse'); setTimeout(() => to.closest('.pz-pts')?.classList.remove('pz-hit-pulse'), 900); }, 1100);
+  };
   const bind = () => {
     segThumb(); requestAnimationFrame(() => document.querySelector('.pz-seg')?.classList.add('ready'));
     const root = document.querySelector('[data-pz]'); if (!root) return;
+    { const cur = points, tgt = root.querySelector('[data-pz-coin]'); if (lastPts !== null && cur > lastPts && tgt) { const go = () => flyCoins(flyFrom, tgt); const r = tgt.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) { tgt.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => flyCoins(null, tgt), 600); } else setTimeout(go, 150); flyFrom = null; } lastPts = cur; }
     const cn = root.querySelector('[data-pz-coin]'); if (cn) { const go = () => window.CoinGL && window.CoinGL.attach(cn, Math.min(1, points / 3000), true); window.CoinGL ? go() : addEventListener('coingl-ready', go, { once: true }); }
     const svg = root.querySelector('.pz-chart'); if (!svg) return; const hit = svg.querySelector('.pz-hit'), ev = events(), s = series(ev);
     const vb = svg.viewBox.baseVal, cur = svg.querySelector('.pz-cursor'), panel = root.querySelector('.pz-dp');
