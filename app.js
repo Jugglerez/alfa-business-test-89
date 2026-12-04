@@ -1746,7 +1746,7 @@ function catalogBody(seg) {
       </div>
       <div class="cat-scroll">
         ${group(concept === 'hub' ? 'Бизнес-бусты' : seg === 'owner' ? 'Полезно для бизнеса' : 'Ускорит работу', `За каждое подключение — 500${NB}баллов${concept === 'hub' ? `${NB}и${NB}подарок в${NB}коллекцию бизнес-бустов` : ''}. Баллы можно вывести рублями или оплатить ими рекламу, почту и${NB}страховку у${NB}партнёров банка. Подключено ${doneN} из${NB}${tasks.length}.`,
-          tasks.map(t => line((concept === 'pulse' || concept === 'mono') ? `assets/pz/ac/${t.id}.png` : `${taskImg(t)}`, t.title, t.why,
+          tasks.map(t => line((concept === 'pulse' || concept === 'mono') ? `assets/pz/${concept === 'mono' ? 'acv' : 'ac'}/${t.id}.png` : `${taskImg(t)}`, t.title, t.why,
             concept === 'hub' && !doneTasks.has(t.id) ? `<span class="cat-safe"><span class="safe3d" style="--s:28px"></span></span>${taskRight(t)}` : taskRight(t), 'user',
             concept === 'hub' ? `<span class="rec-ava">${icon(BOOSTS[t.id]?.ic || 'task', 24)}</span>` : null)).join(''))}
         ${group('Ускорим ваши процессы', 'Наблюдения из ваших операций: что можно ускорить, подключить или поручить бухгалтеру.',
@@ -3232,7 +3232,7 @@ function boostMap(owned, sel) {
         <ellipse cx="${cx + 4}" cy="${y + 2}" rx="${top3 * .8}" ry="${top3 * K * .7}" fill="url(#isoShadow)" ${own ? '' : 'opacity=".6"'}/>
         ${!own ? '' : `<ellipse class="iso-glow" cx="${cx}" cy="${y - iw * .42}" rx="${iw * .55}" ry="${iw * .5}" fill="url(#isoG_${b.id})"/>`}
         ${prize && !own ? `<image class="iso-prize-off" filter="url(#isoGray)" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
-          : own ? `<image href="${(concept === 'pulse' || concept === 'mono') ? `assets/pz/ac/${id}.png` : `assets/boosts/${id}.png`}" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
+          : own ? `<image href="${(concept === 'pulse' || concept === 'mono') ? `assets/pz/${concept === 'mono' ? 'acv' : 'ac'}/${id}.png` : `assets/boosts/${id}.png`}" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
           : `<g class="iso-mystery"><ellipse class="iso-safe-sh" cx="${cx}" cy="${y + 1}" rx="${iw * .46}" ry="${iw * .13}" fill="url(#isoShadow)"/><image class="iso-safe" data-ry="${cx < 375 ? .32 : cx > 385 ? -.32 : 0}" x="${cx - iw * .72}" y="${y + 3 - iw * 1.256}" width="${iw * 1.44}" height="${iw * 1.44}" preserveAspectRatio="xMidYMid meet"/>
              <image class="iso-hid" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" opacity="0"/></g>`}
       </g>`; };

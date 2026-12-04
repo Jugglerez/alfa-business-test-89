@@ -112,9 +112,12 @@
       <section class="pz-today" aria-labelledby="pz-t">
         <h2 id="pz-t" class="pz-tab pz-tab-red">${icon('FlagLine24Icon', 16)}Сегодня</h2>${hot.length ? `<span class="pz-tab pz-tab-r">${icon('ClockAlarmLine24Icon', 20)}до 18:00</span>` : ''}
         ${hot.length ? `<ul class="pz-rows">${hot.slice(0, 3).map(d => `<li><button type="button" data-open="${d.id}"><span><b>${esc(d.party)}</b><i>${esc(d.kind)} ${esc(d.num)}</i></span><b class="pz-amt">${money(d.sum)}</b></button></li>`).join('')}</ul>
-          ${(t => t ? `<button type="button" class="pz-boostline" data-task="${t.id}"><img src="assets/pz/ac/${t.id}.png" alt=""><span><b>${esc(t.title)}</b><i>Перед крупным платежом новому получателю — проверка за 1 минуту</i></span>${ptsPill(t.points)}</button>` : '')(TASKS.find(t => t.id === 't1' && !doneTasks.has(t.id)))}
+          ${(t => t ? `<button type="button" class="pz-boostline" data-task="${t.id}"><img src="assets/pz/${concept === 'mono' ? 'acv' : 'ac'}/${t.id}.png" alt=""><span><b>${esc(t.title)}</b><i>Перед крупным платежом новому получателю — проверка за 1 минуту</i></span>${ptsPill(t.points)}</button>` : '')(TASKS.find(t => t.id === 't1' && !doneTasks.has(t.id)))}
           <button type="button" class="pz-btn pz-btn-white pz-btn-split" data-hot-open="1"><span>Подписать ${hot.length} ${plural(hot.length, 'документ', 'документа', 'документов').replace(/^\d+\s/, '')}</span><b>${money(hotSum)}</b></button>`
-          : `<p class="pz-calm">Срочного нет. Следующий платёж — ${next ? `${dLabel(next.day).toLowerCase()}, ${esc(next.title)}` : 'не запланирован'}.</p>`}
+          : (() => { const up = docs.filter(d => !d.hot && d.due).sort((a, b) => dueKey(a) < dueKey(b) ? -1 : 1).slice(0, 3);
+              return `<div class="pz-clear"><span class="pz-clear-ic">${icon('CheckmarkCircleLine24Icon', 24)}</span><span><b>На сегодня всё подписано</b><i>Срочных платежей нет. Ближайшие — ниже, можно подготовить заранее.</i></span></div>
+              ${up.length ? `<ul class="pz-rows">${up.map(d => `<li><button type="button" data-open="${d.id}"><span><b>${esc(d.party || d.title || '')}</b><i>${esc([d.kind, d.num].filter(Boolean).join(' '))} · ${esc(d.due)}</i></span>${d.sum ? `<b class="pz-amt">${money(d.sum)}</b>` : ''}</button></li>`).join('')}</ul>` : `<p class="pz-calm">Следующий платёж — ${next ? `${dLabel(next.day).toLowerCase()}, ${esc(next.title)}` : 'не запланирован'}.</p>`}
+              <button type="button" class="pz-btn pz-btn-white pz-btn-split" data-pz-qa="Создать платёж"><span>Создать платёж</span>${icon('chevron', 20)}</button>`; })()}
       </section>
 
       <section class="pz-cases" aria-labelledby="pz-c">
@@ -149,12 +152,12 @@
         </div>
         <div class="pz-pts-info"><b class="pz-pts-n">${points.toLocaleString('ru-RU')}<span> из 3 000</span></b>
           <span class="pz-fc">${points >= 3000 ? 'Можно вывести рублями на счёт' : `До вывода рублями — ${(3000 - points).toLocaleString('ru-RU')} баллов, это ${Math.ceil((3000 - points) / 500)} ${plural(Math.ceil((3000 - points) / 500), 'буст', 'буста', 'бустов').replace(/^\d+ /, '')}`}</span></div>
-        ${tasks[0] ? `<button type="button" class="pz-pts-next" data-task="${tasks[0].id}"><img src="assets/pz/ac/${tasks[0].id}.png" alt=""><span><b>${esc(tasks[0].title)}</b><i>Следующий буст</i></span>${ptsPill(tasks[0].points)}</button>` : ''}
+        ${tasks[0] ? `<button type="button" class="pz-pts-next" data-task="${tasks[0].id}"><img src="assets/pz/${concept === 'mono' ? 'acv' : 'ac'}/${tasks[0].id}.png" alt=""><span><b>${esc(tasks[0].title)}</b><i>Следующий буст</i></span>${ptsPill(tasks[0].points)}</button>` : ''}
       </section>
 
       <section class="pz-aside" aria-label="Альфа-ассистент">
         ${(() => {
-          const head = `<span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>`;
+          const head = `<span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>` + `<div class="pz-agent-viz" aria-hidden="true"><span><i>Сегодня</i><b>${short(s[0])}</b></span><span class="low"><i>${dLabel(lowI)}</i><b>${short(min)}</b></span><span><i>Через ${RLBL[DAYS][1]}</i><b>${short(last)}</b></span></div>`;
           if (MOVE) return `<div class="pz-agent done">${head}<p>Перенесли «${esc(MOVE.title)}» на ${dLabel(MOVE.to).toLowerCase()}. Самый низкий остаток теперь <b>${short(min)}</b>.</p><span class="pz-say-a"><button type="button" class="pz-chip" data-pz-undo="1">Отменить</button></span></div>`;
           const c = ev.filter(e => e.kind === 'pay' && !e.boost && e.sum < 0 && e.day > 0 && e.day <= lowI).sort((x, y) => y.day - x.day)[0], inc = c && ev.find(e => e.sum > 0 && e.day > c.day);
           if (!c || !inc) return `<div class="pz-agent">${head}<p>Денег хватает на все платежи месяца. Минимум — <b>${short(min)}</b> ${dLabel(lowI).toLowerCase()}.</p></div>`;
@@ -184,7 +187,7 @@
 
       <section class="pz-boosts" aria-labelledby="pz-u">
         <div class="pz-sec-h"><h2 id="pz-u" class="pz-h2">Ускорит ваш бизнес</h2><button type="button" class="pz-link" data-task-all="1">Все бусты</button></div>
-        ${tasks.length ? `<div class="pz-bcards">${tasks.slice(0, 3).map(t => `<button type="button" class="pz-bcard" data-task="${t.id}"><span class="pz-stage" aria-hidden="true"><img src="assets/pz/ac/${t.id}.png" alt=""></span><b>${esc(t.title)}</b><span>${esc(t.why.split('.')[0])}</span><span class="pz-bcard-f">${ptsPill(t.points)}<span class="pz-gift" title="Подарок в коллекцию бизнес-бустов">+${icon('GiftBoxLine24Icon', 16)}</span><span class="pz-min">${t.min} мин</span></span></button>`).join('')}</div>` : '<p class="pz-calm">Все бусты подключены — вы «Супер Босс».</p>'}
+        ${tasks.length ? `<div class="pz-bcards">${tasks.slice(0, 3).map(t => `<button type="button" class="pz-bcard" data-task="${t.id}"><span class="pz-stage" aria-hidden="true"><img src="assets/pz/${concept === 'mono' ? 'acv' : 'ac'}/${t.id}.png" alt=""></span><b>${esc(t.title)}</b><span>${esc(t.why.split('.')[0])}</span><span class="pz-bcard-f">${ptsPill(t.points)}<span class="pz-gift" title="Подарок в коллекцию бизнес-бустов">+${icon('GiftBoxLine24Icon', 16)}</span><span class="pz-min">${t.min} мин</span></span></button>`).join('')}</div>` : '<p class="pz-calm">Все бусты подключены — вы «Супер Босс».</p>'}
       </section>
 
       <section class="pz-offers" aria-labelledby="pz-of">
