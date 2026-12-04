@@ -6053,3 +6053,4 @@ body.c-pulse .viewer .qpts,body.c-pulse .viewer .rec-pill{background:rgba(255,25
 body.c-pulse .viewer .qpts .ic,body.c-pulse .viewer .qpts svg{color:var(--pz-red,#EF3124)}
 body.c-pulse .viewer .cat-top{background:radial-gradient(80% 120% at 100% 0,rgba(239,49,36,.28),transparent 70%),#151517!important}
 body.c-pulse .viewer .btn-fill{background:rgba(255,255,255,.1)!important;color:#fff!important}
+body.c-pulse .qpts .ic,body.c-pulse .qpts svg,body.c-pulse .viewer .qpts .ic,body.c-pulse .viewer .qpts svg,body.c-pulse .dtip-pts .ic,body.c-pulse .dtip-pts svg{color:#897EFF!important}
