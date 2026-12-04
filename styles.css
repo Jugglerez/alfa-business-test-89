@@ -6990,7 +6990,7 @@ body.c-mono .pz-pts .pz-pts-next{margin-top:auto!important;width:100%}
 body.c-mono .pz-side > section.pz-aside{display:flex!important;flex-direction:column;justify-content:space-between}
 body.c-mono .pz-aside .pz-agent{display:flex;flex-direction:column;height:100%}
 body.c-mono .pz-aside .pz-agent-viz{margin:auto 0 24px}
-body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside) .pz-btn-white :is(span,b,svg){color:#0B0B0D!important}
+body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside) .pz-clear-btn :is(span,b,svg){color:#0B0B0D!important}
 /* ассистент: настоящий график остатка с предложением */
 .pz-agent-viz{display:block;margin:16px 0 16px!important;padding:0!important}
 .pz-agent-viz::before,.pz-agent-viz span::before{content:none!important}
