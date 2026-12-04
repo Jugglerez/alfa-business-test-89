@@ -19,6 +19,7 @@
   const rub = n => (n < 0 ? '−' : n > 0 ? '+' : '') + Math.abs(Math.round(n)).toLocaleString('ru-RU') + ' ₽';
 
   /* События месяца: дела из прототипа + регулярные платежи и поступления (пример) */
+  let MOVE = null;   // перенос платежа, предложенный ассистентом: { title, from, to }
   const events = () => {
     const ev = [];
     const hot = docs.filter(d => d.hot && d.sum);
@@ -27,11 +28,12 @@
     for (let i = 1; i < DAYS; i++) { const d = dayDate(i), dd = d.getDate(), m = d.getMonth(), last = new Date(d.getFullYear(), m + 1, 0).getDate();
       if (dd === 5) ev.push({ day: i, sum: 1248300, title: 'ООО «Маркет Плюс» · выручка', kind: 'in' });
       if (dd === 12 && [0, 3, 6, 9, 11].includes(m)) ev.push({ day: i, sum: -386000, title: 'Налог УСН за квартал', kind: 'tax', boost: 't5' });
-      if (dd === 15) ev.push({ day: i, sum: -612000, title: 'Зарплата · 14 человек', kind: 'pay', boost: 't6' });
+      if (dd === 15 && !(m === 11 && docs.some(x => /Сотрудники/.test(x.party || '')))) ev.push({ day: i, sum: -612000, title: 'Зарплата · 14 человек', kind: 'pay', boost: 't6' });
       if (dd === 20) ev.push({ day: i, sum: -310000, title: 'Аренда · ООО «Гранит»', kind: 'pay' });
       if (dd === 22) ev.push({ day: i, sum: 980000, title: 'Поступление по договору № 88', kind: 'in' });
       if (dd === 28 && (m + 1) % 3 === 0) ev.push({ day: i, sum: -540000, title: 'НДС за квартал', kind: 'tax', boost: 't5' });
       if (dd === last) ev.push({ day: i, sum: 420000, title: 'ИП Соколов · оплата счёта', kind: 'in' }); }
+    if (MOVE) ev.forEach(e => { if (e.sum === MOVE.sum && e.day === MOVE.from) { e.day = MOVE.to; MOVE.title = e.title; } });
     return ev.filter(e => e.day >= 0 && e.day < DAYS).sort((a, b) => a.day - b.day);
   };
   const series = ev => { let b = BAL; return Array.from({ length: DAYS }, (_, i) => { ev.filter(e => e.day === i).forEach(e => { b += e.sum; }); return b; }); };
@@ -124,9 +126,14 @@
         <span class="pz-fc">После срочных платежей — <b>${short(s[0])}</b></span>
         ${(() => { const P = s.map((v, i) => [i / (DAYS - 1) * 300, 8 + (Math.max(...s) - v) / ((Math.max(...s) - Math.min(...s)) || 1) * 48]); return `<svg class="pz-spark" viewBox="0 0 300 64" aria-hidden="true"><path d="${smooth(P.filter((_, i) => KS().includes(i)))} L300,64 L0,64 Z" class="sp-a"/><path d="${smooth(P.filter((_, i) => KS().includes(i)))}" class="sp-l"/><circle cx="${P[lowI][0].toFixed(1)}" cy="${P[lowI][1].toFixed(1)}" r="4" class="sp-d"/></svg>`; })()}
         <dl class="pz-fcl"><div><dt>Через ${RLBL[DAYS][1]}</dt><dd>≈ ${short(last)}</dd></div><div><dt>Минимум ${dLabel(lowI).toLowerCase()}</dt><dd class="low">${short(min)}</dd></div></dl>
-        <div class="pz-agent" aria-label="Альфа-ассистент"><span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>
-          <p>${dLabel(lowI)} останется <b>${short(min)}</b>${(w => w ? ` — после платежа «${esc(w.title)}»` : '')(ev.filter(e => e.day > 0 && e.day <= lowI && e.sum < 0 && !e.hot).sort((a, b) => a.sum - b.sum)[0])}. Подсказать, что можно сдвинуть?</p>
-          <span class="pz-say-a"><button type="button" class="pz-chip" data-pz-ask="low">Показать</button><button type="button" class="pz-chip" data-pz-ask="tax">Налоги</button></span></div>
+        ${(() => {
+          const head = `<span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>`;
+          if (MOVE) return `<div class="pz-agent done">${head}<p>Перенесли «${esc(MOVE.title)}» на ${dLabel(MOVE.to).toLowerCase()}. Самый низкий остаток теперь <b>${short(min)}</b>.</p><span class="pz-say-a"><button type="button" class="pz-chip" data-pz-undo="1">Отменить</button></span></div>`;
+          const c = ev.filter(e => e.kind === 'pay' && !e.boost && e.sum < 0 && e.day > 0 && e.day <= lowI).sort((x, y) => y.day - x.day)[0], inc = c && ev.find(e => e.sum > 0 && e.day > c.day);
+          if (!c || !inc) return `<div class="pz-agent">${head}<p>Денег хватает на все платежи месяца. Минимум — <b>${short(min)}</b> ${dLabel(lowI).toLowerCase()}.</p></div>`;
+          return `<div class="pz-agent">${head}<p>${dLabel(lowI)} останется <b>${short(min)}</b>. Предлагаю перенести «${esc(c.title)}» (${short(-c.sum)}) на ${dLabel(inc.day).toLowerCase()} — после поступления ${short(inc.sum)}.</p>
+            <span class="pz-say-a"><button type="button" class="pz-chip pz-chip-main" data-pz-move="${c.day}|${inc.day}|${c.sum}">Перенести на ${dayDate(inc.day).getDate()} ${MON[dayDate(inc.day).getMonth()].slice(0, 3)}</button><button type="button" class="pz-chip" data-pz-skip="1">Не сейчас</button></span></div>`;
+        })()}
       </section>
 
       ${EXP ? `<section class="pz-fore" data-pz-fore aria-label="Прогноз остатка">
@@ -196,6 +203,9 @@
   };
   document.addEventListener('click', e => { if (e.target.closest('[data-pz-mic]')) { e.preventDefault(); listen(); return; } });
   document.addEventListener('click', e => { const a = e.target.closest('[data-pz-ask]'); if (a) { e.preventDefault(); ask(a.dataset.pzAsk); } const f = e.target.closest('[data-pz-focus]'); if (f) { e.preventDefault(); const i = document.querySelector('.pz-cmd-in'); i && (i.scrollIntoView({ block: 'center', behavior: 'smooth' }), i.focus({ preventScroll: true })); } const rg = e.target.closest('[data-pz-range]'); if (rg) { DAYS = +rg.dataset.pzRange; localStorage.setItem('pz-range', DAYS); const keep = scrollY; render(); scrollTo(0, keep); return; }
+    const mv = e.target.closest('[data-pz-move]'); if (mv) { const [f, t, sm] = mv.dataset.pzMove.split('|').map(Number); MOVE = { title: '', from: f, to: t, sum: sm }; const keep = scrollY; render(); scrollTo(0, keep); if (typeof toast === 'function') toast('Платёж перенесён — прогноз пересчитан'); return; }
+    if (e.target.closest('[data-pz-undo]')) { MOVE = null; const keep = scrollY; render(); scrollTo(0, keep); return; }
+    const sk = e.target.closest('[data-pz-skip]'); if (sk) { sk.closest('.pz-agent').classList.add('hide'); return; }
     const ac = e.target.closest('[data-pz-acc]'); if (ac) { ACC = ac.dataset.pzAcc; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const vw = e.target.closest('[data-pz-view]'); if (vw) { VIEW = vw.dataset.pzView; localStorage.setItem('pz-view', VIEW); const keep = scrollY; render(); scrollTo(0, keep); return; }
     const cd = e.target.closest('[data-pz-cday]'); if (cd) { const ev = events(), sr = series(ev), pn = document.querySelector('.pz-dp'); document.querySelectorAll('.pz-cal-d.on').forEach(b => b.classList.remove('on')); cd.classList.add('on'); if (pn) pn.innerHTML = dayPanel(+cd.dataset.pzCday, ev, sr); return; }

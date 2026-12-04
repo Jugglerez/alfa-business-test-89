@@ -6357,3 +6357,6 @@ body.c-pulse .due{color:rgba(255,255,255,.56)!important}
 .pz-fcl dd{margin:0;font-size:16px;font-weight:600;color:#fff;white-space:nowrap}
 .pz-fcl dd.low{color:#FF6B5E}
 .pz-money .pz-fc{white-space:normal}
+.pz-chip-main{background:#fff!important;color:#151517!important;border-color:transparent!important}
+.pz-agent.done{background:rgba(255,255,255,.08)}
+.pz-agent.hide{opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .4s var(--pz-soft),transform .4s var(--pz-soft)}
