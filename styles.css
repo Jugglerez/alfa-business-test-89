@@ -6259,3 +6259,39 @@ body.c-pulse .pz-gam .br-iso2::after{width:76%;-webkit-mask:radial-gradient(clos
 /* Пульс · тёмные 3D-иконки А-Клуба в карточках бустов */
 .pz-bcard .pz-stage img[src*="assets/pz/ac/"]{width:56%!important;height:72%!important;filter:drop-shadow(0 20px 28px rgba(0,0,0,.6))!important}
 body.c-pulse .num.in,body.c-pulse .num.in b,body.c-pulse .pz-ops .in b{color:#fff!important}
+/* Пульс · виды графика: линия, столбики, поток, календарь */
+.pz-views{display:flex;gap:4px;width:max-content;margin:24px 0 0 auto;padding:4px;border-radius:32px;background:rgba(255,255,255,.06)}
+.pz-views button{border:0;background:none;color:rgba(255,255,255,.62);font:inherit;font-size:14px;font-weight:500;padding:8px 16px;border-radius:32px;cursor:pointer;transition:background .4s var(--pz-soft),color .4s var(--pz-soft)}
+.pz-views button:hover{color:#fff}
+.pz-views button.on{background:rgba(255,255,255,.14);color:#fff}
+.pz-money .pz-chart-w{margin-top:16px}
+.pz-chart .pz-line.soft{stroke-width:3px;stroke-linejoin:round;stroke-linecap:round}
+.pz-chart .pz-line.thin{stroke-width:2px;opacity:.85}
+.pz-chart .pz-prev.soft{stroke-dasharray:none;stroke:rgba(255,255,255,.28);stroke-width:2px}
+.pz-chart .pz-bar{fill:rgba(239,49,36,.5);transition:fill .3s}
+.pz-chart .pz-bar.now{fill:#fff}
+.pz-chart .pz-bar.low{fill:#EF3124}
+.pz-chart .pz-bar-p{fill:rgba(255,255,255,.1)}
+.pz-chart.v-bars .pz-ev,.pz-chart.v-bars .pz-zero:first-of-type{opacity:.9}
+.pz-chart .pz-flow.in{fill:rgba(255,255,255,.88)}
+.pz-chart .pz-flow.out{fill:#EF3124}
+.pz-chart-w.v-cal .pz-mk,.pz-chart-w.v-cal .pz-mk-line{display:none!important}
+.pz-chart-w.v-flow .pz-mk-low{display:none}
+.pz-cal{display:grid;gap:8px}
+.pz-cal-h,.pz-cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pz-cal-h span{font-size:12px;color:rgba(255,255,255,.42);text-align:center}
+.pz-cal-d{position:relative;display:grid;align-content:start;gap:2px;min-height:56px;padding:8px;border:0;border-radius:12px;text-align:left;color:#fff;font:inherit;cursor:pointer;background:color-mix(in srgb,#EF3124 calc(var(--k) * 70%),rgba(255,255,255,.05));transition:transform .3s var(--pz-soft),box-shadow .3s}
+.pz-cal-d:hover{transform:translateY(-2px)}
+.pz-cal-d b{font-size:14px;font-weight:600}
+.pz-cal-d span{font-size:12px;color:rgba(255,255,255,.72)}
+.pz-cal-d>i{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%}
+.pz-cal-d>i.in{background:#fff}.pz-cal-d>i.out{background:#0B0B0D;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.pz-cal-d.now{box-shadow:inset 0 0 0 2px #fff}
+.pz-cal-d.on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.pz-cal.dense .pz-cal-g{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.pz-cal.dense .pz-cal-d{min-height:16px;padding:2px;border-radius:4px}
+.pz-cal.dense .pz-cal-d b{font-size:0}
+.pz-cal-l{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-size:12px;color:rgba(255,255,255,.42)}
+.pz-cal-l i{width:96px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.08),#EF3124)}
+@media (max-width:768px){.pz-views{margin-left:0;overflow-x:auto;max-width:100%}.pz-cal-d{min-height:40px;padding:4px}.pz-cal-d span{display:none}}
+.pz-money:has(.pz-chart-w.v-cal) .pz-axis,.pz-money:has(.pz-chart-w.v-cal) .lg-tip{display:none}

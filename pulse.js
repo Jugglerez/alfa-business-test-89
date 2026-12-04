@@ -8,6 +8,7 @@
   const D0 = new Date(2026, 11, 3);   // «сегодня» прототипа — 3 декабря
   let DAYS = +(localStorage.getItem('pz-range') || 30); if (![7, 30, 90, 365].includes(DAYS)) DAYS = 30;
   let CMP = localStorage.getItem('pz-cmp') === '1';
+  let VIEW = localStorage.getItem('pz-view') || 'line'; if (!['line', 'bars', 'flow', 'cal'].includes(VIEW)) VIEW = 'line';
   const RLBL = { 7: ['неделю', '7 дней'], 30: ['месяц', '30 дней'], 90: ['квартал', '3 месяца'], 365: ['год', 'год'] };
   const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
@@ -39,21 +40,37 @@
   const snap = i => KS().reduce((a, k) => Math.abs(k - i) < Math.abs(a - i) ? k : a, 0);
   const prevOf = s => s.map((v, i) => Math.round(BAL * .9 + (v - BAL) * .85 + Math.sin(i * 2 * Math.PI / Math.max(7, DAYS / 4)) * BAL * .025));
   const scale = s => { const all = CMP ? s.concat(prevOf(s)) : s, mn = Math.min(...all), mx = Math.max(...all), pad = (mx - mn) * .25 || 1; return [mn - pad, mx + pad]; };
+  const smooth = P => { if (P.length < 3) return P.map((p, n) => `${n ? 'L' : 'M'}${p[0]},${p[1]}`).join(' '); let d = `M${P[0][0]},${P[0][1]}`; for (let n = 0; n < P.length - 1; n++) { const p0 = P[n - 1] || P[n], p1 = P[n], p2 = P[n + 1], p3 = P[n + 2] || p2, t = .18; const c1x = p1[0] + (p2[0] - p0[0]) * t, c1y = p1[1] + (p2[1] - p0[1]) * t, c2x = p2[0] - (p3[0] - p1[0]) * t, c2y = p2[1] - (p3[1] - p1[1]) * t; d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2[0]},${p2[1]}`; } return d; };
+  const calView = (ev, s) => {
+    const [lo, hi] = [Math.min(...s), Math.max(...s)], lead = (dayDate(0).getDay() + 6) % 7, today = 0;
+    const cells = [...Array(lead)].map(() => '<i class="pz-cal-e"></i>').join('') + s.map((v, i) => { const k = 1 - (v - lo) / ((hi - lo) || 1), e = ev.filter(x => x.day === i), d = dayDate(i); return `<button type="button" class="pz-cal-d ${i === today ? 'now' : ''} ${v === lo ? 'low' : ''}" data-pz-cday="${i}" style="--k:${k.toFixed(2)}" aria-label="${dLabel(i)}: ${Math.round(v).toLocaleString('ru-RU')} ₽"><b>${d.getDate()}</b>${DAYS <= 90 ? `<span>${short(v).replace(' ₽', '')}</span>` : ''}${e.length ? `<i class="${e.some(x => x.sum > 0) ? 'in' : 'out'}"></i>` : ''}</button>`; }).join('');
+    return `<div class="pz-cal ${DAYS > 90 ? 'dense' : ''}"><div class="pz-cal-h">${['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс'].map(w => `<span>${w}</span>`).join('')}</div><div class="pz-cal-g">${cells}</div><p class="pz-cal-l"><span>Больше денег</span><i></i><span>Меньше</span></p></div>`;
+  };
   const chart = (ev, s) => {
+    if (VIEW === 'cal') return calView(ev, s);
     const W = 1000, H = 220, pt = 16, pb = 40, min = Math.min(...s), max = Math.max(...s);
     const [lo, hi] = scale(s), x = i => Math.round(i * W / (DAYS - 1) * 10) / 10, y = v => Math.round((pt + (hi - v) / (hi - lo) * (H - pt - pb)) * 10) / 10;
-    const pts = s.map((v, i) => `${x(i)},${y(v)}`);
-    const step = G() > 1 ? KS().map((i, n) => `${n ? 'L' : 'M'}${x(i)},${y(s[i])}`).join(' ') : s.map((v, i) => i ? `L${x(i)},${y(s[i - 1])} L${x(i)},${y(v)}` : `M${x(0)},${y(v)}`).join(' ');
-    const lowI = s.indexOf(min);
-    const ticks = '';
-    const bev = G() === 1 ? ev : KS().map((k, n, a) => { const from = n ? a[n - 1] : -1, list = ev.filter(e => e.day > from && e.day <= k); return list.length ? { day: k, sum: list.reduce((t, e) => t + e.sum, 0), hot: list.some(e => e.hot) } : null; }).filter(Boolean);
-    const mxs = Math.max(1, ...bev.map(e => Math.abs(e.sum))), mid = H - pb + 20, bw = Math.max(3, Math.min(16, W / KS().length * .5));
+    const K = KS(), lowI = s.indexOf(min), base = H - pb;
+    const bev = G() === 1 ? ev : K.map((k, n, a) => { const from = n ? a[n - 1] : -1, list = ev.filter(e => e.day > from && e.day <= k); return list.length ? { day: k, sum: list.reduce((t, e) => t + e.sum, 0), hot: list.some(e => e.hot) } : null; }).filter(Boolean);
+    const mxs = Math.max(1, ...bev.map(e => Math.abs(e.sum))), mid = H - pb + 20, bw = Math.max(3, Math.min(16, W / K.length * .5));
     const marks = `<line class="pz-zero" x1="0" x2="${W}" y1="${mid}" y2="${mid}"/>` + bev.map(e => { const h = Math.max(3, Math.abs(e.sum) / mxs * 18); return `<g class="pz-ev ${e.sum > 0 ? 'in' : 'out'} ${e.hot ? 'hot' : ''}" data-pz-day="${e.day}"><rect x="${x(e.day) - bw / 2}" width="${bw}" y="${e.sum > 0 ? mid - h : mid}" height="${h}" rx="1.5"/></g>`; }).join('');
-    return `<svg class="pz-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Прогноз остатка на ${RLBL[DAYS][1]}: от ${short(s[0])} до ${short(s[DAYS - 1])}, минимум ${short(min)} ${dLabel(lowI).toLowerCase()}">
+    const prev = CMP ? prevOf(s) : null;
+    let body = '';
+    if (VIEW === 'line') {
+      const line = smooth(K.map(i => [x(i), y(s[i])]));
+      body = `<path d="${line} L${x(DAYS - 1)},${base} L0,${base} Z" class="pz-area"/>${prev ? `<path d="${smooth(K.map(i => [x(i), y(prev[i])]))}" class="pz-prev soft"/>` : ''}<path d="${line}" class="pz-line soft"/>${marks}`;
+    } else if (VIEW === 'bars') {
+      const w = Math.max(2, W / K.length * .62);
+      body = (prev ? K.map(i => `<rect class="pz-bar-p" x="${(x(i) - w / 2 + w * .18).toFixed(1)}" y="${y(prev[i])}" width="${w.toFixed(1)}" height="${(base - y(prev[i])).toFixed(1)}" rx="${Math.min(6, w / 2).toFixed(1)}"/>`).join('') : '')
+        + K.map(i => `<rect class="pz-bar ${i === 0 ? 'now' : ''} ${i === snap(lowI) ? 'low' : ''}" x="${(x(i) - w / 2).toFixed(1)}" y="${y(s[i])}" width="${w.toFixed(1)}" height="${(base - y(s[i])).toFixed(1)}" rx="${Math.min(6, w / 2).toFixed(1)}"/>`).join('') + marks;
+    } else {
+      const fm = (pt + base) / 2, fh = (base - pt) / 2 - 4, w = Math.max(3, W / K.length * .5);
+      body = `<line class="pz-zero" x1="0" x2="${W}" y1="${fm}" y2="${fm}"/>` + bev.map(e => { const h = Math.max(3, Math.abs(e.sum) / mxs * fh); return `<rect class="pz-flow ${e.sum > 0 ? 'in' : 'out'}" x="${(x(e.day) - w / 2).toFixed(1)}" y="${(e.sum > 0 ? fm - h : fm).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(4, w / 2).toFixed(1)}"/>`; }).join('')
+        + `<path d="${smooth(K.map(i => [x(i), y(s[i])]))}" class="pz-line thin"/>`;
+    }
+    return `<svg class="pz-chart v-${VIEW}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Прогноз остатка на ${RLBL[DAYS][1]}: от ${short(s[0])} до ${short(s[DAYS - 1])}, минимум ${short(min)} ${dLabel(lowI).toLowerCase()}">
       <line x1="0" x2="${W}" y1="${y(BAL)}" y2="${y(BAL)}" class="pz-base"/>
-      <path d="${step} L${x(DAYS - 1)},${H - pb} L0,${H - pb} Z" class="pz-area"/>${CMP ? (p => `<path d="${G() > 1 ? KS().map((i, n) => `${n ? 'L' : 'M'}${x(i)},${y(p[i])}`).join(' ') : p.map((v, i) => i ? `L${x(i)},${y(p[i - 1])} L${x(i)},${y(v)}` : `M${x(0)},${y(v)}`).join(' ')}" class="pz-prev"/>`)(prevOf(s)) : ''}<path d="${step}" class="pz-line"/>
-      
-      ${marks}${ticks}
+      ${body}
       <line class="pz-cursor" x1="0" x2="0" y1="${pt}" y2="${H - pb}"/>
       <rect class="pz-hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/>
     </svg>`;
@@ -93,7 +110,8 @@
             <span class="pz-fc">Через ${RLBL[DAYS][1]} — <b>≈ ${short(last)}</b>. Меньше всего денег будет ${dLabel(lowI).toLowerCase()}: <b>${short(min)}</b></span></div>
           <div class="pz-dp" aria-live="polite">${dayPanel(0, ev, s)}</div>
         </div>
-        <div class="pz-chart-w">${chart(ev, s)}<i class="pz-mk pz-mk-low" style="left:${(lowI / (DAYS - 1) * 100).toFixed(2)}%;top:${(((16 + (scale(s)[1] - min) / (scale(s)[1] - scale(s)[0]) * 164)) / 220 * 100).toFixed(2)}%"></i><i class="pz-mk-line" aria-hidden="true"></i><i class="pz-mk pz-mk-dot"></i></div>
+        <div class="pz-views" role="tablist" aria-label="Вид графика">${[['line', 'Линия'], ['bars', 'Столбики'], ['flow', 'Поток'], ['cal', 'Календарь']].map(([k, t]) => `<button type="button" role="tab" data-pz-view="${k}" class="${k === VIEW ? 'on' : ''}" aria-selected="${k === VIEW}">${t}</button>`).join('')}</div>
+        <div class="pz-chart-w v-${VIEW}">${chart(ev, s)}<i class="pz-mk pz-mk-low" style="left:${(lowI / (DAYS - 1) * 100).toFixed(2)}%;top:${(((16 + (scale(s)[1] - min) / (scale(s)[1] - scale(s)[0]) * 164)) / 220 * 100).toFixed(2)}%"></i><i class="pz-mk-line" aria-hidden="true"></i><i class="pz-mk pz-mk-dot"></i></div>
         <div class="pz-axis" aria-hidden="true">${(DAYS === 7 ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4].map(k => Math.round(k * (DAYS - 1) / 4))).map(i => `<span style="left:${(i / (DAYS - 1) * 100).toFixed(2)}%">${i === 0 ? 'сегодня' : DAYS === 365 ? MON[dayDate(i).getMonth()].slice(0, 3) + ' ' + dayDate(i).getFullYear() : dayDate(i).getDate() + ' ' + MON[dayDate(i).getMonth()].slice(0, 3)}</span>`).join('')}</div>
         <div class="pz-chart-bar"><div class="pz-seg" role="tablist" aria-label="Период"><i class="pz-seg-thumb" aria-hidden="true"></i>${[[7, 'Неделя'], [30, 'Месяц'], [90, 'Квартал'], [365, 'Год']].map(([n, t]) => `<button type="button" role="tab" data-pz-range="${n}" class="${n === DAYS ? 'on' : ''}" aria-selected="${n === DAYS}">${t}</button>`).join('')}</div></div>
         <p class="pz-legend"><span class="lg-out">Платежи и налоги ${short(-ev.filter(e => e.sum < 0).reduce((t, e) => t + e.sum, 0)).replace(/^/, '−')}</span><span class="lg-in">Поступления +${short(ev.filter(e => e.sum > 0).reduce((t, e) => t + e.sum, 0))}</span><button type="button" class="pz-cmp ${CMP ? 'on' : ''}" data-pz-cmp="1" aria-pressed="${CMP}"><i aria-hidden="true"></i>Сравнить с прошлым периодом</button><span class="lg-tip">Ведите по графику — справа покажем день</span></p>
@@ -147,7 +165,7 @@
   const bind = () => {
     segThumb(); requestAnimationFrame(() => document.querySelector('.pz-seg')?.classList.add('ready'));
     const root = document.querySelector('[data-pz]'); if (!root) return;
-    const svg = root.querySelector('.pz-chart'), hit = svg.querySelector('.pz-hit'), ev = events(), s = series(ev);
+    const svg = root.querySelector('.pz-chart'); if (!svg) return; const hit = svg.querySelector('.pz-hit'), ev = events(), s = series(ev);
     const vb = svg.viewBox.baseVal, cur = svg.querySelector('.pz-cursor'), panel = root.querySelector('.pz-dp');
     const lineY = i => { const [lo, hi] = scale(s); return 16 + (hi - s[i]) / (hi - lo) * (220 - 16 - 40); };
     const mk = root.querySelector('.pz-mk-dot');
@@ -178,6 +196,8 @@
   };
   document.addEventListener('click', e => { if (e.target.closest('[data-pz-mic]')) { e.preventDefault(); listen(); return; } });
   document.addEventListener('click', e => { const a = e.target.closest('[data-pz-ask]'); if (a) { e.preventDefault(); ask(a.dataset.pzAsk); } const f = e.target.closest('[data-pz-focus]'); if (f) { e.preventDefault(); const i = document.querySelector('.pz-cmd-in'); i && (i.scrollIntoView({ block: 'center', behavior: 'smooth' }), i.focus({ preventScroll: true })); } const rg = e.target.closest('[data-pz-range]'); if (rg) { DAYS = +rg.dataset.pzRange; localStorage.setItem('pz-range', DAYS); const keep = scrollY; render(); scrollTo(0, keep); return; }
+    const vw = e.target.closest('[data-pz-view]'); if (vw) { VIEW = vw.dataset.pzView; localStorage.setItem('pz-view', VIEW); const keep = scrollY; render(); scrollTo(0, keep); return; }
+    const cd = e.target.closest('[data-pz-cday]'); if (cd) { const ev = events(), sr = series(ev), pn = document.querySelector('.pz-dp'); document.querySelectorAll('.pz-cal-d.on').forEach(b => b.classList.remove('on')); cd.classList.add('on'); if (pn) pn.innerHTML = dayPanel(+cd.dataset.pzCday, ev, sr); return; }
     const cm = e.target.closest('[data-pz-cmp]'); if (cm) { CMP = !CMP; localStorage.setItem('pz-cmp', CMP ? '1' : '0'); const keep = scrollY; render(); scrollTo(0, keep); return; }
     const sg = e.target.closest('.pz-seg button'); if (sg) { sg.parentElement.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === sg); b.setAttribute('aria-selected', b === sg); }); segThumb(); } });
   document.addEventListener('submit', e => {
