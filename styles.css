@@ -6489,3 +6489,25 @@ body.c-pulse .viewer .cat-tabs button{color:rgba(255,255,255,.62)!important;back
 body.c-pulse .viewer .cat-tabs button.on{color:#fff!important}
 body.c-pulse .viewer .cat-tabs .seg-thumb{background:rgba(255,255,255,.14)!important;box-shadow:none!important}
 body.c-pulse .viewer .rec-ava img[src*="pz/ac"]{object-fit:contain;padding:2px}
+/* Пульс · операции: шеврон и плавное раскрытие */
+.pz-opr{grid-template-columns:minmax(0,1fr) 128px 96px 128px 168px 24px!important}
+.pz-chev{display:grid;place-items:center;width:24px;height:24px;color:rgba(255,255,255,.5);transition:transform .45s var(--pz-soft),color .3s}
+.pz-chev svg{transform:rotate(90deg)}
+.pz-opr:hover .pz-chev{color:#fff}
+.pz-opr.open .pz-chev{transform:rotate(180deg);color:#fff}
+.pz-opd-w{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--pz-soft)}
+.pz-opr.open .pz-opd-w{grid-template-rows:1fr}
+.pz-opd-w>.pz-opd{overflow:hidden;min-height:0;opacity:0;margin-top:0;padding-top:0;padding-bottom:0;border-top-color:transparent;transition:opacity .4s var(--pz-soft),padding .5s var(--pz-soft),margin .5s var(--pz-soft),border-color .4s}
+.pz-opr.open .pz-opd-w>.pz-opd{opacity:1;margin-top:8px;padding-top:12px;padding-bottom:4px;border-top-color:rgba(255,255,255,.08)}
+.pz-opd-a .pz-chip{cursor:pointer;border-radius:12px!important}
+@media (max-width:1100px){.pz-opr{grid-template-columns:minmax(0,1fr) auto 24px!important}}
+/* Шапка каталога: ореол на всю ширину, растворяется к тексту */
+body.c-pulse .viewer .cat-top{background:linear-gradient(90deg,#151517 30%,rgba(21,21,23,.6) 55%,rgba(21,21,23,0) 80%),url(assets/pz/ref/halo-club.jpg) right center/cover no-repeat,#151517!important}
+/* Пульс · шапка-пилюля просторнее */
+body.c-pulse .who{gap:12px!important;padding:8px 12px 8px 8px!important}
+body.c-pulse .who > div:first-child{margin-right:8px}
+body.c-pulse .who-guide{padding:0 20px 0 16px!important;margin:0 4px}
+body.c-pulse .who-ic{margin:0 2px}
+body.c-pulse .who-div{margin:0 8px}
+body.c-pulse .who-logo{margin-right:4px}
+body.c-pulse .who-text{padding-right:8px}
