@@ -6243,3 +6243,10 @@ body.c-pulse .who-logo{color:#0B0B0D!important}
 /* Пульс · пилюля баллов: фиолетовая, белый текст, монетка инвертирована (белый круг, фиолетовая «А») */
 body.c-pulse .qpts,body.c-pulse .viewer .qpts,body.c-pulse .pz-gam .qpts,body.c-pulse .dtip-pts{background:#897EFF!important;color:#fff!important}
 body.c-pulse .qpts .ic,body.c-pulse .qpts svg,body.c-pulse .viewer .qpts .ic,body.c-pulse .viewer .qpts svg,body.c-pulse .pz-gam .qpts .ic,body.c-pulse .pz-gam .qpts svg,body.c-pulse .dtip-pts .ic,body.c-pulse .dtip-pts svg{color:#fff!important}
+/* Пульс · открытый буст: колонна светится белым, верхняя таблетка белая (без зелёного/синего) */
+.pz-gam [id^="isoC_"]:not(#isoC_gr) stop{stop-color:#F4F4F6}
+.pz-gam [id^="isoC_"]:not(#isoC_gr) stop:first-child,.pz-gam [id^="isoC_"]:not(#isoC_gr) stop:last-child{stop-color:#C9CCD3}
+.pz-gam [id^="isoGS_"]:not(#isoGS_gr) stop{stop-color:#E6E7EB}
+.pz-gam [id^="isoGS_"]:not(#isoGS_gr) stop:nth-child(3),.pz-gam [id^="isoGS_"]:not(#isoGS_gr) stop:nth-child(6){stop-color:#fff}
+.pz-gam [id^="isoGT_"]:not(#isoGT_gr) stop:nth-child(3),.pz-gam [id^="isoGT_"]:not(#isoGT_gr) stop:nth-child(4){stop-color:#E6E7EB}
+.pz-gam [id^="isoG_"]:not(#isoG_gr) stop{stop-color:#fff}
