@@ -107,7 +107,7 @@
       </form>
 
       <section class="pz-today" aria-labelledby="pz-t">
-        <div class="pz-sec-h"><h2 id="pz-t" class="pz-h2">Сегодня</h2>${hot.length ? `<span class="badge urgent">до 18:00</span>` : ''}</div>
+        <h2 id="pz-t" class="pz-tab pz-tab-red">${icon('FlagLine24Icon', 16)}Сегодня</h2>${hot.length ? `<span class="pz-tab pz-tab-r"><i class="pz-dot" aria-hidden="true"></i>до 18:00</span>` : ''}
         ${hot.length ? `<ul class="pz-rows">${hot.slice(0, 3).map(d => `<li><button type="button" data-open="${d.id}"><span><b>${esc(d.party)}</b><i>${esc(d.kind)} ${esc(d.num)}</i></span><b class="pz-amt">${money(d.sum)}</b></button></li>`).join('')}</ul>
           ${(t => t ? `<button type="button" class="pz-boostline" data-task="${t.id}"><img src="assets/pz/ac/${t.id}.png" alt=""><span><b>${esc(t.title)}</b><i>Перед крупным платежом новому получателю — проверка за 1 минуту</i></span><span class="qpts">+${t.points}${icon('points', 16)}</span></button>` : '')(TASKS.find(t => t.id === 't1' && !doneTasks.has(t.id)))}
           <button type="button" class="pz-btn pz-btn-white" data-hot-open="1">Подписать ${hot.length} · ${short(hotSum)}</button>`
@@ -115,7 +115,7 @@
       </section>
 
       <section class="pz-cases" aria-labelledby="pz-c">
-        <h2 id="pz-c" class="pz-h2">Дела</h2>
+        <h2 id="pz-c" class="pz-tab">${icon('DocumentLinesLine24Icon', 16)}Дела<span class="pz-tab-n">${cats.reduce((t, x) => t + x.list.length, 0)}</span></h2>
         ${cats.length ? `<ul class="pz-rows pz-cats">${cats.map(({ c, list }) => `<li><button type="button" data-open="${list[0].id}"><span><b>${esc(c.title)}</b><i>${list[0].due ? esc(list[0].due) : 'без срока'}</i></span><b class="pz-n ${list.some(d => d.hot) ? 'hot' : ''}">${list.length}</b></button></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
       </section>
 

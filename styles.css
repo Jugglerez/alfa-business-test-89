@@ -6415,3 +6415,18 @@ body.c-pulse{--glass-edge:inset 0 1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba
 .pz > section{box-shadow:var(--glass-edge),0 24px 48px rgba(0,0,0,.3)!important;border:0!important}
 .pz > section.pz-today,.pz > section.pz-cases,.pz > section.pz-money,.pz > section.pz-ops,.pz > section.pz-boosts{background-color:rgba(24,24,27,.72)!important;-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2)}
 .pz-cats .pz-n.hot{box-shadow:0 0 16px rgba(239,49,36,.5)}
+/* Пульс · угловые ярлыки-флажки на стекле, ровные строки, аккуратная кнопка */
+.pz > section.pz-today,.pz > section.pz-cases{padding-top:72px!important}
+.pz-tab{position:absolute;z-index:2;top:0;left:0;margin:0;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 24px;border-radius:28px 0 16px 0;font-size:15px;font-weight:600;color:#fff;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset -1px -1px 0 rgba(255,255,255,.1)}
+.pz-tab .ic,.pz-tab svg{width:16px;height:16px}
+.pz-tab-red{background:linear-gradient(135deg,#FF4A3D,#C8170F)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset -1px -1px 0 rgba(0,0,0,.2),0 8px 24px rgba(239,49,36,.35)!important}
+.pz-tab-r{left:auto;right:0;border-radius:0 28px 0 16px;padding:0 24px 0 18px;font-size:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 1px -1px 0 rgba(255,255,255,.1)}
+.pz-dot{width:8px;height:8px;border-radius:50%;background:#EF3124;animation:pzDot 1.8s ease-out infinite}
+.pz-tab-n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:8px;background:rgba(255,255,255,.12);font-size:13px}
+.pz-today .pz-sec-h{display:none}
+.pz-today .pz-rows,.pz-cases .pz-rows{margin:0!important}
+.pz-today .pz-rows li>button,.pz-cases .pz-rows li>button{margin:0!important;width:100%}
+.pz-today .pz-boostline{margin:8px 0 0!important;width:100%}
+.pz-today [data-hot-open]{margin-top:24px!important;height:56px!important;border-radius:16px!important;width:100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 24px rgba(239,49,36,.3)!important}
+.pz > section > .pz-tab{position:absolute!important;top:0!important;left:0!important;width:auto!important;margin:0!important}
+.pz > section > .pz-tab.pz-tab-r{left:auto!important;right:0!important}
