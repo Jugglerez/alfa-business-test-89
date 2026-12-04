@@ -6295,3 +6295,4 @@ body.c-pulse .num.in,body.c-pulse .num.in b,body.c-pulse .pz-ops .in b{color:#ff
 .pz-cal-l i{width:96px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.08),#EF3124)}
 @media (max-width:768px){.pz-views{margin-left:0;overflow-x:auto;max-width:100%}.pz-cal-d{min-height:40px;padding:4px}.pz-cal-d span{display:none}}
 .pz-money:has(.pz-chart-w.v-cal) .pz-axis,.pz-money:has(.pz-chart-w.v-cal) .lg-tip{display:none}
+body.c-pulse .pz-club-art{filter:drop-shadow(0 24px 32px rgba(0,0,0,.6))!important}
