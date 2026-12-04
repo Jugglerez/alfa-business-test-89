@@ -6706,3 +6706,8 @@ body.c-pulse .pz-gam .br-iso2::before{width:120%!important;aspect-ratio:16/10!im
 body.c-pulse .pz-gam .br-wrap::after{display:none!important}
 /* Пульс · красный растекается вниз мягким затуханием */
 body.c-pulse .pz-gam .br-wrap .br-iso2::after{display:block!important;content:"";position:absolute;z-index:-2;left:5%;right:5%;top:50%;height:90%;transform:none;aspect-ratio:auto;background:radial-gradient(60% 100% at 50% 0,rgba(239,49,36,.6),rgba(239,49,36,.28) 40%,rgba(160,16,16,.1) 70%,transparent 100%)!important;-webkit-mask:none!important;mask:none!important;filter:blur(40px);pointer-events:none}
+body.c-pulse .pz-gam .br-wrap .br-iso2::after{left:0!important;right:0!important;top:42%!important;height:120%!important;background:radial-gradient(65% 100% at 50% 0,rgba(239,49,36,.9),rgba(239,49,36,.5) 40%,rgba(180,18,18,.22) 72%,transparent 100%)!important;filter:blur(36px)!important}
+body.c-pulse .pz-gam .br-wrap{background:radial-gradient(55% 40% at 50% 62%,rgba(239,49,36,.55),rgba(200,22,20,.28) 45%,rgba(120,10,12,.1) 75%,transparent 100%),#0e0e10!important}
+/* Пульс · одно ровное симметричное свечение коллекции */
+body.c-pulse .pz-gam .br-iso2::before,body.c-pulse .pz-gam .br-wrap .br-iso2::after{display:none!important}
+body.c-pulse .pz-gam .br-wrap{background:radial-gradient(42% 30% at 50% 26%,rgba(255,58,44,.95),rgba(239,49,36,.6) 45%,rgba(239,49,36,.18) 80%,transparent 100%),radial-gradient(48% 44% at 50% 40%,rgba(239,49,36,.45),rgba(190,20,18,.2) 55%,transparent 100%),#0e0e10!important}
