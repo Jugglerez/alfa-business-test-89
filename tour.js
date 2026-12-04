@@ -105,8 +105,16 @@
     tip.innerHTML = `<span class="tt-count">${T.i + 1} из ${n}</span><b class="tt-t">${s.t}</b><p class="tt-d">${s.d}</p>
       <div class="tt-acts"><button type="button" class="tt-skip" data-tour="skip">${T.i === n - 1 ? 'Закрыть' : 'Пропустить тур'}</button>
       <span class="tt-nav">${T.i ? '<button type="button" class="btn btn-sm btn-fill" data-tour="back">Назад</button>' : ''}<button type="button" class="btn btn-sm btn-dark" data-tour="next">${T.i === n - 1 ? 'Готово' : 'Далее'}</button></span></div>`;
-    if (!document.documentElement.classList.contains('shot')) s.el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    place(); setTimeout(place, 380); setTimeout(place, 700);
+    place();
+    if (!document.documentElement.classList.contains('shot')) {
+      // Прокручиваем так, чтобы на экране были и блок, и подсказка
+      const r = s.el.getBoundingClientRect(), th = (tip.offsetHeight || 200) + 32, top = 88, room = innerHeight - top - 16;
+      let delta = 0;
+      if (r.height + th <= room) { if (r.top < top || r.bottom + th > innerHeight - 16) delta = r.top - top - Math.max(0, (room - r.height - th) / 2); }
+      else if (r.top < top || r.top > innerHeight * 0.5) delta = r.top - top;
+      if (Math.abs(delta) > 4) (document.scrollingElement || document.documentElement).scrollBy({ top: delta, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    setTimeout(place, 200); setTimeout(place, 450); setTimeout(place, 800);
     tip.querySelector('[data-tour="next"]').focus({ preventScroll: true });
   };
   const start = (k, auto) => {
