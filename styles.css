@@ -6054,3 +6054,15 @@ body.c-pulse .viewer .qpts .ic,body.c-pulse .viewer .qpts svg{color:var(--pz-red
 body.c-pulse .viewer .cat-top{background:radial-gradient(80% 120% at 100% 0,rgba(239,49,36,.28),transparent 70%),#151517!important}
 body.c-pulse .viewer .btn-fill{background:rgba(255,255,255,.1)!important;color:#fff!important}
 body.c-pulse .qpts .ic,body.c-pulse .qpts svg,body.c-pulse .viewer .qpts .ic,body.c-pulse .viewer .qpts svg,body.c-pulse .dtip-pts .ic,body.c-pulse .dtip-pts svg{color:#897EFF!important}
+/* Пульс · типографика как у Revolut: Inter Tight (аналог Aeonik Pro) — заголовки и цифры, Inter — текст */
+body.c-pulse{font-family:'Inter',var(--font-family-system)}
+body.c-pulse .pz,body.c-pulse .viewer,body.c-pulse .pz *{font-family:'Inter',var(--font-family-system)}
+body.c-pulse :is(.pz-title,.pz-ai-t,.pz-sum,.pz-sum *,.pz-club-n,.pz-dp-v,.pz-h2,.pz-btn,.pz h2,.pz h3,.viewer h2,.viewer h3,.viewer h4,.cat-top b,.cat-top h3,.task-banner h2,.task-banner h3){font-family:'Inter Tight','Inter',sans-serif!important;letter-spacing:-.03em}
+body.c-pulse .pz-title{font-weight:600;font-size:56px;line-height:64px}
+body.c-pulse .pz-sum{font-weight:600;letter-spacing:-.04em}
+
+/* Пульс · сочные фоны в духе Revolut: размытые цветовые пятна + зерно, без полос */
+body.c-pulse{--pz-mesh:radial-gradient(40% 70% at 88% 18%,rgba(255,96,72,.85),transparent 70%),radial-gradient(45% 80% at 66% 110%,rgba(190,16,40,.9),transparent 70%),radial-gradient(35% 60% at 100% 90%,rgba(255,150,120,.45),transparent 70%),radial-gradient(60% 90% at 30% -20%,rgba(120,10,24,.55),transparent 70%),#141416}
+body.c-pulse .viewer .cat-top,body.c-pulse .viewer .task-banner{background:var(--pz-speck),var(--pz-mesh)!important;background-size:160px,auto!important;background-blend-mode:overlay,normal}
+.pz-club::before{background:var(--pz-mesh)!important;opacity:1!important}
+.pz-ai::before{background:radial-gradient(40% 80% at 10% 50%,rgba(239,49,36,.55),transparent 70%),radial-gradient(40% 70% at 40% 120%,rgba(150,10,30,.6),transparent 70%)!important}
