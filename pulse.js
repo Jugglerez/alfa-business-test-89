@@ -116,7 +116,10 @@
 
       <section class="pz-cases" aria-labelledby="pz-c">
         <h2 id="pz-c" class="pz-tab">${icon('DocumentLinesLine24Icon', 16)}Дела<span class="pz-tab-n">${cats.reduce((t, x) => t + x.list.length, 0)}</span></h2>
-        ${cats.length ? `<ul class="pz-rows pz-cats">${cats.map(({ c, list }) => `<li><button type="button" data-open="${list[0].id}"><span><b>${esc(c.title)}</b><i>${list[0].due ? esc(list[0].due) : 'без срока'}</i></span><b class="pz-n ${list.some(d => d.hot) ? 'hot' : ''}">${list.length}</b></button></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
+        ${cats.length ? `<ul class="pz-rows pz-cats">${cats.map(({ c, list }) => `<li class="pz-cat" data-pz-cat>
+          <div class="pz-cat-h" role="button" tabindex="0" aria-expanded="false"><span><b>${esc(c.title)}</b><i>${list[0].due ? esc(list[0].due) : 'без срока'}</i></span><b class="pz-n ${list.some(d => d.hot) ? 'hot' : ''}">${list.length}</b><span class="pz-chev" aria-hidden="true">${icon('chevron', 16)}</span></div>
+          <div class="pz-opd-w"><div class="pz-cat-l">${list.slice(0, 4).map(d => `<button type="button" class="pz-cat-d" data-open="${d.id}"><span><b>${esc(d.party || d.title || '')}</b><i>${esc([d.kind, d.num].filter(Boolean).join(' '))}${d.due ? ' · ' + esc(d.due) : ''}</i></span>${d.sum ? `<b>${money(d.sum)}</b>` : ''}</button>`).join('')}
+            <div class="pz-cat-f"><span>${list.length > 4 ? `и ещё ${list.length - 4}` : ''}</span><button type="button" class="pz-mini" data-open="${list[0].id}">Открыть все · ${list.length}</button></div></div></div></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
       </section>
 
       <section class="pz-money" aria-labelledby="pz-h">
@@ -171,7 +174,7 @@
               <span role="cell" class="pz-muted">${esc(o.acc || '')}</span>
               <span role="cell"><span class="pz-st ${o.st === 'hold' ? 'hold' : ''}">${o.st === 'hold' ? 'В обработке' : 'Исполнен'}</span></span>
               <span role="cell" class="r"><b class="pz-amt">${rub(o.t === 'in' ? o.sum : -o.sum)}</b><i class="pz-muted">${esc(o.day || o.d)}</i></span>
-              <span class="pz-chev" aria-hidden="true">${icon('chevron', 16)}</span><span class="pz-opd-w"><span class="pz-opd" role="cell"><span><i>Дата</i><b>${esc(o.d)}</b></span><span><i>${o.t === 'in' ? 'Счёт зачисления' : 'Счёт списания'}</i><b>${esc(o.acc)}</b></span><span><i>Назначение</i><b>${esc(o.purpose)}</b></span><span class="pz-opd-a"><span class="pz-chip">Повторить платёж</span><span class="pz-chip">Скачать выписку</span></span></span></span>
+              <span class="pz-chev" aria-hidden="true">${icon('chevron', 16)}</span><span class="pz-opd-w"><span class="pz-opd" role="cell"><span><i>Дата</i><b>${esc(o.d)}</b></span><span><i>${o.t === 'in' ? 'Счёт зачисления' : 'Счёт списания'}</i><b>${esc(o.acc)}</b></span><span><i>Назначение</i><b>${esc(o.purpose)}</b></span><span class="pz-opd-a"><span class="pz-mini main" role="button" tabindex="0">Повторить платёж</span><span class="pz-mini" role="button" tabindex="0">Скачать выписку</span></span></span></span>
             </div>`; }).join('')}
           </div>`; })()}
       </section>
@@ -218,6 +221,7 @@
     const mv = e.target.closest('[data-pz-move]'); if (mv) { const [f, t, sm] = mv.dataset.pzMove.split('|').map(Number); MOVE = { title: '', from: f, to: t, sum: sm }; const keep = scrollY; render(); scrollTo(0, keep); if (typeof toast === 'function') toast('Платёж перенесён — прогноз пересчитан'); return; }
     if (e.target.closest('[data-pz-undo]')) { MOVE = null; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const sk = e.target.closest('[data-pz-skip]'); if (sk) { sk.closest('.pz-agent').classList.add('hide'); return; }
+    const ch = e.target.closest('.pz-cat-h'); if (ch) { const li = ch.closest('.pz-cat'), was = li.classList.contains('open'); document.querySelectorAll('.pz-cat.open').forEach(x => { x.classList.remove('open'); x.querySelector('.pz-cat-h').setAttribute('aria-expanded', 'false'); }); if (!was) { li.classList.add('open'); ch.setAttribute('aria-expanded', 'true'); } return; }
     const of = e.target.closest('[data-pz-opf]'); if (of) { OPF = of.dataset.pzOpf; OPO = -1; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const op = e.target.closest('[data-pz-op]'); if (op && !e.target.closest('.pz-opd-a')) { const was = op.classList.contains('open'); document.querySelectorAll('.pz-opr.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); }); if (!was) { op.classList.add('open'); op.setAttribute('aria-expanded', 'true'); } return; }
     const ac = e.target.closest('[data-pz-acc]'); if (ac) { ACC = ac.dataset.pzAcc; const keep = scrollY; render(); scrollTo(0, keep); return; }
