@@ -5845,3 +5845,40 @@ body.c-pulse .page::after { content: ''; position: absolute; z-index: -1; pointe
 .pz > section.pz-club { background: #0B0303 !important; }
 /* «Пульс»: награды и иллюстрации — как есть, без обесцвечивания */
 .pz-club-art.off { filter: drop-shadow(0 24px 32px rgba(0, 0, 0, .4)) !important; opacity: 1 !important; }
+
+/* «Пульс» · карточки бустов: сцена с воздухом вокруг иллюстрации */
+body.c-pulse { --pz-ease: cubic-bezier(.22, 1, .36, 1); }
+.pz > section.pz-boosts { padding: 28px; }
+.pz-bcards { gap: 16px; }
+.pz-bcard { padding: 12px 12px 24px !important; min-height: 0 !important; gap: 0 !important; border-radius: 28px !important;
+  transition: transform 600ms var(--pz-ease), background 500ms var(--pz-ease), border-color 500ms var(--pz-ease), box-shadow 600ms var(--pz-ease) !important; }
+.pz-stage { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; margin-bottom: 20px; border-radius: 20px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(60% 70% at 50% 58%, rgba(239, 49, 36, .28), rgba(239, 49, 36, 0) 72%), rgba(255, 255, 255, .025); }
+.pz-stage::before { content: ''; position: absolute; inset: 0; z-index: -1;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 10px, rgba(255, 120, 108, .1) 10px 11px, rgba(255, 255, 255, 0) 11px 18px, rgba(0, 0, 0, .22) 18px 22px);
+  -webkit-mask: radial-gradient(70% 80% at 50% 55%, #000 25%, transparent 75%); mask: radial-gradient(70% 80% at 50% 55%, #000 25%, transparent 75%);
+  opacity: .8; transition: opacity 600ms var(--pz-ease); }
+.pz-bcard .pz-stage img { position: static !important; transform: none !important; width: 52%; height: 62%; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .45));
+  transition: transform 700ms var(--pz-ease), filter 700ms var(--pz-ease) !important; }
+.pz-bcard b, .pz-bcard span:not(.pz-stage), .pz-bcard em { padding: 0 12px; }
+.pz-bcard b { margin-bottom: 6px; }
+.pz-bcard em { margin-top: 12px; }
+.pz-bcard:hover { transform: translateY(-4px) !important; box-shadow: 0 24px 48px rgba(0, 0, 0, .35), 0 0 0 1px rgba(239, 49, 36, .3); }
+.pz-bcard:hover .pz-stage img { transform: translateY(-6px) scale(1.04) !important; filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .5)); }
+.pz-bcard:hover .pz-stage::before { opacity: 1; }
+/* плавные изинги для всего варианта */
+.pz :is(.pz-chip, .pz-ask, .pz-cmd, .pz-cmd-go, .pz-btn, .pz-rows button, .pz-seg button, .pz-link, .pz-hint, .pz-mic) { transition-duration: 450ms !important; transition-timing-function: var(--pz-ease) !important; }
+.pz-club-art { transition: transform 900ms var(--pz-ease) !important; }
+.pz-mk-dot { transition: left 260ms var(--pz-ease), top 260ms var(--pz-ease), opacity 300ms var(--pz-ease) !important; }
+.pz-cursor { transition: opacity 300ms var(--pz-ease); }
+@media (max-width: 768px) { .pz-bcard { padding: 12px 12px 20px !important; } .pz-bcard .pz-stage img { position: static !important; transform: none !important; left: auto; top: auto; } }
+
+/* «Пульс» · шапка — стеклянная пилюля */
+body.c-pulse .topbar { background: transparent !important; border: 0 !important; box-shadow: none !important; padding-top: 12px !important; }
+body.c-pulse .topbar > .who { padding: 6px 8px 6px 6px; border-radius: 100px; background: rgba(22, 12, 12, .55); border: 1px solid rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 12px 40px rgba(0, 0, 0, .35); gap: 4px; }
+body.c-pulse .topbar .roles, body.c-pulse .topbar .who-guide { border-radius: 100px !important; }
+body.c-pulse .topbar .roles-thumb, body.c-pulse .topbar .roles button { border-radius: 100px !important; }
+body.c-pulse .topbar .who-ic { border-radius: 100px !important; }
+body.c-pulse .topbar .who-logo { border-radius: 100px !important; }
+body.c-pulse .topbar .who-div { height: 24px; }
