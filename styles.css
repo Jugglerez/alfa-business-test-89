@@ -6647,3 +6647,7 @@ body.c-pulse .viewer .tb-reward .tb-pts svg{background:radial-gradient(circle,#f
 .pz > section.pz-club::before{background-size:cover!important;background-position:28% 50%!important;-webkit-mask:none!important;mask:none!important;z-index:-2!important}
 .pz > section.pz-club > .pz-club-art{z-index:0!important}
 .pz > section.pz-club > :not(.pz-club-art){position:relative;z-index:1}
+
+/* Пульс · чистая монетка баллов: фиолетовый круг, белая «А» (вместо хака с подложкой) */
+body.c-pulse .viewer .tb-reward .tb-pts svg{background:none!important;border-radius:0!important;color:transparent!important;width:28px;height:28px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2211%22%20fill%3D%22%23897EFF%22/%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M12.095%206c-1.178%200-1.544.714-1.858%201.623L7%2017h2.146l.748-2.23h4.13l.694%202.23H17l-3.085-9.377C13.617%206.716%2013.273%206%2012.095%206zM13.427%2012.888H10.52l1.466-4.445h.055l1.386%204.445z%22/%3E%3C/svg%3E")!important;background-size:100% 100%!important}
+body.c-pulse .viewer .tb-reward .tb-pts svg path{fill:transparent!important}
