@@ -2053,7 +2053,7 @@ function nextTask() { return openTasks()[0] || null; }
 /* Варианты полосы прогресса до вывода (переключаются в песочнице).
    Все про одно: порог 3 000 ₽, задание = 500 ₽. */
 /* У каждого варианта свой виджет прогресса баллов (переключатель в песочнице — для сравнения) */
-const CONCEPT_BAR = { flow: 'forecast', inbox: 'rings', packs: 'segments', hub: 'gauge' };
+const CONCEPT_BAR = { flow: 'forecast', inbox: 'rings', packs: 'segments', hub: 'gauge', pulse: 'gauge' };
 let barStyle = 'forecast';
 function progressBar(p, t) {
   const n = Math.round(POINTS.threshold / POINTS.per);          // 6 делений
@@ -2389,7 +2389,7 @@ function viewHub() {
   ${handBlock()}`;
 }
 
-const VIEWS = { flow: viewFlow, inbox: viewInbox, packs: viewPacks, hub: viewHub, queue: viewQueue };   // queue — ранняя версия варианта 4, в переключателе не показывается, открывается по ?c=queue
+const VIEWS = { flow: viewFlow, inbox: viewInbox, packs: viewPacks, hub: viewHub, pulse: (...a) => window.viewPulse(...a), queue: viewQueue };   // queue — ранняя версия варианта 4, в переключателе не показывается, открывается по ?c=queue
 
 /** Переключатель профиля стоит в самом дашборде, а не в тёмных лесах:
  *  в пилоте банка он «одной кнопкой» и является частью продукта. Он общий
@@ -2488,6 +2488,7 @@ function render() {
   const bonus = $('#bonus'), money = document.querySelector('.money');
   if (bonus.parentElement !== money) money.insertBefore(bonus, $('#banners'));
   document.body.classList.toggle('c-hub', concept === 'hub');
+  document.body.classList.toggle('c-pulse', concept === 'pulse');
   if (!VIEWS[concept]) concept = 'flow';
   homeTab = 'cases';
   $('#unified').innerHTML = VIEWS[concept]();

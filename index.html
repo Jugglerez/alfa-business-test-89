@@ -6,6 +6,8 @@
 <title>Песочница — объединение дел и онбординга</title>
 <!-- Шрифт продукта: Styrene UI из дизайн-системы Альфа-Банка (core-ds),
      файлы лежат локально в assets/fonts. Inter убран. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,6 +30,7 @@
       <button class="lab-tab" data-concept="inbox" role="tab"><i>2</i><span><b>Инбокс</b><em>Очередь слева, документ справа — разбор потоком</em></span></button>
       <button class="lab-tab" data-concept="packs" role="tab"><i>3</i><span><b>Пакеты</b><em>Документы по смыслу: налоги, зарплата, поставщики</em></span></button>
       <button class="lab-tab" data-concept="hub" role="tab"><i>4</i><span><b>Центр</b><em>Деньги, срочное и бусты на одном экране</em></span></button>
+      <button class="lab-tab" data-concept="pulse" role="tab"><i>5</i><span><b>Пульс · концепт</b><em>Тёмный необанк: прогноз денег на 30 дней, ассистент, бусты</em></span></button>
     </div>
   </section>
 
@@ -211,7 +214,8 @@
 <script src="alias.js"></script>
 <script src="data.js"></script>
 <script src="vendor/gsap.min.js"></script>
-  <script src="app.js"></script>
+  <script src="pulse.js"></script>
+<script src="app.js"></script>
   <script src="tour.js"></script>
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/", "three/examples/jsm/": "./vendor/jsm/", "three-mesh-bvh": "./vendor/three-mesh-bvh.module.js", "three-gpu-pathtracer": "./vendor/three-gpu-pathtracer.module.js" } }</script>
   <script type="module" src="coin3d.js"></script>
