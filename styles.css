@@ -6046,3 +6046,10 @@ body.c-pulse .viewer{--red-tint:rgba(255,255,255,.06);--k-status-muted-negative:
 .lab-grp b{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.56)}
 .lab-grp span{font-size:12px;line-height:16px;color:rgba(255,255,255,.38)}
 .lab-grp.is-free b{color:#ff8a80}
+/* Пульс · модалки: иконки белые на графите, лейбл баллов нейтральный */
+body.c-pulse .viewer{--violet-tint:rgba(255,255,255,.08)}
+body.c-pulse .viewer .rec-ava,body.c-pulse .viewer .rec-i{background:rgba(255,255,255,.08)!important;color:#fff!important}
+body.c-pulse .viewer .qpts,body.c-pulse .viewer .rec-pill{background:rgba(255,255,255,.08)!important;color:#fff!important}
+body.c-pulse .viewer .qpts .ic,body.c-pulse .viewer .qpts svg{color:var(--pz-red,#EF3124)}
+body.c-pulse .viewer .cat-top{background:radial-gradient(80% 120% at 100% 0,rgba(239,49,36,.28),transparent 70%),#151517!important}
+body.c-pulse .viewer .btn-fill{background:rgba(255,255,255,.1)!important;color:#fff!important}
