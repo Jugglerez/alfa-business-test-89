@@ -6698,3 +6698,6 @@ body.c-pulse .bc-got,body.c-pulse .bc-got svg{color:#C9C3FF!important}
 body.c-pulse .pz-gam .br-iso2::before{background:radial-gradient(closest-side,rgba(239,49,36,.55),rgba(239,49,36,.32) 32%,rgba(170,20,18,.14) 62%,transparent)!important;opacity:.85!important}
 /* Пульс · свечение за коллекцией насыщеннее, чем было */
 body.c-pulse .pz-gam .br-iso2::before{background:radial-gradient(closest-side,#FF3A2C,rgba(239,49,36,.92) 30%,rgba(239,49,36,.55) 58%,rgba(200,20,18,.2) 82%,transparent)!important;opacity:1!important;width:130%!important}
+/* Пульс · полосатая текстура по краям коллекции, центр чистый */
+body.c-pulse .pz-gam .br-wrap{position:relative;isolation:isolate}
+body.c-pulse .pz-gam .br-wrap::after{display:block!important;content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--pz-rib);opacity:.55;-webkit-mask:radial-gradient(55% 50% at 50% 42%,transparent 55%,#000 100%);mask:radial-gradient(55% 50% at 50% 42%,transparent 55%,#000 100%)}
