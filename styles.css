@@ -6375,3 +6375,5 @@ body.c-pulse .page::after{width:72%!important;height:620px!important;background:
 .pz-today .pz-rows i{color:rgba(255,255,255,.56)!important}
 .pz-boostline{background:rgba(255,255,255,.05)!important}
 .pz-boostline:hover{background:rgba(255,255,255,.08)!important}
+/* Пульс · волна целиком, без обрезки: масштабируется вместе с контейнером, края растворяются */
+body.c-pulse .page::after{width:52%!important;height:auto!important;aspect-ratio:16/9;top:24px!important;right:24px!important;background:url(assets/pz/ref/wave.jpg) center/100% 100% no-repeat!important;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent 100%)!important;mask:radial-gradient(closest-side,#000 55%,transparent 100%)!important;-webkit-mask-size:100% 100%;mask-size:100% 100%}
