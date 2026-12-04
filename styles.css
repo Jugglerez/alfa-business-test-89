@@ -6933,3 +6933,6 @@ body.c-mono .pz > section.pz-offers{grid-row:7!important}
 body.c-mono .pz-hand{grid-row:8}
 body.c-mono .pz > section.pz-ops{grid-row:9!important}
 .pz-gift svg{color:#EF3124!important}
+/* быстрые действия — сразу под строкой ассистента */
+.pz > .pz-cmd{grid-row:2;align-self:start;margin-bottom:56px!important}
+.pz > .pz-qa{grid-row:2;align-self:end;margin:0}
