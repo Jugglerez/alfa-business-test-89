@@ -6672,3 +6672,14 @@ body.c-pulse .viewer .tb-reward .tb-pts svg path{fill:transparent!important}
 .pz-pts.pz-hit-pulse .pz-coin3d{animation:pzHit .9s var(--pz-soft)}
 @keyframes pzHit{0%{transform:scale(1)}30%{transform:scale(1.14)}100%{transform:scale(1)}}
 .pz-pts.pz-hit-pulse .pz-rays line.on{filter:drop-shadow(0 0 10px rgba(201,195,255,1))}
+/* Пульс · коллекция: без рифлёной картинки за колоннами, тёмные таблетки, иконки отделены от фона */
+body.c-pulse .pz-gam .br-iso2::after{display:none!important}
+.pz-gam [id^="isoC_"]:not(#isoC_gr) stop{stop-color:#2a0c0e!important}
+.pz-gam [id^="isoC_"]:not(#isoC_gr) stop:nth-child(2),.pz-gam [id^="isoC_"]:not(#isoC_gr) stop:nth-child(3){stop-color:#5a1517!important}
+.pz-gam [id^="isoGS_"]:not(#isoGS_gr):not(#isoGS_lt) stop{stop-color:#2a0c0e!important}
+.pz-gam [id^="isoGS_"]:not(#isoGS_gr):not(#isoGS_lt) stop:nth-child(3),.pz-gam [id^="isoGS_"]:not(#isoGS_gr):not(#isoGS_lt) stop:nth-child(6){stop-color:#ff8a7a!important}
+.pz-gam [id^="isoGT_"]:not(#isoGT_gr):not(#isoGT_lt) stop{stop-color:#2a0c0e!important}
+.pz-gam [id^="isoGT_"]:not(#isoGT_gr):not(#isoGT_lt) stop:first-child{stop-color:#ff8a7a!important}
+.pz-gam .iso-p.own image{filter:drop-shadow(0 0 14px rgba(255,255,255,.35)) drop-shadow(0 10px 14px rgba(0,0,0,.65))}
+.pz-gam .iso-p.own .iso-glow{opacity:.55}
+body.c-pulse .bc-got,body.c-pulse .bc-got svg{color:#C9C3FF!important}
