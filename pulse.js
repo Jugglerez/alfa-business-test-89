@@ -109,6 +109,7 @@
       <nav class="pz-qa" aria-label="Быстрые действия">${[['getstmt','Скачать выписку'],['letterbank','Письмо в банк'],['import','Импорт платежей'],['create','Создать платёж',true],['self','Себе в Альфа-Банк']].map(([ic, t, main]) => `<button type="button" class="pz-qa-b ${main ? 'main' : ''}" data-pz-qa="${esc(t)}">${icon(ic, 20)}<span>${esc(t)}</span></button>`).join('')}<button type="button" class="pz-qa-b" data-pz-qa="Ещё">${icon('chevdown', 20)}<span>Ещё</span></button>
 </nav>
 
+      <div class="pz-main">
       <section class="pz-today" aria-labelledby="pz-t">
         <h2 id="pz-t" class="pz-tab pz-tab-red">${icon('FlagLine24Icon', 16)}Сегодня</h2>${hot.length ? `<span class="pz-tab pz-tab-r">${icon('ClockAlarmLine24Icon', 20)}до 18:00</span>` : ''}
         ${hot.length ? `<ul class="pz-rows">${hot.slice(0, 3).map(d => `<li><button type="button" data-open="${d.id}"><span><b>${esc(d.party)}</b><i>${esc(d.kind)} ${esc(d.num)}</i></span><b class="pz-amt">${money(d.sum)}</b></button></li>`).join('')}</ul>
@@ -131,6 +132,7 @@
           <div class="pz-opd-w"><div class="pz-cat-l">${list.slice(0, 4).map(d => `<button type="button" class="pz-cat-d" data-open="${d.id}"><span><b>${esc(d.party || d.title || '')}</b><i>${esc([d.kind, d.num].filter(Boolean).join(' '))}${d.due ? ' · ' + esc(d.due) : ''}</i></span>${d.sum ? `<b>${money(d.sum)}</b>` : ''}</button>`).join('')}
             ${list.length > 1 ? `<div class="pz-cat-f"><button type="button" class="pz-link-all" data-open="${list[0].id}">${list.length > 4 ? `Ещё ${list.length - 4} · ` : ''}Все ${list.length} ${plural(list.length, 'документ', 'документа', 'документов').replace(/^\d+ /, '')}${icon('chevron', 16)}</button></div>` : ''}</div></div></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
       </section>
+      </div>
 
       <div class="pz-side">
       <section class="pz-money" aria-labelledby="pz-h">
@@ -140,8 +142,7 @@
         <span class="pz-fc">После срочных платежей — <b>${short(s[0])}</b></span>
         <div class="pz-assets"><a class="pz-asset" href="#">${icon('WalletLine24Icon', 20)}<span><b>Счета</b><i>3 счёта в рублях</i></span></a><a class="pz-asset" href="#">${icon('CardLine24Icon', 20)}<span><b>Бизнес-карты</b><i>2 карты</i></span></a></div>
         <span class="pz-fc pz-credit">Доступно к подключению 5 000 000 ₽ · переводите себе бесплатно</span>
-        ${(() => { const P = s.map((v, i) => [i / (DAYS - 1) * 300, 8 + (Math.max(...s) - v) / ((Math.max(...s) - Math.min(...s)) || 1) * 48]); return `<svg class="pz-spark" viewBox="0 0 300 64" aria-hidden="true"><defs><linearGradient id="pzSpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sp-s0"/><stop offset="1" class="sp-s1"/></linearGradient></defs><path d="${smooth(P.filter((_, i) => KS().includes(i)))} L300,64 L0,64 Z" class="sp-a"/><path d="${smooth(P.filter((_, i) => KS().includes(i)))}" class="sp-l"/><circle cx="${P[lowI][0].toFixed(1)}" cy="${P[lowI][1].toFixed(1)}" r="4" class="sp-d"/></svg>`; })()}
-        <dl class="pz-fcl"><div><dt>Через ${RLBL[DAYS][1]}</dt><dd>≈ ${short(last)}</dd></div><div><dt>Минимум ${dLabel(lowI).toLowerCase()}</dt><dd class="low">${short(min)}</dd></div></dl>
+        <dl class="pz-fcl"><div><dt>Через ${RLBL[DAYS][1]}</dt><dd>≈ ${short(last)}</dd></div></dl>
 
       </section>
 
