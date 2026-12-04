@@ -5979,3 +5979,8 @@ body.c-pulse, .pz { --pz-rib: repeating-linear-gradient(90deg, rgba(255,255,255,
 .pz-chart-bar .pz-seg{margin:0;flex:none}
 .pz-money .pz-dp{height:168px;overflow:hidden}
 .pz-money .pz-dp .pz-dp-list{max-height:72px;overflow:hidden}
+/* Пульс · шкала периодов под графиком, на всю ширину */
+.pz-chart-bar{margin:16px 0 0;display:block;overflow:visible}
+.pz-chart-bar .pz-seg{display:flex;width:100%}
+.pz-chart-bar .pz-seg button{flex:1 1 0;justify-content:center;text-align:center}
+.pz-money .pz-chart-w{margin-top:24px}

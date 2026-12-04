@@ -92,9 +92,9 @@
             <span class="pz-fc">Через ${RLBL[DAYS][1]} — <b>≈ ${short(last)}</b>. Меньше всего денег будет ${dLabel(lowI).toLowerCase()}: <b>${short(min)}</b></span></div>
           <div class="pz-dp" aria-live="polite">${dayPanel(0, ev, s)}</div>
         </div>
-        <div class="pz-chart-bar"><span class="pz-k">Прогноз остатка</span><div class="pz-seg" role="tablist" aria-label="Период"><i class="pz-seg-thumb" aria-hidden="true"></i>${[[7, 'Неделя'], [30, 'Месяц'], [90, 'Квартал'], [365, 'Год']].map(([n, t]) => `<button type="button" role="tab" data-pz-range="${n}" class="${n === DAYS ? 'on' : ''}" aria-selected="${n === DAYS}">${t}</button>`).join('')}</div></div>
         <div class="pz-chart-w">${chart(ev, s)}<i class="pz-mk pz-mk-low" style="left:${(lowI / (DAYS - 1) * 100).toFixed(2)}%;top:${(((16 + (scale(s)[1] - min) / (scale(s)[1] - scale(s)[0]) * 164)) / 220 * 100).toFixed(2)}%"></i><i class="pz-mk-line" aria-hidden="true"></i><i class="pz-mk pz-mk-dot"></i></div>
         <div class="pz-axis" aria-hidden="true">${(DAYS === 7 ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4].map(k => Math.round(k * (DAYS - 1) / 4))).map(i => `<span style="left:${(i / (DAYS - 1) * 100).toFixed(2)}%">${i === 0 ? 'сегодня' : DAYS === 365 ? MON[dayDate(i).getMonth()].slice(0, 3) + ' ' + dayDate(i).getFullYear() : dayDate(i).getDate() + ' ' + MON[dayDate(i).getMonth()].slice(0, 3)}</span>`).join('')}</div>
+        <div class="pz-chart-bar"><div class="pz-seg" role="tablist" aria-label="Период"><i class="pz-seg-thumb" aria-hidden="true"></i>${[[7, 'Неделя'], [30, 'Месяц'], [90, 'Квартал'], [365, 'Год']].map(([n, t]) => `<button type="button" role="tab" data-pz-range="${n}" class="${n === DAYS ? 'on' : ''}" aria-selected="${n === DAYS}">${t}</button>`).join('')}</div></div>
         <p class="pz-legend"><span class="lg-out">Платежи и налоги</span><span class="lg-in">Поступления</span><button type="button" class="pz-cmp ${CMP ? 'on' : ''}" data-pz-cmp="1" aria-pressed="${CMP}"><i aria-hidden="true"></i>Сравнить с прошлым периодом</button><span class="lg-tip">Ведите по графику — справа покажем день</span></p>
       </section>
 
