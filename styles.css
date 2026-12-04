@@ -6172,3 +6172,8 @@ body.c-pulse .pz-gam .iso-svg image.iso-prize-off{opacity:.4!important;filter:gr
 .pz-pd.p1 .pz-mono{width:96px;height:96px}
 .pz-pd.p1{background:radial-gradient(80% 70% at 50% 0,rgba(232,169,60,.22),transparent 75%),rgba(255,255,255,.06)!important}
 .pz-pd.p1 .pz-pd-r{color:#E8A93C!important}
+/* Пульс · таинственное красное свечение позади колонн */
+body.c-pulse .pz-gam .br-iso2{position:relative;isolation:isolate}
+body.c-pulse .pz-gam .br-iso2::before{content:'';position:absolute;z-index:-1;left:50%;top:44%;width:72%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(239,49,36,.55),rgba(160,16,20,.28) 45%,rgba(90,8,10,.12) 70%,transparent);filter:blur(24px);pointer-events:none;animation:pzBreath 6s var(--pz-soft) infinite alternate}
+@keyframes pzBreath{from{opacity:.75;transform:translate(-50%,-50%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){body.c-pulse .pz-gam .br-iso2::before{animation:none}}

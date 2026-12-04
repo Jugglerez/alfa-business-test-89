@@ -3233,7 +3233,7 @@ function boostMap(owned, sel) {
         ${!own ? '' : `<ellipse class="iso-glow" cx="${cx}" cy="${y - iw * .42}" rx="${iw * .55}" ry="${iw * .5}" fill="url(#isoG_${b.id})"/>`}
         ${prize && !own ? `<image class="iso-prize-off" filter="url(#isoGray)" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
           : own ? `<image href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
-          : `<g class="iso-mystery"><image class="iso-safe" data-ry="${cx < 375 ? .32 : cx > 385 ? -.32 : 0}" x="${cx - iw * .55}" y="${y - iw * .86}" width="${iw * 1.1}" height="${iw * 1.1}" preserveAspectRatio="xMidYMid meet"/>
+          : `<g class="iso-mystery"><image class="iso-safe" data-ry="${cx < 375 ? .32 : cx > 385 ? -.32 : 0}" x="${cx - iw * .72}" y="${y - iw * 1.2}" width="${iw * 1.44}" height="${iw * 1.44}" preserveAspectRatio="xMidYMid meet"/>
              <image class="iso-hid" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" opacity="0"/></g>`}
       </g>`; };
     const rise = !isoRisen; isoRisen = true;
