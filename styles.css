@@ -6962,3 +6962,11 @@ body.c-mono .pz > .pz-qa{grid-column:7 / 9;grid-row:3;align-self:stretch;flex-di
 body.c-mono .pz-qa .pz-qa-b{flex:1 1 0;width:100%;min-height:48px;justify-content:flex-start;padding:0 16px;gap:12px;border-radius:16px}
 body.c-mono .pz-qa .pz-qa-b:last-of-type{flex:1 1 0}
 @media (max-width:1100px){body.c-mono .pz > section.pz-today{grid-column:1 / -1!important}body.c-mono .pz > .pz-qa{grid-column:1 / -1;grid-row:auto;flex-direction:row;overflow-x:auto}body.c-mono .pz-qa .pz-qa-b{flex:none;width:auto}}
+/* Графит: виджет баллов вертикально — заголовок, монета по центру, начисления, описание */
+body.c-mono .pz-side > section.pz-pts,body.c-mono .pz > section.pz-pts{display:flex!important;flex-direction:column;align-items:stretch;gap:0}
+body.c-mono .pz-pts .pz-pts-h{width:100%}
+body.c-mono .pz-pts .pz-pts-body{align-self:center;margin:16px auto 8px!important;position:relative;left:auto!important;top:auto!important;transform:none!important}
+body.c-mono .pz-pts .pz-pts-info{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 0 24px!important;padding:0!important;position:static!important}
+body.c-mono .pz-pts .pz-pts-n{justify-content:center}
+body.c-mono .pz-pts .pz-pts-info .pz-fc{max-width:240px;text-wrap:balance}
+body.c-mono .pz-pts .pz-pts-next{margin-top:auto!important;width:100%}
