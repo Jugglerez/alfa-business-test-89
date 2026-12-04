@@ -7043,3 +7043,7 @@ body.c-mono .pz-side > section.pz-aside{background:linear-gradient(to top right,
 body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside),
 body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside),
 body.c-mono .pz-side > section.pz-aside{background:linear-gradient(to top right,#0B0B0D 0%,#0B0B0D 25%,#16131F 45%,#251D3F 65%,#3E1E35 82%,#6A1E22 100%)!important}
+/* Графит: радиальный фон из правого верхнего угла, сильно растянутый */
+body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside),
+body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside),
+body.c-mono .pz-side > section.pz-aside{background:radial-gradient(150% 150% at 100% 0%,#6A1E22 0%,#3E1E35 18%,#251D3F 38%,#16131F 60%,#0B0B0D 82%)!important}
