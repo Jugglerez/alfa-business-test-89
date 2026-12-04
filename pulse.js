@@ -106,6 +106,8 @@
         <button type="button" class="pz-cmd-mic" data-pz-mic="1" aria-label="Сказать голосом">${icon('MicLine24Icon', 20)}</button>
         <button class="pz-cmd-go" type="submit" aria-label="Отправить">${icon('ArrowUpLine24Icon', 20)}</button>
       </form>
+      <nav class="pz-qa" aria-label="Быстрые действия">${HUB_ACTS.map(([ic, t, main]) => `<button type="button" class="pz-qa-b ${main ? 'main' : ''}" data-pz-qa="${esc(t)}">${icon(ic, 20)}<span>${esc(t)}</span></button>`).join('')}<button type="button" class="pz-qa-b" data-pz-qa="Ещё">${icon('chevdown', 20)}<span>Ещё</span></button>
+        <span class="pz-qa-sep" aria-hidden="true"></span>${[['Налоги в декабре', 'data-pz-ask="tax"'], ['Когда меньше всего денег', 'data-pz-ask="low"'], ['Все бусты и бонусы', 'data-task-all="1"']].map(([t, a]) => `<button type="button" class="pz-chip" ${a}>${t}</button>`).join('')}</nav>
 
       <section class="pz-today" aria-labelledby="pz-t">
         <h2 id="pz-t" class="pz-tab pz-tab-red">${icon('FlagLine24Icon', 16)}Сегодня</h2>${hot.length ? `<span class="pz-tab pz-tab-r">${icon('ClockAlarmLine24Icon', 20)}до 18:00</span>` : ''}
@@ -117,6 +119,9 @@
 
       <section class="pz-cases" aria-labelledby="pz-c">
         <h2 id="pz-c" class="pz-tab">${icon('DocumentLinesLine24Icon', 16)}Дела<span class="pz-tab-n">${cats.reduce((t, x) => t + x.list.length, 0)}</span></h2>
+        ${(() => { const all = docs.filter(d => d.hot || d.due), byDay = {}; all.forEach(d => { const m = /(\d{2})\.12\.2026/.exec(d.due || ''), k = d.hot ? '03' : (m ? m[1] : '99'); (byDay[k] ||= []).push(d); });
+          const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], ks = Object.keys(byDay).sort().slice(0, 7);
+          return `<div class="pz-days" role="list" aria-label="Календарь платежей">${ks.map(k => { const L = byDay[k], dt = new Date(2026, 11, +k), sum = L.reduce((t, d) => t + (d.sum || 0), 0); return `<button type="button" class="pz-day ${k === '03' ? 'hot' : ''}" role="listitem" data-open="${L[0].id}"><span>${k === '03' ? 'Сегодня' : k === '99' ? 'Без срока' : WD[dt.getDay()] + ', ' + (+k) + ' дек'}</span><b>${L.length}</b><i>${sum ? short(sum) : '—'}</i></button>`; }).join('')}</div>`; })()}
         ${cats.length ? `<ul class="pz-rows pz-cats">${cats.map(({ c, list }) => `<li class="pz-cat" data-pz-cat>
           <div class="pz-cat-h" role="button" tabindex="0" aria-expanded="false"><span><b>${esc(c.title)}</b><i>${list[0].due ? esc(list[0].due) : 'без срока'}</i></span><b class="pz-n ${list.some(d => d.hot) ? 'hot' : ''}">${list.length}</b><span class="pz-chev" aria-hidden="true">${icon('chevron', 16)}</span></div>
           <div class="pz-opd-w"><div class="pz-cat-l">${list.slice(0, 4).map(d => `<button type="button" class="pz-cat-d" data-open="${d.id}"><span><b>${esc(d.party || d.title || '')}</b><i>${esc([d.kind, d.num].filter(Boolean).join(' '))}${d.due ? ' · ' + esc(d.due) : ''}</i></span>${d.sum ? `<b>${money(d.sum)}</b>` : ''}</button>`).join('')}
@@ -129,6 +134,8 @@
         ${(a => `<b class="pz-sum">${Math.floor(a.sum).toLocaleString('ru-RU')}<span>,${String(Math.round(a.sum % 1 * 100)).padStart(2, '0')} ₽</span></b>`)(HUB_ACC.find(a => a.id === ACC) || HUB_ACC[0])}
         <div class="pz-accs" role="tablist" aria-label="Счета">${HUB_ACC.map(a => `<button type="button" role="tab" data-pz-acc="${a.id}" class="${a.id === ACC ? 'on' : ''}" aria-selected="${a.id === ACC}">${a.id === 'all' ? 'Все счета' : (/Накоп/.test(a.t) ? 'Накопительный ' : '') + '··' + a.id}</button>`).join('')}</div>
         <span class="pz-fc">После срочных платежей — <b>${short(s[0])}</b></span>
+        <div class="pz-assets"><a class="pz-asset" href="#">${icon('WalletLine24Icon', 20)}<span><b>Счета</b><i>3 счёта в рублях</i></span></a><a class="pz-asset" href="#">${icon('CardLine24Icon', 20)}<span><b>Бизнес-карты</b><i>2 карты</i></span></a></div>
+        <span class="pz-fc pz-credit">Доступно к подключению 5 000 000 ₽ · переводите себе бесплатно</span>
         ${(() => { const P = s.map((v, i) => [i / (DAYS - 1) * 300, 8 + (Math.max(...s) - v) / ((Math.max(...s) - Math.min(...s)) || 1) * 48]); return `<svg class="pz-spark" viewBox="0 0 300 64" aria-hidden="true"><defs><linearGradient id="pzSpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sp-s0"/><stop offset="1" class="sp-s1"/></linearGradient></defs><path d="${smooth(P.filter((_, i) => KS().includes(i)))} L300,64 L0,64 Z" class="sp-a"/><path d="${smooth(P.filter((_, i) => KS().includes(i)))}" class="sp-l"/><circle cx="${P[lowI][0].toFixed(1)}" cy="${P[lowI][1].toFixed(1)}" r="4" class="sp-d"/></svg>`; })()}
         <dl class="pz-fcl"><div><dt>Через ${RLBL[DAYS][1]}</dt><dd>≈ ${short(last)}</dd></div><div><dt>Минимум ${dLabel(lowI).toLowerCase()}</dt><dd class="low">${short(min)}</dd></div></dl>
 
@@ -179,6 +186,12 @@
         <div class="pz-sec-h"><h2 id="pz-u" class="pz-h2">Ускорит ваш бизнес</h2><button type="button" class="pz-link" data-task-all="1">Все бусты</button></div>
         ${tasks.length ? `<div class="pz-bcards">${tasks.slice(0, 3).map(t => `<button type="button" class="pz-bcard" data-task="${t.id}"><span class="pz-stage" aria-hidden="true"><img src="assets/pz/ac/${t.id}.png" alt=""></span><b>${esc(t.title)}</b><span>${esc(t.why.split('.')[0])}</span><span class="pz-bcard-f">${ptsPill(t.points)}<span class="pz-gift" title="Подарок в коллекцию бизнес-бустов">+${icon('GiftBoxLine24Icon', 16)}</span><span class="pz-min">${t.min} мин</span></span></button>`).join('')}</div>` : '<p class="pz-calm">Все бусты подключены — вы «Супер Босс».</p>'}
       </section>
+
+      <section class="pz-offers" aria-labelledby="pz-of">
+        <div class="pz-sec-h"><h2 id="pz-of" class="pz-h2">Предложения банка</h2><button type="button" class="pz-link" data-task-all="1">Все предложения</button></div>
+        <div class="pz-offer-row">${[...(BANNERS[role] || BANNERS.owner).filter(b => !b.task).slice(0, 3), { title: 'Депозит для бизнеса', text: 'Доход на свободный остаток', img: 'banners/savings-stack' }].map(b => `<button type="button" class="pz-offer" data-banner="${esc(b.title)}"><img src="assets/${b.img}.png" alt=""><span><b>${esc(b.title)}</b><i>${esc(b.text)}</i></span>${icon('chevron', 16)}</button>`).join('')}</div>
+      </section>
+      ${typeof handBlock === 'function' ? `<div class="pz-hand">${handBlock()}</div>` : ''}
 
       <section class="pz-ops" aria-labelledby="pz-o">
         ${(() => { const all = OPS.slice(0, 8), inS = all.filter(o => o.t === 'in').reduce((t, o) => t + o.sum, 0), outS = all.filter(o => o.t !== 'in').reduce((t, o) => t + o.sum, 0), list = all.filter(o => OPF === 'all' || (OPF === 'in' ? o.t === 'in' : o.t !== 'in'));
@@ -264,6 +277,7 @@
     const ch = e.target.closest('.pz-cat-h'); if (ch) { const li = ch.closest('.pz-cat'), was = li.classList.contains('open'); document.querySelectorAll('.pz-cat.open').forEach(x => { x.classList.remove('open'); x.querySelector('.pz-cat-h').setAttribute('aria-expanded', 'false'); }); if (!was) { li.classList.add('open'); ch.setAttribute('aria-expanded', 'true'); } return; }
     const of = e.target.closest('[data-pz-opf]'); if (of) { OPF = of.dataset.pzOpf; OPO = -1; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const op = e.target.closest('[data-pz-op]'); if (op && !e.target.closest('.pz-opd-a')) { const was = op.classList.contains('open'); document.querySelectorAll('.pz-opr.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); }); if (!was) { op.classList.add('open'); op.setAttribute('aria-expanded', 'true'); } return; }
+    const qa = e.target.closest('[data-pz-qa]'); if (qa) { if (typeof toast === 'function') toast(`«${qa.dataset.pzQa}» — откроется в рабочем Альфа-Бизнесе`); return; }
     const ac = e.target.closest('[data-pz-acc]'); if (ac) { ACC = ac.dataset.pzAcc; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const vw = e.target.closest('[data-pz-view]'); if (vw) { VIEW = vw.dataset.pzView; localStorage.setItem('pz-view', VIEW); const keep = scrollY; render(); scrollTo(0, keep); return; }
     const cd = e.target.closest('[data-pz-cday]'); if (cd) { const ev = events(), sr = series(ev), pn = document.querySelector('.pz-dp'); document.querySelectorAll('.pz-cal-d.on').forEach(b => b.classList.remove('on')); cd.classList.add('on'); if (pn) pn.innerHTML = dayPanel(+cd.dataset.pzCday, ev, sr); return; }
