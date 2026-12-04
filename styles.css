@@ -6296,3 +6296,11 @@ body.c-pulse .num.in,body.c-pulse .num.in b,body.c-pulse .pz-ops .in b{color:#ff
 @media (max-width:768px){.pz-views{margin-left:0;overflow-x:auto;max-width:100%}.pz-cal-d{min-height:40px;padding:4px}.pz-cal-d span{display:none}}
 .pz-money:has(.pz-chart-w.v-cal) .pz-axis,.pz-money:has(.pz-chart-w.v-cal) .lg-tip{display:none}
 body.c-pulse .pz-club-art{filter:drop-shadow(0 24px 32px rgba(0,0,0,.6))!important}
+/* Пульс · строка буста в документе: читаемо, края совпадают со строкой, пилюля баллов единая */
+body.c-pulse .viewer .brow .brow-boost{margin:0 -12px!important;padding:8px 12px!important;background:rgba(255,255,255,.03)!important;border-top:1px solid rgba(255,255,255,.06)!important;border-radius:0 0 16px 16px!important}
+body.c-pulse .viewer .brow .dtip,body.c-pulse .viewer .brow .dtip.seen{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:4px 0!important;width:100%}
+body.c-pulse .viewer .brow .dtip:hover{background:transparent!important}
+body.c-pulse .viewer .brow .dtip .dtip-l{color:rgba(255,255,255,.86)!important}
+body.c-pulse .viewer .brow .dtip>.ic,body.c-pulse .viewer .brow .dtip>svg{color:#FF6B5E!important}
+body.c-pulse .viewer .dtip .dtip-pts,body.c-pulse .viewer .dtip-pop .qpts,body.c-pulse .viewer .qpts{background:#897EFF!important;color:#fff!important}
+body.c-pulse .viewer .dtip .dtip-pts .ic,body.c-pulse .viewer .dtip .dtip-pts svg,body.c-pulse .viewer .dtip-pop .qpts svg,body.c-pulse .viewer .qpts svg{color:#fff!important}
