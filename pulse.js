@@ -135,8 +135,8 @@
       <section class="pz-pts" aria-labelledby="pz-p">
         <div class="pz-pts-h"><span id="pz-p" class="pz-k">Баллы «Альфа-Выгодно»</span><button type="button" class="pz-link-all" data-task-all="1">Как потратить${icon('chevron', 16)}</button></div>
         <div class="pz-pts-body">
-          ${(() => { const N = 28, on = Math.round(Math.min(1, points / 3000) * N), R1 = 62, R2 = 80; return `<svg class="pz-rays" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pzRayG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C3FF"/><stop offset="1" stop-color="#897EFF"/></linearGradient></defs>${[...Array(N)].map((_, k) => { const a = (k / N) * Math.PI * 2 - Math.PI / 2, x1 = 100 + Math.cos(a) * R1, y1 = 100 + Math.sin(a) * R1, x2 = 100 + Math.cos(a) * R2, y2 = 100 + Math.sin(a) * R2; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${k < on ? 'on' : ''}" style="--d:${k * 30}ms"/>`; }).join('')}</svg>`; })()}
-          <img class="pz-pts-coin" src="assets/loyalty/coin-a.png" alt="">
+          ${(() => { const N = 44, on = Math.round(Math.min(1, points / 3000) * N), R1 = 58; return `<svg class="pz-rays" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pzRayG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C3FF"/><stop offset="1" stop-color="#897EFF"/></linearGradient></defs>${[...Array(N)].map((_, k) => { const t = k / N * Math.PI * 2, a = t - Math.PI / 2, star = Math.pow(Math.abs(Math.cos(2 * t)), 6), L = 6 + 34 * star, x1 = 100 + Math.cos(a) * R1, y1 = 100 + Math.sin(a) * R1, x2 = 100 + Math.cos(a) * (R1 + L), y2 = 100 + Math.sin(a) * (R1 + L); return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${k < on ? 'on' : ''}" style="--d:${k * 24}ms"/>`; }).join('')}</svg>`; })()}
+          <div class="pz-coin3d" data-pz-coin aria-hidden="true"></div>
         </div>
         <div class="pz-pts-info"><b class="pz-pts-n">${points.toLocaleString('ru-RU')}<span> из 3 000</span></b>
           <span class="pz-fc">${points >= 3000 ? 'Можно вывести рублями на счёт' : `До вывода рублями — ${(3000 - points).toLocaleString('ru-RU')} баллов, это ${Math.ceil((3000 - points) / 500)} ${plural(Math.ceil((3000 - points) / 500), 'буст', 'буста', 'бустов').replace(/^\d+ /, '')}`}</span></div>
@@ -202,6 +202,7 @@
   const bind = () => {
     segThumb(); requestAnimationFrame(() => document.querySelector('.pz-seg')?.classList.add('ready'));
     const root = document.querySelector('[data-pz]'); if (!root) return;
+    const cn = root.querySelector('[data-pz-coin]'); if (cn) { const go = () => window.CoinGL && window.CoinGL.attach(cn, Math.min(1, points / 3000)); window.CoinGL ? go() : addEventListener('coingl-ready', go, { once: true }); }
     const svg = root.querySelector('.pz-chart'); if (!svg) return; const hit = svg.querySelector('.pz-hit'), ev = events(), s = series(ev);
     const vb = svg.viewBox.baseVal, cur = svg.querySelector('.pz-cursor'), panel = root.querySelector('.pz-dp');
     const lineY = i => { const [lo, hi] = scale(s); return 16 + (hi - s[i]) / (hi - lo) * (220 - 16 - 40); };
