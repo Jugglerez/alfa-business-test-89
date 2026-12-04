@@ -6607,3 +6607,7 @@ body.c-pulse .who-text{padding-right:8px}
 .pz-pts-n span{font-family:'Onest',sans-serif;font-size:16px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.5)}
 .pz-pts-next{grid-area:n}
 .pz-pts-c,.pz-pts-bar{display:none!important}
+/* Пульс · лев крупно: по высоте как карточки бустов, правый край уходит под обрез */
+.pz > section.pz-club{overflow:hidden}
+.pz > section.pz-club > .pz-club-art{position:absolute!important;top:32px!important;bottom:32px!important;right:-34%!important;left:auto!important;width:auto!important;height:calc(100% - 64px)!important;aspect-ratio:1;max-width:none!important;transform:rotate(-8deg)!important;z-index:-1!important}
+.pz-club:hover .pz-club-art{transform:rotate(-8deg) scale(1.04)!important}
