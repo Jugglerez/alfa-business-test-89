@@ -6256,3 +6256,6 @@ body.c-pulse .pz-gam .br-wrap{background:radial-gradient(70% 60% at 50% 45%,tran
 body.c-pulse .pz-gam .br-wrap{background:#0e0e10!important}
 body.c-pulse .pz-gam .br-iso2::after{content:'';position:absolute;z-index:-2;left:50%;top:46%;width:64%;aspect-ratio:3/4;transform:translate(-50%,-50%);background:url(assets/pz/ref/ribglass.jpg) center/cover no-repeat;-webkit-mask:radial-gradient(closest-side,#000 45%,transparent 100%);mask:radial-gradient(closest-side,#000 45%,transparent 100%);pointer-events:none}
 body.c-pulse .pz-gam .br-iso2::after{width:76%;-webkit-mask:radial-gradient(closest-side,#000 65%,transparent 100%);mask:radial-gradient(closest-side,#000 65%,transparent 100%)}
+/* Пульс · тёмные 3D-иконки А-Клуба в карточках бустов */
+.pz-bcard .pz-stage img[src*="assets/pz/ac/"]{width:56%!important;height:72%!important;filter:drop-shadow(0 20px 28px rgba(0,0,0,.6))!important}
+body.c-pulse .num.in,body.c-pulse .num.in b,body.c-pulse .pz-ops .in b{color:#fff!important}

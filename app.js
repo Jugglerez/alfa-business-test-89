@@ -3232,7 +3232,7 @@ function boostMap(owned, sel) {
         <ellipse cx="${cx + 4}" cy="${y + 2}" rx="${top3 * .8}" ry="${top3 * K * .7}" fill="url(#isoShadow)" ${own ? '' : 'opacity=".6"'}/>
         ${!own ? '' : `<ellipse class="iso-glow" cx="${cx}" cy="${y - iw * .42}" rx="${iw * .55}" ry="${iw * .5}" fill="url(#isoG_${b.id})"/>`}
         ${prize && !own ? `<image class="iso-prize-off" filter="url(#isoGray)" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
-          : own ? `<image href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
+          : own ? `<image href="${concept === 'pulse' ? `assets/pz/ac/${id}.png` : `assets/boosts/${id}.png`}" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
           : `<g class="iso-mystery"><ellipse class="iso-safe-sh" cx="${cx}" cy="${y + 1}" rx="${iw * .46}" ry="${iw * .13}" fill="url(#isoShadow)"/><image class="iso-safe" data-ry="${cx < 375 ? .32 : cx > 385 ? -.32 : 0}" x="${cx - iw * .72}" y="${y + 3 - iw * 1.256}" width="${iw * 1.44}" height="${iw * 1.44}" preserveAspectRatio="xMidYMid meet"/>
              <image class="iso-hid" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" opacity="0"/></g>`}
       </g>`; };

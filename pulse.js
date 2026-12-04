@@ -131,7 +131,7 @@
 
       <section class="pz-boosts" aria-labelledby="pz-u">
         <div class="pz-sec-h"><h2 id="pz-u" class="pz-h2">Ускорит ваш бизнес</h2><button type="button" class="pz-link" data-task-all="1">Все бусты</button></div>
-        ${tasks.length ? `<div class="pz-bcards">${tasks.map(t => `<button type="button" class="pz-bcard" data-task="${t.id}"><span class="pz-stage" aria-hidden="true"><img src="assets/boosts/${t.id}.png?v=3" alt=""></span><b>${esc(t.title)}</b><span>${esc(t.why.split('.')[0])}</span><em>+${t.points} баллов · ${t.min} мин</em></button>`).join('')}</div>` : '<p class="pz-calm">Все бусты подключены — вы «Супер Босс».</p>'}
+        ${tasks.length ? `<div class="pz-bcards">${tasks.map(t => `<button type="button" class="pz-bcard" data-task="${t.id}"><span class="pz-stage" aria-hidden="true"><img src="assets/pz/ac/${t.id}.png" alt=""></span><b>${esc(t.title)}</b><span>${esc(t.why.split('.')[0])}</span><em>+${t.points} баллов · ${t.min} мин</em></button>`).join('')}</div>` : '<p class="pz-calm">Все бусты подключены — вы «Супер Босс».</p>'}
       </section>
 
       <section class="pz-ops" aria-labelledby="pz-o">
