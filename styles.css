@@ -6073,3 +6073,28 @@ body.c-pulse .qpts .ic,body.c-pulse .qpts svg,body.c-pulse .viewer .qpts .ic,bod
 .pz-cmd.is-listening .pz-cmd-mic{background:#fff;color:#EF3124;box-shadow:0 0 0 6px rgba(255,255,255,.12);animation:pzPulse 1.4s ease-out infinite}
 @keyframes pzPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
 @media (prefers-reduced-motion:reduce){.pz-wave i,.pz-cmd.is-listening .pz-cmd-mic{animation:none}}
+/* Пульс · страница «Прокачка бизнеса» в тёмной теме */
+.pz-gam{--surface:#151517;--bg:transparent;--ink:rgba(255,255,255,.94);--ink-2:rgba(255,255,255,.62);--ink-3:rgba(255,255,255,.42);--fill:rgba(255,255,255,.08);--fill-2:rgba(255,255,255,.05);--fill-3:rgba(255,255,255,.1);--line:rgba(255,255,255,.1);--red-tint:rgba(239,49,36,.16);--violet-tint:rgba(255,255,255,.08);color:var(--ink);padding:24px 0 48px}
+.pz-gam .bt-bar{background:transparent!important;border:0!important;box-shadow:none!important}
+.pz-gam .bt-back,.pz-gam .btn-fill{background:rgba(255,255,255,.08)!important;color:#fff!important;border:0!important}
+.pz-gam .bt-back:hover,.pz-gam .btn-fill:hover{background:rgba(255,255,255,.14)!important}
+.pz-gam .bt-head{border-radius:32px!important;overflow:hidden;background:var(--pz-rib),linear-gradient(100deg,#2a0a0b 0%,#8f0f12 45%,#EF3124 80%,#ff6b5e 100%)!important;color:#fff;box-shadow:none!important}
+.pz-gam .bt-head h1{font-family:'Unbounded','Onest',sans-serif;letter-spacing:-.03em}
+.pz-gam .bt-head .bt-long,.pz-gam .bt-head .bt-lead{color:rgba(255,255,255,.8)!important}
+.pz-gam .br-wrap{background:var(--pz-rib),radial-gradient(60% 50% at 50% 35%,rgba(239,49,36,.35),transparent 75%),#151517!important;border-radius:32px!important;border:0!important;box-shadow:none!important;color:#fff}
+.pz-gam .br-wrap *{border-color:rgba(255,255,255,.1)}
+.pz-gam .br-path,.pz-gam .league,.pz-gam .bt-card{background:rgba(255,255,255,.04)!important;border:0!important;box-shadow:none!important;border-radius:24px!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:#fff}
+.pz-gam .bt-card{background:#151517!important;border-radius:32px!important}
+.pz-gam .lg-join{background:rgba(239,49,36,.14)!important;border:0!important}
+.pz-gam .bc-kpi,.pz-gam .bc-bonus{background:rgba(255,255,255,.05)!important;border:0!important}
+.pz-gam .qpts{background:rgba(255,255,255,.08)!important;color:#fff!important}
+.pz-gam .qpts .ic,.pz-gam .qpts svg{color:#897EFF!important}
+.pz-gam :is(h1,h2,h3,h4,b,strong){color:#fff}
+.pz-gam :is(p,small,em){color:var(--ink-2)}
+/* Пульс · знак ассистента — простая иконка, не кнопка */
+.pz-ai-ic{width:24px!important;height:24px!important;background:none!important;box-shadow:none!important;border-radius:0!important;color:rgba(255,255,255,.56)!important}
+.pz-cmd-i{width:32px!important;height:32px!important}
+.pz-cmd.is-listening .pz-ai-ic{transform:none}
+.pz-wave i{background:#ff6b5e}
+.pz-gam .league :is(span,b,em,small,div){color:inherit}
+.pz-gam .league{color:#fff}

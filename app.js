@@ -2389,7 +2389,7 @@ function viewHub() {
   ${handBlock()}`;
 }
 
-const VIEWS = { flow: viewFlow, inbox: viewInbox, packs: viewPacks, hub: viewHub, pulse: (...a) => window.viewPulse(...a), queue: viewQueue };   // queue — ранняя версия варианта 4, в переключателе не показывается, открывается по ?c=queue
+const VIEWS = { flow: viewFlow, inbox: viewInbox, packs: viewPacks, hub: viewHub, pulse: (...a) => hubPage === 'boosts' ? '<div class="pz-gam">' + boostsPage() + '</div>' : window.viewPulse(...a), queue: viewQueue };   // queue — ранняя версия варианта 4, в переключателе не показывается, открывается по ?c=queue
 
 /** Переключатель профиля стоит в самом дашборде, а не в тёмных лесах:
  *  в пилоте банка он «одной кнопкой» и является частью продукта. Он общий
