@@ -8,7 +8,7 @@
   const D0 = new Date(2026, 11, 3);   // «сегодня» прототипа — 3 декабря
   let DAYS = +(localStorage.getItem('pz-range') || 30); if (![7, 30, 90, 365].includes(DAYS)) DAYS = 30;
   let CMP = localStorage.getItem('pz-cmp') === '1';
-  const EXP = false; let ACC = 'all';
+  const EXP = false; let ACC = 'all', OPF = 'all', OPO = -1;
   let VIEW = localStorage.getItem('pz-view') || 'line'; if (!['line', 'bars', 'flow', 'cal'].includes(VIEW)) VIEW = 'line';
   const RLBL = { 7: ['неделю', '7 дней'], 30: ['месяц', '30 дней'], 90: ['квартал', '3 месяца'], 365: ['год', 'год'] };
   const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -160,8 +160,20 @@
       </section>
 
       <section class="pz-ops" aria-labelledby="pz-o">
-        <div class="pz-sec-h"><h2 id="pz-o" class="pz-h2">Операции</h2><span class="pz-muted">сегодня и вчера</span></div>
-        <ul class="pz-oplist">${ops.map(o => `<li><span class="pz-ava" aria-hidden="true">${esc(o.party.replace(/[«»"]/g, '').replace(/^(ООО|ПАО|АО|ИП)\s+/, '').charAt(0))}</span><span class="pz-op-b"><b>${esc(o.party)}</b><i>${esc(o.purpose)}</i></span><b class="pz-amt ${o.t === 'in' ? 'pos' : ''}">${rub(o.t === 'in' ? o.sum : -o.sum)}</b></li>`).join('')}</ul>
+        ${(() => { const all = OPS.slice(0, 8), inS = all.filter(o => o.t === 'in').reduce((t, o) => t + o.sum, 0), outS = all.filter(o => o.t !== 'in').reduce((t, o) => t + o.sum, 0), list = all.filter(o => OPF === 'all' || (OPF === 'in' ? o.t === 'in' : o.t !== 'in'));
+          return `<div class="pz-ops-h"><h2 id="pz-o" class="pz-h2">Операции</h2>
+          <div class="pz-opf" role="tablist" aria-label="Фильтр операций">${[['all', 'Все', all.length], ['in', 'Поступления', '+' + short(inS)], ['out', 'Списания', '−' + short(outS)]].map(([k, t, n]) => `<button type="button" role="tab" data-pz-opf="${k}" class="${k === OPF ? 'on' : ''}" aria-selected="${k === OPF}">${t}<i>${n}</i></button>`).join('')}</div></div>
+          <div class="pz-opt" role="table" aria-label="Операции за сегодня и вчера">
+            <div class="pz-opr head" role="row"><span role="columnheader">Контрагент и назначение</span><span role="columnheader">Категория</span><span role="columnheader">Счёт</span><span role="columnheader">Статус</span><span role="columnheader" class="r">Сумма</span></div>
+            ${list.map((o, k) => { const i = all.indexOf(o); return `<button type="button" class="pz-opr ${OPO === i ? 'open' : ''}" role="row" data-pz-op="${i}" aria-expanded="${OPO === i}">
+              <span role="cell" class="pz-opc"><span class="pz-ava ${o.t === 'in' ? 'in' : ''}" aria-hidden="true">${esc(o.party.replace(/[«»"]/g, '').replace(/^(ООО|ПАО|АО|ИП)\s+/, '').charAt(0))}</span><span class="pz-op-b"><b>${esc(o.party)}</b><i>${esc(o.purpose)}</i></span></span>
+              <span role="cell" class="pz-muted">${esc(o.cat || '')}</span>
+              <span role="cell" class="pz-muted">${esc(o.acc || '')}</span>
+              <span role="cell"><span class="pz-st ${o.st === 'hold' ? 'hold' : ''}">${o.st === 'hold' ? 'В обработке' : 'Исполнен'}</span></span>
+              <span role="cell" class="r"><b class="pz-amt">${rub(o.t === 'in' ? o.sum : -o.sum)}</b><i class="pz-muted">${esc(o.day || o.d)}</i></span>
+              ${OPO === i ? `<span class="pz-opd" role="cell"><span><i>Дата</i><b>${esc(o.d)}</b></span><span><i>${o.t === 'in' ? 'Счёт зачисления' : 'Счёт списания'}</i><b>${esc(o.acc)}</b></span><span><i>Назначение</i><b>${esc(o.purpose)}</b></span><span class="pz-opd-a"><span class="pz-chip">Повторить платёж</span><span class="pz-chip">Скачать выписку</span></span></span>` : ''}
+            </button>`; }).join('')}
+          </div>`; })()}
       </section>
     </div>`;
   };
@@ -206,6 +218,8 @@
     const mv = e.target.closest('[data-pz-move]'); if (mv) { const [f, t, sm] = mv.dataset.pzMove.split('|').map(Number); MOVE = { title: '', from: f, to: t, sum: sm }; const keep = scrollY; render(); scrollTo(0, keep); if (typeof toast === 'function') toast('Платёж перенесён — прогноз пересчитан'); return; }
     if (e.target.closest('[data-pz-undo]')) { MOVE = null; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const sk = e.target.closest('[data-pz-skip]'); if (sk) { sk.closest('.pz-agent').classList.add('hide'); return; }
+    const of = e.target.closest('[data-pz-opf]'); if (of) { OPF = of.dataset.pzOpf; OPO = -1; const keep = scrollY; render(); scrollTo(0, keep); return; }
+    const op = e.target.closest('[data-pz-op]'); if (op) { const i = +op.dataset.pzOp; OPO = OPO === i ? -1 : i; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const ac = e.target.closest('[data-pz-acc]'); if (ac) { ACC = ac.dataset.pzAcc; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const vw = e.target.closest('[data-pz-view]'); if (vw) { VIEW = vw.dataset.pzView; localStorage.setItem('pz-view', VIEW); const keep = scrollY; render(); scrollTo(0, keep); return; }
     const cd = e.target.closest('[data-pz-cday]'); if (cd) { const ev = events(), sr = series(ev), pn = document.querySelector('.pz-dp'); document.querySelectorAll('.pz-cal-d.on').forEach(b => b.classList.remove('on')); cd.classList.add('on'); if (pn) pn.innerHTML = dayPanel(+cd.dataset.pzCday, ev, sr); return; }
