@@ -7031,3 +7031,7 @@ body.c-mono .who .roles button[aria-selected="true"].on,body.c-mono .who .roles 
 .pz-wd span{font-size:12px;color:rgba(255,255,255,.5)!important}
 body.c-mono .pz > section.pz-today{display:flex!important;flex-direction:column}
 .pz-wd.now i{background:rgba(255,255,255,.12)}.pz-wd.now span{color:#fff!important;font-weight:600}
+/* Графит: тёмные блоки — чёрный → фиолетовый → красный, темнота преобладает */
+body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside){background:radial-gradient(55% 75% at 100% 0,rgba(239,49,36,.38),transparent 70%),radial-gradient(70% 90% at 80% 0,rgba(137,126,255,.22),transparent 72%),#0B0B0D!important}
+body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside){background:radial-gradient(45% 60% at 100% 100%,rgba(239,49,36,.35),transparent 70%),radial-gradient(60% 80% at 85% 60%,rgba(137,126,255,.26),transparent 72%),#0B0B0D!important}
+body.c-mono .pz-side > section.pz-aside{background:radial-gradient(50% 55% at 100% 0,rgba(239,49,36,.32),transparent 70%),radial-gradient(75% 70% at 75% 0,rgba(137,126,255,.28),transparent 72%),#0B0B0D!important}
