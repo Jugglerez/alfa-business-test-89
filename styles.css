@@ -5926,3 +5926,37 @@ body.c-pulse .page::after { background: var(--pz-rib), radial-gradient(70% 60% a
 .pz-orb::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--pz-rib); opacity: .25; mix-blend-mode: overlay; }
 .pz-orb::before { content: ''; position: absolute; left: 18%; top: 12%; width: 36%; height: 22%; border-radius: 100px; background: radial-gradient(closest-side, rgba(255, 255, 255, .75), transparent); filter: blur(2px); }
 .pz > section > .pz-club-art { position: absolute !important; z-index: 0 !important; }
+
+/* ═══ «Пульс» · мягкий, перетекающий ритм движения ═══ */
+body.c-pulse { --pz-soft: cubic-bezier(.32, .72, 0, 1); --pz-d: 900ms; --pz-d2: 600ms; }
+/* переключатель периода: подложка перетекает */
+.pz-seg { position: relative; }
+.pz-seg button { position: relative; z-index: 1; background: none !important; transition: color var(--pz-d2) var(--pz-soft) !important; }
+.pz-seg-thumb { position: absolute; z-index: 0; top: 4px; left: 0; height: calc(100% - 8px); width: 0; border-radius: 100px; background: rgba(255, 255, 255, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 18px rgba(0, 0, 0, .3); }
+.pz-seg.ready .pz-seg-thumb { transition: transform var(--pz-d) var(--pz-soft), width var(--pz-d) var(--pz-soft); }
+/* единая мягкая кривая для всего варианта */
+body.c-pulse .pz *, body.c-pulse .pz *::before, body.c-pulse .pz *::after { transition-timing-function: var(--pz-soft) !important; }
+.pz :is(.pz-chip, .pz-ask, .pz-cmd, .pz-cmd-go, .pz-btn, .pz-rows button, .pz-link, .pz-hint, .pz-mic, .pz-mic-dot) {
+  transition-property: background, color, box-shadow, border-color, transform, opacity !important; transition-duration: var(--pz-d2) !important; }
+/* карточки бустов: медленно и нежно выезжают навстречу */
+.pz-bcard { transition: transform 1100ms var(--pz-soft), background var(--pz-d) var(--pz-soft), border-color var(--pz-d) var(--pz-soft), box-shadow 1100ms var(--pz-soft) !important; will-change: transform; }
+.pz-bcard:hover { transform: translateY(-6px) scale(1.012) !important; }
+.pz-bcard .pz-stage img { transition: transform 1300ms var(--pz-soft), filter 1300ms var(--pz-soft) !important; }
+.pz-bcard:hover .pz-stage img { transform: translateY(-8px) scale(1.05) !important; }
+.pz-stage::before { transition: opacity 1100ms var(--pz-soft) !important; }
+/* строки дел и операций — мягкий подъём */
+.pz-cats button { transition: transform var(--pz-d) var(--pz-soft), background var(--pz-d) var(--pz-soft), box-shadow var(--pz-d) var(--pz-soft) !important; }
+.pz-cats button:hover { transform: translateY(-2px); }
+/* прокачка и лев */
+.pz-club-art { transition: transform 1600ms var(--pz-soft) !important; }
+/* курсор графика — плывёт за мышью */
+.pz-mk-dot { transition: left 500ms var(--pz-soft), top 500ms var(--pz-soft), opacity 600ms var(--pz-soft) !important; }
+.pz-cursor { transition: opacity 600ms var(--pz-soft) !important; }
+/* нажатие — мягкое, без щелчка */
+.pz :is(.pz-btn, .pz-cmd-go, .pz-chip, .pz-ask):active { transform: scale(.985) !important; transition-duration: 300ms !important; }
+@media (prefers-reduced-motion: reduce) { body.c-pulse .pz *, .pz-seg-thumb { transition-duration: 1ms !important; } }
+.pz-cursor { display: none; }
+.pz-mk-line { position: absolute; top: 4%; bottom: 18%; width: 1px; margin-left: -.5px; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .35) 20%, rgba(255, 255, 255, .35) 80%, transparent); pointer-events: none; opacity: 0;
+  transition: left 500ms var(--pz-soft), opacity 600ms var(--pz-soft); }
+.pz-mk-line.on { opacity: 1; }

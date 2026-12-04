@@ -67,7 +67,7 @@
     return `<div class="pz" data-pz>
       <header class="pz-hero"><h1 class="pz-title">Деньги под контролем на месяц вперёд</h1>
         <p class="pz-lead">Прогноз счёта, срочные дела и то, что ускорит бизнес, — на одном экране.</p>
-        <div class="pz-seg" role="tablist" aria-label="Период"><button type="button" role="tab">Неделя</button><button type="button" role="tab" class="on" aria-selected="true">Месяц</button><button type="button" role="tab">Квартал</button></div></header>
+        <div class="pz-seg" role="tablist" aria-label="Период"><i class="pz-seg-thumb" aria-hidden="true"></i><button type="button" role="tab">Неделя</button><button type="button" role="tab" class="on" aria-selected="true">Месяц</button><button type="button" role="tab">Квартал</button></div></header>
       <form class="pz-cmd" data-pz-form>
         <span class="pz-cmd-i">${icon('MagicWandLine24Icon', 20)}</span>
         <input class="pz-cmd-in" type="text" name="q" placeholder="Спросите или поручите: «оплати аренду», «что с деньгами в декабре»" aria-label="Ассистент Альфа-Бизнеса">
@@ -82,7 +82,7 @@
             <span class="pz-fc">Через 30 дней — <b>≈ ${short(last)}</b>. Меньше всего денег будет ${dLabel(lowI).toLowerCase()}: <b>${short(min)}</b></span></div>
           <div class="pz-dp" aria-live="polite">${dayPanel(0, ev, s)}</div>
         </div>
-        <div class="pz-chart-w">${chart(ev, s)}<i class="pz-mk pz-mk-low" style="left:${(lowI / (DAYS - 1) * 100).toFixed(2)}%;top:${((16 + (Math.max(...s) + (Math.max(...s) - min) * .25 - min) / ((Math.max(...s) - min) * 1.5 || 1) * (220 - 56)) / 220 * 100).toFixed(2)}%"></i><i class="pz-mk pz-mk-dot"></i></div>
+        <div class="pz-chart-w">${chart(ev, s)}<i class="pz-mk pz-mk-low" style="left:${(lowI / (DAYS - 1) * 100).toFixed(2)}%;top:${((16 + (Math.max(...s) + (Math.max(...s) - min) * .25 - min) / ((Math.max(...s) - min) * 1.5 || 1) * (220 - 56)) / 220 * 100).toFixed(2)}%"></i><i class="pz-mk-line" aria-hidden="true"></i><i class="pz-mk pz-mk-dot"></i></div>
         <div class="pz-axis" aria-hidden="true">${[0, 7, 14, 21, 29].map(i => `<span style="left:${(i / (DAYS - 1) * 100).toFixed(2)}%">${i === 0 ? 'сегодня' : dayDate(i).getDate() + ' ' + MON[dayDate(i).getMonth()].slice(0, 3)}</span>`).join('')}</div>
         <p class="pz-legend"><span class="lg-out">Платежи и налоги</span><span class="lg-in">Поступления</span><span class="lg-tip">Ведите по графику — справа покажем день</span></p>
       </section>
@@ -128,13 +128,16 @@
   };
 
   /* Живой график: ведёте по графику — справа день, остаток и что в этот день происходит */
+  const segThumb = () => { const seg = document.querySelector('.pz-seg'), on = seg && seg.querySelector('button.on'), th = seg && seg.querySelector('.pz-seg-thumb'); if (!on || !th) return; th.style.width = on.offsetWidth + 'px'; th.style.transform = `translateX(${on.offsetLeft}px)`; };
+  addEventListener('resize', segThumb);
   const bind = () => {
+    segThumb(); requestAnimationFrame(() => document.querySelector('.pz-seg')?.classList.add('ready'));
     const root = document.querySelector('[data-pz]'); if (!root) return;
     const svg = root.querySelector('.pz-chart'), hit = svg.querySelector('.pz-hit'), ev = events(), s = series(ev);
     const vb = svg.viewBox.baseVal, cur = svg.querySelector('.pz-cursor'), panel = root.querySelector('.pz-dp');
     const lineY = i => { const p = svg.querySelector('.pz-line'); const min = Math.min(...s), max = Math.max(...s), pad = (max - min) * .25 || 1, lo = min - pad, hi = max + pad; return 16 + (hi - s[i]) / (hi - lo) * (220 - 16 - 40); };
     const mk = root.querySelector('.pz-mk-dot');
-    const set = i => { i = Math.max(0, Math.min(DAYS - 1, i)); const x = i * vb.width / (DAYS - 1); cur.setAttribute('x1', x); cur.setAttribute('x2', x); mk.style.left = (i / (DAYS - 1) * 100) + '%'; mk.style.top = (lineY(i) / 220 * 100) + '%'; mk.classList.add('on'); svg.classList.add('on'); panel.innerHTML = dayPanel(i, ev, s); root.dataset.day = i; };
+    const set = i => { i = Math.max(0, Math.min(DAYS - 1, i)); const x = i * vb.width / (DAYS - 1); cur.setAttribute('x1', x); cur.setAttribute('x2', x); mk.style.left = (i / (DAYS - 1) * 100) + '%'; const ln = root.querySelector('.pz-mk-line'); if (ln) { ln.style.left = (i / (DAYS - 1) * 100) + '%'; ln.classList.add('on'); } mk.style.top = (lineY(i) / 220 * 100) + '%'; mk.classList.add('on'); svg.classList.add('on'); panel.innerHTML = dayPanel(i, ev, s); root.dataset.day = i; };
     const fromEvt = e => { const r = svg.getBoundingClientRect(); return Math.round((e.clientX - r.left) / r.width * (DAYS - 1)); };
     hit.addEventListener('pointermove', e => set(fromEvt(e)));
     hit.addEventListener('pointerdown', e => set(fromEvt(e)));
@@ -148,7 +151,7 @@
     if (k === 'low') window.__pzSet && window.__pzSet(s.indexOf(Math.min(...s)));
     if (k === 'tax') { const t = ev.filter(e => e.kind === 'tax'); window.__pzSet && t[0] && window.__pzSet(t[0].day); if (typeof toast === 'function') toast(`Налоги в декабре: ${rub(t.reduce((a, e) => a + e.sum, 0))} — ${t.map(e => e.title).join(', ')}`); }
   };
-  document.addEventListener('click', e => { const a = e.target.closest('[data-pz-ask]'); if (a) { e.preventDefault(); ask(a.dataset.pzAsk); } const f = e.target.closest('[data-pz-focus]'); if (f) { e.preventDefault(); const i = document.querySelector('.pz-cmd-in'); i && (i.scrollIntoView({ block: 'center', behavior: 'smooth' }), i.focus({ preventScroll: true })); } const sg = e.target.closest('.pz-seg button'); if (sg) { sg.parentElement.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === sg); b.setAttribute('aria-selected', b === sg); }); } });
+  document.addEventListener('click', e => { const a = e.target.closest('[data-pz-ask]'); if (a) { e.preventDefault(); ask(a.dataset.pzAsk); } const f = e.target.closest('[data-pz-focus]'); if (f) { e.preventDefault(); const i = document.querySelector('.pz-cmd-in'); i && (i.scrollIntoView({ block: 'center', behavior: 'smooth' }), i.focus({ preventScroll: true })); } const sg = e.target.closest('.pz-seg button'); if (sg) { sg.parentElement.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b === sg); b.setAttribute('aria-selected', b === sg); }); segThumb(); } });
   document.addEventListener('submit', e => {
     if (!e.target.matches('[data-pz-form]')) return; e.preventDefault();
     const q = (e.target.q.value || '').toLowerCase();
