@@ -6696,3 +6696,5 @@ body.c-pulse .bc-got,body.c-pulse .bc-got svg{color:#C9C3FF!important}
 .pz-gam .iso-p.own image{filter:drop-shadow(0 4px 10px rgba(255,255,255,.55)) drop-shadow(0 -2px 18px rgba(255,255,255,.25))!important}
 /* Пульс · свечение за коллекцией тише */
 body.c-pulse .pz-gam .br-iso2::before{background:radial-gradient(closest-side,rgba(239,49,36,.55),rgba(239,49,36,.32) 32%,rgba(170,20,18,.14) 62%,transparent)!important;opacity:.85!important}
+/* Пульс · свечение за коллекцией насыщеннее, чем было */
+body.c-pulse .pz-gam .br-iso2::before{background:radial-gradient(closest-side,#FF3A2C,rgba(239,49,36,.92) 30%,rgba(239,49,36,.55) 58%,rgba(200,20,18,.2) 82%,transparent)!important;opacity:1!important;width:130%!important}
