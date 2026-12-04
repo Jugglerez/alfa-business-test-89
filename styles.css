@@ -5960,3 +5960,15 @@ body.c-pulse .pz *, body.c-pulse .pz *::before, body.c-pulse .pz *::after { tran
 .pz-mk-line { position: absolute; top: 4%; bottom: 18%; width: 1px; margin-left: -.5px; background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .35) 20%, rgba(255, 255, 255, .35) 80%, transparent); pointer-events: none; opacity: 0;
   transition: left 500ms var(--pz-soft), opacity 600ms var(--pz-soft); }
 .pz-mk-line.on { opacity: 1; }
+/* Пульс · интервалы и сравнение */
+.pz-chart .pz-prev{fill:none;stroke:rgba(255,255,255,.42);stroke-width:2px;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+.pz-legend .pz-cmp{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:8px 16px;border-radius:32px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:14px;cursor:pointer;transition:background .5s var(--pz-soft),border-color .5s var(--pz-soft)}
+.pz-legend .pz-cmp i{width:16px;height:0;border-top:2px dashed rgba(255,255,255,.6)}
+.pz-legend .pz-cmp.on{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+.pz-dp-cmp{display:block;margin-top:8px;font-size:14px;opacity:.8}
+.pz-dp-cmp .pos{color:#fff}.pz-dp-cmp .neg{color:#ff8a8a}
+.pz-mk-dot,.pz-mk-line{transition-duration:.36s!important;transition-timing-function:var(--pz-soft)!important}
+/* Пульс · мягкое рифление вместо частых полос */
+body.c-pulse, .pz { --pz-rib: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 22px, rgba(255,255,255,.07) 34px, rgba(0,0,0,.12) 46px, rgba(255,255,255,0) 58px, rgba(255,255,255,.04) 78px, rgba(0,0,0,.08) 96px, rgba(255,255,255,0) 118px); }
+.pz-orb::after { opacity: 0 !important; }
+.pz > section, .pz-seg, .pz-money, .pz-bcard, .pz-cmd, .pz-today, .pz-ai, .pz-club, .pz-ops { -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); }
