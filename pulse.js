@@ -122,7 +122,7 @@
       <section class="pz-money" aria-labelledby="pz-h">
         <span id="pz-h" class="pz-k">На счетах сейчас</span>
         ${(a => `<b class="pz-sum">${Math.floor(a.sum).toLocaleString('ru-RU')}<span>,${String(Math.round(a.sum % 1 * 100)).padStart(2, '0')} ₽</span></b>`)(HUB_ACC.find(a => a.id === ACC) || HUB_ACC[0])}
-        <div class="pz-accs" role="tablist" aria-label="Счета">${HUB_ACC.map(a => `<button type="button" role="tab" data-pz-acc="${a.id}" class="${a.id === ACC ? 'on' : ''}" aria-selected="${a.id === ACC}"><b>${esc(a.t)}</b>${a.id === 'all' ? '' : `<i>${short(a.sum)}</i>`}</button>`).join('')}</div>
+        <div class="pz-accs" role="tablist" aria-label="Счета">${HUB_ACC.map(a => `<button type="button" role="tab" data-pz-acc="${a.id}" class="${a.id === ACC ? 'on' : ''}" aria-selected="${a.id === ACC}">${a.id === 'all' ? 'Все счета' : (/Накоп/.test(a.t) ? 'Накопительный ' : '') + '··' + a.id}</button>`).join('')}</div>
         <span class="pz-fc">После срочных платежей — <b>${short(s[0])}</b></span>
         ${(() => { const P = s.map((v, i) => [i / (DAYS - 1) * 300, 8 + (Math.max(...s) - v) / ((Math.max(...s) - Math.min(...s)) || 1) * 48]); return `<svg class="pz-spark" viewBox="0 0 300 64" aria-hidden="true"><path d="${smooth(P.filter((_, i) => KS().includes(i)))} L300,64 L0,64 Z" class="sp-a"/><path d="${smooth(P.filter((_, i) => KS().includes(i)))}" class="sp-l"/><circle cx="${P[lowI][0].toFixed(1)}" cy="${P[lowI][1].toFixed(1)}" r="4" class="sp-d"/></svg>`; })()}
         <dl class="pz-fcl"><div><dt>Через ${RLBL[DAYS][1]}</dt><dd>≈ ${short(last)}</dd></div><div><dt>Минимум ${dLabel(lowI).toLowerCase()}</dt><dd class="low">${short(min)}</dd></div></dl>

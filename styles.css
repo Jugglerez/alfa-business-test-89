@@ -6383,3 +6383,10 @@ body.c-pulse .page::after{width:52%!important;height:auto!important;aspect-ratio
 .pz > section.pz-today::before{width:100%!important;background-size:auto 130%!important;background-position:right top!important;-webkit-mask:linear-gradient(270deg,#000 10%,transparent 62%),linear-gradient(180deg,#000 30%,transparent 95%)!important;-webkit-mask-composite:source-in;mask:linear-gradient(270deg,#000 10%,transparent 62%),linear-gradient(180deg,#000 30%,transparent 95%)!important;mask-composite:intersect}
 .pz > section.pz-today::before{background-size:auto 160%!important;-webkit-mask:linear-gradient(270deg,#000 0%,rgba(0,0,0,.6) 18%,transparent 42%),linear-gradient(180deg,#000 30%,transparent 95%)!important;-webkit-mask-composite:source-in;mask:linear-gradient(270deg,#000 0%,rgba(0,0,0,.6) 18%,transparent 42%),linear-gradient(180deg,#000 30%,transparent 95%)!important;mask-composite:intersect}
 .pz > section.pz-today::before{background-repeat:repeat-x!important}
+/* Пульс · счета — компактные таблетки одной высоты */
+.pz-accs{gap:4px!important;padding:4px;border-radius:32px;background:rgba(255,255,255,.05);width:max-content;max-width:100%}
+.pz-accs button{display:inline-flex!important;align-items:center;height:32px;padding:0 14px!important;border-radius:32px!important;background:transparent!important;color:rgba(255,255,255,.62)!important;font-size:13px;font-weight:600;white-space:nowrap}
+.pz-accs button:hover{color:#fff!important}
+.pz-accs button.on{background:rgba(255,255,255,.14)!important;color:#fff!important}
+/* «Сегодня»: тонкое рифление в правом верхнем углу вместо картинки */
+.pz > section.pz-today::before{background:var(--pz-rib),radial-gradient(70% 90% at 100% 0,rgba(239,49,36,.45),transparent 70%)!important;background-size:auto!important;background-repeat:repeat!important;opacity:.7!important;-webkit-mask:radial-gradient(80% 100% at 100% 0,#000 10%,transparent 70%)!important;mask:radial-gradient(80% 100% at 100% 0,#000 10%,transparent 70%)!important}
