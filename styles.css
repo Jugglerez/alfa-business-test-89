@@ -7130,3 +7130,12 @@ body.c-pulse:not(.c-mono) .pz-hand .btn-fill{background:rgba(255,255,255,.1)!imp
 /* Пульс: стеклянные кнопки быстрых действий */
 body.c-pulse:not(.c-mono) .pz-qa .pz-qa-b:not(.main){background:rgba(255,255,255,.06)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 body.c-pulse:not(.c-mono) .pz-qa .pz-qa-b:not(.main):hover{background:rgba(255,255,255,.12)!important}
+html.shot{scrollbar-gutter:auto!important}
+@media (max-width:768px){html.shot .lab-toggle{display:grid!important}}
+/* Графит: на узком экране — одна колонка, порядок как в разметке */
+@media (max-width:1100px){
+  body.c-mono .pz > *,body.c-mono .pz-side > *,body.c-mono :is(.pz,.pz-side) > section[class]{grid-column:1 / -1!important;grid-row:auto!important}
+  body.c-mono .pz > .pz-qa{flex-direction:row!important;overflow-x:auto;align-self:auto}
+  body.c-mono .pz-qa .pz-qa-b{flex:none!important;width:auto!important;min-height:48px}
+  body.c-mono .pz > .pz-cmd{margin-bottom:0!important}
+}
