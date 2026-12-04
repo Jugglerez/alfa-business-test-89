@@ -6651,3 +6651,13 @@ body.c-pulse .viewer .tb-reward .tb-pts svg{background:radial-gradient(circle,#f
 /* Пульс · чистая монетка баллов: фиолетовый круг, белая «А» (вместо хака с подложкой) */
 body.c-pulse .viewer .tb-reward .tb-pts svg{background:none!important;border-radius:0!important;color:transparent!important;width:28px;height:28px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2211%22%20fill%3D%22%23897EFF%22/%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M12.095%206c-1.178%200-1.544.714-1.858%201.623L7%2017h2.146l.748-2.23h4.13l.694%202.23H17l-3.085-9.377C13.617%206.716%2013.273%206%2012.095%206zM13.427%2012.888H10.52l1.466-4.445h.055l1.386%204.445z%22/%3E%3C/svg%3E")!important;background-size:100% 100%!important}
 body.c-pulse .viewer .tb-reward .tb-pts svg path{fill:transparent!important}
+/* Пульс · компонент «пилюля баллов» — один на весь вариант */
+.pz-ppill{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 8px 0 10px;border-radius:32px;background:#897EFF;color:#fff;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;flex:none}
+.pz-ppill svg{width:16px;height:16px;color:#fff}
+.pz-bcard-f{display:flex!important;align-items:center;gap:12px;margin-top:16px;padding:0 24px!important}
+.pz-min{font-size:13px;color:rgba(255,255,255,.5)}
+.pz-bcard .pz-ppill,.pz .pz-ppill{padding:0 8px 0 10px!important;color:#fff!important;background:#897EFF!important;width:auto!important;font-size:14px!important;font-weight:600!important;opacity:1!important}
+.pz-bcard .pz-min{padding:0!important}
+.pz-bcard .pz-bcard-f{padding:0 24px!important}
+.pz-pts-next>.pz-ppill,.pz-boostline>.pz-ppill{flex:none!important;display:inline-flex!important;gap:4px!important;min-width:0}
+.pz-bcard span.pz-ppill{padding:0 8px 0 10px!important}.pz-bcard span.pz-min{padding:0!important}
