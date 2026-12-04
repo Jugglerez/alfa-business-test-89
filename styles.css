@@ -6252,3 +6252,6 @@ body.c-pulse .qpts .ic,body.c-pulse .qpts svg,body.c-pulse .viewer .qpts .ic,bod
 .pz-gam [id^="isoG_"]:not(#isoG_gr) stop{stop-color:#fff}
 /* Пульс · коллекция: рифлёное стекло с красным светом на заднем плане */
 body.c-pulse .pz-gam .br-wrap{background:radial-gradient(70% 60% at 50% 45%,transparent 30%,rgba(12,12,14,.85) 80%),linear-gradient(180deg,rgba(12,12,14,.6),transparent 25%,transparent 70%,rgba(12,12,14,.95)),url(assets/pz/ref/ribglass.jpg) center/cover no-repeat,#0e0e10!important}
+/* Пульс · рифлёный фон компактнее, края уходят в прозрачность по кругу */
+body.c-pulse .pz-gam .br-wrap{background:#0e0e10!important}
+body.c-pulse .pz-gam .br-iso2::after{content:'';position:absolute;z-index:-2;left:50%;top:46%;width:64%;aspect-ratio:3/4;transform:translate(-50%,-50%);background:url(assets/pz/ref/ribglass.jpg) center/cover no-repeat;-webkit-mask:radial-gradient(closest-side,#000 45%,transparent 100%);mask:radial-gradient(closest-side,#000 45%,transparent 100%);pointer-events:none}
