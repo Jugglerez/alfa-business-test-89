@@ -6240,3 +6240,6 @@ body.c-pulse .who-logo{color:#0B0B0D!important}
 .pz > section.pz-club::before{background:radial-gradient(45% 70% at 88% 50%,rgba(239,49,36,.45),transparent 75%)!important;-webkit-mask:none!important;mask:none!important;mix-blend-mode:normal!important;opacity:1!important}
 .pz > section.pz-ai,.pz > section.pz-club{padding:40px!important}
 .pz-ai .pz-ai-b{gap:24px!important}
+/* Пульс · пилюля баллов: фиолетовая, белый текст, монетка инвертирована (белый круг, фиолетовая «А») */
+body.c-pulse .qpts,body.c-pulse .viewer .qpts,body.c-pulse .pz-gam .qpts,body.c-pulse .dtip-pts{background:#897EFF!important;color:#fff!important}
+body.c-pulse .qpts .ic,body.c-pulse .qpts svg,body.c-pulse .viewer .qpts .ic,body.c-pulse .viewer .qpts svg,body.c-pulse .pz-gam .qpts .ic,body.c-pulse .pz-gam .qpts svg,body.c-pulse .dtip-pts .ic,body.c-pulse .dtip-pts svg{color:#fff!important}
