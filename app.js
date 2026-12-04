@@ -1735,7 +1735,7 @@ function catalogBody(seg) {
   return `
     <div class="catalog">
       <div class="cat-top cat-${seg}">
-        <img class="cat-art" src="${concept === 'pulse' ? (seg === 'owner' ? 'assets/pz/ac/gem.png' : 'assets/pz/ac/t4.png') : seg === 'owner' ? 'assets/figma/task-card.png?v=2' : 'assets/banners/doc-download.png'}" alt="">
+        <img class="cat-art" src="${(concept === 'pulse' || concept === 'mono') ? (seg === 'owner' ? 'assets/pz/ac/gem.png' : 'assets/pz/ac/t4.png') : seg === 'owner' ? 'assets/figma/task-card.png?v=2' : 'assets/banners/doc-download.png'}" alt="">
         <img class="cat-coin" src="assets/loyalty/coin-a.png" alt="">
         <div class="kicker">${icon('task', 16)}Альфа-Выгодно для бизнеса</div>
         <h4>Всё полезное в${NB}Альфа-Бизнесе</h4>
@@ -1746,7 +1746,7 @@ function catalogBody(seg) {
       </div>
       <div class="cat-scroll">
         ${group(concept === 'hub' ? 'Бизнес-бусты' : seg === 'owner' ? 'Полезно для бизнеса' : 'Ускорит работу', `За каждое подключение — 500${NB}баллов${concept === 'hub' ? `${NB}и${NB}подарок в${NB}коллекцию бизнес-бустов` : ''}. Баллы можно вывести рублями или оплатить ими рекламу, почту и${NB}страховку у${NB}партнёров банка. Подключено ${doneN} из${NB}${tasks.length}.`,
-          tasks.map(t => line(concept === 'pulse' ? `assets/pz/ac/${t.id}.png` : `${taskImg(t)}`, t.title, t.why,
+          tasks.map(t => line((concept === 'pulse' || concept === 'mono') ? `assets/pz/ac/${t.id}.png` : `${taskImg(t)}`, t.title, t.why,
             concept === 'hub' && !doneTasks.has(t.id) ? `<span class="cat-safe"><span class="safe3d" style="--s:28px"></span></span>${taskRight(t)}` : taskRight(t), 'user',
             concept === 'hub' ? `<span class="rec-ava">${icon(BOOSTS[t.id]?.ic || 'task', 24)}</span>` : null)).join(''))}
         ${group('Ускорим ваши процессы', 'Наблюдения из ваших операций: что можно ускорить, подключить или поручить бухгалтеру.',
@@ -2053,7 +2053,7 @@ function nextTask() { return openTasks()[0] || null; }
 /* Варианты полосы прогресса до вывода (переключаются в песочнице).
    Все про одно: порог 3 000 ₽, задание = 500 ₽. */
 /* У каждого варианта свой виджет прогресса баллов (переключатель в песочнице — для сравнения) */
-const CONCEPT_BAR = { flow: 'forecast', inbox: 'rings', packs: 'segments', hub: 'gauge', pulse: 'gauge' };
+const CONCEPT_BAR = { flow: 'forecast', inbox: 'rings', packs: 'segments', hub: 'gauge', pulse: 'gauge', mono: 'gauge' };
 let barStyle = 'forecast';
 function progressBar(p, t) {
   const n = Math.round(POINTS.threshold / POINTS.per);          // 6 делений
@@ -2389,7 +2389,7 @@ function viewHub() {
   ${handBlock()}`;
 }
 
-const VIEWS = { flow: viewFlow, inbox: viewInbox, packs: viewPacks, hub: viewHub, pulse: (...a) => hubPage === 'boosts' ? '<div class="pz-gam">' + boostsPage() + '</div>' : window.viewPulse(...a), queue: viewQueue };   // queue — ранняя версия варианта 4, в переключателе не показывается, открывается по ?c=queue
+const VIEWS = { flow: viewFlow, inbox: viewInbox, packs: viewPacks, hub: viewHub, pulse: (...a) => hubPage === 'boosts' ? '<div class="pz-gam">' + boostsPage() + '</div>' : window.viewPulse(...a), mono: (...a) => hubPage === 'boosts' ? '<div class="pz-gam">' + boostsPage() + '</div>' : window.viewPulse(...a), queue: viewQueue };   // queue — ранняя версия варианта 4, в переключателе не показывается, открывается по ?c=queue
 
 /** Переключатель профиля стоит в самом дашборде, а не в тёмных лесах:
  *  в пилоте банка он «одной кнопкой» и является частью продукта. Он общий
@@ -2488,7 +2488,7 @@ function render() {
   const bonus = $('#bonus'), money = document.querySelector('.money');
   if (bonus.parentElement !== money) money.insertBefore(bonus, $('#banners'));
   document.body.classList.toggle('c-hub', concept === 'hub');
-  document.body.classList.toggle('c-pulse', concept === 'pulse');
+  document.body.classList.toggle('c-pulse', concept === 'pulse' || concept === 'mono'); document.body.classList.toggle('c-mono', concept === 'mono');
   if (!VIEWS[concept]) concept = 'flow';
   homeTab = 'cases';
   $('#unified').innerHTML = VIEWS[concept]();
@@ -3226,13 +3226,13 @@ function boostMap(owned, sel) {
       const iw = prize ? 112 : 66, top3 = .64 * R1;
       const lockBadge = lock ? `<g class="iso-lock"><circle cx="${cx}" cy="${y - 4}" r="14" fill="#fff"/><g transform="translate(${cx - 8} ${y - 12})" fill="#8792A1">${icon('LockClosedLine24Icon', 16).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/<path /g, '<path transform="scale(.667)" ')}</g></g>` : '';
       return `<defs>${fade}</defs><g class="iso-p ${own ? 'own' : ''} ${lock ? 'locked' : ''} ${sel === id ? 'on' : ''}" ${prize ? '' : `data-boost-sel="${id}"`} data-iso="${id}" aria-label="${esc(tip)}" style="--d:${order.indexOf(id) * 70}ms">
-        <g mask="url(#m_${id})"><rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#${prize && concept === 'pulse' ? 'isoSideP' : 'isoSide'})"/>${prize && concept === 'pulse' ? `<rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoSideShade)"/>` : ''}${concept === 'pulse' ? `<rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoRib)"/><rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoRibShade)"/>` : ''}</g>
+        <g mask="url(#m_${id})"><rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#${prize && (concept === 'pulse' || concept === 'mono') ? 'isoSideP' : 'isoSide'})"/>${prize && (concept === 'pulse' || concept === 'mono') ? `<rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoSideShade)"/>` : ''}${(concept === 'pulse' || concept === 'mono') ? `<rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoRib)"/><rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoRibShade)"/>` : ''}</g>
         <ellipse cx="${cx}" cy="${y0}" rx="${R1}" ry="${R1 * K}" fill="${lit ? 'url(#isoTopW)' : 'url(#isoTop)'}" stroke="#fff" stroke-width="1.5"/>
         ${steps}
         <ellipse cx="${cx + 4}" cy="${y + 2}" rx="${top3 * .8}" ry="${top3 * K * .7}" fill="url(#isoShadow)" ${own ? '' : 'opacity=".6"'}/>
         ${!own ? '' : `<ellipse class="iso-glow" cx="${cx}" cy="${y - iw * .42}" rx="${iw * .55}" ry="${iw * .5}" fill="url(#isoG_${b.id})"/>`}
         ${prize && !own ? `<image class="iso-prize-off" filter="url(#isoGray)" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
-          : own ? `<image href="${concept === 'pulse' ? `assets/pz/ac/${id}.png` : `assets/boosts/${id}.png`}" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
+          : own ? `<image href="${(concept === 'pulse' || concept === 'mono') ? `assets/pz/ac/${id}.png` : `assets/boosts/${id}.png`}" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
           : `<g class="iso-mystery"><ellipse class="iso-safe-sh" cx="${cx}" cy="${y + 1}" rx="${iw * .46}" ry="${iw * .13}" fill="url(#isoShadow)"/><image class="iso-safe" data-ry="${cx < 375 ? .32 : cx > 385 ? -.32 : 0}" x="${cx - iw * .72}" y="${y + 3 - iw * 1.256}" width="${iw * 1.44}" height="${iw * 1.44}" preserveAspectRatio="xMidYMid meet"/>
              <image class="iso-hid" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" opacity="0"/></g>`}
       </g>`; };
@@ -3388,7 +3388,7 @@ function leagueBlock(nOwned) {
   const myPos = rows.findIndex(r => r.me) + 1;
   const top = rows.slice(0, 3), rest = rows.slice(3, 10);
   const meInRest = myPos > 10 ? rows[myPos - 1] : null;
-  const P5 = concept === 'pulse';
+  const P5 = (concept === 'pulse' || concept === 'mono');
   const mono = (t, gold, k) => {
     let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     const HUE = ['none', 'hue-rotate(250deg) saturate(1.1)', 'hue-rotate(38deg) saturate(1.3) brightness(1.08)', 'hue-rotate(88deg) saturate(1.2) brightness(1.05)', 'hue-rotate(330deg) saturate(1.1) brightness(1.08)', 'hue-rotate(290deg) saturate(1.15)'];

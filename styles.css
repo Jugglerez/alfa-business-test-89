@@ -6716,3 +6716,56 @@ body.c-pulse .pz-gam .br-wrap{background:#0e0e10!important}
 body.c-pulse .pz-gam .br-wrap .br-iso2::after{display:none!important}
 body.c-pulse .pz-gam .br-wrap .br-iso2::before{display:block!important;filter:blur(72px) saturate(1.2)!important}
 body.c-pulse .pz-gam .br-wrap .br-iso2::before{filter:blur(56px)!important}
+/* Пульс · узкая правая колонка: сумма и кнопки не вылезают */
+.pz-side .pz-money .pz-sum{font-size:clamp(28px,2.4vw,40px)!important;line-height:1.2!important;white-space:nowrap}
+.pz-side .pz-say-a{flex-wrap:wrap!important}
+.pz-side .pz-agent{min-width:0}
+.pz-side .pz-pts-h .pz-k{white-space:nowrap}
+.pz > section.pz-club{position:relative!important;overflow:hidden!important}
+html,body{overflow-x:clip}
+@media (max-width:768px){.pz-opr{grid-template-columns:minmax(0,1fr) auto!important;gap:12px!important;padding:12px!important}.pz-opr .pz-chev,.pz-opr .r i,.pz-opr.head{display:none!important}.pz-opc .pz-op-b b{font-size:14px}}
+
+/* ═══ Вариант 6 · «Графит» — минимализм: чёрный, белый, размытые пятна красного и фиолетового ═══ */
+body.c-mono{--pz-rib:none;background:#050506!important;font-family:'Inter',system-ui,sans-serif}
+body.c-mono .pz,body.c-mono .pz *,body.c-mono .viewer,body.c-mono .viewer *{font-family:'Inter',system-ui,sans-serif}
+body.c-mono :is(.pz-title,.pz-h2,.pz-tab,.pz-sum,.pz-sum *,.pz-pts-n,.pz-club-n,.pz-bcard b,.pz-ai-t,.viewer h2,.viewer h3,.viewer h4,.pz-gam h1,.pz-gam h2){font-family:'Inter Tight','Inter',sans-serif!important;letter-spacing:-.035em}
+body.c-mono .pz-title{font-weight:600!important;font-size:56px!important;line-height:64px!important}
+/* фон: крупные размытые пятна */
+body.c-mono main.shell::before{content:'';position:fixed!important;inset:0!important;height:auto!important;z-index:-1;pointer-events:none;-webkit-mask:none!important;mask:none!important;
+  background:radial-gradient(28% 36% at 86% 8%,rgba(239,49,36,.55),transparent 70%),radial-gradient(30% 40% at 18% 58%,rgba(137,126,255,.38),transparent 72%),radial-gradient(26% 30% at 78% 92%,rgba(239,49,36,.32),transparent 70%)!important;filter:blur(40px)}
+body.c-mono .page::before,body.c-mono .page::after{display:none!important}
+/* карточки: плоские, тонкая граница, без текстур */
+body.c-mono :is(.pz,.pz-side) > section,body.c-mono .pz-gam :is(.bt-card,.league,.br-path,.br-wrap,.bt-head){background:rgba(16,16,18,.78)!important;-webkit-backdrop-filter:blur(24px)!important;backdrop-filter:blur(24px)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important;border-radius:28px!important}
+body.c-mono :is(.pz,.pz-side) > section::before,body.c-mono :is(.pz,.pz-side) > section::after{display:none!important}
+body.c-mono .pz-rows li>button,body.c-mono .pz-cats .pz-cat,body.c-mono .pz-opr:not(.head),body.c-mono .pz-boostline,body.c-mono .pz-pts-next{background:rgba(255,255,255,.04)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid rgba(255,255,255,.06)!important}
+body.c-mono .pz-rows li>button:hover,body.c-mono .pz-cats .pz-cat:hover,body.c-mono .pz-opr:not(.head):hover{background:rgba(255,255,255,.07)!important}
+body.c-mono .pz-cats .pz-cat.open,body.c-mono .pz-opr.open{background:rgba(255,255,255,.08)!important}
+/* ярлыки: спокойные */
+body.c-mono .pz > section > .pz-tab{-webkit-clip-path:none!important;clip-path:none!important;position:static!important;background:none!important;box-shadow:none!important;padding:0!important;height:auto!important;font-size:20px!important;margin:0 0 16px!important}
+body.c-mono .pz > section > .pz-tab svg{display:none}
+body.c-mono .pz > section > .pz-tab.pz-tab-r{position:absolute!important;top:24px!important;right:24px!important;padding:6px 12px!important;border-radius:32px!important;background:rgba(239,49,36,.14)!important;color:#FF6B5E!important;font-size:13px!important}
+body.c-mono .pz > section > .pz-tab.pz-tab-r svg{display:inline-block;color:#FF6B5E}
+body.c-mono .pz > section.pz-today,body.c-mono .pz > section.pz-cases{padding-top:28px!important}
+/* кнопки: главная белая */
+body.c-mono .pz-today [data-hot-open],body.c-mono .pz-btn-white,body.c-mono .pz-cmd-go{background:#fff!important;color:#0a0a0b!important;box-shadow:none!important}
+body.c-mono .pz-today [data-hot-open] b{color:#0a0a0b}
+body.c-mono .pz-cmd{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important}
+body.c-mono .pz-cmd-go svg{color:#0a0a0b}
+/* ассистент и «Прокачка»: вместо картинок — мягкие пятна */
+body.c-mono .pz > section.pz-aside{background:radial-gradient(70% 60% at 85% 10%,rgba(137,126,255,.35),transparent 70%),rgba(16,16,18,.78)!important}
+body.c-mono .pz > section.pz-club{background:radial-gradient(70% 70% at 90% 50%,rgba(239,49,36,.4),transparent 72%),rgba(16,16,18,.78)!important}
+body.c-mono .pz-agent{background:rgba(255,255,255,.05)!important;box-shadow:none!important}
+body.c-mono .pz-spark .sp-a{fill:rgba(255,255,255,.06)}
+body.c-mono .pz-spark .sp-l{stroke:#fff}
+body.c-mono .pz-spark .sp-d{fill:#EF3124;stroke:#0a0a0b}
+body.c-mono .pz-bcard{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.06)!important}
+body.c-mono .pz-stage{background:radial-gradient(50% 50% at 50% 55%,rgba(137,126,255,.18),transparent 75%)!important}
+body.c-mono .who{background:rgba(16,16,18,.7)!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
+/* коллекция: без рифления, мягкий свет */
+body.c-mono .pz-gam .bt-head.bt-head-v,body.c-mono .pz-gam header.bt-head{background:radial-gradient(40% 90% at 82% 50%,rgba(239,49,36,.45),transparent 70%),radial-gradient(30% 70% at 60% 100%,rgba(137,126,255,.3),transparent 70%),#101012!important}
+body.c-mono .pz-gam .bt-head::after{display:none!important}
+/* Пульс/Графит · крестики модалок: тёмные, белый значок */
+body.c-pulse .viewer .x,body.c-pulse .viewer.is-task .x,body.c-pulse .viewer.is-catalog .x,body.c-pulse .viewer.is-confirm .x,body.c-pulse .lg-x{background:rgba(20,20,22,.72)!important;color:#fff!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important}
+body.c-pulse .viewer .x svg,body.c-pulse .lg-x svg{color:#fff!important}
+body.c-pulse .viewer .x:hover,body.c-pulse .lg-x:hover{background:rgba(40,40,44,.85)!important}
+body.c-mono .pz > section.pz-club::before,body.c-mono .pz > section.pz-club::after,body.c-mono .pz-stage::before,body.c-mono .pz-stage::after,body.c-mono .pz > section.pz-today::before,body.c-mono .pz > section.pz-cases::before{display:none!important;background:none!important}
