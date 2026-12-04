@@ -6210,3 +6210,12 @@ body.c-pulse .lg-ok{background:#fff!important;color:#151517!important;border-rad
 .pz-gam .br-path{background:url(assets/pz/tiles.svg) right -110px center/auto 150% no-repeat,rgba(255,255,255,.04)!important}
 .pz > section.pz-ai::before{inset:0!important;width:auto!important;-webkit-mask:linear-gradient(90deg,transparent 45%,#000 80%)!important;mask:linear-gradient(90deg,transparent 45%,#000 80%)!important}
 .pz > section.pz-ai::before{-webkit-mask:linear-gradient(90deg,transparent 58%,#000 88%)!important;mask:linear-gradient(90deg,transparent 58%,#000 88%)!important}
+/* Пульс · фактуры из референсов (перекрашены в красный Альфы) */
+.pz > section.pz-ai::before{background:url(assets/pz/ref/pills.jpg) right -20px center/auto 160% no-repeat!important;mix-blend-mode:screen;opacity:.85!important}
+.pz > section.pz-club::before{background:url(assets/pz/ref/slices.jpg) right -80px center/auto 140% no-repeat!important;mix-blend-mode:screen;opacity:.9!important}
+body.c-pulse .pz-gam .bt-head.bt-head-v,body.c-pulse .pz-gam header.bt-head{background:linear-gradient(90deg,#0b0b0d 30%,rgba(11,11,13,0) 65%),url(assets/pz/ref/discs.jpg) right center/auto 140% no-repeat,#0b0b0d!important}
+.pz-gam .league::before{background:url(assets/pz/ref/ring.jpg) right -120px top -140px/520px auto no-repeat!important;mix-blend-mode:screen;opacity:.8!important}
+.pz-gam .br-path{background:linear-gradient(90deg,#151517 45%,rgba(21,21,23,.2) 80%),url(assets/pz/ref/tiles.jpg) right -40px center/260px auto no-repeat,#151517!important}
+.pz > section.pz-boosts{position:relative;isolation:isolate}
+.pz > section.pz-boosts::after{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(assets/pz/ref/ribs.jpg) right top/auto 100% no-repeat;opacity:.35;-webkit-mask:linear-gradient(270deg,#000,transparent 45%);mask:linear-gradient(270deg,#000,transparent 45%);pointer-events:none}
+.pz > section.pz-ai::before{background-position:right -90px center!important;background-size:auto 150%!important;-webkit-mask:linear-gradient(90deg,transparent 70%,#000 92%)!important;mask:linear-gradient(90deg,transparent 70%,#000 92%)!important}
