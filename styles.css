@@ -6630,3 +6630,10 @@ body.c-pulse .page::after{-webkit-mask:radial-gradient(90% 100% at 100% 0,#000 1
 body.c-pulse .topbar{justify-content:stretch!important}
 body.c-pulse .who{width:100%!important;flex:1 1 auto!important;justify-content:flex-start}
 body.c-pulse .who > div:first-child{margin-right:auto!important}
+/* Пульс · фон на всю ширину окна, а не колонки — без обрывов по краям */
+body.c-pulse .page::before,body.c-pulse .page::after{display:none!important}
+body.c-pulse main.shell{position:relative;isolation:isolate}
+body.c-pulse main.shell::before{content:'';position:absolute;z-index:-1;pointer-events:none;top:0;left:0;right:0;height:720px;
+  background:var(--pz-rib),radial-gradient(45% 70% at 80% 0,rgba(255,80,66,.55),rgba(181,22,13,.22) 55%,transparent 85%);
+  -webkit-mask:radial-gradient(70% 100% at 85% 0,#000 15%,transparent 75%);mask:radial-gradient(70% 100% at 85% 0,#000 15%,transparent 75%)}
+body.c-pulse .page{background:transparent!important}
