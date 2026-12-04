@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Альфа-Бизнес · прототип — просмотр на экранах</title>
+<style>
+  /*
+   * Просмотрщик адаптива.
+   *
+   * Сайт открывается во фрейме заданного размера: медиазапросы внутри видят
+   * ширину фрейма, а не окна, поэтому поведение на 375px здесь то же, что на
+   * телефоне с экраном 375px. Размер в рамке — не заданный, а измеренный изнутри
+   * фрейма: если что-то его исказит, это будет видно по цифрам.
+   *
+   * Отдельной страницей в `public/`, а не маршрутом приложения: так на ней нет
+   * ни шапки сайта, ни окна «в разработке», ни переключателя песочницы, и она не
+   * ломается, когда меняется код приложения.
+   */
+  :root {
+    --bg: #0f1013;
+    --panel: #17181d;
+    --panel-2: #1f2127;
+    --line: #2b2e36;
+    --text: #e8e9ec;
+    --muted: #8b8f9a;
+    --accent: #c8f236;
+    --accent-ink: #10140a;
+    --pink: #ff6ec2;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  button, input { font: inherit; color: inherit; }
+
+  /* ---------- Панель ---------- */
+  .bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 14px 12px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .group-label {
+    margin-right: 4px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .chip {
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel-2);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 120ms, border-color 120ms, color 120ms;
+  }
+  .chip:hover { border-color: #4a4e59; }
+  .chip small { color: var(--muted); margin-left: 5px; }
+  .chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: transparent;
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .chip[aria-pressed="true"] small { color: var(--accent-ink); opacity: 0.7; }
+  .chip:focus-visible, .icon:focus-visible, .field:focus-within { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+  /* Пара «по обе стороны порога»: 767 | 768 — ровно те ширины, на которых
+   * вёрстка переключается. Ошибки адаптива живут именно здесь, а не на 375. */
+  .pair { display: inline-flex; }
+  .pair .chip:first-child { border-radius: 999px 0 0 999px; border-right-width: 0; }
+  .pair .chip:last-child { border-radius: 0 999px 999px 0; }
+
+  .field {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .field input {
+    width: 62px;
+    height: 100%;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    outline: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .field span { color: var(--muted); padding: 0 2px; }
+  .field.path { flex: 1 1 220px; min-width: 180px; }
+  .field.path input { width: 100%; }
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    min-width: 28px;
+    padding: 0 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel-2);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .icon:hover { border-color: #4a4e59; }
+  .icon[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- Шкала брейкпоинтов ---------- */
+  .scale { position: relative; height: 22px; margin-top: 2px; }
+  .scale-track { position: absolute; inset: 9px 0 auto; height: 4px; display: flex; gap: 2px; }
+  .scale-seg {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--line);
+    transition: background-color 150ms;
+  }
+  .scale-seg.active { background: var(--accent); }
+  .scale-tick {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .scale-tick b { color: var(--text); font-weight: 600; margin-right: 3px; }
+  .scale-marker {
+    position: absolute;
+    top: 4px;
+    width: 2px;
+    height: 14px;
+    border-radius: 1px;
+    background: var(--pink);
+    transform: translateX(-50%);
+    transition: left 180ms ease-out;
+  }
+
+  /* ---------- Сцена и рамка ---------- */
+  .stage {
+    position: relative;
+    flex: 1;
+    overflow: auto;
+    background-color: var(--bg);
+    background-image: radial-gradient(#1c1e24 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .stage-inner {
+    min-width: 100%;
+    min-height: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 34px 44px 28px 24px;
+  }
+  /* Коробка под масштабированную рамку: `transform` не меняет места, которое
+   * элемент занимает в потоке, поэтому размер места выставляется отдельно. */
+  .holder { position: relative; flex: none; }
+  .frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 0 0 1px #3a3d47, 0 0 0 5px var(--panel), 0 0 0 6px #3a3d47, 0 24px 60px -10px rgba(0,0,0,0.7);
+    overflow: hidden;
+  }
+  .frame iframe { display: block; border: 0; background: #fff; }
+
+  /* Размеры по краям рамки — как в макете: ширина сверху, высота справа. */
+  .dim {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .dim-w { left: 0; right: 0; top: -26px; justify-content: center; }
+  .dim-w::before, .dim-w::after { content: ""; flex: 1; height: 1px; background: #3a3d47; }
+  .dim-h { top: 0; bottom: 0; right: -38px; width: 30px; flex-direction: column; justify-content: center; }
+  .dim-h::before, .dim-h::after { content: ""; flex: 1; width: 1px; background: #3a3d47; }
+  .dim-h span { writing-mode: vertical-rl; }
+  .badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .badge.bp { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+  .badge.warn { border-color: var(--pink); color: var(--pink); }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 14px;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .status b { color: var(--text); font-weight: 600; }
+  .status .note { margin-left: auto; }
+  kbd {
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    font: 11px ui-monospace, monospace;
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="row">
+      <div class="group" id="phones"><span class="group-label">Телефоны</span></div>
+      <div class="group" id="tablets"><span class="group-label">Планшеты</span></div>
+      <div class="group" id="desktops"><span class="group-label">Десктоп</span></div>
+    </div>
+
+    <div class="row">
+      <div class="group" id="thresholds"><span class="group-label">Пороги вёрстки</span></div>
+
+      <div class="group">
+        <label class="field" title="Ширина и высота, px">
+          <input id="w" type="number" min="240" max="3840" inputmode="numeric" aria-label="Ширина" />
+          <span>×</span>
+          <input id="h" type="number" min="240" max="3840" inputmode="numeric" aria-label="Высота" />
+        </label>
+        <button class="icon" id="rotate" type="button" title="Повернуть (R)">⟲ Повернуть</button>
+        <button class="icon" id="fit" type="button" aria-pressed="true" title="Вписать в окно или показать 1:1 (F)">Вписать</button>
+      </div>
+
+      <label class="field path" title="Адрес внутри сайта">
+        <input id="path" type="text" spellcheck="false" aria-label="Адрес страницы" />
+      </label>
+      <button class="icon" id="reload" type="button" title="Перезагрузить фрейм">↻</button>
+      <button class="icon" id="open" type="button" title="Открыть эту страницу сайта отдельно">↗</button>
+    </div>
+
+    <div class="scale" id="scale" aria-hidden="true"></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="stage-inner">
+      <div class="holder" id="holder">
+        <div class="dim dim-w"><span class="badge" id="dimW">—</span><span class="badge bp" id="dimBp">—</span></div>
+        <div class="dim dim-h"><span id="dimH">—</span></div>
+        <div class="frame" id="frame">
+          <iframe id="site" title="Сайт в выбранном размере экрана"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status">
+    <span>Фактически во фрейме: <b id="actual">—</b></span>
+    <span>Брейкпоинт: <b id="bpName">—</b></span>
+    <span>Масштаб: <b id="zoom">100%</b></span>
+    <span class="note"><kbd>←</kbd> <kbd>→</kbd> соседний размер · <kbd>R</kbd> повернуть · <kbd>F</kbd> вписать</span>
+  </div>
+
+<script>
+(() => {
+  /*
+   * Размеры — самые частые экраны на 2026 год. Высоты — экран устройства
+   * целиком: реальная область браузера на телефоне ниже на панели браузера,
+   * но ширина, от которой зависит вёрстка, та же.
+   */
+  const PRESETS = {
+    phones: [
+      { w: 320, h: 568, name: "SE 1-го пок.", hint: "самый узкий" },
+      { w: 360, h: 800, name: "Android", hint: "массовые Galaxy, Redmi" },
+      { w: 375, h: 812, name: "iPhone mini", hint: "12/13 mini, X, 11 Pro" },
+      { w: 390, h: 844, name: "iPhone", hint: "13, 14" },
+      { w: 393, h: 852, name: "iPhone 15/16", hint: "" },
+      { w: 412, h: 915, name: "Pixel", hint: "Pixel, Galaxy Ultra" },
+      { w: 430, h: 932, name: "Pro Max", hint: "iPhone Plus / Pro Max" },
+    ],
+    tablets: [
+      { w: 768, h: 1024, name: "iPad mini", hint: "портрет" },
+      { w: 820, h: 1180, name: "iPad Air", hint: "портрет" },
+      { w: 1024, h: 1366, name: "iPad Pro", hint: "12.9\", портрет" },
+      { w: 1180, h: 820, name: "iPad Air ⟷", hint: "ландшафт" },
+    ],
+    desktops: [
+      { w: 1600, h: 900, name: "Альфа · макет", hint: "базовая ширина макетов Альфа-Бизнеса" },
+      { w: 1280, h: 800, name: "Ноутбук", hint: "13–14\"" },
+      { w: 1440, h: 900, name: "MacBook", hint: "Air, 15\"" },
+      { w: 1536, h: 864, name: "Windows", hint: "частое масштабирование 125 %" },
+      { w: 1920, h: 1080, name: "Full HD", hint: "" },
+    ],
+  };
+
+  /* Брейкпоинты Tailwind v4 по умолчанию — те, что стоят в классах проекта. */
+  /* Брейкпоинты прототипа (styles.css): мобильный до 768, средний 769–1279,
+     две колонки 1280–1599, широкий макет 1600+ */
+  const BREAKPOINTS = [
+    { name: "моб", from: 0 },
+    { name: "средн", from: 769 },
+    { name: "2 кол", from: 1280 },
+    { name: "макет", from: 1600 },
+  ];
+  const SCALE_MAX = 1920;
+
+  const $ = (id) => document.getElementById(id);
+  const site = $("site");
+  const frame = $("frame");
+  const holder = $("holder");
+  const stage = $("stage");
+  const inputW = $("w");
+  const inputH = $("h");
+  const inputPath = $("path");
+  const fitButton = $("fit");
+
+  const ORDERED = [...PRESETS.phones, ...PRESETS.tablets, ...PRESETS.desktops];
+  const chips = [];
+
+  /* ---------- Состояние: адрес этой страницы → localStorage → по умолчанию ---------- */
+  const store = {
+    get(key) { try { return localStorage.getItem(`alfa-vp.${key}`); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(`alfa-vp.${key}`, String(value)); } catch {} },
+  };
+  const query = new URLSearchParams(location.search);
+  const state = {
+    w: clamp(Number(query.get("w") ?? store.get("w") ?? 1600)),
+    h: clamp(Number(query.get("h") ?? store.get("h") ?? 900)),
+    path: query.get("path") ?? store.get("path") ?? "/",
+    fit: (query.get("fit") ?? store.get("fit") ?? "1") !== "0",
+  };
+
+  function clamp(value) {
+    return Number.isFinite(value) ? Math.min(3840, Math.max(240, Math.round(value))) : 375;
+  }
+
+  function breakpointFor(width) {
+    return [...BREAKPOINTS].reverse().find((bp) => width >= bp.from) ?? BREAKPOINTS[0];
+  }
+
+  /* ---------- Кнопки ---------- */
+  function chip(label, hint, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip";
+    button.innerHTML = label;
+    if (hint) button.title = hint;
+    button.addEventListener("click", onClick);
+    return button;
+  }
+
+  for (const [groupId, list] of Object.entries(PRESETS)) {
+    const group = $(groupId);
+    for (const preset of list) {
+      const button = chip(`${preset.w}<small>${preset.name}</small>`, `${preset.w} × ${preset.h}${preset.hint ? " — " + preset.hint : ""}`, () =>
+        apply({ w: preset.w, h: preset.h }),
+      );
+      button.dataset.w = preset.w;
+      button.dataset.h = preset.h;
+      chips.push(button);
+      group.append(button);
+    }
+  }
+
+  const thresholds = $("thresholds");
+  for (const bp of BREAKPOINTS.slice(1)) {
+    const pair = document.createElement("span");
+    pair.className = "pair";
+    for (const width of [bp.from - 1, bp.from]) {
+      const button = chip(
+        width === bp.from ? `${width}<small>${bp.name}</small>` : String(width),
+        width === bp.from ? `${bp.name}: первая ширина, где включаются классы ${bp.name}:` : `Последняя ширина до ${bp.name}`,
+        () => apply({ w: width }),
+      );
+      button.dataset.w = width;
+      chips.push(button);
+      pair.append(button);
+    }
+    thresholds.append(pair);
+  }
+
+  /* ---------- Шкала ---------- */
+  const scale = $("scale");
+  const track = document.createElement("div");
+  track.className = "scale-track";
+  const segments = BREAKPOINTS.map((bp, i) => {
+    const to = BREAKPOINTS[i + 1]?.from ?? SCALE_MAX;
+    const seg = document.createElement("div");
+    seg.className = "scale-seg";
+    seg.style.flex = String(to - bp.from);
+    seg.title = `${bp.name}: ${bp.from}–${BREAKPOINTS[i + 1] ? to - 1 : "∞"}`;
+    track.append(seg);
+    return seg;
+  });
+  scale.append(track);
+  for (const bp of BREAKPOINTS.slice(1)) {
+    const tick = document.createElement("span");
+    tick.className = "scale-tick";
+    tick.style.left = `${(bp.from / SCALE_MAX) * 100}%`;
+    tick.innerHTML = `<b>${bp.name}</b>${bp.from}`;
+    scale.append(tick);
+  }
+  const marker = document.createElement("span");
+  marker.className = "scale-marker";
+  scale.append(marker);
+
+  /* ---------- Применение размера ---------- */
+  function apply(patch) {
+    Object.assign(state, patch);
+    state.w = clamp(state.w);
+    state.h = clamp(state.h);
+    store.set("w", state.w);
+    store.set("h", state.h);
+    store.set("fit", state.fit ? "1" : "0");
+    render();
+  }
+
+  function render() {
+    site.style.width = `${state.w}px`;
+    site.style.height = `${state.h}px`;
+    inputW.value = state.w;
+    inputH.value = state.h;
+    fitButton.setAttribute("aria-pressed", String(state.fit));
+    fitButton.textContent = state.fit ? "Вписать" : "1 : 1";
+
+    for (const button of chips) {
+      const sameW = Number(button.dataset.w) === state.w;
+      const sameH = button.dataset.h === undefined || Number(button.dataset.h) === state.h;
+      button.setAttribute("aria-pressed", String(sameW && sameH));
+    }
+
+    const bp = breakpointFor(state.w);
+    segments.forEach((seg, i) => seg.classList.toggle("active", BREAKPOINTS[i] === bp));
+    marker.style.left = `${(Math.min(state.w, SCALE_MAX) / SCALE_MAX) * 100}%`;
+
+    layout();
+    syncScrollbar();
+    // Измерять сразу нельзя: фрейм получает новый размер со следующим кадром.
+    requestAnimationFrame(() => requestAnimationFrame(measure));
+  }
+
+  /*
+   * Масштаб «вписать»: рамка уменьшается, пока не поместится в сцену целиком.
+   * Внутренний размер фрейма при этом не меняется — сайт по-прежнему видит
+   * заданную ширину, уменьшается только картинка.
+   */
+  function layout() {
+    const padX = 24 + 44;
+    const padY = 34 + 28;
+    const availW = stage.clientWidth - padX;
+    const availH = stage.clientHeight - padY;
+    const ratio = state.fit ? Math.min(1, availW / state.w, availH / state.h) : 1;
+
+    frame.style.width = `${state.w}px`;
+    frame.style.height = `${state.h}px`;
+    frame.style.transform = `scale(${ratio})`;
+    holder.style.width = `${Math.round(state.w * ratio)}px`;
+    holder.style.height = `${Math.round(state.h * ratio)}px`;
+    $("zoom").textContent = `${Math.round(ratio * 100)}%`;
+  }
+
+  /* ---------- Замер изнутри фрейма ---------- */
+  function measure() {
+    let inner = null;
+    try {
+      const win = site.contentWindow;
+      inner = { w: win.innerWidth, h: win.innerHeight, client: win.document.documentElement.clientWidth };
+    } catch {
+      // Чужой адрес во фрейме — изнутри его не измерить.
+    }
+
+    const bp = breakpointFor(inner?.w ?? state.w);
+    const dimW = $("dimW");
+
+    if (inner === null) {
+      dimW.textContent = `${state.w} px`;
+      dimW.className = "badge";
+      $("dimH").textContent = `${state.h} px`;
+      $("actual").textContent = "не измерить (другой домен)";
+    } else {
+      // Расхождение заданного и фактического — сигнал, что размер искажён.
+      const off = inner.w !== state.w || inner.h !== state.h;
+      dimW.textContent = `${inner.w} × ${inner.h}`;
+      dimW.className = off ? "badge warn" : "badge";
+      $("dimH").textContent = `${inner.h} px`;
+      const scrollbar = inner.w - inner.client;
+      $("actual").textContent = `${inner.w} × ${inner.h} px${scrollbar > 0 ? ` (контент ${inner.client}, скроллбар ${scrollbar})` : ""}`;
+    }
+
+    $("dimBp").textContent = bp.name;
+    $("bpName").textContent = `${bp.name} (от ${bp.from}px)`;
+  }
+
+  /* ---------- Адрес внутри сайта ---------- */
+  function normalizePath(value) {
+    const trimmed = value.trim() || "/";
+    return trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  }
+
+  function navigate(path) {
+    state.path = normalizePath(path);
+    store.set("path", state.path);
+    inputPath.value = state.path;
+    site.src = state.path;
+  }
+
+  // Next меняет адрес внутри фрейма без перезагрузки, через history, и событие
+  // load при этом не приходит. Поэтому адрес сверяется раз в полсекунды.
+  let lastSeen = "";
+  setInterval(() => {
+    try {
+      const loc = site.contentWindow.location;
+      const current = `${loc.pathname}${loc.search}${loc.hash}`;
+      if (current !== lastSeen && loc.href !== "about:blank") {
+        lastSeen = current;
+        state.path = current;
+        store.set("path", current);
+        if (document.activeElement !== inputPath) inputPath.value = current;
+      }
+    } catch {}
+  }, 500);
+
+  /*
+   * Скроллбар внутри фрейма.
+   *
+   * У телефонов и планшетов полоса прокрутки лежит поверх страницы и места не
+   * занимает. Во фрейме на десктопе она классическая, 15px: на «375» контенту
+   * доставалось 360, и вёрстка во фрейме была уже, чем на настоящем телефоне.
+   * Для ширин до 1024 полоса во фрейме скрывается; на десктопных размерах
+   * остаётся — там она и в жизни такая.
+   */
+  const OVERLAY_SCROLLBAR_BELOW = 1024;
+
+  function syncScrollbar() {
+    let doc;
+    try { doc = site.contentDocument; } catch { return; }
+    if (!doc?.head) return;
+
+    const existing = doc.getElementById("viewport-overlay-scrollbar");
+    if (state.w < OVERLAY_SCROLLBAR_BELOW) {
+      if (existing) return;
+      const style = doc.createElement("style");
+      style.id = "viewport-overlay-scrollbar";
+      style.textContent = "html{scrollbar-width:none}html::-webkit-scrollbar{display:none}";
+      doc.head.append(style);
+    } else {
+      existing?.remove();
+    }
+  }
+
+  site.addEventListener("load", () => {
+    syncScrollbar();
+    requestAnimationFrame(measure);
+  });
+
+  /* ---------- Управление ---------- */
+  inputW.addEventListener("change", () => apply({ w: Number(inputW.value) }));
+  inputH.addEventListener("change", () => apply({ h: Number(inputH.value) }));
+  $("rotate").addEventListener("click", () => apply({ w: state.h, h: state.w }));
+  fitButton.addEventListener("click", () => apply({ fit: !state.fit }));
+  $("reload").addEventListener("click", () => site.contentWindow?.location.reload());
+  $("open").addEventListener("click", () => window.open(state.path, "_blank"));
+  inputPath.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") navigate(inputPath.value);
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.target instanceof HTMLInputElement || event.metaKey || event.ctrlKey || event.altKey) return;
+
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      // Следующий по ширине размер из списка устройств, а не соседняя кнопка:
+      // так стрелка идёт от узкого к широкому без скачков между группами.
+      const sorted = [...ORDERED].sort((a, b) => a.w - b.w || a.h - b.h);
+      const index = sorted.findIndex((p) => p.w === state.w && p.h === state.h);
+      const next =
+        event.key === "ArrowRight"
+          ? sorted.find((p, i) => (index === -1 ? p.w > state.w : i > index))
+          : [...sorted].reverse().find((p) => (index === -1 ? p.w < state.w : sorted.indexOf(p) < index));
+      if (next) apply({ w: next.w, h: next.h });
+      event.preventDefault();
+    } else if (event.key === "r" || event.key === "R" || event.key === "к" || event.key === "К") {
+      apply({ w: state.h, h: state.w });
+    } else if (event.key === "f" || event.key === "F" || event.key === "а" || event.key === "А") {
+      apply({ fit: !state.fit });
+    }
+  });
+
+  new ResizeObserver(() => layout()).observe(stage);
+
+  navigate(state.path);
+  render();
+})();
+</script>
+</body>
+</html>

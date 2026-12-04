@@ -1,0 +1,187 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Песочница — объединение дел и онбординга</title>
+<!-- Шрифт продукта: Styrene UI из дизайн-системы Альфа-Банка (core-ds),
+     файлы лежат локально в assets/fonts. Inter убран. -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══ Леса песочницы. Намеренно тёмные: при показе заказчику их нельзя
+     спутать с интерфейсом банка. ═══ -->
+<header class="lab" aria-label="Панель прототипа">
+  <div class="lab-head">
+    <div class="lab-title">
+      <b>Объединение «Дел в работе» и «Рекомендуем»</b>
+      <span>Кликабельный прототип · 4 варианта · развилки внутри каждого</span>
+    </div>
+    <button class="lab-x" type="button" data-lab-close aria-label="Закрыть панель">×</button>
+  </div>
+
+  <section class="lab-sec">
+    <h3 class="lab-h">Вариант</h3>
+    <div class="lab-list" role="tablist" aria-label="Варианты">
+      <button class="lab-tab on" data-concept="flow" role="tab"><i>1</i><span><b>Один поток</b><em>Дела и полезное — одним списком по срочности</em></span></button>
+      <button class="lab-tab" data-concept="inbox" role="tab"><i>2</i><span><b>Инбокс</b><em>Очередь слева, документ справа — разбор потоком</em></span></button>
+      <button class="lab-tab" data-concept="packs" role="tab"><i>3</i><span><b>Пакеты</b><em>Документы по смыслу: налоги, зарплата, поставщики</em></span></button>
+      <button class="lab-tab" data-concept="hub" role="tab"><i>4</i><span><b>Центр</b><em>Деньги, срочное и бусты на одном экране</em></span></button>
+    </div>
+  </section>
+
+  <section class="lab-sec lab-group ab" aria-label="Показ документов">
+    <h3 class="lab-h">Как открываются документы</h3>
+    <div class="lab-seg" role="tablist">
+      <button class="ab-tab on" data-ab="a" role="tab">A · раскрытие</button>
+      <button class="ab-tab" data-ab="b" role="tab">B · модалка</button>
+      <button class="ab-tab" data-ab="c" role="tab">C · таблица</button>
+    </div>
+    <p class="lab-hint">Развилка для теста: что быстрее при пачке — раскрыть под строкой, окно или таблица.</p>
+  </section>
+
+  <section class="lab-sec" aria-label="Цвет бонусов">
+    <h3 class="lab-h">Цвет бонусов</h3>
+    <div class="lab-seg">
+      <button class="theme-tab on" data-theme="violet"><span class="lab-dot" style="background:#897EFF"></span>Фиолетовый</button>
+      <button class="theme-tab" data-theme="red"><span class="lab-dot" style="background:#EF3124"></span>Красный</button>
+    </div>
+    <p class="lab-hint">Фиолетовый отделяет «бонус» от «дела» и красных действий банка. Но фиолетовые бонусы с монетами сейчас напоминают МТС Банк — поэтому есть вариант в фирменном красном. Логика та же, меняется только цвет.</p>
+  </section>
+
+  <section class="lab-sec" aria-label="Состояние данных">
+    <h3 class="lab-h">Состояние данных</h3>
+    <select id="state" hidden></select>
+    <div class="lab-states" role="radiogroup" aria-label="Состояние данных"></div>
+  </section>
+
+  <section class="lab-sec lab-notes">
+    <div class="lab-note" id="note"></div>
+  </section>
+</header>
+
+<!-- ═══ Контекст: упрощённый дашборд Альфа-Бизнеса. Раздел нельзя оценивать
+     в вакууме — он конкурирует за внимание с балансом и промо. ═══ -->
+<main class="shell">
+  <aside class="nav">
+    <!-- Размеры сняты с Figma: ширина 248, логотип 40×40, ячейка 48,
+         отступы 14/22, иконка 20, текст 16/20 medium -->
+    <div class="brand"><span class="brand-mark" data-ic="logo" data-ic-size="40"></span>Альфа-Бизнес</div>
+    <nav>
+      <a class="nav-item nav-services" data-ic="services" data-ic-size="20">Все сервисы</a>
+      <span class="nav-sep"></span>
+      <a class="nav-item" data-ic="newpay" data-ic-size="20">Новый платёж</a>
+      <a class="nav-item" data-ic="feed" data-ic-size="20">Лента операций</a>
+      <a class="nav-item" data-ic="inwork" data-ic-size="20">Платежи в работе</a>
+      <a class="nav-item" data-ic="import" data-ic-size="20">Импорт реестров</a>
+      <a class="nav-item" data-ic="statement" data-ic-size="20">Выписка</a>
+      <a class="nav-item" data-ic="bills" data-ic-size="20">Счета</a>
+      <a class="nav-item" data-ic="parties" data-ic-size="20">Контрагенты</a>
+      <a class="nav-item" data-ic="cards" data-ic-size="20">Карты</a>
+      <span class="nav-sep"></span>
+      <!-- Госзакупки в продукте стоят отдельно, со знаком в пунктирном круге -->
+      <a class="nav-item nav-ext" data-ic="procure" data-ic-size="20">Госзакупки</a>
+    </nav>
+    <a class="nav-item nav-foot" data-ic="gear" data-ic-size="20">Настроить меню</a>
+  </aside>
+
+  <div class="page">
+    <div class="topbar">
+      <!-- Шапка как в продукте: письма, уведомления, компания, выход.
+           Переключатель профиля стоит перед компанией — в пилоте банка
+           он «одной кнопкой» и является частью продукта. -->
+      <div class="who">
+        <div id="role"></div>
+        <button class="who-ic" data-ic="mail" aria-label="Письма в банк"></button>
+        <button class="who-ic" data-ic="bell" aria-label="Уведомления"></button>
+        <span class="who-div"></span>
+        <span class="who-logo" aria-hidden="true">N</span>
+        <span class="who-text"><b>ООО «Город Нагатино»</b><i>Набоков И.Д.</i></span>
+        <span class="who-div"></span>
+        <button class="who-ic" data-ic="logout" aria-label="Выйти"></button>
+      </div>
+    </div>
+
+    <!-- Быстрые действия — отдельной строкой под шапкой, как в продукте -->
+    <div class="quick">
+      <button class="qbtn" data-ic="getstmt">Скачать выписку</button>
+      <button class="qbtn" data-ic="letterbank">Письмо в банк</button>
+      <button class="qbtn" data-ic="import">Импорт платежей</button>
+      <button class="qbtn" data-ic="create">Создать платёж</button>
+      <button class="qbtn" data-ic="self">Себе в Альфа-Банк</button>
+      <button class="qbtn qbtn-more">Ещё</button>
+      <button class="qbtn qbtn-hot" data-hot-open="1" data-ic="ClockAlarmLine24Icon" hidden><span class="qhot-t">Разобрать срочные</span></button>
+    </div>
+
+    <div class="money">
+      <div class="money-col">
+        <div class="money-card">
+          <div class="money-sum">12 570 880<span>,95 ₽</span></div>
+
+          <!-- Предложение подключения: зелёный плюс, сумма, метка и крестик —
+               как в исходном макете. -->
+          <div class="offer">
+            <img class="offer-i" src="assets/figma/asset-plus.svg" alt="">
+            <span class="offer-b">
+              <span class="offer-top"><b>5 000 000 ₽</b><em>Доступно к подключению</em></span>
+              <span class="offer-sub">Переводите себе бесплатно</span>
+            </span>
+            <button class="offer-x" data-ic="cross" data-ic-size="16" aria-label="Скрыть предложение"></button>
+          </div>
+
+          <div class="assets">
+            <a class="asset">
+              <!-- Выгружено из Figma как есть: сквиркл 48×48 и знак, без перерисовки -->
+              <img class="asset-i" src="assets/figma/asset-accounts.svg" alt="">
+              <span><b>Счета</b><i>3 счёта в рублях</i></span>
+            </a>
+            <a class="asset">
+              <!-- Мини-изображение двух бизнес-карт из макета -->
+              <img class="asset-i" src="assets/figma/asset-cards.png" alt="">
+              <span><b>Бизнес-карты</b><i>2 карты</i></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Полоса вкладок живёт под карточкой, на фоне страницы -->
+        <div class="undertabs">
+          <button class="ut on">Реквизиты</button>
+          <button class="ut">Тарифы и подписки</button>
+        </div>
+      </div>
+
+      <!-- Фиолетовая область брифа: слот 294×384 между балансом и баннерами
+           («Сюда сделать логический блок»). Виджет баллов, зависит от роли. -->
+      <aside class="bonus" id="bonus" aria-label="Баллы Альфа-Выгодно"></aside>
+
+      <!-- Баннеры — коммерческий слот банка, как в продукте. Зависят от роли
+           и не повторяют то, что уже предлагает виджет баллов рядом. -->
+      <div class="money-side" id="banners"></div>
+    </div>
+
+    <!-- Объединённый раздел — та самая синяя область макета -->
+    <section id="unified" class="unified"></section>
+
+    <!-- Лента операций: колонки, фильтры, сворачивание по дням -->
+    <section id="ops" class="opswrap"></section>
+    <section id="grow" class="growwrap"></section>
+  </div>
+</main>
+
+<!-- Просмотр документа: панель или модалка, зависит от развилки -->
+<div class="viewer" id="viewer"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="icons.js"></script>
+<script src="alias.js"></script>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+  <script src="app.js"></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/", "three/examples/jsm/": "./vendor/jsm/", "three-mesh-bvh": "./vendor/three-mesh-bvh.module.js", "three-gpu-pathtracer": "./vendor/three-gpu-pathtracer.module.js" } }</script>
+  <script type="module" src="coin3d.js"></script>
+  <script type="module" src="medal3d.js"></script>
+  <script type="module" src="chars3d.js"></script>
+</body>
+</html>
