@@ -6342,3 +6342,18 @@ body.c-pulse .due{color:rgba(255,255,255,.56)!important}
 .pz-today .badge.urgent{background:rgba(0,0,0,.25)!important}
 .pz-today .badge.urgent::before{background:#fff}
 @media (max-width:1100px){.pz > section.pz-today,.pz > section.pz-cases,.pz > section.pz-money,.pz > section.pz-club,.pz > section.pz-boosts{grid-column:1 / -1!important;grid-row:auto!important}.pz > section.pz-fore,.pz > section.pz-ops{grid-row:auto!important}}
+/* Пульс · счета чипсами в одну строку; прогноз двумя строками */
+.pz-accs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px 0 4px;flex-wrap:nowrap}
+.pz-accs::-webkit-scrollbar{display:none}
+.pz-accs button{flex:none;display:grid;gap:2px;padding:8px 14px;border:0;border-radius:16px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.72);font:inherit;text-align:left;cursor:pointer;transition:background .3s var(--pz-soft),color .3s}
+.pz-accs button b{font-size:13px;font-weight:600;white-space:nowrap}
+.pz-accs button i{font-style:normal;font-size:12px;color:rgba(255,255,255,.5);white-space:nowrap}
+.pz-accs button:hover{background:rgba(255,255,255,.1);color:#fff}
+.pz-accs button.on{background:#fff;color:#151517}
+.pz-accs button.on i{color:rgba(21,21,23,.6)}
+.pz-fcl{display:grid;gap:8px;margin:8px 0 0}
+.pz-fcl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.pz-fcl dt{font-size:14px;color:rgba(255,255,255,.62)}
+.pz-fcl dd{margin:0;font-size:16px;font-weight:600;color:#fff;white-space:nowrap}
+.pz-fcl dd.low{color:#FF6B5E}
+.pz-money .pz-fc{white-space:normal}
