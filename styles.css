@@ -5466,3 +5466,15 @@ html.theme-red .hand-strip:hover { background: #EF3124 !important; box-shadow: 0
 .viewer, #viewer { z-index: 200 !important; }
 .lg-modal { z-index: 210 !important; }
 #toast, .toast { z-index: 220 !important; }
+
+/* Панель прототипа · Метрики */
+.lab-metrics details { border-radius: 12px; background: var(--lab-2); }
+.lab-metrics details + details { margin-top: 4px; }
+.lab-metrics summary { list-style: none; cursor: pointer; padding: 12px 16px; font-size: 14px; line-height: 20px; font-weight: 600; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lab-metrics summary::-webkit-details-marker { display: none; }
+.lab-metrics summary::after { content: '+'; font-size: 18px; color: var(--lab-mute); flex: none; }
+.lab-metrics details[open] summary::after { content: '−'; }
+.lab-metrics details > p, .lab-metrics details > ul { margin: 0; padding: 0 16px 16px; font-size: 13px; line-height: 20px; color: rgba(255,255,255,.72); text-wrap: pretty; }
+.lab-metrics details > ul { padding-left: 32px; display: grid; gap: 6px; }
+.lab-metrics b { color: #fff; }
+.lab-metrics code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; padding: 0 4px; border-radius: 4px; background: rgba(255,255,255,.08); color: #fff; overflow-wrap: anywhere; }
