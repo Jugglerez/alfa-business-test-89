@@ -134,9 +134,12 @@
 
       <section class="pz-pts" aria-labelledby="pz-p">
         <div class="pz-pts-h"><span id="pz-p" class="pz-k">Баллы «Альфа-Выгодно»</span><button type="button" class="pz-link-all" data-task-all="1">Как потратить${icon('chevron', 16)}</button></div>
-        <b class="pz-pts-n">${points.toLocaleString('ru-RU')}<span class="pz-pts-c" aria-hidden="true">${icon('points', 24)}</span></b>
-        <span class="pz-pts-bar"><i style="width:${Math.min(100, points / 3000 * 100)}%"></i></span>
-        <span class="pz-fc">${points >= 3000 ? 'Можно вывести рублями на счёт' : `До вывода рублями — ${(3000 - points).toLocaleString('ru-RU')} баллов · это ${Math.ceil((3000 - points) / 500)} ${plural(Math.ceil((3000 - points) / 500), 'буст', 'буста', 'бустов').replace(/^\d+ /, '')}`}</span>
+        <div class="pz-pts-body">
+          ${(() => { const N = 28, on = Math.round(Math.min(1, points / 3000) * N), R1 = 62, R2 = 80; return `<svg class="pz-rays" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="pzRayG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C3FF"/><stop offset="1" stop-color="#897EFF"/></linearGradient></defs>${[...Array(N)].map((_, k) => { const a = (k / N) * Math.PI * 2 - Math.PI / 2, x1 = 100 + Math.cos(a) * R1, y1 = 100 + Math.sin(a) * R1, x2 = 100 + Math.cos(a) * R2, y2 = 100 + Math.sin(a) * R2; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${k < on ? 'on' : ''}" style="--d:${k * 30}ms"/>`; }).join('')}</svg>`; })()}
+          <img class="pz-pts-coin" src="assets/loyalty/coin-a.png" alt="">
+        </div>
+        <div class="pz-pts-info"><b class="pz-pts-n">${points.toLocaleString('ru-RU')}<span> из 3 000</span></b>
+          <span class="pz-fc">${points >= 3000 ? 'Можно вывести рублями на счёт' : `До вывода рублями — ${(3000 - points).toLocaleString('ru-RU')} баллов, это ${Math.ceil((3000 - points) / 500)} ${plural(Math.ceil((3000 - points) / 500), 'буст', 'буста', 'бустов').replace(/^\d+ /, '')}`}</span></div>
         ${tasks[0] ? `<button type="button" class="pz-pts-next" data-task="${tasks[0].id}"><img src="assets/pz/ac/${tasks[0].id}.png" alt=""><span><b>${esc(tasks[0].title)}</b><i>Следующий буст</i></span><span class="qpts">+${tasks[0].points}${icon('points', 16)}</span></button>` : ''}
       </section>
 

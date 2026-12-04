@@ -6592,3 +6592,18 @@ body.c-pulse .who-text{padding-right:8px}
 .pz-pts-next i{font-style:normal;font-size:12px;color:rgba(255,255,255,.56)}
 .pz-pts-next .qpts{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:32px;background:#897EFF;color:#fff;font-size:13px;font-weight:600}
 @media (max-width:1100px){.pz > section.pz-pts,.pz > section.pz-cases{grid-column:1 / -1;grid-row:auto!important}}
+/* Пульс · баллы: монета «А» в кольце лучей-капсул, лучи заполняются до порога вывода */
+.pz > section.pz-pts{display:grid!important;grid-template-columns:168px minmax(0,1fr);grid-template-areas:"h h" "c i" "n n";gap:16px 20px;align-items:center}
+.pz-pts-h{grid-area:h}
+.pz-pts-body{grid-area:c;position:relative;width:168px;height:168px;display:grid;place-items:center}
+.pz-rays{position:absolute;inset:0;width:100%;height:100%}
+.pz-rays line{stroke:rgba(255,255,255,.1);stroke-width:7;stroke-linecap:round;transition:stroke .6s var(--pz-soft)}
+.pz-rays line.on{stroke:url(#pzRayG);filter:drop-shadow(0 0 4px rgba(137,126,255,.7));animation:pzRayIn .7s var(--pz-soft) both;animation-delay:var(--d)}
+@keyframes pzRayIn{from{opacity:0}to{opacity:1}}
+.pz-pts-coin{position:relative;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5)) drop-shadow(0 0 24px rgba(137,126,255,.35));transition:transform .6s var(--pz-soft)}
+.pz-pts:hover .pz-pts-coin{transform:scale(1.05) rotate(-6deg)}
+.pz-pts-info{grid-area:i;display:grid;gap:8px}
+.pz-pts-n{font-size:40px!important;line-height:44px!important;display:block!important}
+.pz-pts-n span{font-family:'Onest',sans-serif;font-size:16px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.5)}
+.pz-pts-next{grid-area:n}
+.pz-pts-c,.pz-pts-bar{display:none!important}
