@@ -110,7 +110,7 @@
         <h2 id="pz-t" class="pz-tab pz-tab-red">${icon('FlagLine24Icon', 16)}Сегодня</h2>${hot.length ? `<span class="pz-tab pz-tab-r"><i class="pz-dot" aria-hidden="true"></i>до 18:00</span>` : ''}
         ${hot.length ? `<ul class="pz-rows">${hot.slice(0, 3).map(d => `<li><button type="button" data-open="${d.id}"><span><b>${esc(d.party)}</b><i>${esc(d.kind)} ${esc(d.num)}</i></span><b class="pz-amt">${money(d.sum)}</b></button></li>`).join('')}</ul>
           ${(t => t ? `<button type="button" class="pz-boostline" data-task="${t.id}"><img src="assets/pz/ac/${t.id}.png" alt=""><span><b>${esc(t.title)}</b><i>Перед крупным платежом новому получателю — проверка за 1 минуту</i></span><span class="qpts">+${t.points}${icon('points', 16)}</span></button>` : '')(TASKS.find(t => t.id === 't1' && !doneTasks.has(t.id)))}
-          <button type="button" class="pz-btn pz-btn-white" data-hot-open="1">Подписать ${hot.length} · ${short(hotSum)}</button>`
+          <button type="button" class="pz-btn pz-btn-white pz-btn-split" data-hot-open="1"><span>Подписать ${hot.length} ${plural(hot.length, 'документ', 'документа', 'документов').replace(/^\d+\s/, '')}</span><b>${money(hotSum)}</b></button>`
           : `<p class="pz-calm">Срочного нет. Следующий платёж — ${next ? `${dLabel(next.day).toLowerCase()}, ${esc(next.title)}` : 'не запланирован'}.</p>`}
       </section>
 
