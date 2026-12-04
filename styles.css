@@ -6442,3 +6442,4 @@ body.c-pulse{--glass-edge:inset 0 1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba
 .pz > section > .pz-tab.pz-tab-r .pz-dot{background:#fff}
 .pz-today .pz-btn-split{display:flex!important;align-items:center;justify-content:space-between!important;padding:0 24px!important;text-align:left}
 .pz-today .pz-btn-split b{font-weight:700}
+.pz > section > .pz-tab.pz-tab-r{background:#EF3124!important;box-shadow:none!important}
