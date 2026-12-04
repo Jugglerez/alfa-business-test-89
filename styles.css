@@ -6029,3 +6029,14 @@ body.c-pulse .viewer .dtip .ic,body.c-pulse .viewer .dtip svg{color:#ff8a80!impo
 .pz-say-k .pz-orb-s{width:16px;height:16px;margin:0}
 .pz-say-t{margin:0;font-size:16px;line-height:24px;color:#fff;text-wrap:pretty}
 .pz-say-a{display:flex;gap:8px;flex-wrap:nowrap}
+/* Пульс · модалки: кнопки и плашки задач читаемы на тёмном */
+body.c-pulse .viewer .btn-dark,body.c-pulse .viewer .btn-primary,body.c-pulse .viewer .btn-red{background:var(--pz-red,#EF3124)!important;color:#fff!important;border:0!important}
+body.c-pulse .viewer .btn-dark:hover,body.c-pulse .viewer .btn-primary:hover,body.c-pulse .viewer .btn-red:hover{background:#ff4436!important}
+body.c-pulse .viewer .btn-ghost-l,body.c-pulse .viewer .btn-ghost,body.c-pulse .viewer .btn-light,body.c-pulse .viewer .btn-secondary{background:rgba(255,255,255,.1)!important;color:#fff!important;border:0!important}
+body.c-pulse .viewer .btn-ghost-l:hover,body.c-pulse .viewer .btn-ghost:hover,body.c-pulse .viewer .btn-light:hover,body.c-pulse .viewer .btn-secondary:hover{background:rgba(255,255,255,.16)!important}
+body.c-pulse .viewer .x{background:rgba(255,255,255,.08)!important;color:rgba(255,255,255,.8)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.c-pulse .viewer .task-banner{background:radial-gradient(80% 90% at 100% 100%,rgba(239,49,36,.35),transparent 70%),#151517!important;color:#fff}
+body.c-pulse .viewer .tb-reward{background:rgba(255,255,255,.06)!important;color:#fff!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+body.c-pulse .viewer .tb-reward *{color:inherit}
+body.c-pulse .viewer .tb-reward span,body.c-pulse .viewer .tb-reward p{color:rgba(255,255,255,.62)!important}
+body.c-pulse .viewer{--red-tint:rgba(255,255,255,.06);--k-status-muted-negative:rgba(239,49,36,.18)}
