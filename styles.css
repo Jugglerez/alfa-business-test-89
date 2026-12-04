@@ -6157,3 +6157,11 @@ body.c-pulse .pz-gam .bt-card{top:96px!important}
 .pz-gam #isoGT_gr stop:nth-child(3),.pz-gam #isoGT_gr stop:nth-child(4){stop-color:#2a0c0e}
 .pz-gam #isoT_gr stop:nth-child(1){stop-color:#ff8a7a}
 .pz-gam #isoT_gr stop:nth-child(2){stop-color:#2a0c0e}
+/* Пульс · шапка «Прокачки»: красные глянцевые пластины вместо полосок */
+body.c-pulse .pz-gam .bt-head.bt-head-v,body.c-pulse .pz-gam header.bt-head{background:url(assets/pz/slabs.svg) right center/cover no-repeat,#0b0b0d!important}
+/* Коллекция: тёмное стекло, сквозь которое размыто видна страница */
+body.c-pulse .pz-gam .br-wrap{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 40%),rgba(12,12,14,.55)!important;-webkit-backdrop-filter:blur(32px) saturate(1.4);backdrop-filter:blur(32px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.04)!important}
+/* Сейфы — чёрные с красным отсветом, монета полупрозрачная */
+body.c-pulse .pz-gam .iso-svg image.iso-safe{filter:invert(1) brightness(.55) sepia(.6) hue-rotate(-30deg) saturate(2.2) contrast(1.2) drop-shadow(0 6px 10px rgba(239,49,36,.35))!important}
+.pz-gam .iso-svg image.iso-prize-off{opacity:.45;mix-blend-mode:screen}
+body.c-pulse .pz-gam .iso-svg image.iso-prize-off{opacity:.4!important;filter:grayscale(1) brightness(1.2)!important}
