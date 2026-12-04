@@ -5843,3 +5843,5 @@ body.c-pulse .page::after { content: ''; position: absolute; z-index: -1; pointe
 .pz > section.pz-today { background: linear-gradient(160deg, #F23A2C 0%, #C3150B 45%, #4A0A07 100%) !important; border-color: rgba(255, 90, 78, .35); }
 .pz > section.pz-ai { background: radial-gradient(70% 90% at 20% 50%, rgba(239, 49, 36, .22), transparent 70%), rgba(255, 255, 255, .03) !important; }
 .pz > section.pz-club { background: #0B0303 !important; }
+/* «Пульс»: награды и иллюстрации — как есть, без обесцвечивания */
+.pz-club-art.off { filter: drop-shadow(0 24px 32px rgba(0, 0, 0, .4)) !important; opacity: 1 !important; }
