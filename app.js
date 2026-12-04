@@ -1735,7 +1735,7 @@ function catalogBody(seg) {
   return `
     <div class="catalog">
       <div class="cat-top cat-${seg}">
-        <img class="cat-art" src="${seg === 'owner' ? 'assets/figma/task-card.png?v=2' : 'assets/banners/doc-download.png'}" alt="">
+        <img class="cat-art" src="${concept === 'pulse' ? (seg === 'owner' ? 'assets/pz/ac/gem.png' : 'assets/pz/ac/t4.png') : seg === 'owner' ? 'assets/figma/task-card.png?v=2' : 'assets/banners/doc-download.png'}" alt="">
         <img class="cat-coin" src="assets/loyalty/coin-a.png" alt="">
         <div class="kicker">${icon('task', 16)}Альфа-Выгодно для бизнеса</div>
         <h4>Всё полезное в${NB}Альфа-Бизнесе</h4>
@@ -1746,7 +1746,7 @@ function catalogBody(seg) {
       </div>
       <div class="cat-scroll">
         ${group(concept === 'hub' ? 'Бизнес-бусты' : seg === 'owner' ? 'Полезно для бизнеса' : 'Ускорит работу', `За каждое подключение — 500${NB}баллов${concept === 'hub' ? `${NB}и${NB}подарок в${NB}коллекцию бизнес-бустов` : ''}. Баллы можно вывести рублями или оплатить ими рекламу, почту и${NB}страховку у${NB}партнёров банка. Подключено ${doneN} из${NB}${tasks.length}.`,
-          tasks.map(t => line(`${taskImg(t)}`, t.title, t.why,
+          tasks.map(t => line(concept === 'pulse' ? `assets/pz/ac/${t.id}.png` : `${taskImg(t)}`, t.title, t.why,
             concept === 'hub' && !doneTasks.has(t.id) ? `<span class="cat-safe"><span class="safe3d" style="--s:28px"></span></span>${taskRight(t)}` : taskRight(t), 'user',
             concept === 'hub' ? `<span class="rec-ava">${icon(BOOSTS[t.id]?.ic || 'task', 24)}</span>` : null)).join(''))}
         ${group('Ускорим ваши процессы', 'Наблюдения из ваших операций: что можно ускорить, подключить или поручить бухгалтеру.',
