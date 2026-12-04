@@ -5984,3 +5984,7 @@ body.c-pulse, .pz { --pz-rib: repeating-linear-gradient(90deg, rgba(255,255,255,
 .pz-chart-bar .pz-seg{display:flex;width:100%}
 .pz-chart-bar .pz-seg button{flex:1 1 0;justify-content:center;text-align:center}
 .pz-money .pz-chart-w{margin-top:24px}
+/* Пульс · столбики движения денег: поступления вверх, платежи вниз */
+.pz-ev rect{transition:opacity .36s var(--pz-soft)}
+.pz-ev.out rect{fill:var(--pz-red)} .pz-ev.in rect{fill:rgba(255,255,255,.88)}
+.pz-chart .pz-zero{stroke:rgba(255,255,255,.14);stroke-width:1px;vector-effect:non-scaling-stroke}
