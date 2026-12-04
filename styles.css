@@ -7051,6 +7051,3 @@ body.c-mono .pz-side > section.pz-aside{background:radial-gradient(150% 150% at 
 body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside),
 body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside),
 body.c-mono .pz-side > section.pz-aside{background:radial-gradient(140% 140% at 100% 0%,#6A1E22 0%,#3E1E35 20%,#2A2046 45%,#1C1830 72%,#121019 92%,#0B0B0D 100%)!important}
-/* Графит: главное действие в том же радиальном градиенте, что и тёмные блоки */
-body.c-mono .pz-qa .pz-qa-b.main{background:radial-gradient(160% 180% at 100% 0%,#6A1E22 0%,#3E1E35 25%,#2A2046 55%,#1C1830 85%,#121019 100%)!important;color:#fff!important;transition:filter .3s cubic-bezier(.4,0,.2,1)}
-body.c-mono .pz-qa .pz-qa-b.main:hover{filter:brightness(1.25)}
