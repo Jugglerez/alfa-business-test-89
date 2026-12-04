@@ -5461,3 +5461,8 @@ html.theme-red .cat-top .seg.cat-tabs { background: rgba(255, 255, 255, .2) !imp
 html.theme-red .hand-strip:hover { background: #EF3124 !important; box-shadow: 0 8px 24px rgba(239, 49, 36, .28); }
 .hand-strip .hs-go { transition: transform 200ms cubic-bezier(.2, .8, .2, 1), box-shadow 200ms ease; }
 .hand-strip:hover .hs-go { transform: scale(1.08); box-shadow: 0 4px 12px rgba(3, 3, 6, .16); }
+
+/* Модалки поверх всех липких панелей страницы (bt-bar 55, шапка), но ниже панели прототипа (300) */
+.viewer, #viewer { z-index: 200 !important; }
+.lg-modal { z-index: 210 !important; }
+#toast, .toast { z-index: 220 !important; }
