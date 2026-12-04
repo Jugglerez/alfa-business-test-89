@@ -74,7 +74,7 @@
     const tasks = openTasks().slice(0, 4), owned = TASKS.filter(t => doneTasks.has(t.id)).length;
     const ops = OPS.slice(0, 6);
     const next = ev.find(e => e.day > 0 && e.sum < 0);
-    const chips = [['Подписать срочные', 'data-hot-open="1"'], ['Сколько уйдёт на налоги в декабре?', 'data-pz-ask="tax"'], ['Когда будет меньше всего денег?', 'data-pz-ask="low"'], ['Все бусты и бонусы', 'data-task-all="1"']];
+    const chips = [['Подписать срочные', 'data-hot-open="1"'], ['Все бусты', 'data-task-all="1"']];
     return `<div class="pz" data-pz>
       <header class="pz-hero"><h1 class="pz-title">Деньги под контролем на ${RLBL[DAYS][0]} вперёд</h1>
         <p class="pz-lead">Прогноз счёта, срочные дела и то, что ускорит бизнес, — на одном экране.</p>
@@ -118,7 +118,7 @@
         <div class="pz-ai-b"><span class="pz-ai-k">Альфа-ассистент</span>
           <h2 id="pz-a" class="pz-ai-t">Следит за деньгами и подсказывает до того, как станет поздно</h2>
           <div class="pz-chips" role="list">${chips.map(([t, a]) => `<button type="button" class="pz-chip" role="listitem" ${a}>${t}</button>`).join('')}</div>
-          <button type="button" class="pz-mic" data-pz-mic="1"><span class="pz-mic-dot" aria-hidden="true"></span>Нажмите и скажите — например, «оплати аренду»</button></div>
+</div>
       </section>
       <section class="pz-club" aria-labelledby="pz-b">
         <img class="pz-club-art ${owned < 7 ? 'off' : ''}" src="assets/boosts/prize.png?v=3" alt="">

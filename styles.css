@@ -6235,3 +6235,8 @@ body.c-pulse .pz-gam .bt-head::after{content:'';position:absolute;z-index:-1;top
 body.c-pulse .pz-gam .bt-head::after{background:url(assets/pz/ref/ribs.jpg) center/cover no-repeat;width:56%}
 .pz > section.pz-club::before{background:url(assets/pz/ref/ribs.jpg) right center/auto 130% no-repeat!important;-webkit-mask:linear-gradient(90deg,transparent 35%,#000 75%)!important;mask:linear-gradient(90deg,transparent 35%,#000 75%)!important}
 body.c-pulse .who-logo{color:#0B0B0D!important}
+/* Пульс · разгрузка: без фоновых картинок в ассистенте и «Прокачке», больше воздуха */
+.pz > section.pz-ai::before{background:radial-gradient(50% 90% at 100% 100%,rgba(239,49,36,.18),transparent 70%)!important;-webkit-mask:none!important;mask:none!important;mix-blend-mode:normal!important;opacity:1!important}
+.pz > section.pz-club::before{background:radial-gradient(45% 70% at 88% 50%,rgba(239,49,36,.45),transparent 75%)!important;-webkit-mask:none!important;mask:none!important;mix-blend-mode:normal!important;opacity:1!important}
+.pz > section.pz-ai,.pz > section.pz-club{padding:40px!important}
+.pz-ai .pz-ai-b{gap:24px!important}
