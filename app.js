@@ -3394,9 +3394,9 @@ function leagueBlock(nOwned) {
     const HUE = ['none', 'hue-rotate(250deg) saturate(1.1)', 'hue-rotate(38deg) saturate(1.3) brightness(1.08)', 'hue-rotate(88deg) saturate(1.2) brightness(1.05)', 'hue-rotate(330deg) saturate(1.1) brightness(1.08)', 'hue-rotate(290deg) saturate(1.15)'];
     return `<span class="pz-mono ${gold ? 'lead' : ''}" aria-hidden="true"><img src="assets/pz/em/e${h % 8}.jpg" alt="" style="filter:${HUE[k ?? Math.floor(h / 8) % 6]}"></span>`;
   };
-  const pzPodium = tp => `<div class="pz-podium">${[1, 0, 2].map(i => tp[i] ? `<div class="pz-pd p${i + 1} ${tp[i].me ? 'me' : ''}"><span class="pz-pd-r">${i + 1}</span>${mono(tp[i].t, i === 0)}<b>${esc(tp[i].t)}</b><span class="pz-pd-s">${tp[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span></div>` : '').join('')}</div>`;
+  const pzPodium = tp => `<div class="pz-podium">${[1, 0, 2].map(i => tp[i] ? `<div class="pz-pd p${i + 1} ${tp[i].me ? 'me' : ''}"><span class="pz-pd-r">${i + 1}</span>${mono(tp[i].t, i === 0, i % 6)}<b>${esc(tp[i].t)}</b><span class="pz-pd-s">${tp[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span></div>` : '').join('')}</div>`;
   const ava = (a, cls = 'lg-ava') => `<img class="${cls}" data-char="${a}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">`;
-  const row = (r, i) => `<li class="lg-row ${r.me ? 'me' : ''} ${i < 5 ? 'up' : ''}"><span class="lg-n">${i + 1}</span>${P5 ? mono(r.t) : ava(r.a, 'lg-ava-s')}<b>${esc(r.t)}</b>${r.me ? '<span class="kit-tag tag-violet">Вы</span>' : ''}<span class="lg-s">${r.s.toLocaleString('ru-RU')}${icon('points', 16)}</span></li>`;
+  const row = (r, i) => `<li class="lg-row ${r.me ? 'me' : ''} ${i < 5 ? 'up' : ''}"><span class="lg-n">${i + 1}</span>${P5 ? mono(r.t, false, i % 6) : ava(r.a, 'lg-ava-s')}<b>${esc(r.t)}</b>${r.me ? '<span class="kit-tag tag-violet">Вы</span>' : ''}<span class="lg-s">${r.s.toLocaleString('ru-RU')}${icon('points', 16)}</span></li>`;
   const SZ = { 1: [184, 104], 2: [160, 64], 3: [160, 40] };
   const podium = [1, 0, 2].map(i => top[i] ? `<div class="lg-p p${i + 1} ${top[i].me ? 'me' : ''}">
       <span class="lg-pt">${esc(top[i].t)}</span><span class="lg-ps">${top[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span>
