@@ -5540,3 +5540,5 @@ body.is-newbie .urgent.calm { display: none !important; }
 .who-guide:hover { background: var(--fill-2, rgba(4, 4, 19, .1)) !important; }
 .who-guide .ic, .who-guide svg { width: 20px; height: 20px; color: var(--ink-2); flex: none; }
 @media (max-width: 1280px) { .who-guide { padding: 0 10px !important; } }
+/* «Золотой лев» не достигнут — монета и пьедестал серые, пока не собраны все 7 бустов */
+.iso-prize-off { filter: grayscale(1) brightness(1.08) contrast(.9); opacity: .8; }

@@ -3204,7 +3204,7 @@ function boostMap(owned, sel) {
     const order = ['prize', ...all].sort((a, b) => pos(a)[2] - pos(b)[2] || pos(a)[1] - pos(b)[1]);
     const ownN = all.filter(id => doneTasks.has(id)).length;
     const pillar = id => {
-      const [cx, y0, zd] = pos(id), prize = id === 'prize', own = prize || doneTasks.has(id), lock = !prize && boostLocked(id), b = prize ? { id: 'pz' } : boostBranch(id);
+      const [cx, y0, zd] = pos(id), prize = id === 'prize', own = prize ? ownN === all.length : doneTasks.has(id), lock = !prize && boostLocked(id), b = prize ? { id: 'pz' } : boostBranch(id);
       const sc = prize ? 1.33 : 1, R1 = R0 * sc, th = tierH * sc;
       const tip = prize ? `Золотой лев · ${ownN} из ${all.length}` : `${BOOSTS[id].name} · ${boostBranch(id).t} · ${doneTasks.has(id) ? 'получен' : '+500 баллов'}`;
       // свой градиент ухода у каждой колонны: от её верха вниз; задние растворяются быстрее — ощущение глубины
@@ -3230,7 +3230,8 @@ function boostMap(owned, sel) {
         ${steps}
         <ellipse cx="${cx + 4}" cy="${y + 2}" rx="${top3 * .8}" ry="${top3 * K * .7}" fill="url(#isoShadow)" ${own ? '' : 'opacity=".6"'}/>
         ${!own ? '' : `<ellipse class="iso-glow" cx="${cx}" cy="${y - iw * .42}" rx="${iw * .55}" ry="${iw * .5}" fill="url(#isoG_${b.id})"/>`}
-        ${own ? `<image href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
+        ${prize && !own ? `<image class="iso-prize-off" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
+          : own ? `<image href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" preserveAspectRatio="xMidYMax meet"/>`
           : `<g class="iso-mystery"><image class="iso-safe" data-ry="${cx < 375 ? .32 : cx > 385 ? -.32 : 0}" x="${cx - iw * .55}" y="${y - iw * .86}" width="${iw * 1.1}" height="${iw * 1.1}" preserveAspectRatio="xMidYMid meet"/>
              <image class="iso-hid" href="assets/boosts/${id}.png" x="${cx - iw / 2}" y="${y - iw - 4}" width="${iw}" height="${iw}" opacity="0"/></g>`}
       </g>`; };
@@ -3268,7 +3269,7 @@ function boostsPage() {
         ${boostMap(owned, sel)}
         <div class="br-path">
           <div class="bp-top"><b>Путь к «Золотому льву»</b><span>${owned.length} из ${all.length} бустов</span></div>
-          <div class="bp-track"><div class="bp-bar2"><i style="width:${(owned.length / all.length * 100).toFixed(1)}%"></i>${Array.from({ length: all.length - 1 }, (_, k) => `<b style="left:${((k + 1) / all.length * 100).toFixed(2)}%"></b>`).join('')}</div><img class="bp-crown" src="assets/boosts/prize.png" alt="Золотой лев"></div>
+          <div class="bp-track"><div class="bp-bar2"><i style="width:${(owned.length / all.length * 100).toFixed(1)}%"></i>${Array.from({ length: all.length - 1 }, (_, k) => `<b style="left:${((k + 1) / all.length * 100).toFixed(2)}%"></b>`).join('')}</div><img class="bp-crown ${owned.length < all.length ? 'iso-prize-off' : ''}" src="assets/boosts/prize.png" alt="Золотой лев"></div>
           <div class="bp-foot">
             <span class="qpts">+${(owned.length * POINTS.per).toLocaleString('ru-RU')}${icon('points', 16)}</span><span class="bp-k">баллов за бусты</span>
             <span class="bp-sep"></span>
