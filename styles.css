@@ -6135,3 +6135,25 @@ body.c-pulse .pz-gam .bt-head.bt-head-v,body.c-pulse .pz-gam header.bt-head{back
 body.c-pulse .pz-gam .bt-head *{color:#fff}
 body.c-pulse .pz-gam .bt-head .bt-long{color:rgba(255,255,255,.62)!important}
 body.c-pulse .pz-gam .bt-card{top:96px!important}
+/* Пульс · колонны коллекции: чёрный камень, снизу красный свет */
+.pz-gam #isoSide stop:nth-child(1){stop-color:#140607}
+.pz-gam #isoSide stop:nth-child(2){stop-color:#4a1012}
+.pz-gam #isoSide stop:nth-child(3){stop-color:#24090a}
+.pz-gam #isoSide stop:nth-child(4){stop-color:#0c0405}
+.pz-gam #isoTop stop:nth-child(1){stop-color:#3a1315}
+.pz-gam #isoTop stop:nth-child(2){stop-color:#170708}
+.pz-gam #isoOrb stop:nth-child(1){stop-color:#3a1315}
+.pz-gam #isoOrb stop:nth-child(2){stop-color:#1a0809}
+.pz-gam #isoOrb stop:nth-child(3){stop-color:#0c0405}
+.pz-gam .iso-svg ellipse[fill="#E6E8ED"]{fill:#2a0c0e}
+.pz-gam .iso-svg [stroke="#fff"]{stroke:rgba(255,120,104,.35)}
+.pz-gam .br-wrap{background:radial-gradient(45% 35% at 50% 88%,rgba(239,49,36,.55),transparent 75%),radial-gradient(70% 50% at 50% 100%,rgba(143,15,18,.6),transparent 80%),radial-gradient(40% 30% at 50% 30%,rgba(239,49,36,.12),transparent 75%),#0e0e10!important}
+.pz-gam #isoC_gr stop,.pz-gam #isoG_gr stop{stop-color:#2a0c0e}
+.pz-gam #isoC_gr stop:nth-child(2),.pz-gam #isoC_gr stop:nth-child(3){stop-color:#5a1517}
+.pz-gam #isoGS_gr stop{stop-color:#2a0c0e}
+.pz-gam #isoGS_gr stop:nth-child(3),.pz-gam #isoGS_gr stop:nth-child(6){stop-color:#ff8a7a}
+.pz-gam #isoGT_gr stop:nth-child(1){stop-color:#ff8a7a}
+.pz-gam #isoGT_gr stop:nth-child(2){stop-color:#7a1c1e}
+.pz-gam #isoGT_gr stop:nth-child(3),.pz-gam #isoGT_gr stop:nth-child(4){stop-color:#2a0c0e}
+.pz-gam #isoT_gr stop:nth-child(1){stop-color:#ff8a7a}
+.pz-gam #isoT_gr stop:nth-child(2){stop-color:#2a0c0e}
