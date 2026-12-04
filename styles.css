@@ -7035,3 +7035,7 @@ body.c-mono .pz > section.pz-today{display:flex!important;flex-direction:column}
 body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside){background:radial-gradient(55% 75% at 100% 0,rgba(239,49,36,.38),transparent 70%),radial-gradient(70% 90% at 80% 0,rgba(137,126,255,.22),transparent 72%),#0B0B0D!important}
 body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside){background:radial-gradient(45% 60% at 100% 100%,rgba(239,49,36,.35),transparent 70%),radial-gradient(60% 80% at 85% 60%,rgba(137,126,255,.26),transparent 72%),#0B0B0D!important}
 body.c-mono .pz-side > section.pz-aside{background:radial-gradient(50% 55% at 100% 0,rgba(239,49,36,.32),transparent 70%),radial-gradient(75% 70% at 75% 0,rgba(137,126,255,.28),transparent 72%),#0B0B0D!important}
+/* Графит: диагональ — чёрный снизу слева → фиолетовый → красный сверху справа */
+body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside),
+body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside),
+body.c-mono .pz-side > section.pz-aside{background:linear-gradient(to top right,#0B0B0D 0%,#0B0B0D 55%,#2A2148 80%,#5A1E2A 92%,#8A1F1A 100%)!important}
