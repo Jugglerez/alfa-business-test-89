@@ -6040,3 +6040,9 @@ body.c-pulse .viewer .tb-reward{background:rgba(255,255,255,.06)!important;color
 body.c-pulse .viewer .tb-reward *{color:inherit}
 body.c-pulse .viewer .tb-reward span,body.c-pulse .viewer .tb-reward p{color:rgba(255,255,255,.62)!important}
 body.c-pulse .viewer{--red-tint:rgba(255,255,255,.06);--k-status-muted-negative:rgba(239,49,36,.18)}
+/* Панель прототипа · группы вариантов */
+.lab-grp{display:grid;gap:2px;margin:16px 0 4px;padding:0 8px}
+.lab-grp:first-child{margin-top:0}
+.lab-grp b{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.56)}
+.lab-grp span{font-size:12px;line-height:16px;color:rgba(255,255,255,.38)}
+.lab-grp.is-free b{color:#ff8a80}
