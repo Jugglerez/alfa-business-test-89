@@ -7081,3 +7081,52 @@ body.c-mono.c-pulse .viewer .badge.urgent *{color:inherit!important}
   .pz-boosts .pz-bcard{flex:0 0 240px!important;width:240px!important;min-width:0;margin:0!important;transform:none!important;scroll-snap-align:start;position:relative!important;left:auto!important}
   .pz-boosts .pz-bcard .pz-stage img{max-width:100%;height:auto}
 }
+@media (max-width:768px){
+  .pz-av-top{gap:12px}.pz-av-top b{font-size:20px;white-space:nowrap}.pz-av-top i{white-space:nowrap}
+  .pz-agent-viz .lb{font-size:12px}
+}
+/* Пульс: «Ускорим ваши процессы» — красная шапка, тёмное нутро */
+body.c-pulse:not(.c-mono) .pz-hand .card.hand{background:#151517!important;color:#fff!important;border:0!important}
+body.c-pulse:not(.c-mono) .pz-hand .hrow{background:transparent!important;border-color:rgba(255,255,255,.06)!important;transition:background .3s cubic-bezier(.4,0,.2,1)}
+body.c-pulse:not(.c-mono) .pz-hand .hrow:hover,body.c-pulse:not(.c-mono) .pz-hand .hrow.on{background:rgba(255,255,255,.05)!important}
+body.c-pulse:not(.c-mono) .pz-hand .hrow-b b{color:#fff!important}
+body.c-pulse:not(.c-mono) .pz-hand .hrow-b .fact{color:rgba(255,255,255,.55)!important}
+body.c-pulse:not(.c-mono) .pz-hand .hrow-b .gain{color:rgba(255,255,255,.86)!important}
+body.c-pulse:not(.c-mono) .pz-hand .rec-ava{background:rgba(255,255,255,.06)!important}
+body.c-pulse:not(.c-mono) .pz-hand .btn-dark{background:#EF3124!important;color:#fff!important}
+body.c-pulse:not(.c-mono) .pz-hand .btn-fill{background:rgba(255,255,255,.1)!important;color:#fff!important}
+/* мобилка: строка буста в «Сегодня» — иконка слева, текст на всю ширину, баллы под текстом */
+@media (max-width:768px){
+  .pz-today .pz-boostline{display:grid!important;grid-template-columns:48px 1fr;column-gap:12px;row-gap:8px;align-items:start;padding:16px!important}
+  .pz-today .pz-boostline img{grid-row:1 / span 2;width:48px!important;height:48px!important;margin:0!important}
+  .pz-today .pz-boostline > span:not(.pz-ppill){display:grid;gap:4px;min-width:0}
+  .pz-today .pz-boostline > span b{font-size:16px;line-height:20px}
+  .pz-today .pz-boostline > span i{font-size:14px;line-height:20px}
+  .pz-today .pz-boostline .pz-ppill{grid-column:2;justify-self:start;margin:0!important}
+}
+@media (max-width:768px){
+  .pz-today .pz-btn-split{gap:12px;padding:0 20px!important}
+  .pz-today .pz-btn-split span{white-space:nowrap}
+  .pz-offer-row{grid-template-columns:1fr!important}
+  .pz-offers .pz-sec-h,.pz-offers > div:first-child{flex-wrap:nowrap;white-space:nowrap}
+  body.c-pulse:not(.c-mono) .pz-hand .hand-panel,body.c-pulse:not(.c-mono) .pz-hand .hand-strip{background:#EF3124!important}
+}
+@media (max-width:768px){
+  .pz-aside .pz-agent{min-width:0;max-width:100%;box-sizing:border-box;overflow:hidden}
+  .pz-av-top{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:end}
+  .pz-av-top b{font-size:18px}.pz-av-top i{white-space:normal}
+  .pz-agent p{overflow-wrap:anywhere}
+  .pz-pts .pz-pts-h{gap:12px}.pz-pts .pz-pts-h .pz-link-all{white-space:nowrap;flex:none}
+  .pz-pts .pz-pts-h .pz-k{min-width:0}
+  :is(.pz,.pz-side) > section.pz-pts{display:flex!important;flex-direction:column;align-items:stretch}
+  .pz-pts .pz-pts-body{align-self:center;margin:8px auto!important;position:relative;left:auto!important;top:auto!important;transform:none!important}
+  .pz-pts .pz-pts-info{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 0 16px!important;position:static!important;padding:0!important}
+}
+@media (max-width:768px){
+  .pz-pts .pz-pts-h{display:flex!important;justify-content:space-between;align-items:center;position:static!important}
+  .pz-pts .pz-pts-h .pz-k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:static!important}
+  .pz-pts .pz-pts-h .pz-link-all{position:static!important}
+}
+/* Пульс: стеклянные кнопки быстрых действий */
+body.c-pulse:not(.c-mono) .pz-qa .pz-qa-b:not(.main){background:rgba(255,255,255,.06)!important;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+body.c-pulse:not(.c-mono) .pz-qa .pz-qa-b:not(.main):hover{background:rgba(255,255,255,.12)!important}
