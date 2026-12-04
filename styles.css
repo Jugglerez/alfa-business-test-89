@@ -6884,3 +6884,5 @@ body.c-mono .pz-side > section.pz-money .pz-spark .sp-d{fill:#EF3124;stroke:#fff
 .pz-spark .sp-d{r:3.5}
 body.c-mono .pz-spark .sp-s0{stop-color:#EF3124;stop-opacity:.22}
 body.c-mono .pz-side > section.pz-money .pz-spark .sp-a{fill:url(#pzSpG)!important}
+body.c-mono .pz-side > section.pz-money .pz-spark .sp-l,.pz-spark .sp-l{stroke:#EF3124!important}
+body.c-mono .pz-side > section.pz-money .pz-spark .sp-d{fill:#fff!important;stroke:#EF3124!important;stroke-width:2.5}
