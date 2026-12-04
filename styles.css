@@ -6179,3 +6179,8 @@ body.c-pulse .pz-gam .br-iso2::before{content:'';position:absolute;z-index:-1;le
 @media (prefers-reduced-motion:reduce){body.c-pulse .pz-gam .br-iso2::before{animation:none}}
 body.c-pulse .pz-gam .iso-safe-sh{opacity:1}
 body.c-pulse .pz-gam #isoShadow stop:first-child{stop-color:rgba(0,0,0,.75)}
+/* Пульс · без ореола вокруг сейфов; одно большое пятно за всей композицией */
+body.c-pulse .pz-gam .iso-svg image.iso-safe{filter:none!important}
+body.c-pulse .pz-gam .br-iso2::before{width:120%;top:46%;background:radial-gradient(closest-side,rgba(239,49,36,.5),rgba(180,20,24,.3) 40%,rgba(110,10,14,.14) 68%,transparent);filter:blur(40px)}
+body.c-pulse .pz-gam .br-iso2::before{background:radial-gradient(closest-side,rgba(255,60,44,.9),rgba(220,30,30,.55) 35%,rgba(140,12,16,.25) 65%,transparent)!important;filter:blur(48px)!important;opacity:1}
+@keyframes pzBreath{from{opacity:.8;transform:translate(-50%,-50%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1.03)}}
