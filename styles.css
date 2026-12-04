@@ -6255,3 +6255,4 @@ body.c-pulse .pz-gam .br-wrap{background:radial-gradient(70% 60% at 50% 45%,tran
 /* Пульс · рифлёный фон компактнее, края уходят в прозрачность по кругу */
 body.c-pulse .pz-gam .br-wrap{background:#0e0e10!important}
 body.c-pulse .pz-gam .br-iso2::after{content:'';position:absolute;z-index:-2;left:50%;top:46%;width:64%;aspect-ratio:3/4;transform:translate(-50%,-50%);background:url(assets/pz/ref/ribglass.jpg) center/cover no-repeat;-webkit-mask:radial-gradient(closest-side,#000 45%,transparent 100%);mask:radial-gradient(closest-side,#000 45%,transparent 100%);pointer-events:none}
+body.c-pulse .pz-gam .br-iso2::after{width:76%;-webkit-mask:radial-gradient(closest-side,#000 65%,transparent 100%);mask:radial-gradient(closest-side,#000 65%,transparent 100%)}
