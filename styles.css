@@ -6310,3 +6310,35 @@ body.c-pulse .badge.urgent::before{content:'';width:8px;height:8px;flex:none;bor
 @keyframes pzDot{0%{box-shadow:0 0 0 0 rgba(239,49,36,.6)}100%{box-shadow:0 0 0 8px rgba(239,49,36,0)}}
 @media (prefers-reduced-motion:reduce){body.c-pulse .badge.urgent::before{animation:none}}
 body.c-pulse .due{color:rgba(255,255,255,.56)!important}
+/* Пульс · новая раскладка: дела главные, деньги компактно справа, прогноз по запросу */
+.pz > section.pz-today{grid-column:1 / 9!important;grid-row:3!important}
+.pz > section.pz-cases{grid-column:1 / 9!important;grid-row:4!important}
+.pz > section.pz-money{grid-column:9 / 13!important;grid-row:3 / 5!important;display:flex;flex-direction:column;gap:8px}
+.pz > section.pz-fore{grid-column:1 / -1;grid-row:5;display:flex;flex-direction:column}
+.pz > section.pz-club{grid-column:1 / 5!important;grid-row:6!important}
+.pz > section.pz-boosts{grid-column:5 / 13!important;grid-row:6!important}
+.pz > section.pz-ops{grid-column:1 / -1!important;grid-row:7!important}
+.pz-boosts .pz-bcards{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.pz-today .pz-sec-h{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pz-money .pz-sum{font-size:40px!important;line-height:48px!important}
+.pz-spark{width:100%;height:auto;margin:8px 0 0}
+.pz-spark .sp-a{fill:rgba(239,49,36,.18)}
+.pz-spark .sp-l{fill:none;stroke:#FF5A4D;stroke-width:2.5;stroke-linecap:round}
+.pz-spark .sp-d{fill:#fff;stroke:#EF3124;stroke-width:3}
+.pz-btn-ghost{background:rgba(255,255,255,.08)!important;color:#fff!important;border:0!important;align-self:flex-start;margin-top:8px}
+.pz-agent{margin-top:auto;display:grid;gap:12px;padding:24px;border-radius:24px;background:rgba(255,255,255,.05)}
+.pz-agent-k{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff}
+.pz-agent-k .ic,.pz-agent-k svg{color:#FF6B5E}
+.pz-agent p{margin:0;font-size:16px;line-height:24px;color:rgba(255,255,255,.86);text-wrap:pretty}
+.pz-agent p b{color:#fff}
+.pz-boostline{display:flex;align-items:center;gap:16px;width:100%;margin:8px 0 16px;padding:12px 16px 12px 12px;border:0;border-radius:20px;background:rgba(0,0,0,.22);color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .3s var(--pz-soft)}
+.pz-boostline:hover{background:rgba(0,0,0,.32)}
+.pz-boostline img{width:48px;height:48px;object-fit:contain;flex:none}
+.pz-boostline>span:not(.qpts){display:grid;gap:2px;flex:1;min-width:0}
+.pz-boostline b{font-size:15px;font-weight:600}
+.pz-boostline i{font-style:normal;font-size:13px;color:rgba(255,255,255,.72)}
+.pz-boostline .qpts{flex:none;display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:32px;background:#897EFF;color:#fff;font-weight:600;font-size:14px}
+.pz-boostline .qpts svg{color:#fff}
+.pz-today .badge.urgent{background:rgba(0,0,0,.25)!important}
+.pz-today .badge.urgent::before{background:#fff}
+@media (max-width:1100px){.pz > section.pz-today,.pz > section.pz-cases,.pz > section.pz-money,.pz > section.pz-club,.pz > section.pz-boosts{grid-column:1 / -1!important;grid-row:auto!important}.pz > section.pz-fore,.pz > section.pz-ops{grid-row:auto!important}}

@@ -8,6 +8,7 @@
   const D0 = new Date(2026, 11, 3);   // «сегодня» прототипа — 3 декабря
   let DAYS = +(localStorage.getItem('pz-range') || 30); if (![7, 30, 90, 365].includes(DAYS)) DAYS = 30;
   let CMP = localStorage.getItem('pz-cmp') === '1';
+  let EXP = localStorage.getItem('pz-exp') === '1';
   let VIEW = localStorage.getItem('pz-view') || 'line'; if (!['line', 'bars', 'flow', 'cal'].includes(VIEW)) VIEW = 'line';
   const RLBL = { 7: ['неделю', '7 дней'], 30: ['месяц', '30 дней'], 90: ['квартал', '3 месяца'], 365: ['год', 'год'] };
   const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -93,8 +94,8 @@
     const next = ev.find(e => e.day > 0 && e.sum < 0);
     const chips = [['Подписать срочные', 'data-hot-open="1"'], ['Все бусты', 'data-task-all="1"']];
     return `<div class="pz" data-pz>
-      <header class="pz-hero"><h1 class="pz-title">Деньги под контролем на ${RLBL[DAYS][0]} вперёд</h1>
-        <p class="pz-lead">Прогноз счёта, срочные дела и то, что ускорит бизнес, — на одном экране.</p>
+      <header class="pz-hero"><h1 class="pz-title">Что важно сегодня</h1>
+        <p class="pz-lead">Срочные дела, деньги и то, что ускорит бизнес, — на одном экране.</p>
 </header>
       <form class="pz-cmd" data-pz-form>
         <span class="pz-cmd-i" aria-hidden="true"><i class="pz-ai-ic">${icon('MagicWandLine24Icon', 20)}</i><span class="pz-wave"><i></i><i></i><i></i><i></i><i></i></span></span>
@@ -103,41 +104,40 @@
         <button class="pz-cmd-go" type="submit" aria-label="Отправить">${icon('ArrowUpLine24Icon', 20)}</button>
       </form>
 
-      <section class="pz-money" aria-labelledby="pz-h">
-        <div class="pz-money-top">
-          <div class="pz-bal"><span id="pz-h" class="pz-k">На счетах сейчас</span>
-            <b class="pz-sum">${Math.floor(BAL).toLocaleString('ru-RU')}<span>,${String(Math.round(BAL % 1 * 100)).padStart(2, '0')} ₽</span></b>
-            <span class="pz-fc">Через ${RLBL[DAYS][1]} — <b>≈ ${short(last)}</b>. Меньше всего денег будет ${dLabel(lowI).toLowerCase()}: <b>${short(min)}</b></span></div>
-          <div class="pz-dp" aria-live="polite">${dayPanel(0, ev, s)}</div>
-        </div>
-        <div class="pz-views" role="tablist" aria-label="Вид графика">${[['line', 'Линия'], ['bars', 'Столбики'], ['flow', 'Поток'], ['cal', 'Календарь']].map(([k, t]) => `<button type="button" role="tab" data-pz-view="${k}" class="${k === VIEW ? 'on' : ''}" aria-selected="${k === VIEW}">${t}</button>`).join('')}</div>
-        <div class="pz-chart-w v-${VIEW}">${chart(ev, s)}<i class="pz-mk pz-mk-low" style="left:${(lowI / (DAYS - 1) * 100).toFixed(2)}%;top:${(((16 + (scale(s)[1] - min) / (scale(s)[1] - scale(s)[0]) * 164)) / 220 * 100).toFixed(2)}%"></i><i class="pz-mk-line" aria-hidden="true"></i><i class="pz-mk pz-mk-dot"></i></div>
-        <div class="pz-axis" aria-hidden="true">${(DAYS === 7 ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4].map(k => Math.round(k * (DAYS - 1) / 4))).map(i => `<span style="left:${(i / (DAYS - 1) * 100).toFixed(2)}%">${i === 0 ? 'сегодня' : DAYS === 365 ? MON[dayDate(i).getMonth()].slice(0, 3) + ' ' + dayDate(i).getFullYear() : dayDate(i).getDate() + ' ' + MON[dayDate(i).getMonth()].slice(0, 3)}</span>`).join('')}</div>
-        <div class="pz-chart-bar"><div class="pz-seg" role="tablist" aria-label="Период"><i class="pz-seg-thumb" aria-hidden="true"></i>${[[7, 'Неделя'], [30, 'Месяц'], [90, 'Квартал'], [365, 'Год']].map(([n, t]) => `<button type="button" role="tab" data-pz-range="${n}" class="${n === DAYS ? 'on' : ''}" aria-selected="${n === DAYS}">${t}</button>`).join('')}</div></div>
-        <p class="pz-legend"><span class="lg-out">Платежи и налоги ${short(-ev.filter(e => e.sum < 0).reduce((t, e) => t + e.sum, 0)).replace(/^/, '−')}</span><span class="lg-in">Поступления +${short(ev.filter(e => e.sum > 0).reduce((t, e) => t + e.sum, 0))}</span><button type="button" class="pz-cmp ${CMP ? 'on' : ''}" data-pz-cmp="1" aria-pressed="${CMP}"><i aria-hidden="true"></i>Сравнить с прошлым периодом</button><span class="lg-tip">Ведите по графику — справа покажем день</span></p>
-      </section>
-
       <section class="pz-today" aria-labelledby="pz-t">
-        <h2 id="pz-t" class="pz-h2">Сегодня</h2>
-        ${hot.length ? `<ul class="pz-rows">${hot.slice(0, 3).map(d => `<li><button type="button" data-open="${d.id}"><span><b>${esc(d.party)}</b><i>${esc(d.kind)} ${esc(d.num)} · ${esc(d.due)}</i></span><b class="pz-amt">${money(d.sum)}</b></button></li>`).join('')}</ul>
-          <button type="button" class="pz-btn pz-btn-red" data-hot-open="1">Подписать ${hot.length} · ${short(hotSum)}</button>`
+        <div class="pz-sec-h"><h2 id="pz-t" class="pz-h2">Сегодня</h2>${hot.length ? `<span class="badge urgent">до 18:00</span>` : ''}</div>
+        ${hot.length ? `<ul class="pz-rows">${hot.slice(0, 3).map(d => `<li><button type="button" data-open="${d.id}"><span><b>${esc(d.party)}</b><i>${esc(d.kind)} ${esc(d.num)}</i></span><b class="pz-amt">${money(d.sum)}</b></button></li>`).join('')}</ul>
+          ${(t => t ? `<button type="button" class="pz-boostline" data-task="${t.id}"><img src="assets/pz/ac/${t.id}.png" alt=""><span><b>${esc(t.title)}</b><i>Перед крупным платежом новому получателю — проверка за 1 минуту</i></span><span class="qpts">+${t.points}${icon('points', 16)}</span></button>` : '')(TASKS.find(t => t.id === 't1' && !doneTasks.has(t.id)))}
+          <button type="button" class="pz-btn pz-btn-white" data-hot-open="1">Подписать ${hot.length} · ${short(hotSum)}</button>`
           : `<p class="pz-calm">Срочного нет. Следующий платёж — ${next ? `${dLabel(next.day).toLowerCase()}, ${esc(next.title)}` : 'не запланирован'}.</p>`}
       </section>
 
       <section class="pz-cases" aria-labelledby="pz-c">
         <h2 id="pz-c" class="pz-h2">Дела</h2>
-        ${cats.length ? `<ul class="pz-rows pz-cats">${cats.map(({ c, list }) => `<li><button type="button" data-open="${list[0].id}"><span><b>${esc(c.title)}</b><i>${list[0].due ? esc(list[0].due) : ''}</i></span><b class="pz-n ${list.some(d => d.hot) ? 'hot' : ''}">${list.length}</b></button></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
+        ${cats.length ? `<ul class="pz-rows pz-cats">${cats.map(({ c, list }) => `<li><button type="button" data-open="${list[0].id}"><span><b>${esc(c.title)}</b><i>${list[0].due ? esc(list[0].due) : 'без срока'}</i></span><b class="pz-n ${list.some(d => d.hot) ? 'hot' : ''}">${list.length}</b></button></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
       </section>
 
-      <section class="pz-ai" aria-labelledby="pz-a">
-        <div class="pz-say" aria-label="Подсказка ассистента"><span class="pz-say-k"><i class="pz-orb-s" aria-hidden="true"></i>Альфа · только что</span>
-          <p class="pz-say-t">${dLabel(lowI)} на счёте останется <b>${short(min)}</b>${(w => w ? ` — после платежа «${esc(w.title)}»` : '')(ev.filter(e => e.day > 0 && e.day <= lowI && e.sum < 0 && !e.hot).sort((a, b) => a.sum - b.sum)[0])}. Подсказать, что можно сдвинуть?</p>
+      <section class="pz-money" aria-labelledby="pz-h">
+        <span id="pz-h" class="pz-k">На счетах сейчас</span>
+        <b class="pz-sum">${Math.floor(BAL).toLocaleString('ru-RU')}<span>,${String(Math.round(BAL % 1 * 100)).padStart(2, '0')} ₽</span></b>
+        <span class="pz-fc">После срочных платежей — <b>${short(s[0])}</b></span>
+        ${(() => { const P = s.map((v, i) => [i / (DAYS - 1) * 300, 8 + (Math.max(...s) - v) / ((Math.max(...s) - Math.min(...s)) || 1) * 48]); return `<svg class="pz-spark" viewBox="0 0 300 64" aria-hidden="true"><path d="${smooth(P.filter((_, i) => KS().includes(i)))} L300,64 L0,64 Z" class="sp-a"/><path d="${smooth(P.filter((_, i) => KS().includes(i)))}" class="sp-l"/><circle cx="${P[lowI][0].toFixed(1)}" cy="${P[lowI][1].toFixed(1)}" r="4" class="sp-d"/></svg>`; })()}
+        <span class="pz-fc">Через ${RLBL[DAYS][1]} ≈ <b>${short(last)}</b> · минимум ${dLabel(lowI).toLowerCase()}: <b>${short(min)}</b></span>
+        <button type="button" class="pz-btn pz-btn-ghost" data-pz-exp="1" aria-expanded="${EXP}">${EXP ? 'Свернуть прогноз' : 'Открыть прогноз'}</button>
+        <div class="pz-agent" aria-label="Альфа-ассистент"><span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>
+          <p>${dLabel(lowI)} останется <b>${short(min)}</b>${(w => w ? ` — после платежа «${esc(w.title)}»` : '')(ev.filter(e => e.day > 0 && e.day <= lowI && e.sum < 0 && !e.hot).sort((a, b) => a.sum - b.sum)[0])}. Подсказать, что можно сдвинуть?</p>
           <span class="pz-say-a"><button type="button" class="pz-chip" data-pz-ask="low">Показать</button><button type="button" class="pz-chip" data-pz-ask="tax">Налоги</button></span></div>
-        <div class="pz-ai-b"><span class="pz-ai-k">Альфа-ассистент</span>
-          <h2 id="pz-a" class="pz-ai-t">Следит за деньгами и подсказывает до того, как станет поздно</h2>
-          <div class="pz-chips" role="list">${chips.map(([t, a]) => `<button type="button" class="pz-chip" role="listitem" ${a}>${t}</button>`).join('')}</div>
-</div>
       </section>
+
+      ${EXP ? `<section class="pz-fore" data-pz-fore aria-label="Прогноз остатка">
+        <div class="pz-money-top"><div class="pz-bal"><h2 class="pz-h2">Прогноз остатка</h2><span class="pz-fc">Ведите по графику — справа покажем день</span></div><div class="pz-dp" aria-live="polite">${dayPanel(0, ev, s)}</div></div>
+        <div class="pz-views" role="tablist" aria-label="Вид графика">${[['line', 'Линия'], ['bars', 'Столбики'], ['flow', 'Поток'], ['cal', 'Календарь']].map(([k, t]) => `<button type="button" role="tab" data-pz-view="${k}" class="${k === VIEW ? 'on' : ''}" aria-selected="${k === VIEW}">${t}</button>`).join('')}</div>
+        <div class="pz-chart-w v-${VIEW}">${chart(ev, s)}<i class="pz-mk pz-mk-low" style="left:${(lowI / (DAYS - 1) * 100).toFixed(2)}%;top:${(((16 + (scale(s)[1] - min) / (scale(s)[1] - scale(s)[0]) * 164)) / 220 * 100).toFixed(2)}%"></i><i class="pz-mk-line" aria-hidden="true"></i><i class="pz-mk pz-mk-dot"></i></div>
+        <div class="pz-axis" aria-hidden="true">${(DAYS === 7 ? [0, 1, 2, 3, 4, 5, 6] : [0, 1, 2, 3, 4].map(k => Math.round(k * (DAYS - 1) / 4))).map(i => `<span style="left:${(i / (DAYS - 1) * 100).toFixed(2)}%">${i === 0 ? 'сегодня' : DAYS === 365 ? MON[dayDate(i).getMonth()].slice(0, 3) + ' ' + dayDate(i).getFullYear() : dayDate(i).getDate() + ' ' + MON[dayDate(i).getMonth()].slice(0, 3)}</span>`).join('')}</div>
+        <div class="pz-chart-bar"><div class="pz-seg" role="tablist" aria-label="Период"><i class="pz-seg-thumb" aria-hidden="true"></i>${[[7, 'Неделя'], [30, 'Месяц'], [90, 'Квартал'], [365, 'Год']].map(([n, t]) => `<button type="button" role="tab" data-pz-range="${n}" class="${n === DAYS ? 'on' : ''}" aria-selected="${n === DAYS}">${t}</button>`).join('')}</div></div>
+        <p class="pz-legend"><span class="lg-out">Платежи и налоги ${short(-ev.filter(e => e.sum < 0).reduce((t, e) => t + e.sum, 0)).replace(/^/, '−')}</span><span class="lg-in">Поступления +${short(ev.filter(e => e.sum > 0).reduce((t, e) => t + e.sum, 0))}</span><button type="button" class="pz-cmp ${CMP ? 'on' : ''}" data-pz-cmp="1" aria-pressed="${CMP}"><i aria-hidden="true"></i>Сравнить с прошлым периодом</button></p>
+      </section>` : ''}
+
       <section class="pz-club" aria-labelledby="pz-b">
         <img class="pz-club-art ${owned < 7 ? 'off' : ''}" src="assets/pz/ac/lion.png" alt="">
         <h2 id="pz-b" class="pz-h2">Прокачка бизнеса</h2>
@@ -149,7 +149,7 @@
 
       <section class="pz-boosts" aria-labelledby="pz-u">
         <div class="pz-sec-h"><h2 id="pz-u" class="pz-h2">Ускорит ваш бизнес</h2><button type="button" class="pz-link" data-task-all="1">Все бусты</button></div>
-        ${tasks.length ? `<div class="pz-bcards">${tasks.map(t => `<button type="button" class="pz-bcard" data-task="${t.id}"><span class="pz-stage" aria-hidden="true"><img src="assets/pz/ac/${t.id}.png" alt=""></span><b>${esc(t.title)}</b><span>${esc(t.why.split('.')[0])}</span><em>+${t.points} баллов · ${t.min} мин</em></button>`).join('')}</div>` : '<p class="pz-calm">Все бусты подключены — вы «Супер Босс».</p>'}
+        ${tasks.length ? `<div class="pz-bcards">${tasks.slice(0, 3).map(t => `<button type="button" class="pz-bcard" data-task="${t.id}"><span class="pz-stage" aria-hidden="true"><img src="assets/pz/ac/${t.id}.png" alt=""></span><b>${esc(t.title)}</b><span>${esc(t.why.split('.')[0])}</span><em>+${t.points} баллов · ${t.min} мин</em></button>`).join('')}</div>` : '<p class="pz-calm">Все бусты подключены — вы «Супер Босс».</p>'}
       </section>
 
       <section class="pz-ops" aria-labelledby="pz-o">
@@ -178,8 +178,9 @@
     window.__pzSet = set;
   };
   const ask = k => {
+    if (!EXP) { EXP = true; localStorage.setItem('pz-exp', '1'); render(); return setTimeout(() => ask(k), 80); }
     const ev = events(), s = series(ev);
-    const chart = document.querySelector('.pz-money'); chart && chart.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const chart = document.querySelector('[data-pz-fore]'); chart && chart.scrollIntoView({ block: 'center', behavior: 'smooth' });
     if (k === 'low') window.__pzSet && window.__pzSet(s.indexOf(Math.min(...s)));
     if (k === 'tax') { const t = ev.filter(e => e.kind === 'tax'); window.__pzSet && t[0] && window.__pzSet(t[0].day); if (typeof toast === 'function') toast(`Налоги в декабре: ${rub(t.reduce((a, e) => a + e.sum, 0))} — ${t.map(e => e.title).join(', ')}`); }
   };
@@ -196,6 +197,7 @@
   };
   document.addEventListener('click', e => { if (e.target.closest('[data-pz-mic]')) { e.preventDefault(); listen(); return; } });
   document.addEventListener('click', e => { const a = e.target.closest('[data-pz-ask]'); if (a) { e.preventDefault(); ask(a.dataset.pzAsk); } const f = e.target.closest('[data-pz-focus]'); if (f) { e.preventDefault(); const i = document.querySelector('.pz-cmd-in'); i && (i.scrollIntoView({ block: 'center', behavior: 'smooth' }), i.focus({ preventScroll: true })); } const rg = e.target.closest('[data-pz-range]'); if (rg) { DAYS = +rg.dataset.pzRange; localStorage.setItem('pz-range', DAYS); const keep = scrollY; render(); scrollTo(0, keep); return; }
+    const xp = e.target.closest('[data-pz-exp]'); if (xp) { EXP = !EXP; localStorage.setItem('pz-exp', EXP ? '1' : '0'); render(); if (EXP) setTimeout(() => document.querySelector('[data-pz-fore]')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); return; }
     const vw = e.target.closest('[data-pz-view]'); if (vw) { VIEW = vw.dataset.pzView; localStorage.setItem('pz-view', VIEW); const keep = scrollY; render(); scrollTo(0, keep); return; }
     const cd = e.target.closest('[data-pz-cday]'); if (cd) { const ev = events(), sr = series(ev), pn = document.querySelector('.pz-dp'); document.querySelectorAll('.pz-cal-d.on').forEach(b => b.classList.remove('on')); cd.classList.add('on'); if (pn) pn.innerHTML = dayPanel(+cd.dataset.pzCday, ev, sr); return; }
     const cm = e.target.closest('[data-pz-cmp]'); if (cm) { CMP = !CMP; localStorage.setItem('pz-cmp', CMP ? '1' : '0'); const keep = scrollY; render(); scrollTo(0, keep); return; }
