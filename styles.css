@@ -6360,3 +6360,6 @@ body.c-pulse .due{color:rgba(255,255,255,.56)!important}
 .pz-chip-main{background:#fff!important;color:#151517!important;border-color:transparent!important}
 .pz-agent.done{background:rgba(255,255,255,.08)}
 .pz-agent.hide{opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .4s var(--pz-soft),transform .4s var(--pz-soft)}
+/* Пульс · карточка «Прокачка бизнеса»: отзеркаленный красный ореол, уходящий в темноту */
+.pz > section.pz-club::before{background:url(assets/pz/ref/halo-club.jpg) right center/cover no-repeat!important;opacity:1!important;-webkit-mask:none!important;mask:none!important}
+body.c-pulse .pz-amt.pos,body.c-pulse .pz b.pos{color:#fff!important}
