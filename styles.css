@@ -6403,3 +6403,6 @@ body.c-pulse .page::after{width:62%!important;height:560px!important;aspect-rati
 .pz > section.pz-money::before{left:0!important;right:auto!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:16/9!important;bottom:-16%!important;top:auto!important;background-size:100% 100%!important;background-position:center!important;transform:none!important;-webkit-mask:linear-gradient(180deg,transparent 0,#000 35%)!important;mask:linear-gradient(180deg,transparent 0,#000 35%)!important}
 .pz-money .pz-agent{margin-top:24px!important}
 .pz > section.pz-money::before{bottom:-8%!important}
+/* Пульс · ассистент внизу поверх волны, матовое стекло */
+.pz-money .pz-agent{margin-top:auto!important;position:relative;z-index:1;background:rgba(255,255,255,.07)!important;-webkit-backdrop-filter:blur(20px) saturate(1.3)!important;backdrop-filter:blur(20px) saturate(1.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.06),0 16px 32px rgba(0,0,0,.35)!important}
+.pz > section.pz-money::before{bottom:-4%!important}
