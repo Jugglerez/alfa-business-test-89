@@ -6703,3 +6703,4 @@ body.c-pulse .pz-gam .br-wrap{position:relative;isolation:isolate}
 body.c-pulse .pz-gam .br-wrap::after{display:block!important;content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--pz-rib);opacity:.55;-webkit-mask:radial-gradient(55% 50% at 50% 42%,transparent 55%,#000 100%);mask:radial-gradient(55% 50% at 50% 42%,transparent 55%,#000 100%)}
 body.c-pulse .pz-gam .br-wrap{overflow:hidden!important}
 body.c-pulse .pz-gam .br-iso2::before{width:120%!important;aspect-ratio:16/10!important;top:54%!important}
+body.c-pulse .pz-gam .br-wrap::after{display:none!important}
