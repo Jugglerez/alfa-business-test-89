@@ -117,7 +117,7 @@
           : (() => { const up = docs.filter(d => !d.hot && d.due).sort((a, b) => dueKey(a) < dueKey(b) ? -1 : 1).slice(0, 3);
               return `<div class="pz-clear"><span class="pz-clear-ic">${icon('CheckmarkCircleLine24Icon', 24)}</span><span><b>На сегодня всё подписано</b><i>Срочных платежей нет. Ближайшие — ниже, можно подготовить заранее.</i></span></div>
               ${up.length ? `<ul class="pz-rows">${up.map(d => `<li><button type="button" data-open="${d.id}"><span><b>${esc(d.party || d.title || '')}</b><i>${esc([d.kind, d.num].filter(Boolean).join(' '))} · ${esc(d.due)}</i></span>${d.sum ? `<b class="pz-amt">${money(d.sum)}</b>` : ''}</button></li>`).join('')}</ul>` : `<p class="pz-calm">Следующий платёж — ${next ? `${dLabel(next.day).toLowerCase()}, ${esc(next.title)}` : 'не запланирован'}.</p>`}
-              <button type="button" class="pz-btn pz-btn-white pz-btn-split" data-pz-qa="Создать платёж"><span>Создать платёж</span>${icon('chevron', 20)}</button>`; })()}
+              <button type="button" class="pz-btn pz-btn-white pz-btn-split pz-clear-btn" data-pz-qa="Создать платёж"><span>Создать платёж</span>${icon('chevron', 20)}</button>`; })()}
       </section>
 
       <section class="pz-cases" aria-labelledby="pz-c">
@@ -157,9 +157,19 @@
 
       <section class="pz-aside" aria-label="Альфа-ассистент">
         ${(() => {
-          const head = `<span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>` + `<div class="pz-agent-viz" aria-hidden="true"><span><i>Сегодня</i><b>${short(s[0])}</b></span><span class="low"><i>${dLabel(lowI)}</i><b>${short(min)}</b></span><span><i>Через ${RLBL[DAYS][1]}</i><b>${short(last)}</b></span></div>`;
-          if (MOVE) return `<div class="pz-agent done">${head}<p>Перенесли «${esc(MOVE.title)}» на ${dLabel(MOVE.to).toLowerCase()}. Самый низкий остаток теперь <b>${short(min)}</b>.</p><span class="pz-say-a"><button type="button" class="pz-chip" data-pz-undo="1">Отменить</button></span></div>`;
           const c = ev.filter(e => e.kind === 'pay' && !e.boost && e.sum < 0 && e.day > 0 && e.day <= lowI).sort((x, y) => y.day - x.day)[0], inc = c && ev.find(e => e.sum > 0 && e.day > c.day);
+          const viz = (() => { const W = 320, H = 150, after = (c && inc && !MOVE) ? s.map((v, i) => i >= c.day && i < inc.day ? v - c.sum : v) : null, all = after ? s.concat(after) : s, hi = Math.max(...all), lo = Math.min(...all), X = i => 8 + i / (DAYS - 1) * (W - 16), Y = v => 24 + (hi - v) / ((hi - lo) || 1) * (H - 56), K = KS(), L = smooth(K.map(i => [X(i), Y(s[i])]));
+            const mins = after ? Math.min(...after) : null;
+            const ticks = [0, Math.round((DAYS - 1) / 2), DAYS - 1].map(i => `<text x="${X(i)}" y="${H - 4}" text-anchor="${i ? (i === DAYS - 1 ? 'end' : 'middle') : 'start'}" class="ax">${i ? dayDate(i).getDate() + ' ' + MON[dayDate(i).getMonth()].slice(0, 3) : 'сегодня'}</text>`).join('');
+            const big = ev.filter(e => Math.abs(e.sum) >= 150000 && e.day > 0 && e.day < DAYS).slice(0, 8).map(e => `<circle cx="${X(e.day)}" cy="${Y(s[e.day])}" r="3" class="${e.sum > 0 ? 'in' : 'out'}"/>`).join('');
+            return `<div class="pz-agent-viz"><div class="pz-av-top"><span><i>Минимум ${dLabel(lowI).toLowerCase()}</i><b class="low">${short(min)}</b></span>${after ? `<span class="arr">${icon('chevron', 16)}</span><span><i>После переноса</i><b class="up">${short(mins)}</b></span>` : `<span><i>Через ${RLBL[DAYS][1]}</i><b>${short(last)}</b></span>`}</div>
+              <svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="pzAvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EF3124" stop-opacity=".35"/><stop offset="1" stop-color="#EF3124" stop-opacity="0"/></linearGradient></defs>
+                ${[0, 1, 2].map(k => `<line x1="8" x2="${W - 8}" y1="${24 + k * (H - 56) / 2}" y2="${24 + k * (H - 56) / 2}" class="grid"/>`).join('')}
+                <path d="${L} L${X(DAYS - 1)},${H - 24} L${X(0)},${H - 24} Z" fill="url(#pzAvG)"/><path d="${L}" class="ln"/>
+                ${after ? `<path d="${smooth(K.map(i => [X(i), Y(after[i])]))}" class="ln-after"/><rect x="${X(c.day)}" y="16" width="${X(inc.day) - X(c.day)}" height="${H - 40}" rx="4" class="win"/><text x="${X(c.day)}" y="12" class="lb">${esc(c.title.split(" ·")[0].toLowerCase())} −${short(-c.sum).replace(' ₽', '')}</text><text x="${X(inc.day)}" y="${H - 28}" text-anchor="end" class="lb in">+${short(inc.sum).replace(' ₽', '')}</text>` : ''}
+                ${big}<circle cx="${X(lowI)}" cy="${Y(min)}" r="5" class="low"/>${ticks}</svg></div>`; })();
+          const head = `<span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>` + viz;
+          if (MOVE) return `<div class="pz-agent done">${head}<p>Перенесли «${esc(MOVE.title)}» на ${dLabel(MOVE.to).toLowerCase()}. Самый низкий остаток теперь <b>${short(min)}</b>.</p><span class="pz-say-a"><button type="button" class="pz-chip" data-pz-undo="1">Отменить</button></span></div>`;
           if (!c || !inc) return `<div class="pz-agent">${head}<p>Денег хватает на все платежи месяца. Минимум — <b>${short(min)}</b> ${dLabel(lowI).toLowerCase()}.</p></div>`;
           return `<div class="pz-agent">${head}<p>${dLabel(lowI)} останется <b>${short(min)}</b>. Предлагаю перенести «${esc(c.title)}» (${short(-c.sum)}) на ${dLabel(inc.day).toLowerCase()} — после поступления ${short(inc.sum)}.</p>
             <span class="pz-say-a"><button type="button" class="pz-chip pz-chip-main" data-pz-move="${c.day}|${inc.day}|${c.sum}">Перенести на ${dayDate(inc.day).getDate()} ${MON[dayDate(inc.day).getMonth()].slice(0, 3)}</button><button type="button" class="pz-chip" data-pz-skip="1">Не сейчас</button></span></div>`;

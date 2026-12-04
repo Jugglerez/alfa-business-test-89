@@ -6991,3 +6991,29 @@ body.c-mono .pz-side > section.pz-aside{display:flex!important;flex-direction:co
 body.c-mono .pz-aside .pz-agent{display:flex;flex-direction:column;height:100%}
 body.c-mono .pz-aside .pz-agent-viz{margin:auto 0 24px}
 body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside) .pz-btn-white :is(span,b,svg){color:#0B0B0D!important}
+/* ассистент: настоящий график остатка с предложением */
+.pz-agent-viz{display:block;margin:16px 0 16px!important;padding:0!important}
+.pz-agent-viz::before,.pz-agent-viz span::before{content:none!important}
+.pz-av-top{display:flex;align-items:flex-end;gap:16px;margin-bottom:12px}
+.pz-av-top span{display:grid;gap:2px}
+.pz-av-top i{font-style:normal;font-size:12px;color:rgba(255,255,255,.55)!important}
+.pz-av-top b{font-size:24px;font-weight:700;color:#fff}
+.pz-av-top b.low{color:#FF5A4E!important}.pz-av-top b.up{color:#C9C3FF!important}
+.pz-av-top .arr{align-self:center;color:rgba(255,255,255,.4)}
+.pz-agent-viz svg{display:block;width:100%;height:auto;overflow:visible}
+.pz-agent-viz .grid{stroke:rgba(255,255,255,.06)}
+.pz-agent-viz .ln{fill:none;stroke:#EF3124;stroke-width:1.5}
+.pz-agent-viz .ln-after{fill:none;stroke:#A89EFF;stroke-width:1.5;stroke-dasharray:4 4}
+.pz-agent-viz .win{fill:rgba(168,158,255,.08);stroke:rgba(168,158,255,.25);stroke-dasharray:2 3}
+.pz-agent-viz .lb{font-size:10px;fill:rgba(255,255,255,.7);font-weight:600}.pz-agent-viz .lb.in{fill:#C9C3FF}
+.pz-agent-viz .ax{font-size:10px;fill:rgba(255,255,255,.4)}
+.pz-agent-viz circle.out{fill:#0B0B0D;stroke:#EF3124;stroke-width:1.5}.pz-agent-viz circle.in{fill:#0B0B0D;stroke:#A89EFF;stroke-width:1.5}
+.pz-agent-viz circle.low{fill:#EF3124;stroke:rgba(239,49,36,.3);stroke-width:8}
+body.c-mono .pz-aside .pz-agent-viz{margin:16px 0 16px!important;flex:1}
+body.c-mono :is(.pz,.pz-side) > section.pz-today .pz-btn-white:not(.pz-clear-btn) :is(span,b){color:#fff!important}
+/* переключатель ролей: чёрная плашка едет бегунком, текст плавно меняет цвет */
+:is(body.c-mono,body.c-pulse) .roles button,:is(body.c-mono,body.c-pulse) .roles button.on{background:transparent!important;transition:color .35s cubic-bezier(.4,0,.2,1)!important}
+body.c-mono .roles-thumb{background:#0B0B0D!important;box-shadow:none!important;border-radius:100px!important}
+body.c-mono .roles button.on{color:#fff!important}
+body.c-mono .roles button:not(.on){color:#0B0B0D!important}
+body.c-mono .who .roles button[aria-selected="true"].on,body.c-mono .who .roles button{background:transparent!important}
