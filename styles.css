@@ -6936,3 +6936,11 @@ body.c-mono .pz > section.pz-ops{grid-row:9!important}
 /* быстрые действия — сразу под строкой ассистента */
 .pz > .pz-cmd{grid-row:2;align-self:start;margin-bottom:56px!important}
 .pz > .pz-qa{grid-row:2;align-self:end;margin:0}
+/* быстрые действия: на всю ширину контейнера, равные плитки, подсказки — второй строкой */
+.pz > .pz-cmd{margin-bottom:128px!important}
+.pz > .pz-qa{flex-wrap:wrap;overflow:visible;gap:8px}
+.pz-qa .pz-qa-b{flex:1 1 0;justify-content:center;height:56px;padding:0 16px;border-radius:16px;font-size:16px}
+.pz-qa .pz-qa-b:last-of-type{flex:0 0 136px}
+.pz-qa-sep{flex-basis:100%;width:auto;height:0;margin:0}
+.pz-qa .pz-chip{height:40px}
+@media (max-width:1100px){.pz > .pz-qa{flex-wrap:nowrap;overflow-x:auto}.pz-qa .pz-qa-b{flex:none}.pz-qa-sep{flex-basis:auto;width:1px;height:24px}.pz > .pz-cmd{margin-bottom:56px!important}}

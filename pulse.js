@@ -106,7 +106,7 @@
         <button type="button" class="pz-cmd-mic" data-pz-mic="1" aria-label="Сказать голосом">${icon('MicLine24Icon', 20)}</button>
         <button class="pz-cmd-go" type="submit" aria-label="Отправить">${icon('ArrowUpLine24Icon', 20)}</button>
       </form>
-      <nav class="pz-qa" aria-label="Быстрые действия">${HUB_ACTS.map(([ic, t, main]) => `<button type="button" class="pz-qa-b ${main ? 'main' : ''}" data-pz-qa="${esc(t)}">${icon(ic, 20)}<span>${esc(t)}</span></button>`).join('')}<button type="button" class="pz-qa-b" data-pz-qa="Ещё">${icon('chevdown', 20)}<span>Ещё</span></button>
+      <nav class="pz-qa" aria-label="Быстрые действия">${[['getstmt','Скачать выписку'],['letterbank','Письмо в банк'],['import','Импорт платежей'],['create','Создать платёж',true],['self','Себе в Альфа-Банк']].map(([ic, t, main]) => `<button type="button" class="pz-qa-b ${main ? 'main' : ''}" data-pz-qa="${esc(t)}">${icon(ic, 20)}<span>${esc(t)}</span></button>`).join('')}<button type="button" class="pz-qa-b" data-pz-qa="Ещё">${icon('chevdown', 20)}<span>Ещё</span></button>
         <span class="pz-qa-sep" aria-hidden="true"></span>${[['Налоги в декабре', 'data-pz-ask="tax"'], ['Когда меньше всего денег', 'data-pz-ask="low"'], ['Все бусты и бонусы', 'data-task-all="1"']].map(([t, a]) => `<button type="button" class="pz-chip" ${a}>${t}</button>`).join('')}</nav>
 
       <section class="pz-today" aria-labelledby="pz-t">
