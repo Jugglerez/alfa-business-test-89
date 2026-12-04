@@ -3391,20 +3391,35 @@ function leagueBlock(nOwned) {
   const P5 = concept === 'pulse';
   const mono = (t, gold) => {
     let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    const k = h % 8, id = 'em' + h.toString(36) + (gold ? 'g' : '');
-    const [c1, c2, c3] = gold ? ['#FFE6A8', '#E8A93C', '#7A4A0E'] : [['#FF8A7A', '#EF3124', '#5A0708'], ['#9A9AA3', '#3A3A40', '#0E0E10'], ['#FFB4A8', '#C8170F', '#2A0405']][h % 3];
-    const G = `<defs><radialGradient id="${id}" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="${c1}"/><stop offset=".6" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient><linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+    const k = h % 8, u = 'em' + h.toString(36) + (gold ? 'g' : '');
+    const [hi, mid, lo] = gold ? ['#FFF1D6', '#FFB347', '#8A3A06'] : [['#FFE1D6', '#EF3124', '#3A0405'], ['#FFD9B8', '#FF6A2C', '#3A0A03'], ['#FFE6E0', '#FF4B3E', '#2A0204']][h % 3];
+    const D = `<defs>
+      <linearGradient id="${u}a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${mid}"/><stop offset="1" stop-color="${lo}" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}" stop-opacity=".95"/><stop offset=".5" stop-color="${mid}" stop-opacity=".75"/><stop offset="1" stop-color="${lo}" stop-opacity=".35"/></linearGradient>
+      <radialGradient id="${u}r" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${mid}"/><stop offset="1" stop-color="${lo}"/></radialGradient>
+      <pattern id="${u}p" width="4" height="64" patternUnits="userSpaceOnUse"><rect width="4" height="64" fill="#000" fill-opacity=".0"/><rect width="1.4" height="64" fill="#fff" fill-opacity=".22"/><rect x="2.2" width="1.2" height="64" fill="#000" fill-opacity=".35"/></pattern>
+      <filter id="${u}g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    </defs>`;
+    const rim = `stroke="${hi}" stroke-opacity=".7" stroke-width="1"`;
     const F = [
-      `<circle cx="32" cy="30" r="20" fill="url(#${id})"/>`,
-      `<ellipse cx="32" cy="32" rx="22" ry="20" fill="url(#${id})"/><ellipse cx="32" cy="32" rx="9" ry="8" fill="#0e0e10"/><path d="M16 24a18 14 0 0 1 22-8" stroke="url(#${id}s)" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-      `<rect x="20" y="8" width="24" height="46" rx="12" transform="rotate(-30 32 31)" fill="url(#${id}l)"/><rect x="24" y="12" width="6" height="22" rx="3" transform="rotate(-30 32 31)" fill="url(#${id}s)"/>`,
-      `<rect x="13" y="13" width="38" height="38" rx="12" fill="url(#${id}l)"/><rect x="17" y="16" width="30" height="12" rx="6" fill="url(#${id}s)"/>`,
-      `<path d="M32 8 54 50H10Z" fill="url(#${id}l)" stroke-linejoin="round"/><path d="M32 8 32 50H10Z" fill="#fff" fill-opacity=".14"/>`,
-      `<path d="M32 6 54 32 32 58 10 32Z" fill="url(#${id}l)"/><path d="M32 6 32 58 10 32Z" fill="#fff" fill-opacity=".16"/>`,
-      `<circle cx="24" cy="24" r="12" fill="url(#${id})"/><circle cx="40" cy="24" r="12" fill="url(#${id})"/><circle cx="24" cy="40" r="12" fill="url(#${id})"/><circle cx="40" cy="40" r="12" fill="url(#${id})"/>`,
-      `<ellipse cx="32" cy="46" rx="18" ry="7" fill="${c3}"/><rect x="14" y="18" width="36" height="28" fill="url(#${id}l)"/><ellipse cx="32" cy="18" rx="18" ry="7" fill="${c1}"/><ellipse cx="28" cy="17" rx="8" ry="2.5" fill="url(#${id}s)"/>`
+      // светящиеся пилюли стопкой
+      [0, 1, 2].map(i => `<rect x="10" y="${12 + i * 14}" width="44" height="14" rx="7" fill="url(#${u}a)" ${rim}/>`).join(''),
+      // наложенные стеклянные плитки
+      `<rect x="10" y="10" width="28" height="28" rx="8" fill="url(#${u}b)" ${rim}/><rect x="24" y="22" width="30" height="30" rx="8" fill="${mid}" fill-opacity=".35" ${rim}/><rect x="16" y="34" width="22" height="22" rx="6" transform="rotate(-18 27 45)" fill="url(#${u}b)" ${rim}/>`,
+      // кольцо из стеклянных дисков
+      [...Array(8)].map((_, i) => { const a = i / 8 * Math.PI * 2, x = 32 + Math.cos(a) * 18, y = 32 + Math.sin(a) * 12, w = 5 + Math.abs(Math.cos(a)) * 4; return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w.toFixed(1)}" ry="7" transform="rotate(${(a * 57).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#${u}b)" fill-opacity="${(.45 + .55 * ((Math.cos(a) + 1) / 2)).toFixed(2)}" ${rim}/>`; }).join(''),
+      // шар за рифлёным стеклом
+      `<circle cx="30" cy="32" r="20" fill="url(#${u}r)"/><rect x="30" y="8" width="26" height="48" rx="4" fill="url(#${u}p)"/><rect x="30" y="8" width="26" height="48" rx="4" fill="#fff" fill-opacity=".08" ${rim}/>`,
+      // наклонный стеклянный диск с внутренним светом
+      `<ellipse cx="32" cy="32" rx="22" ry="16" transform="rotate(-24 32 32)" fill="url(#${u}b)" ${rim}/><ellipse cx="26" cy="28" rx="8" ry="5" transform="rotate(-24 26 28)" fill="${hi}" fill-opacity=".55" filter="url(#${u}g)"/>`,
+      // рифлёная светящаяся плитка
+      `<rect x="12" y="10" width="40" height="44" rx="12" fill="url(#${u}r)"/><rect x="12" y="10" width="40" height="44" rx="12" fill="url(#${u}p)"/><rect x="12" y="10" width="40" height="44" rx="12" fill="none" ${rim}/>`,
+      // два пересекающихся стеклянных диска
+      `<circle cx="25" cy="30" r="16" fill="url(#${u}b)" ${rim}/><circle cx="39" cy="36" r="16" fill="${mid}" fill-opacity=".38" ${rim}/>`,
+      // шар из горизонтальных срезов
+      [...Array(7)].map((_, i) => { const y = 12 + i * 6.4, r = Math.sqrt(Math.max(0, 400 - (y - 32) ** 2)); return `<ellipse cx="32" cy="${y.toFixed(1)}" rx="${r.toFixed(1)}" ry="2.6" fill="url(#${u}a)" fill-opacity="${(1 - i * .09).toFixed(2)}"/>`; }).join('')
     ][k];
-    return `<span class="pz-mono" aria-hidden="true"><svg viewBox="0 0 64 64">${G}<ellipse cx="32" cy="58" rx="16" ry="3" fill="#000" opacity=".45"/>${F}</svg></span>`;
+    return `<span class="pz-mono" aria-hidden="true"><svg viewBox="0 0 64 64">${D}<g filter="url(#${u}g)" opacity=".55">${F}</g>${F}</svg></span>`;
   };
   const pzPodium = tp => `<div class="pz-podium">${[1, 0, 2].map(i => tp[i] ? `<div class="pz-pd p${i + 1} ${tp[i].me ? 'me' : ''}"><span class="pz-pd-r">${i + 1}</span>${mono(tp[i].t, i === 0)}<b>${esc(tp[i].t)}</b><span class="pz-pd-s">${tp[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span></div>` : '').join('')}</div>`;
   const ava = (a, cls = 'lg-ava') => `<img class="${cls}" data-char="${a}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">`;
@@ -3426,11 +3441,11 @@ function leagueBlock(nOwned) {
   const P = leaguePick;
   const modal = leagueModal && P ? `<div class="lg-modal" role="dialog" aria-modal="true" aria-labelledby="lgm-h"><div class="lg-scrim" data-league-close="1"></div>
     <div class="lg-box"><button type="button" class="lg-x" data-league-close="1" aria-label="Закрыть">${icon('cross', 20)}</button>
-      <div class="lg-prev">${ava(P.a, 'lg-ava-l')}<span><h3 id="lgm-h">${esc(P.t)}</h3><span class="lg-sub">Так вас увидят в таблице сезона</span></span></div>
-      <div class="lg-grp"><span class="lg-gk">Аватар</span><button type="button" class="lg-more" data-league-reroll="a">${icon('ShuffleHorizontalRightLine24Icon', 16)}Другие</button></div>
-      <div class="lg-avas" role="radiogroup" aria-label="Аватар">${P.avas.map(a => `<button type="button" role="radio" aria-checked="${a === P.a}" class="lg-av ${a === P.a ? 'on' : ''}" data-league-ava="${a}">${ava(a, '')}</button>`).join('')}</div>
+      <div class="lg-prev">${P5 ? mono(P.t) : ava(P.a, 'lg-ava-l')}<span><h3 id="lgm-h">${esc(P.t)}</h3><span class="lg-sub">Так вас увидят в таблице сезона</span></span></div>
+      ${P5 ? '' : `<div class="lg-grp"><span class="lg-gk">Аватар</span><button type="button" class="lg-more" data-league-reroll="a">${icon('ShuffleHorizontalRightLine24Icon', 16)}Другие</button></div>
+      <div class="lg-avas" role="radiogroup" aria-label="Аватар">${P.avas.map(a => `<button type="button" role="radio" aria-checked="${a === P.a}" class="lg-av ${a === P.a ? 'on' : ''}" data-league-ava="${a}">${ava(a, '')}</button>`).join('')}</div>`}
       <div class="lg-grp"><span class="lg-gk">Название</span><button type="button" class="lg-more" data-league-reroll="t">${icon('ShuffleHorizontalRightLine24Icon', 16)}Ещё варианты</button></div>
-      <div class="lg-names" role="radiogroup" aria-label="Название">${P.names.map(n => `<button type="button" role="radio" aria-checked="${n === P.t}" class="lg-nm ${n === P.t ? 'on' : ''}" data-league-name="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+      <div class="lg-names" role="radiogroup" aria-label="Название">${P.names.map(n => `<button type="button" role="radio" aria-checked="${n === P.t}" class="lg-nm ${n === P.t ? 'on' : ''}" data-league-name="${esc(n)}">${P5 ? mono(n) : ''}${esc(n)}</button>`).join('')}</div>
       <button type="button" class="btn btn-red lg-ok" data-league-save="1">${leagueTeam ? 'Сохранить' : 'Вступить в лигу'}</button>
       ${leagueTeam ? '<button type="button" class="lg-leave" data-league-leave="1">Выйти из лиги</button>' : ''}
       <p class="lg-legal">Лига носит развлекательный характер и${NB}не${NB}является рейтингом компаний. Место в${NB}таблице рассчитывается только по${NB}бустам и${NB}баллам «Альфа-Выгодно», начисленным за${NB}сезон. Финансовые показатели, сведения о${NB}счетах и${NB}иные данные компании для расчёта не${NB}используются и${NB}третьим лицам не${NB}передаются. Другие участники видят только название и${NB}аватар команды.</p>

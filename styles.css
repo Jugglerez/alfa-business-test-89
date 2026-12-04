@@ -6185,3 +6185,28 @@ body.c-pulse .pz-gam .br-iso2::before{width:120%;top:46%;background:radial-gradi
 body.c-pulse .pz-gam .br-iso2::before{background:radial-gradient(closest-side,rgba(255,60,44,.9),rgba(220,30,30,.55) 35%,rgba(140,12,16,.25) 65%,transparent)!important;filter:blur(48px)!important;opacity:1}
 @keyframes pzBreath{from{opacity:.8;transform:translate(-50%,-50%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1.03)}}
 body.c-pulse .pz-gam .br-iso2::before{background:radial-gradient(closest-side,#EF3124,rgba(239,49,36,.8) 30%,rgba(239,49,36,.4) 58%,rgba(239,49,36,.12) 80%,transparent)!important;filter:blur(44px) saturate(1.2)!important}
+/* Пульс · окно вступления в лигу в тёмной теме, эмблемы вместо героев */
+body.c-pulse .lg-box{background:#151517!important;color:#fff;border-radius:32px!important;box-shadow:0 32px 64px rgba(0,0,0,.5)!important}
+body.c-pulse .lg-scrim{background:rgba(0,0,0,.6)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.c-pulse .lg-box :is(h3,b){color:#fff}
+body.c-pulse .lg-box .lg-sub,body.c-pulse .lg-legal,body.c-pulse .lg-gk{color:rgba(255,255,255,.56)!important}
+body.c-pulse .lg-x{background:rgba(255,255,255,.08)!important;color:#fff!important}
+body.c-pulse .lg-more,body.c-pulse .lg-leave{color:#ff8a80!important;background:none!important}
+body.c-pulse .lg-prev .pz-mono{width:80px;height:80px}
+body.c-pulse .lg-nm{display:flex!important;align-items:center;gap:8px;justify-content:flex-start!important;background:rgba(255,255,255,.06)!important;color:#fff!important;border:0!important;border-radius:16px!important;padding:8px 12px!important}
+body.c-pulse .lg-nm .pz-mono{width:32px;height:32px}
+body.c-pulse .lg-nm.on{background:rgba(239,49,36,.2)!important;box-shadow:inset 0 0 0 1px rgba(239,49,36,.6)!important}
+body.c-pulse .lg-ok{background:#fff!important;color:#151517!important;border-radius:32px!important}
+.pz-mono svg{filter:none!important}
+/* Пульс · стеклянные объекты из референсов как фактура блоков */
+.pz > section.pz-ai::before{background:url(assets/pz/pills.svg) right -40px center/auto 130% no-repeat,radial-gradient(40% 80% at 100% 50%,rgba(239,49,36,.35),transparent 70%)!important;opacity:.9!important}
+.pz > section.pz-club::before{background:url(assets/pz/sphere.svg) right -60px center/auto 120% no-repeat,radial-gradient(60% 90% at 90% 50%,rgba(239,49,36,.3),transparent 70%)!important;opacity:.85!important}
+.pz-gam .league{background:url(assets/pz/discs.svg) right -120px top -60px/640px auto no-repeat,#151517!important}
+.pz-gam .br-path{background:url(assets/pz/tiles.svg) right -40px center/auto 180% no-repeat,rgba(255,255,255,.04)!important;overflow:hidden}
+.pz-gam .bt-card{background:url(assets/pz/discs.svg) right -180px bottom -120px/520px auto no-repeat,#151517!important}
+.pz-gam .league{position:relative;isolation:isolate;background:#151517!important}
+.pz-gam .league::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(assets/pz/discs.svg) right -140px top -150px/440px auto no-repeat;opacity:.55;-webkit-mask:linear-gradient(200deg,#000 20%,transparent 55%);mask:linear-gradient(200deg,#000 20%,transparent 55%);pointer-events:none}
+.pz-gam .bt-card{background:#151517!important}
+.pz-gam .br-path{background:url(assets/pz/tiles.svg) right -110px center/auto 150% no-repeat,rgba(255,255,255,.04)!important}
+.pz > section.pz-ai::before{inset:0!important;width:auto!important;-webkit-mask:linear-gradient(90deg,transparent 45%,#000 80%)!important;mask:linear-gradient(90deg,transparent 45%,#000 80%)!important}
+.pz > section.pz-ai::before{-webkit-mask:linear-gradient(90deg,transparent 58%,#000 88%)!important;mask:linear-gradient(90deg,transparent 58%,#000 88%)!important}
