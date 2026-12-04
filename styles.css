@@ -6184,3 +6184,4 @@ body.c-pulse .pz-gam .iso-svg image.iso-safe{filter:none!important}
 body.c-pulse .pz-gam .br-iso2::before{width:120%;top:46%;background:radial-gradient(closest-side,rgba(239,49,36,.5),rgba(180,20,24,.3) 40%,rgba(110,10,14,.14) 68%,transparent);filter:blur(40px)}
 body.c-pulse .pz-gam .br-iso2::before{background:radial-gradient(closest-side,rgba(255,60,44,.9),rgba(220,30,30,.55) 35%,rgba(140,12,16,.25) 65%,transparent)!important;filter:blur(48px)!important;opacity:1}
 @keyframes pzBreath{from{opacity:.8;transform:translate(-50%,-50%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1.03)}}
+body.c-pulse .pz-gam .br-iso2::before{background:radial-gradient(closest-side,#EF3124,rgba(239,49,36,.8) 30%,rgba(239,49,36,.4) 58%,rgba(239,49,36,.12) 80%,transparent)!important;filter:blur(44px) saturate(1.2)!important}
