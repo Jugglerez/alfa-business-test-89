@@ -206,14 +206,14 @@ function rrect(w, h, r) { const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
 const safeCache = {};
 /* Сейф с параметрами: rx/ry — ракурс (наклон к зрителю и поворот), grey — чёрно-белая версия */
 function safe(o = {}) {
-  const { rx = -.22, ry = .42, grey = false, ortho: orth = false } = o, key = `${rx}|${ry}|${grey}|${orth}`;
+  const { rx = -.22, ry = .42, grey = false, dark = false, ortho: orth = false } = o, key = `${rx}|${ry}|${grey}|${dark}|${orth}`;
   if (safeCache[key]) return safeCache[key];
   if (!renderer) init();
   if (group) { scene.remove(group); group.traverse(m => { m.geometry?.dispose(); m.material?.dispose?.(); }); }
   group = new THREE.Group();
   const gloss = (c, r = .2, m = .15) => new THREE.MeshPhysicalMaterial({ color: c, metalness: m, roughness: r, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.1 });
   const ext = (sh, d, b) => new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 10, curveSegments: 20 });
-  const C = grey ? { body: 0xE3E6EB, door: 0xF2F3F6, dial: 0xFAFAFB, a: 0xBCC2CB, hinge: 0xD2D6DD } : { body: 0x897EFF, door: 0xD9DCE3, dial: 0xF1F2F5, a: 0xEF3124, hinge: 0xC9CED8 };
+  const C = dark ? { body: 0x18181B, door: 0x2A2A2F, dial: 0x4A4A52, a: 0xEF3124, hinge: 0x5A5A62 } : grey ? { body: 0xE3E6EB, door: 0xF2F3F6, dial: 0xFAFAFB, a: 0xBCC2CB, hinge: 0xD2D6DD } : { body: 0x897EFF, door: 0xD9DCE3, dial: 0xF1F2F5, a: 0xEF3124, hinge: 0xC9CED8 };
   const body = new THREE.Mesh(ext(rrect(1.5, 1.5, .34), .7, .12), gloss(C.body)); body.position.z = -.7;
   const door = new THREE.Mesh(ext(rrect(1.08, 1.08, .2), .06, .05), gloss(C.door, .3, .4)); door.position.z = .1;
   const dial = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .08, 64), gloss(C.dial, .25, .3)); dial.rotation.x = Math.PI / 2; dial.position.z = .26;
@@ -225,7 +225,7 @@ function safe(o = {}) {
   return safeCache[key] = renderer.domElement.toDataURL('image/png');
 }
 function fillSafes(root = document) { root.querySelectorAll?.('.safe3d:not(.has3d)').forEach(el => { const u = safe(); if (!u) return; const i = new Image(); i.src = u; i.alt = ''; el.appendChild(i); el.classList.add('has3d'); });
-  document.querySelectorAll('image.iso-safe:not([data-ok])').forEach(im => { const u = safe({ rx: .41, ry: +(im.dataset.ry || 0), grey: true, ortho: true }); if (u) { im.setAttribute('href', u); im.setAttribute('data-ok', '1'); } }); }
+  document.querySelectorAll('image.iso-safe:not([data-ok])').forEach(im => { const u = safe({ rx: .41, ry: +(im.dataset.ry || 0), grey: true, dark: document.body.classList.contains('c-pulse'), ortho: true }); if (u) { im.setAttribute('href', u); im.setAttribute('data-ok', '1'); } }); }
 /* Макро-«А» для баннера: крупная перламутровая буква Альфы, крупный план с фактурой */
 let bigAUrl = null;
 function bigA() {
