@@ -6098,3 +6098,40 @@ body.c-pulse .qpts .ic,body.c-pulse .qpts svg,body.c-pulse .viewer .qpts .ic,bod
 .pz-wave i{background:#ff6b5e}
 .pz-gam .league :is(span,b,em,small,div){color:inherit}
 .pz-gam .league{color:#fff}
+/* Пульс · «Прокачка бизнеса»: спокойная шапка, кнопки как на главной, сцена на сплошном графите */
+.pz-gam .bt-head{background:var(--pz-rib),radial-gradient(50% 90% at 85% 60%,rgba(239,49,36,.45),transparent 70%),radial-gradient(40% 70% at 100% 0,rgba(255,107,94,.2),transparent 70%),#151517!important}
+.pz-gam .bt-head .bt-lead{color:#fff!important}
+.pz-gam .bt-head [class*="eyebrow"],.pz-gam .bt-head small{color:rgba(255,255,255,.56)!important}
+.pz-gam .btn{border-radius:32px!important;font-weight:600}
+.pz-gam .btn-red,.pz-gam .btn-dark,.pz-gam .bc-take{background:#fff!important;color:#151517!important;box-shadow:none!important;border:0!important}
+.pz-gam .btn-red:hover,.pz-gam .btn-dark:hover,.pz-gam .bc-take:hover{background:rgba(255,255,255,.86)!important}
+.pz-gam .btn-fill,.pz-gam .bt-back,.pz-gam .lg-me{border-radius:32px!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.pz-gam .btn .ic,.pz-gam .btn svg{color:currentColor}
+.pz-gam .br-count{background:rgba(255,255,255,.1)!important;color:#fff!important;border-radius:32px!important}
+.pz-gam .kit-tag{background:rgba(239,49,36,.18)!important;color:#ff8a80!important}
+.pz-gam .br-wrap{background:radial-gradient(55% 45% at 50% 40%,rgba(239,49,36,.22),transparent 75%),#151517!important}
+.pz-gam .br-wrap::before,.pz-gam .br-wrap::after{display:none!important}
+.pz-gam .br-path{background:rgba(255,255,255,.04)!important}
+/* Лига в «Пульсе»: без героев, монограммы команд, сдержанный пьедестал */
+.pz-gam .league{background:#151517!important;padding:32px!important}
+.pz-gam .lg-sub{color:rgba(255,255,255,.56)!important}
+.pz-gam .lg-join{background:rgba(255,255,255,.05)!important;border-radius:24px!important}
+.pz-gam .lg-priv{color:rgba(255,255,255,.42)!important}
+.pz-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:16px;margin:24px 0}
+.pz-pd{position:relative;display:grid;justify-items:center;gap:8px;padding:24px 16px;border-radius:24px;background:rgba(255,255,255,.04);text-align:center}
+.pz-pd.p1{padding-top:40px;background:radial-gradient(80% 70% at 50% 0,rgba(239,49,36,.28),transparent 75%),rgba(255,255,255,.06)}
+.pz-pd b{font-size:16px;line-height:24px;font-weight:600;color:#fff}
+.pz-pd-s{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:rgba(255,255,255,.62)}
+.pz-pd-s .ic,.pz-pd-s svg,.pz-gam .lg-s .ic,.pz-gam .lg-s svg{color:#897EFF}
+.pz-pd-r{position:absolute;top:16px;left:16px;font-family:'Unbounded','Onest',sans-serif;font-size:14px;font-weight:600;color:rgba(255,255,255,.42)}
+.pz-pd.p1 .pz-pd-r{color:#ff8a80}
+.pz-mono{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:linear-gradient(145deg,#3a3a3f,#1f1f22);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em}
+.pz-pd .pz-mono{width:64px;height:64px;font-size:20px}
+.pz-pd.p1 .pz-mono{width:80px;height:80px;font-size:24px;background:linear-gradient(145deg,#ff6b5e,#b3140c)}
+.pz-gam .lg-row{background:rgba(255,255,255,.03);border-radius:16px;border:0!important}
+.pz-gam .lg-row.me{background:rgba(239,49,36,.12)}
+@media (max-width:768px){.pz-podium{gap:8px}.pz-pd{padding:16px 8px}.pz-pd b{font-size:14px;line-height:20px}}
+body.c-pulse .pz-gam .bt-head.bt-head-v,body.c-pulse .pz-gam header.bt-head{background:var(--pz-rib),radial-gradient(50% 90% at 85% 60%,rgba(239,49,36,.45),transparent 70%),radial-gradient(40% 70% at 100% 0,rgba(255,107,94,.2),transparent 70%),#151517!important}
+body.c-pulse .pz-gam .bt-head *{color:#fff}
+body.c-pulse .pz-gam .bt-head .bt-long{color:rgba(255,255,255,.62)!important}
+body.c-pulse .pz-gam .bt-card{top:96px!important}

@@ -3388,20 +3388,23 @@ function leagueBlock(nOwned) {
   const myPos = rows.findIndex(r => r.me) + 1;
   const top = rows.slice(0, 3), rest = rows.slice(3, 10);
   const meInRest = myPos > 10 ? rows[myPos - 1] : null;
+  const P5 = concept === 'pulse';
+  const mono = t => `<span class="pz-mono" aria-hidden="true">${esc(t.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase())}</span>`;
+  const pzPodium = tp => `<div class="pz-podium">${[1, 0, 2].map(i => tp[i] ? `<div class="pz-pd p${i + 1} ${tp[i].me ? 'me' : ''}"><span class="pz-pd-r">${i + 1}</span>${mono(tp[i].t)}<b>${esc(tp[i].t)}</b><span class="pz-pd-s">${tp[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span></div>` : '').join('')}</div>`;
   const ava = (a, cls = 'lg-ava') => `<img class="${cls}" data-char="${a}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">`;
-  const row = (r, i) => `<li class="lg-row ${r.me ? 'me' : ''} ${i < 5 ? 'up' : ''}"><span class="lg-n">${i + 1}</span>${ava(r.a, 'lg-ava-s')}<b>${esc(r.t)}</b>${r.me ? '<span class="kit-tag tag-violet">Вы</span>' : ''}<span class="lg-s">${r.s.toLocaleString('ru-RU')}${icon('points', 16)}</span></li>`;
+  const row = (r, i) => `<li class="lg-row ${r.me ? 'me' : ''} ${i < 5 ? 'up' : ''}"><span class="lg-n">${i + 1}</span>${P5 ? mono(r.t) : ava(r.a, 'lg-ava-s')}<b>${esc(r.t)}</b>${r.me ? '<span class="kit-tag tag-violet">Вы</span>' : ''}<span class="lg-s">${r.s.toLocaleString('ru-RU')}${icon('points', 16)}</span></li>`;
   const SZ = { 1: [184, 104], 2: [160, 64], 3: [160, 40] };
   const podium = [1, 0, 2].map(i => top[i] ? `<div class="lg-p p${i + 1} ${top[i].me ? 'me' : ''}">
       <span class="lg-pt">${esc(top[i].t)}</span><span class="lg-ps">${top[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span>
       <span class="lg-stand">${ava(top[i].a)}${lgPed(i + 1, ...SZ[i + 1])}</span></div>` : '').join('');
   const head = `<div class="lg-top"><span><b>Лига бустов</b><span class="lg-sub">Серебряная лига · сезон «Декабрь» · до конца 27${NB}дней</span></span>
-    ${leagueTeam ? `<button class="lg-me" data-league-edit="1">${ava(leagueAva, 'lg-ava-s')}<span>${esc(leagueTeam)}</span>${icon('chevron', 16)}</button>` : ''}</div>`;
+    ${leagueTeam ? `<button class="lg-me" data-league-edit="1">${P5 ? mono(leagueTeam) : ava(leagueAva, 'lg-ava-s')}<span>${esc(leagueTeam)}</span>${icon('chevron', 16)}</button>` : ''}</div>`;
   const privacy = `<p class="lg-priv">${icon('LockClosedLine24Icon', 16)}<span>Рейтинг строится только по${NB}бустам и${NB}баллам «Альфа-Выгодно» за${NB}сезон. Данные компании — обороты, остатки, реквизиты — в${NB}нём не${NB}участвуют и${NB}никому не${NB}видны: соперники видят только название и${NB}аватар команды.</span></p>`;
   const body = leagueTeam
-    ? `${lgPodium(top)}
+    ? `${P5 ? pzPodium(top) : lgPodium(top)}
        <ol class="lg-list">${rest.map((r, k) => row(r, k + 3)).join('')}${meInRest ? `<li class="lg-gap">···</li>${row(meInRest, myPos - 1)}` : ''}</ol>
        <div class="lg-foot">${myPos <= 5 ? `<span class="kit-tag tag-green">Вы в зоне перехода в золотую лигу</span>` : `<span>До зоны перехода — ${(rows[4].s - my + 1).toLocaleString('ru-RU')}${icon('points', 16)}: это ${plural(Math.ceil((rows[4].s - my + 1) / 1300), 'буст', 'буста', 'бустов')}</span>`}<span class="lg-k">Топ-5 переходят в золотую лигу и получают ×1,5 баллов на следующий месяц</span></div>`
-    : `${lgPodium(top)}
+    : `${P5 ? pzPodium(top) : lgPodium(top)}
        <div class="lg-join"><span><b>Соревнуйтесь с 19 командами вашего уровня</b><span class="lg-sub">Выберите название и аватар команды — под ними вы будете в таблице</span></span>
        <button class="btn btn-red" data-league-join="1">Участвовать</button></div>`;
   const P = leaguePick;
