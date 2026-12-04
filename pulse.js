@@ -80,8 +80,8 @@
         <p class="pz-lead">Прогноз счёта, срочные дела и то, что ускорит бизнес, — на одном экране.</p>
 </header>
       <form class="pz-cmd" data-pz-form>
-        <span class="pz-cmd-i"><i class="pz-orb-s" aria-hidden="true"></i></span>
-        <input class="pz-cmd-in" type="text" name="q" placeholder="Спросите Альфу или поручите: «оплати аренду», «что с деньгами в декабре»" aria-label="Спросить Альфу">
+        <span class="pz-cmd-i"><i class="pz-a" aria-hidden="true">А</i></span>
+        <input class="pz-cmd-in" type="text" name="q" placeholder="Спросите или поручите Альфе: «оплати аренду», «что с деньгами в декабре»" aria-label="Спросить Альфу">
         <button class="pz-cmd-go" type="submit" aria-label="Отправить">${icon('ArrowUpLine24Icon', 20)}</button>
       </form>
 
@@ -112,7 +112,7 @@
 
       <section class="pz-ai" aria-labelledby="pz-a">
         <div class="pz-say" aria-label="Подсказка ассистента"><span class="pz-say-k"><i class="pz-orb-s" aria-hidden="true"></i>Альфа · только что</span>
-          <p class="pz-say-t">${dLabel(lowI)} на счёте останется <b>${short(min)}</b>${(w => w ? ` — после платежа «${esc(w.title)}»` : '')(ev.filter(e => e.day <= lowI && e.sum < 0).sort((a, b) => a.sum - b.sum)[0])}. Подсказать, что можно сдвинуть?</p>
+          <p class="pz-say-t">${dLabel(lowI)} на счёте останется <b>${short(min)}</b>${(w => w ? ` — после платежа «${esc(w.title)}»` : '')(ev.filter(e => e.day > 0 && e.day <= lowI && e.sum < 0 && !e.hot).sort((a, b) => a.sum - b.sum)[0])}. Подсказать, что можно сдвинуть?</p>
           <span class="pz-say-a"><button type="button" class="pz-chip" data-pz-ask="low">Показать</button><button type="button" class="pz-chip" data-pz-ask="tax">Налоги</button></span></div>
         <div class="pz-ai-b"><span class="pz-ai-k">Альфа-ассистент</span>
           <h2 id="pz-a" class="pz-ai-t">Следит за деньгами и подсказывает до того, как станет поздно</h2>
