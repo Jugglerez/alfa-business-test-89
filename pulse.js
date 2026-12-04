@@ -80,11 +80,10 @@
         <p class="pz-lead">Прогноз счёта, срочные дела и то, что ускорит бизнес, — на одном экране.</p>
 </header>
       <form class="pz-cmd" data-pz-form>
-        <span class="pz-cmd-i">${icon('MagicWandLine24Icon', 20)}</span>
-        <input class="pz-cmd-in" type="text" name="q" placeholder="Спросите или поручите: «оплати аренду», «что с деньгами в декабре»" aria-label="Ассистент Альфа-Бизнеса">
+        <span class="pz-cmd-i"><i class="pz-orb-s" aria-hidden="true"></i></span>
+        <input class="pz-cmd-in" type="text" name="q" placeholder="Спросите Альфу или поручите: «оплати аренду», «что с деньгами в декабре»" aria-label="Спросить Альфу">
         <button class="pz-cmd-go" type="submit" aria-label="Отправить">${icon('ArrowUpLine24Icon', 20)}</button>
       </form>
-      <button type="button" class="pz-ask" data-pz-focus="1"><i class="pz-orb-s" aria-hidden="true"></i>Спросить Альфу</button>
 
       <section class="pz-money" aria-labelledby="pz-h">
         <div class="pz-money-top">
