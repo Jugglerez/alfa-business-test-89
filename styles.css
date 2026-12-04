@@ -6448,3 +6448,6 @@ body.c-pulse{--glass-edge:inset 0 1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba
 @keyframes pzRing{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.pz > section > .pz-tab.pz-tab-r svg{animation:none}}
 .pz > section.pz-today{padding-top:92px!important}
+.pz-money .pz-spark{margin-top:auto!important}
+.pz-money .pz-agent{margin-top:32px!important}
+.pz-money .pz-agent{margin-top:auto!important}
