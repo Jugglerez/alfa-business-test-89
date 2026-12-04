@@ -6711,3 +6711,8 @@ body.c-pulse .pz-gam .br-wrap{background:radial-gradient(55% 40% at 50% 62%,rgba
 /* Пульс · одно ровное симметричное свечение коллекции */
 body.c-pulse .pz-gam .br-iso2::before,body.c-pulse .pz-gam .br-wrap .br-iso2::after{display:none!important}
 body.c-pulse .pz-gam .br-wrap{background:radial-gradient(42% 30% at 50% 26%,rgba(255,58,44,.95),rgba(239,49,36,.6) 45%,rgba(239,49,36,.18) 80%,transparent 100%),radial-gradient(48% 44% at 50% 40%,rgba(239,49,36,.45),rgba(190,20,18,.2) 55%,transparent 100%),#0e0e10!important}
+/* Пульс · откат к овалу, сильнее размытие */
+body.c-pulse .pz-gam .br-wrap{background:#0e0e10!important}
+body.c-pulse .pz-gam .br-wrap .br-iso2::after{display:none!important}
+body.c-pulse .pz-gam .br-wrap .br-iso2::before{display:block!important;filter:blur(72px) saturate(1.2)!important}
+body.c-pulse .pz-gam .br-wrap .br-iso2::before{filter:blur(56px)!important}
