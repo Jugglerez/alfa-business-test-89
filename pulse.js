@@ -98,16 +98,16 @@
     const chips = [['Подписать срочные', 'data-hot-open="1"'], ['Все бусты', 'data-task-all="1"']];
     return `<div class="pz" data-pz>
       <header class="pz-hero"><h1 class="pz-title">Что важно сегодня</h1>
-        <p class="pz-lead">Срочные дела, деньги и то, что ускорит бизнес, — на одном экране.</p>
 </header>
       <form class="pz-cmd" data-pz-form>
         <span class="pz-cmd-i" aria-hidden="true"><i class="pz-ai-ic">${icon('MagicWandLine24Icon', 20)}</i><span class="pz-wave"><i></i><i></i><i></i><i></i><i></i></span></span>
         <input class="pz-cmd-in" type="text" name="q" placeholder="Спросите или поручите Альфе: «оплати аренду», «что с деньгами в декабре»" aria-label="Спросить Альфу">
         <button type="button" class="pz-cmd-mic" data-pz-mic="1" aria-label="Сказать голосом">${icon('MicLine24Icon', 20)}</button>
         <button class="pz-cmd-go" type="submit" aria-label="Отправить">${icon('ArrowUpLine24Icon', 20)}</button>
+        <div class="pz-sugg" role="list" aria-label="Подсказки">${[['Налоги в декабре', 'data-pz-ask="tax"'], ['Когда меньше всего денег', 'data-pz-ask="low"'], ['Все бусты и бонусы', 'data-task-all="1"']].map(([t, a]) => `<button type="button" class="pz-chip" ${a}>${t}</button>`).join('')}</div>
       </form>
       <nav class="pz-qa" aria-label="Быстрые действия">${[['getstmt','Скачать выписку'],['letterbank','Письмо в банк'],['import','Импорт платежей'],['create','Создать платёж',true],['self','Себе в Альфа-Банк']].map(([ic, t, main]) => `<button type="button" class="pz-qa-b ${main ? 'main' : ''}" data-pz-qa="${esc(t)}">${icon(ic, 20)}<span>${esc(t)}</span></button>`).join('')}<button type="button" class="pz-qa-b" data-pz-qa="Ещё">${icon('chevdown', 20)}<span>Ещё</span></button>
-        <span class="pz-qa-sep" aria-hidden="true"></span>${[['Налоги в декабре', 'data-pz-ask="tax"'], ['Когда меньше всего денег', 'data-pz-ask="low"'], ['Все бусты и бонусы', 'data-task-all="1"']].map(([t, a]) => `<button type="button" class="pz-chip" ${a}>${t}</button>`).join('')}</nav>
+</nav>
 
       <section class="pz-today" aria-labelledby="pz-t">
         <h2 id="pz-t" class="pz-tab pz-tab-red">${icon('FlagLine24Icon', 16)}Сегодня</h2>${hot.length ? `<span class="pz-tab pz-tab-r">${icon('ClockAlarmLine24Icon', 20)}до 18:00</span>` : ''}
