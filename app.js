@@ -3389,9 +3389,10 @@ function leagueBlock(nOwned) {
   const top = rows.slice(0, 3), rest = rows.slice(3, 10);
   const meInRest = myPos > 10 ? rows[myPos - 1] : null;
   const P5 = concept === 'pulse';
-  const mono = (t, gold) => {
+  const mono = (t, gold, k) => {
     let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    return `<span class="pz-mono ${gold ? 'lead' : ''}" aria-hidden="true"><img src="assets/pz/em/e${h % 8}.jpg" alt=""></span>`;
+    const HUE = ['none', 'hue-rotate(250deg) saturate(1.1)', 'hue-rotate(38deg) saturate(1.3) brightness(1.08)', 'hue-rotate(88deg) saturate(1.2) brightness(1.05)', 'hue-rotate(330deg) saturate(1.1) brightness(1.08)', 'hue-rotate(290deg) saturate(1.15)'];
+    return `<span class="pz-mono ${gold ? 'lead' : ''}" aria-hidden="true"><img src="assets/pz/em/e${h % 8}.jpg" alt="" style="filter:${HUE[k ?? Math.floor(h / 8) % 6]}"></span>`;
   };
   const pzPodium = tp => `<div class="pz-podium">${[1, 0, 2].map(i => tp[i] ? `<div class="pz-pd p${i + 1} ${tp[i].me ? 'me' : ''}"><span class="pz-pd-r">${i + 1}</span>${mono(tp[i].t, i === 0)}<b>${esc(tp[i].t)}</b><span class="pz-pd-s">${tp[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span></div>` : '').join('')}</div>`;
   const ava = (a, cls = 'lg-ava') => `<img class="${cls}" data-char="${a}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">`;
@@ -3413,11 +3414,11 @@ function leagueBlock(nOwned) {
   const P = leaguePick;
   const modal = leagueModal && P ? `<div class="lg-modal" role="dialog" aria-modal="true" aria-labelledby="lgm-h"><div class="lg-scrim" data-league-close="1"></div>
     <div class="lg-box"><button type="button" class="lg-x" data-league-close="1" aria-label="Закрыть">${icon('cross', 20)}</button>
-      <div class="lg-prev">${P5 ? mono(P.t) : ava(P.a, 'lg-ava-l')}<span><h3 id="lgm-h">${esc(P.t)}</h3><span class="lg-sub">Так вас увидят в таблице сезона</span></span></div>
+      <div class="lg-prev">${P5 ? mono(P.t, false, P.names.includes(P.t) ? P.names.indexOf(P.t) % 6 : undefined) : ava(P.a, 'lg-ava-l')}<span><h3 id="lgm-h">${esc(P.t)}</h3><span class="lg-sub">Так вас увидят в таблице сезона</span></span></div>
       ${P5 ? '' : `<div class="lg-grp"><span class="lg-gk">Аватар</span><button type="button" class="lg-more" data-league-reroll="a">${icon('ShuffleHorizontalRightLine24Icon', 16)}Другие</button></div>
       <div class="lg-avas" role="radiogroup" aria-label="Аватар">${P.avas.map(a => `<button type="button" role="radio" aria-checked="${a === P.a}" class="lg-av ${a === P.a ? 'on' : ''}" data-league-ava="${a}">${ava(a, '')}</button>`).join('')}</div>`}
       <div class="lg-grp"><span class="lg-gk">Название</span><button type="button" class="lg-more" data-league-reroll="t">${icon('ShuffleHorizontalRightLine24Icon', 16)}Ещё варианты</button></div>
-      <div class="lg-names" role="radiogroup" aria-label="Название">${P.names.map(n => `<button type="button" role="radio" aria-checked="${n === P.t}" class="lg-nm ${n === P.t ? 'on' : ''}" data-league-name="${esc(n)}">${P5 ? mono(n) : ''}${esc(n)}</button>`).join('')}</div>
+      <div class="lg-names" role="radiogroup" aria-label="Название">${P.names.map((n, ni) => `<button type="button" role="radio" aria-checked="${n === P.t}" class="lg-nm ${n === P.t ? 'on' : ''}" data-league-name="${esc(n)}">${P5 ? mono(n, false, ni % 6) : ''}${esc(n)}</button>`).join('')}</div>
       <button type="button" class="btn btn-red lg-ok" data-league-save="1">${leagueTeam ? 'Сохранить' : 'Вступить в лигу'}</button>
       ${leagueTeam ? '<button type="button" class="lg-leave" data-league-leave="1">Выйти из лиги</button>' : ''}
       <p class="lg-legal">Лига носит развлекательный характер и${NB}не${NB}является рейтингом компаний. Место в${NB}таблице рассчитывается только по${NB}бустам и${NB}баллам «Альфа-Выгодно», начисленным за${NB}сезон. Финансовые показатели, сведения о${NB}счетах и${NB}иные данные компании для расчёта не${NB}используются и${NB}третьим лицам не${NB}передаются. Другие участники видят только название и${NB}аватар команды.</p>
