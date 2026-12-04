@@ -6856,3 +6856,23 @@ body.c-mono .who-guide{background:#F1F2F4!important}
 body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside){background:radial-gradient(60% 70% at 100% 50%,rgba(239,49,36,.35),transparent 70%),#0B0B0D!important}
 body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside) :is(b,h2,span,p,div){color:#fff!important}
 body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside) .pz-btn-white{color:#0B0B0D!important}
+/* «Графит» v3: тёмное «Сегодня» как главный акцент, баланс белый, диагональный ритм тёмное/светлое */
+body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside){background:radial-gradient(60% 80% at 100% 0,rgba(239,49,36,.28),transparent 70%),#0B0B0D!important;box-shadow:0 20px 48px rgba(11,11,13,.22)!important;color:#fff!important}
+body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside) :is(b,h2,span,p,div,button){color:#fff!important}
+body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside) :is(i,.pz-k){color:rgba(255,255,255,.55)!important}
+body.c-mono .pz-today .pz-rows li>button{background:rgba(255,255,255,.06)!important}
+body.c-mono .pz-today .pz-rows li>button:hover{background:rgba(255,255,255,.1)!important}
+body.c-mono .pz-today .pz-boostline{background:linear-gradient(270deg,rgba(137,126,255,.2),rgba(255,255,255,.04))!important}
+body.c-mono .pz > section.pz-today > .pz-tab{color:#fff!important}
+/* баланс — белый */
+body.c-mono .pz-side > section.pz-money{background:#fff!important;box-shadow:0 1px 2px rgba(11,11,13,.04),0 8px 24px rgba(11,11,13,.05)!important;color:#0B0B0D!important}
+body.c-mono .pz-side > section.pz-money :is(b,span,div,button,dt,dd){color:#0B0B0D!important}
+body.c-mono .pz-side > section.pz-money :is(.pz-k,.pz-fc,dt){color:rgba(11,11,13,.52)!important}
+body.c-mono .pz-side > section.pz-money .pz-sum span{color:rgba(11,11,13,.35)!important}
+body.c-mono .pz-side > section.pz-money dd.low{color:#EF3124!important}
+body.c-mono .pz-side > section.pz-money .pz-accs{background:#F1F2F4!important}
+body.c-mono .pz-side > section.pz-money .pz-accs button{color:rgba(11,11,13,.55)!important}
+body.c-mono .pz-side > section.pz-money .pz-accs button.on{background:#0B0B0D!important;color:#fff!important}
+body.c-mono .pz-side > section.pz-money .pz-spark .sp-l{stroke:#0B0B0D}
+body.c-mono .pz-side > section.pz-money .pz-spark .sp-a{fill:rgba(11,11,13,.05)}
+body.c-mono .pz-side > section.pz-money .pz-spark .sp-d{fill:#EF3124;stroke:#fff}
