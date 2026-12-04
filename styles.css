@@ -6250,3 +6250,5 @@ body.c-pulse .qpts .ic,body.c-pulse .qpts svg,body.c-pulse .viewer .qpts .ic,bod
 .pz-gam [id^="isoGS_"]:not(#isoGS_gr) stop:nth-child(3),.pz-gam [id^="isoGS_"]:not(#isoGS_gr) stop:nth-child(6){stop-color:#fff}
 .pz-gam [id^="isoGT_"]:not(#isoGT_gr) stop:nth-child(3),.pz-gam [id^="isoGT_"]:not(#isoGT_gr) stop:nth-child(4){stop-color:#E6E7EB}
 .pz-gam [id^="isoG_"]:not(#isoG_gr) stop{stop-color:#fff}
+/* Пульс · коллекция: рифлёное стекло с красным светом на заднем плане */
+body.c-pulse .pz-gam .br-wrap{background:radial-gradient(70% 60% at 50% 45%,transparent 30%,rgba(12,12,14,.85) 80%),linear-gradient(180deg,rgba(12,12,14,.6),transparent 25%,transparent 70%,rgba(12,12,14,.95)),url(assets/pz/ref/ribglass.jpg) center/cover no-repeat,#0e0e10!important}

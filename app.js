@@ -3213,7 +3213,7 @@ function boostMap(owned, sel) {
       // эллиптический уход в прозрачность: контур растворения повторяет дугу цилиндра
       const fade = `<radialGradient id="${fid}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${y0}" r="${fadeL}" gradientTransform="translate(${cx} ${y0}) scale(${(R1 * 1.25 / fadeL).toFixed(3)} 1) translate(${-cx} ${-y0})"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
         <mask id="m_${id}"><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${fid})"/></mask>`;
-      let y = y0, steps = ''; const lit = (prize || own) && concept === 'pulse', SD = lit ? 'url(#isoSideW)' : 'url(#isoSide)', TP = lit ? 'url(#isoTopW)' : 'url(#isoTop)';
+      let y = y0, steps = ''; const lit = false, SD = lit ? 'url(#isoSideW)' : 'url(#isoSide)', TP = lit ? 'url(#isoTopW)' : 'url(#isoTop)';
       [.82 * R1, .64 * R1].forEach((r, i) => { const last = i === 1;
         steps += cyl(cx, y, r, th, last ? (own ? `url(#isoC_${b.id})` : SD) : SD, last ? (own ? `url(#isoC_${b.id})` : (lit ? '#F4F4F6' : '#E6E8ED')) : TP,
           last ? `
@@ -3226,7 +3226,7 @@ function boostMap(owned, sel) {
       const iw = prize ? 112 : 66, top3 = .64 * R1;
       const lockBadge = lock ? `<g class="iso-lock"><circle cx="${cx}" cy="${y - 4}" r="14" fill="#fff"/><g transform="translate(${cx - 8} ${y - 12})" fill="#8792A1">${icon('LockClosedLine24Icon', 16).replace(/^<svg[^>]*>|<\/svg>$/g, '').replace(/<path /g, '<path transform="scale(.667)" ')}</g></g>` : '';
       return `<defs>${fade}</defs><g class="iso-p ${own ? 'own' : ''} ${lock ? 'locked' : ''} ${sel === id ? 'on' : ''}" ${prize ? '' : `data-boost-sel="${id}"`} data-iso="${id}" aria-label="${esc(tip)}" style="--d:${order.indexOf(id) * 70}ms">
-        <g mask="url(#m_${id})"><rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#${(prize || own) && concept === 'pulse' ? 'isoSideP' : 'isoSide'})"/>${(prize || own) && concept === 'pulse' ? `<rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoSideShade)"/>` : ''}</g>
+        <g mask="url(#m_${id})"><rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#${prize && concept === 'pulse' ? 'isoSideP' : 'isoSide'})"/>${prize && concept === 'pulse' ? `<rect x="${cx - R1}" y="${y0}" width="${R1 * 2}" height="${H - y0}" fill="url(#isoSideShade)"/>` : ''}</g>
         <ellipse cx="${cx}" cy="${y0}" rx="${R1}" ry="${R1 * K}" fill="${lit ? 'url(#isoTopW)' : 'url(#isoTop)'}" stroke="#fff" stroke-width="1.5"/>
         ${steps}
         <ellipse cx="${cx + 4}" cy="${y + 2}" rx="${top3 * .8}" ry="${top3 * K * .7}" fill="url(#isoShadow)" ${own ? '' : 'opacity=".6"'}/>
