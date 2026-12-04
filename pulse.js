@@ -202,7 +202,7 @@
   const bind = () => {
     segThumb(); requestAnimationFrame(() => document.querySelector('.pz-seg')?.classList.add('ready'));
     const root = document.querySelector('[data-pz]'); if (!root) return;
-    const cn = root.querySelector('[data-pz-coin]'); if (cn) { const go = () => window.CoinGL && window.CoinGL.attach(cn, Math.min(1, points / 3000)); window.CoinGL ? go() : addEventListener('coingl-ready', go, { once: true }); }
+    const cn = root.querySelector('[data-pz-coin]'); if (cn) { const go = () => window.CoinGL && window.CoinGL.attach(cn, Math.min(1, points / 3000), true); window.CoinGL ? go() : addEventListener('coingl-ready', go, { once: true }); }
     const svg = root.querySelector('.pz-chart'); if (!svg) return; const hit = svg.querySelector('.pz-hit'), ev = events(), s = series(ev);
     const vb = svg.viewBox.baseVal, cur = svg.querySelector('.pz-cursor'), panel = root.querySelector('.pz-dp');
     const lineY = i => { const [lo, hi] = scale(s); return 16 + (hi - s[i]) / (hi - lo) * (220 - 16 - 40); };

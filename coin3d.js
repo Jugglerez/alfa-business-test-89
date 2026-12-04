@@ -198,9 +198,10 @@ function frame(now) {
   raf = requestAnimationFrame(frame);
 }
 
-function attach(container, progress) {
+function attach(container, progress, upright = false) {
   if (!container) return;
   if (!renderer) init();
+  rollG.rotation.z = upright ? 0 : -33 * Math.PI / 180;   // в «Пульсе» монета стоит ровно
   const p = Math.max(0, Math.min(1, progress));
   target = p * Math.PI;          // в покое — ровно анфас к экрану, у порога — рублём
   tilt = 0;
