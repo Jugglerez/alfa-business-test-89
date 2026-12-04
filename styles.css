@@ -7047,3 +7047,7 @@ body.c-mono .pz-side > section.pz-aside{background:linear-gradient(to top right,
 body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside),
 body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside),
 body.c-mono .pz-side > section.pz-aside{background:radial-gradient(150% 150% at 100% 0%,#6A1E22 0%,#3E1E35 18%,#251D3F 38%,#16131F 60%,#0B0B0D 82%)!important}
+/* Графит: фиолетовая тень тянется почти до левого нижнего угла */
+body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside),
+body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside),
+body.c-mono .pz-side > section.pz-aside{background:radial-gradient(140% 140% at 100% 0%,#6A1E22 0%,#3E1E35 20%,#2A2046 45%,#1C1830 72%,#121019 92%,#0B0B0D 100%)!important}
