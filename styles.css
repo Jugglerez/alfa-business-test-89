@@ -6643,3 +6643,7 @@ body.c-pulse .viewer .tb-reward .tb-pts{color:#fff!important}
 body.c-pulse .viewer .tb-reward .tb-pts .ic,body.c-pulse .viewer .tb-reward .tb-pts svg{color:#897EFF!important;filter:none!important}
 body.c-pulse .viewer .tb-reward .tb-pts svg path:first-child{fill:#fff}
 body.c-pulse .viewer .tb-reward .tb-pts svg{background:radial-gradient(circle,#fff 0 58%,transparent 60%);border-radius:50%}
+/* Пульс · ореол в «Прокачке»: прежний размер, сдвинут влево, строго под монетой */
+.pz > section.pz-club::before{background-size:cover!important;background-position:28% 50%!important;-webkit-mask:none!important;mask:none!important;z-index:-2!important}
+.pz > section.pz-club > .pz-club-art{z-index:0!important}
+.pz > section.pz-club > :not(.pz-club-art){position:relative;z-index:1}
