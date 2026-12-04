@@ -122,6 +122,7 @@
             ${list.length > 1 ? `<div class="pz-cat-f"><button type="button" class="pz-link-all" data-open="${list[0].id}">${list.length > 4 ? `Ещё ${list.length - 4} · ` : ''}Все ${list.length} ${plural(list.length, 'документ', 'документа', 'документов').replace(/^\d+ /, '')}${icon('chevron', 16)}</button></div>` : ''}</div></div></li>`).join('')}</ul>` : '<p class="pz-calm">Дел нет — всё под контролем.</p>'}
       </section>
 
+      <div class="pz-side">
       <section class="pz-money" aria-labelledby="pz-h">
         <span id="pz-h" class="pz-k">На счетах сейчас</span>
         ${(a => `<b class="pz-sum">${Math.floor(a.sum).toLocaleString('ru-RU')}<span>,${String(Math.round(a.sum % 1 * 100)).padStart(2, '0')} ₽</span></b>`)(HUB_ACC.find(a => a.id === ACC) || HUB_ACC[0])}
@@ -153,6 +154,7 @@
             <span class="pz-say-a"><button type="button" class="pz-chip pz-chip-main" data-pz-move="${c.day}|${inc.day}|${c.sum}">Перенести на ${dayDate(inc.day).getDate()} ${MON[dayDate(inc.day).getMonth()].slice(0, 3)}</button><button type="button" class="pz-chip" data-pz-skip="1">Не сейчас</button></span></div>`;
         })()}
       </section>
+      </div>
 
       ${EXP ? `<section class="pz-fore" data-pz-fore aria-label="Прогноз остатка">
         <div class="pz-money-top"><div class="pz-bal"><h2 class="pz-h2">Прогноз остатка</h2><span class="pz-fc">Ведите по графику — справа покажем день</span></div><div class="pz-dp" aria-live="polite">${dayPanel(0, ev, s)}</div></div>
