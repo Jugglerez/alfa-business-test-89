@@ -177,7 +177,7 @@
       </section>` : ''}
 
       <section class="pz-club" aria-labelledby="pz-b">
-        <img class="pz-club-art ${owned < 7 ? 'off' : ''}" src="assets/pz/ac/lion.png" alt="">
+        <img class="pz-club-art ${owned < 7 ? 'off' : ''}" src="assets/pz/${concept === 'mono' ? 'acv' : 'ac'}/lion.png" alt="">
         <h2 id="pz-b" class="pz-h2">Прокачка бизнеса</h2>
         <b class="pz-club-n">${owned} из 7</b>
         <span class="pz-club-t">бустов собрано · ${points.toLocaleString('ru-RU')} баллов «Альфа-Выгодно»</span>
