@@ -129,6 +129,10 @@
         <span class="pz-fc">После срочных платежей — <b>${short(s[0])}</b></span>
         ${(() => { const P = s.map((v, i) => [i / (DAYS - 1) * 300, 8 + (Math.max(...s) - v) / ((Math.max(...s) - Math.min(...s)) || 1) * 48]); return `<svg class="pz-spark" viewBox="0 0 300 64" aria-hidden="true"><path d="${smooth(P.filter((_, i) => KS().includes(i)))} L300,64 L0,64 Z" class="sp-a"/><path d="${smooth(P.filter((_, i) => KS().includes(i)))}" class="sp-l"/><circle cx="${P[lowI][0].toFixed(1)}" cy="${P[lowI][1].toFixed(1)}" r="4" class="sp-d"/></svg>`; })()}
         <dl class="pz-fcl"><div><dt>Через ${RLBL[DAYS][1]}</dt><dd>≈ ${short(last)}</dd></div><div><dt>Минимум ${dLabel(lowI).toLowerCase()}</dt><dd class="low">${short(min)}</dd></div></dl>
+
+      </section>
+
+      <section class="pz-aside" aria-label="Альфа-ассистент">
         ${(() => {
           const head = `<span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>`;
           if (MOVE) return `<div class="pz-agent done">${head}<p>Перенесли «${esc(MOVE.title)}» на ${dLabel(MOVE.to).toLowerCase()}. Самый низкий остаток теперь <b>${short(min)}</b>.</p><span class="pz-say-a"><button type="button" class="pz-chip" data-pz-undo="1">Отменить</button></span></div>`;

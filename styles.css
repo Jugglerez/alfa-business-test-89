@@ -6543,3 +6543,11 @@ body.c-pulse .who-text{padding-right:8px}
 .pz-cat-d{background:rgba(0,0,0,.22)}
 .pz-chev{color:rgba(255,255,255,.62)}
 .pz-cat-f span{white-space:nowrap}
+/* Пульс · баланс своей высоты, ассистент отдельной карточкой под ним */
+.pz > section.pz-money{grid-row:3!important;align-self:start}
+.pz > section.pz-money::before{display:none!important}
+.pz-money .pz-spark{margin-top:16px!important}
+.pz > section.pz-aside{grid-column:9 / 13;grid-row:4;align-self:start;position:relative;isolation:isolate;overflow:hidden;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px!important;border-radius:28px;background:#151517;box-shadow:var(--glass-edge),0 24px 48px rgba(0,0,0,.3)}
+.pz > section.pz-aside::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:-10%;aspect-ratio:16/9;background:url(assets/pz/ref/wave.jpg) center/100% 100% no-repeat;opacity:.9;-webkit-mask:linear-gradient(180deg,#000 55%,transparent 100%);mask:linear-gradient(180deg,#000 55%,transparent 100%)}
+.pz-aside .pz-agent{margin:96px 0 0!important}
+@media (max-width:1100px){.pz > section.pz-aside{grid-column:1 / -1;grid-row:auto}}
