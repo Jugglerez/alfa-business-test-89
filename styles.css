@@ -6004,7 +6004,18 @@ body.c-pulse .viewer .x:hover{background:rgba(255,255,255,.14);color:#fff}
 body.c-pulse .viewer .brow{background:rgba(255,255,255,.05)!important;border-color:transparent!important;box-shadow:none!important}
 body.c-pulse .viewer .brow:hover{background:rgba(255,255,255,.08)!important}
 body.c-pulse .viewer .dtip-pts{background:rgba(255,255,255,.12)!important;color:#fff!important}
-body.c-pulse .viewer [class*="tip"]:not(.dtip-pts){background-color:rgba(137,126,255,.14)}
 /* Пульс · монета льва: без подъёма по диагонали, только мягкий зум */
 .pz-club-art{transform:rotate(-8deg) scale(1)!important;transform-origin:60% 50%}
 .pz-club:hover .pz-club-art{transform:rotate(-8deg) scale(1.06)!important}
+/* Пульс · модалки: нейтральный графит вместо коричневого, буст в красной гамме */
+body.c-pulse .viewer{--surface:#151517;--fill:rgba(255,255,255,.08);--red-tint:rgba(239,49,36,.18);--k-status-muted-negative:rgba(239,49,36,.18)}
+body.c-pulse .viewer .sheet{background:#151517!important}
+body.c-pulse .viewer .brow{background:rgba(255,255,255,.05)!important;overflow:hidden}
+body.c-pulse .viewer .brow-boost,body.c-pulse .viewer .brow-tipline{background:rgba(239,49,36,.12)!important;color:#ff8a80!important;margin:0!important;border-radius:0 0 16px 16px!important;box-shadow:none!important;border:0!important}
+body.c-pulse .viewer .brow-boost *,body.c-pulse .viewer .brow-tipline *{color:inherit}
+body.c-pulse .viewer .brow-boost [class*="pts"],body.c-pulse .viewer .brow-tipline [class*="pts"]{background:rgba(255,255,255,.12)!important;color:#fff!important}
+body.c-pulse .viewer [class*="deadline"],body.c-pulse .viewer .tag-red{background:rgba(239,49,36,.18)!important;color:#ff8a80!important}
+body.c-pulse .viewer .brow-tipline{background:none!important;border-radius:0!important}
+body.c-pulse .viewer .dtip,body.c-pulse .viewer .dtip.seen{background:rgba(239,49,36,.16)!important;box-shadow:none!important;color:#ff8a80!important;margin-left:0}
+body.c-pulse .viewer .dtip:hover{background:rgba(239,49,36,.26)!important}
+body.c-pulse .viewer .dtip .ic,body.c-pulse .viewer .dtip svg{color:#ff8a80!important;fill:currentColor}
