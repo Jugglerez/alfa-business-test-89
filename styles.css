@@ -5974,3 +5974,8 @@ body.c-pulse, .pz { --pz-rib: repeating-linear-gradient(90deg, rgba(255,255,255,
 .pz > section, .pz-seg, .pz-money, .pz-bcard, .pz-cmd, .pz-today, .pz-ai, .pz-club, .pz-ops { -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); }
 /* Пульс · рифление средней плотности */
 body.c-pulse, .pz { --pz-rib: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 5px, rgba(255,255,255,.12) 7px, rgba(0,0,0,.18) 9px 10px, rgba(255,255,255,0) 12px); }
+/* Пульс · переключатель над графиком, стабильная панель дня */
+.pz-chart-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0 8px;flex-wrap:nowrap;overflow-x:auto}
+.pz-chart-bar .pz-seg{margin:0;flex:none}
+.pz-money .pz-dp{height:168px;overflow:hidden}
+.pz-money .pz-dp .pz-dp-list{max-height:72px;overflow:hidden}
