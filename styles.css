@@ -6363,3 +6363,15 @@ body.c-pulse .due{color:rgba(255,255,255,.56)!important}
 /* Пульс · карточка «Прокачка бизнеса»: отзеркаленный красный ореол, уходящий в темноту */
 .pz > section.pz-club::before{background:url(assets/pz/ref/halo-club.jpg) right center/cover no-repeat!important;opacity:1!important;-webkit-mask:none!important;mask:none!important}
 body.c-pulse .pz-amt.pos,body.c-pulse .pz b.pos{color:#fff!important}
+/* Пульс · фон страницы: гнущиеся полоски вместо рифления */
+body.c-pulse .page::after{width:72%!important;height:620px!important;background:url(assets/pz/ref/wave.jpg) right top/cover no-repeat!important;-webkit-mask:radial-gradient(90% 100% at 100% 0,#000 30%,transparent 80%)!important;mask:radial-gradient(90% 100% at 100% 0,#000 30%,transparent 80%)!important;opacity:.9}
+/* «Сегодня» на тёмном графите: красный только в акцентах */
+.pz > section.pz-today{background:radial-gradient(60% 80% at 100% 0,rgba(239,49,36,.28),transparent 70%),#151517!important}
+.pz > section.pz-today::before,.pz > section.pz-today::after{display:none!important}
+.pz-today .pz-btn-white{background:#EF3124!important;color:#fff!important}
+.pz-today .pz-btn-white:hover{background:#FF4436!important}
+.pz-today .badge.urgent{background:rgba(239,49,36,.14)!important}
+.pz-today .badge.urgent::before{background:#EF3124!important}
+.pz-today .pz-rows i{color:rgba(255,255,255,.56)!important}
+.pz-boostline{background:rgba(255,255,255,.05)!important}
+.pz-boostline:hover{background:rgba(255,255,255,.08)!important}
