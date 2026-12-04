@@ -7051,3 +7051,33 @@ body.c-mono .pz-side > section.pz-aside{background:radial-gradient(150% 150% at 
 body.c-mono :is(.pz,.pz-side) > section.pz-today:not(.pz-money):not(.pz-aside),
 body.c-mono :is(.pz,.pz-side) > section.pz-club:not(.pz-money):not(.pz-aside),
 body.c-mono .pz-side > section.pz-aside{background:radial-gradient(140% 140% at 100% 0%,#6A1E22 0%,#3E1E35 20%,#2A2046 45%,#1C1830 72%,#121019 92%,#0B0B0D 100%)!important}
+/* Графит: светлые модалки (шапки буста и коллекции остаются тёмными акцентами) */
+body.c-mono.c-pulse .viewer{--surface:#fff;--ink:#0B0B0D;--ink-2:rgba(11,11,13,.62);--ink-3:rgba(11,11,13,.42);--fill:#F2F3F5;--fill-2:#F5F6F7;--fill-3:#ECEDF0;--line:rgba(11,11,13,.08);--red-tint:rgba(239,49,36,.1);--violet-tint:rgba(137,126,255,.12);--k-status-muted-negative:rgba(239,49,36,.1)}
+body.c-mono.c-pulse .viewer .sheet{background:#fff!important;color:#0B0B0D;box-shadow:0 32px 64px rgba(11,11,13,.18)}
+body.c-mono.c-pulse .viewer .scrim{background:rgba(11,11,13,.32)}
+body.c-mono.c-pulse .viewer .brow{background:#F2F3F5!important}
+body.c-mono.c-pulse .viewer .brow:hover{background:#ECEDF0!important}
+body.c-mono.c-pulse .viewer [class*="deadline"],body.c-mono.c-pulse .viewer .tag-red{background:rgba(239,49,36,.1)!important;color:#D62A1E!important}
+body.c-mono.c-pulse .viewer .dtip,body.c-mono.c-pulse .viewer .dtip.seen{background:rgba(239,49,36,.08)!important;color:#D62A1E!important}
+body.c-mono.c-pulse .viewer .brow .dtip .dtip-l{color:#0B0B0D!important}
+body.c-mono.c-pulse .viewer .brow-boost,body.c-mono.c-pulse .viewer .brow .brow-boost{background:#ECEDF0!important;color:#0B0B0D!important;border-top-color:rgba(11,11,13,.06)!important}
+body.c-mono.c-pulse .viewer :is(.btn-dark,.btn-primary,.btn-red){background:#0B0B0D!important;color:#fff!important}
+body.c-mono.c-pulse .viewer :is(.btn-dark,.btn-primary,.btn-red):hover{background:#26262A!important}
+body.c-mono.c-pulse .viewer :is(.btn-ghost-l,.btn-ghost,.btn-light,.btn-secondary,.btn-fill){background:#F2F3F5!important;color:#0B0B0D!important}
+body.c-mono.c-pulse .viewer :is(.btn-ghost-l,.btn-ghost,.btn-light,.btn-secondary,.btn-fill):hover{background:#E6E7EA!important}
+body.c-mono.c-pulse .viewer:not(.is-task):not(.is-catalog) .x{background:#F2F3F5!important;color:#0B0B0D!important;border:0!important}
+body.c-mono.c-pulse .viewer :is(.rec-ava,.rec-i,.rec-pill){background:#F2F3F5!important;color:#0B0B0D!important}
+body.c-mono.c-pulse .viewer .cat-tabs{background:#F2F3F5!important;box-shadow:none}
+body.c-mono.c-pulse .viewer .cat-tabs button{color:rgba(11,11,13,.55)!important}
+body.c-mono.c-pulse .viewer .cat-tabs button.on{color:#fff!important}
+body.c-mono.c-pulse .viewer .cat-tabs .seg-thumb{background:#0B0B0D!important}
+body.c-mono.c-pulse .viewer .doc-sum,body.c-mono.c-pulse .viewer .doc-sum.hot{background:#F2F3F5!important;color:#0B0B0D!important}
+body.c-mono.c-pulse .viewer .badge.urgent{background:#fff!important;color:#0B0B0D!important}
+body.c-mono.c-pulse .viewer .badge.urgent *{color:inherit!important}
+/* мобилка: карточки бустов — горизонтальная лента без наложений */
+@media (max-width:768px){
+  .pz-boosts .pz-bcards{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px!important;padding:0 20px 4px!important;scrollbar-width:none}
+  .pz-boosts .pz-bcards::-webkit-scrollbar{display:none}
+  .pz-boosts .pz-bcard{flex:0 0 240px!important;width:240px!important;min-width:0;margin:0!important;transform:none!important;scroll-snap-align:start;position:relative!important;left:auto!important}
+  .pz-boosts .pz-bcard .pz-stage img{max-width:100%;height:auto}
+}
