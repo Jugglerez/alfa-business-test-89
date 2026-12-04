@@ -3389,8 +3389,24 @@ function leagueBlock(nOwned) {
   const top = rows.slice(0, 3), rest = rows.slice(3, 10);
   const meInRest = myPos > 10 ? rows[myPos - 1] : null;
   const P5 = concept === 'pulse';
-  const mono = t => `<span class="pz-mono" aria-hidden="true">${esc(t.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase())}</span>`;
-  const pzPodium = tp => `<div class="pz-podium">${[1, 0, 2].map(i => tp[i] ? `<div class="pz-pd p${i + 1} ${tp[i].me ? 'me' : ''}"><span class="pz-pd-r">${i + 1}</span>${mono(tp[i].t)}<b>${esc(tp[i].t)}</b><span class="pz-pd-s">${tp[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span></div>` : '').join('')}</div>`;
+  const mono = (t, gold) => {
+    let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const k = h % 8, id = 'em' + h.toString(36) + (gold ? 'g' : '');
+    const [c1, c2, c3] = gold ? ['#FFE6A8', '#E8A93C', '#7A4A0E'] : [['#FF8A7A', '#EF3124', '#5A0708'], ['#9A9AA3', '#3A3A40', '#0E0E10'], ['#FFB4A8', '#C8170F', '#2A0405']][h % 3];
+    const G = `<defs><radialGradient id="${id}" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".18" stop-color="${c1}"/><stop offset=".6" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient><linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+    const F = [
+      `<circle cx="32" cy="30" r="20" fill="url(#${id})"/>`,
+      `<ellipse cx="32" cy="32" rx="22" ry="20" fill="url(#${id})"/><ellipse cx="32" cy="32" rx="9" ry="8" fill="#0e0e10"/><path d="M16 24a18 14 0 0 1 22-8" stroke="url(#${id}s)" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+      `<rect x="20" y="8" width="24" height="46" rx="12" transform="rotate(-30 32 31)" fill="url(#${id}l)"/><rect x="24" y="12" width="6" height="22" rx="3" transform="rotate(-30 32 31)" fill="url(#${id}s)"/>`,
+      `<rect x="13" y="13" width="38" height="38" rx="12" fill="url(#${id}l)"/><rect x="17" y="16" width="30" height="12" rx="6" fill="url(#${id}s)"/>`,
+      `<path d="M32 8 54 50H10Z" fill="url(#${id}l)" stroke-linejoin="round"/><path d="M32 8 32 50H10Z" fill="#fff" fill-opacity=".14"/>`,
+      `<path d="M32 6 54 32 32 58 10 32Z" fill="url(#${id}l)"/><path d="M32 6 32 58 10 32Z" fill="#fff" fill-opacity=".16"/>`,
+      `<circle cx="24" cy="24" r="12" fill="url(#${id})"/><circle cx="40" cy="24" r="12" fill="url(#${id})"/><circle cx="24" cy="40" r="12" fill="url(#${id})"/><circle cx="40" cy="40" r="12" fill="url(#${id})"/>`,
+      `<ellipse cx="32" cy="46" rx="18" ry="7" fill="${c3}"/><rect x="14" y="18" width="36" height="28" fill="url(#${id}l)"/><ellipse cx="32" cy="18" rx="18" ry="7" fill="${c1}"/><ellipse cx="28" cy="17" rx="8" ry="2.5" fill="url(#${id}s)"/>`
+    ][k];
+    return `<span class="pz-mono" aria-hidden="true"><svg viewBox="0 0 64 64">${G}<ellipse cx="32" cy="58" rx="16" ry="3" fill="#000" opacity=".45"/>${F}</svg></span>`;
+  };
+  const pzPodium = tp => `<div class="pz-podium">${[1, 0, 2].map(i => tp[i] ? `<div class="pz-pd p${i + 1} ${tp[i].me ? 'me' : ''}"><span class="pz-pd-r">${i + 1}</span>${mono(tp[i].t, i === 0)}<b>${esc(tp[i].t)}</b><span class="pz-pd-s">${tp[i].s.toLocaleString('ru-RU')}${icon('points', 16)}</span></div>` : '').join('')}</div>`;
   const ava = (a, cls = 'lg-ava') => `<img class="${cls}" data-char="${a}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">`;
   const row = (r, i) => `<li class="lg-row ${r.me ? 'me' : ''} ${i < 5 ? 'up' : ''}"><span class="lg-n">${i + 1}</span>${P5 ? mono(r.t) : ava(r.a, 'lg-ava-s')}<b>${esc(r.t)}</b>${r.me ? '<span class="kit-tag tag-violet">Вы</span>' : ''}<span class="lg-s">${r.s.toLocaleString('ru-RU')}${icon('points', 16)}</span></li>`;
   const SZ = { 1: [184, 104], 2: [160, 64], 3: [160, 40] };

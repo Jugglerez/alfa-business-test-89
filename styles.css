@@ -6165,3 +6165,10 @@ body.c-pulse .pz-gam .br-wrap{background:linear-gradient(180deg,rgba(255,255,255
 body.c-pulse .pz-gam .iso-svg image.iso-safe{filter:drop-shadow(0 8px 12px rgba(239,49,36,.3))!important}
 .pz-gam .iso-svg image.iso-prize-off{opacity:.45;mix-blend-mode:screen}
 body.c-pulse .pz-gam .iso-svg image.iso-prize-off{opacity:.4!important;filter:grayscale(1) brightness(1.2)!important}
+/* Лига в «Пульсе»: абстрактные 3D-эмблемы команд */
+.pz-mono,.pz-pd .pz-mono,.pz-pd.p1 .pz-mono{background:none!important;box-shadow:none!important;font-size:0}
+.pz-mono svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.pz-pd .pz-mono{width:72px;height:72px}
+.pz-pd.p1 .pz-mono{width:96px;height:96px}
+.pz-pd.p1{background:radial-gradient(80% 70% at 50% 0,rgba(232,169,60,.22),transparent 75%),rgba(255,255,255,.06)!important}
+.pz-pd.p1 .pz-pd-r{color:#E8A93C!important}
