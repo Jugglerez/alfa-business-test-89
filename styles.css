@@ -6704,3 +6704,5 @@ body.c-pulse .pz-gam .br-wrap::after{display:block!important;content:"";position
 body.c-pulse .pz-gam .br-wrap{overflow:hidden!important}
 body.c-pulse .pz-gam .br-iso2::before{width:120%!important;aspect-ratio:16/10!important;top:54%!important}
 body.c-pulse .pz-gam .br-wrap::after{display:none!important}
+/* Пульс · красный растекается вниз мягким затуханием */
+body.c-pulse .pz-gam .br-wrap .br-iso2::after{display:block!important;content:"";position:absolute;z-index:-2;left:5%;right:5%;top:50%;height:90%;transform:none;aspect-ratio:auto;background:radial-gradient(60% 100% at 50% 0,rgba(239,49,36,.6),rgba(239,49,36,.28) 40%,rgba(160,16,16,.1) 70%,transparent 100%)!important;-webkit-mask:none!important;mask:none!important;filter:blur(40px);pointer-events:none}
