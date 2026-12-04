@@ -6622,3 +6622,4 @@ body.c-pulse .who-text{padding-right:8px}
 .pz-side > section{grid-row:auto!important;grid-column:auto!important;align-self:stretch!important}
 .pz > section.pz-cases{grid-row:4!important}
 @media (max-width:1100px){.pz-side{grid-column:1 / -1;grid-row:auto}}
+.pz > section.pz-cases{align-self:start!important}
