@@ -5544,3 +5544,6 @@ body.is-newbie .urgent.calm { display: none !important; }
 .iso-prize-off { opacity: .85; }
 img.iso-prize-off { filter: grayscale(1) !important; }
 .br-iso2 .iso-svg image.iso-prize-off, .iso-p image.iso-prize-off { filter: grayscale(1) brightness(1.06) !important; }
+/* Не достигнут: светлая полупрозрачная «дымка», чтобы не читалась как серебро */
+.br-iso2 .iso-svg image.iso-prize-off, .iso-p image.iso-prize-off { filter: grayscale(1) contrast(.45) brightness(1.35) !important; opacity: .5 !important; }
+img.bp-crown.iso-prize-off { filter: grayscale(1) contrast(.45) brightness(1.35) !important; opacity: .5 !important; }
