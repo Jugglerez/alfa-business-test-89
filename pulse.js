@@ -8,7 +8,7 @@
   const D0 = new Date(2026, 11, 3);   // «сегодня» прототипа — 3 декабря
   let DAYS = +(localStorage.getItem('pz-range') || 30); if (![7, 30, 90, 365].includes(DAYS)) DAYS = 30;
   let CMP = localStorage.getItem('pz-cmp') === '1';
-  let EXP = localStorage.getItem('pz-exp') === '1';
+  const EXP = false;
   let VIEW = localStorage.getItem('pz-view') || 'line'; if (!['line', 'bars', 'flow', 'cal'].includes(VIEW)) VIEW = 'line';
   const RLBL = { 7: ['неделю', '7 дней'], 30: ['месяц', '30 дней'], 90: ['квартал', '3 месяца'], 365: ['год', 'год'] };
   const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -123,7 +123,6 @@
         <span class="pz-fc">После срочных платежей — <b>${short(s[0])}</b></span>
         ${(() => { const P = s.map((v, i) => [i / (DAYS - 1) * 300, 8 + (Math.max(...s) - v) / ((Math.max(...s) - Math.min(...s)) || 1) * 48]); return `<svg class="pz-spark" viewBox="0 0 300 64" aria-hidden="true"><path d="${smooth(P.filter((_, i) => KS().includes(i)))} L300,64 L0,64 Z" class="sp-a"/><path d="${smooth(P.filter((_, i) => KS().includes(i)))}" class="sp-l"/><circle cx="${P[lowI][0].toFixed(1)}" cy="${P[lowI][1].toFixed(1)}" r="4" class="sp-d"/></svg>`; })()}
         <span class="pz-fc">Через ${RLBL[DAYS][1]} ≈ <b>${short(last)}</b> · минимум ${dLabel(lowI).toLowerCase()}: <b>${short(min)}</b></span>
-        <button type="button" class="pz-btn pz-btn-ghost" data-pz-exp="1" aria-expanded="${EXP}">${EXP ? 'Свернуть прогноз' : 'Открыть прогноз'}</button>
         <div class="pz-agent" aria-label="Альфа-ассистент"><span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>
           <p>${dLabel(lowI)} останется <b>${short(min)}</b>${(w => w ? ` — после платежа «${esc(w.title)}»` : '')(ev.filter(e => e.day > 0 && e.day <= lowI && e.sum < 0 && !e.hot).sort((a, b) => a.sum - b.sum)[0])}. Подсказать, что можно сдвинуть?</p>
           <span class="pz-say-a"><button type="button" class="pz-chip" data-pz-ask="low">Показать</button><button type="button" class="pz-chip" data-pz-ask="tax">Налоги</button></span></div>
@@ -178,10 +177,9 @@
     window.__pzSet = set;
   };
   const ask = k => {
-    if (!EXP) { EXP = true; localStorage.setItem('pz-exp', '1'); render(); return setTimeout(() => ask(k), 80); }
     const ev = events(), s = series(ev);
     const chart = document.querySelector('[data-pz-fore]'); chart && chart.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    if (k === 'low') window.__pzSet && window.__pzSet(s.indexOf(Math.min(...s)));
+    if (k === 'low') { const i = s.indexOf(Math.min(...s)), out = ev.filter(e => e.day > 0 && e.day <= i && e.sum < 0 && !e.hot).sort((a, b) => a.sum - b.sum).slice(0, 1); if (typeof toast === 'function') toast(`Минимум ${dLabel(i).toLowerCase()}: ${short(s[i])}. Можно сдвинуть: ${out.map(e => `${e.title} (${rub(e.sum)})`).join(', ') || 'крупных платежей нет'}`); }
     if (k === 'tax') { const t = ev.filter(e => e.kind === 'tax'); window.__pzSet && t[0] && window.__pzSet(t[0].day); if (typeof toast === 'function') toast(`Налоги в декабре: ${rub(t.reduce((a, e) => a + e.sum, 0))} — ${t.map(e => e.title).join(', ')}`); }
   };
   const listen = () => {
@@ -197,7 +195,6 @@
   };
   document.addEventListener('click', e => { if (e.target.closest('[data-pz-mic]')) { e.preventDefault(); listen(); return; } });
   document.addEventListener('click', e => { const a = e.target.closest('[data-pz-ask]'); if (a) { e.preventDefault(); ask(a.dataset.pzAsk); } const f = e.target.closest('[data-pz-focus]'); if (f) { e.preventDefault(); const i = document.querySelector('.pz-cmd-in'); i && (i.scrollIntoView({ block: 'center', behavior: 'smooth' }), i.focus({ preventScroll: true })); } const rg = e.target.closest('[data-pz-range]'); if (rg) { DAYS = +rg.dataset.pzRange; localStorage.setItem('pz-range', DAYS); const keep = scrollY; render(); scrollTo(0, keep); return; }
-    const xp = e.target.closest('[data-pz-exp]'); if (xp) { EXP = !EXP; localStorage.setItem('pz-exp', EXP ? '1' : '0'); render(); if (EXP) setTimeout(() => document.querySelector('[data-pz-fore]')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); return; }
     const vw = e.target.closest('[data-pz-view]'); if (vw) { VIEW = vw.dataset.pzView; localStorage.setItem('pz-view', VIEW); const keep = scrollY; render(); scrollTo(0, keep); return; }
     const cd = e.target.closest('[data-pz-cday]'); if (cd) { const ev = events(), sr = series(ev), pn = document.querySelector('.pz-dp'); document.querySelectorAll('.pz-cal-d.on').forEach(b => b.classList.remove('on')); cd.classList.add('on'); if (pn) pn.innerHTML = dayPanel(+cd.dataset.pzCday, ev, sr); return; }
     const cm = e.target.closest('[data-pz-cmp]'); if (cm) { CMP = !CMP; localStorage.setItem('pz-cmp', CMP ? '1' : '0'); const keep = scrollY; render(); scrollTo(0, keep); return; }
