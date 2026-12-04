@@ -218,14 +218,14 @@ const HANDOFF = [
  *  правами. Это не догадка: банк знает состав доступов. В таком состоянии
  *  блок передачи обращается к владельцу напрямую. */
 const PRESETS = {
-  base:   { label: 'Как в макете',      counts: { sign: 11, fix: 0, pay: 2, send: 2, bank: 0, draft: 1, rej: 0 }, done: 0 },
-  rush:   { label: 'Аврал',             counts: { sign: 12, fix: 2, pay: 4, send: 6, bank: 1, draft: 3, rej: 1 }, done: 2 },
-  calm:   { label: 'Одно дело',         counts: { sign: 0, fix: 0, pay: 1, send: 0, bank: 0, draft: 0, rej: 0 }, done: 4 },
-  nocase: { label: 'Дел нет',           counts: { sign: 0, fix: 0, pay: 0, send: 0, bank: 1, draft: 0, rej: 0 }, done: 3 },
-  solo:   { label: 'Без бухгалтера',    counts: { sign: 2, fix: 1, pay: 1, send: 1, bank: 0, draft: 1, rej: 0 }, done: 1, hasAcct: false },
-  payout: { label: 'Порог выплаты рядом', counts: { sign: 3, fix: 0, pay: 1, send: 2, bank: 0, draft: 1, rej: 0 }, done: 5 },
-  taught: { label: 'Онбординг пройден', counts: { sign: 3, fix: 0, pay: 1, send: 2, bank: 0, draft: 1, rej: 0 }, done: 7 },
-  zero:   { label: 'Всё пусто',         counts: { sign: 0, fix: 0, pay: 0, send: 0, bank: 0, draft: 0, rej: 0 }, done: 7 },
+  base:   { label: 'Типичный клиент',      counts: { sign: 11, fix: 0, pay: 2, send: 2, bank: 0, draft: 1, rej: 0 }, done: 0 },
+  rush:   { label: 'Про Бухгалтер',             counts: { sign: 12, fix: 2, pay: 4, send: 6, bank: 1, draft: 3, rej: 1 }, done: 2 },
+  calm:   { label: 'Спокойный день',         counts: { sign: 0, fix: 0, pay: 1, send: 0, bank: 0, draft: 0, rej: 0 }, done: 4 },
+  nocase: { label: 'Всё под контролем',           counts: { sign: 0, fix: 0, pay: 0, send: 0, bank: 1, draft: 0, rej: 0 }, done: 3 },
+  solo:   { label: 'Сам себе бухгалтер',    counts: { sign: 2, fix: 1, pay: 1, send: 1, bank: 0, draft: 1, rej: 0 }, done: 1, hasAcct: false },
+  payout: { label: 'Охотник за баллами', counts: { sign: 3, fix: 0, pay: 1, send: 2, bank: 0, draft: 1, rej: 0 }, done: 5 },
+  taught: { label: 'Супер Босс', counts: { sign: 3, fix: 0, pay: 1, send: 2, bank: 0, draft: 1, rej: 0 }, done: 7 },
+  newbie: { label: 'Новичок',           counts: { sign: 0, fix: 0, pay: 0, send: 0, bank: 0, draft: 0, rej: 0 }, done: 0, newbie: true },
 };
 
 /* ═══════════════════════════════════════════════════════════════════

@@ -2694,7 +2694,7 @@ sel.innerHTML = Object.entries(PRESETS).map(([k, v]) => `<option value="${k}">${
 sel.addEventListener('change', () => { presetId = sel.value; loadPreset(presetId); render(); });
 /* Состояния данных — списком с пояснениями вместо системного выпадающего списка */
 const STATE_HINT = { base: '16 документов, бусты не собраны', rush: '29 документов, всё горит', calm: 'Одно дело в работе', nocase: 'Дел нет — только у банка',
-  solo: 'Руководитель без бухгалтера', payout: 'До вывода баллов чуть-чуть', taught: 'Все бусты собраны', zero: 'Ни дел, ни предложений' };
+  solo: 'Руководитель без бухгалтера', payout: 'До вывода баллов чуть-чуть', taught: 'Все 7 бустов собраны', newbie: 'Счёт только открыт — запуск и тур' };
 const paintStates = () => { const box = document.querySelector('.lab-states'); if (!box) return;
   box.innerHTML = Object.entries(PRESETS).map(([k, v]) => `<button type="button" role="radio" aria-checked="${k === presetId}" class="lab-state ${k === presetId ? 'on' : ''}" data-state="${k}"><b>${esc(v.label)}</b><em>${esc(STATE_HINT[k] || '')}</em></button>`).join(''); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-state]'); if (!b) return; sel.value = b.dataset.state; sel.dispatchEvent(new Event('change')); paintStates(); });
