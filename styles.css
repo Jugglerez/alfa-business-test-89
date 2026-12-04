@@ -6683,3 +6683,14 @@ body.c-pulse .pz-gam .br-iso2::after{display:none!important}
 .pz-gam .iso-p.own image{filter:drop-shadow(0 0 14px rgba(255,255,255,.35)) drop-shadow(0 10px 14px rgba(0,0,0,.65))}
 .pz-gam .iso-p.own .iso-glow{opacity:.55}
 body.c-pulse .bc-got,body.c-pulse .bc-got svg{color:#C9C3FF!important}
+/* Пульс · открытый буст: белая верхняя ступенька, из неё вверх бьёт свет и подсвечивает иконку */
+.pz-gam [id^="isoC_"]:not(#isoC_gr) stop{stop-color:#F4F4F6!important}
+.pz-gam [id^="isoC_"]:not(#isoC_gr) stop:first-child,.pz-gam [id^="isoC_"]:not(#isoC_gr) stop:last-child{stop-color:#C9CCD3!important}
+.pz-gam [id^="isoGS_"]:not(#isoGS_gr):not(#isoGS_lt) stop{stop-color:#E6E7EB!important}
+.pz-gam [id^="isoGS_"]:not(#isoGS_gr):not(#isoGS_lt) stop:nth-child(3),.pz-gam [id^="isoGS_"]:not(#isoGS_gr):not(#isoGS_lt) stop:nth-child(6){stop-color:#fff!important}
+.pz-gam [id^="isoGT_"]:not(#isoGT_gr):not(#isoGT_lt) stop{stop-color:#fff!important}
+.pz-gam [id^="isoGT_"]:not(#isoGT_gr):not(#isoGT_lt) stop:last-child{stop-color:#E6E7EB!important}
+.pz-gam [id^="isoG_"]:not(#isoG_gr) stop:first-child{stop-color:#fff!important;stop-opacity:.75!important}
+.pz-gam [id^="isoG_"]:not(#isoG_gr) stop:last-child{stop-color:#fff!important;stop-opacity:0!important}
+.pz-gam .iso-p.own .iso-glow{opacity:1!important;filter:blur(6px)}
+.pz-gam .iso-p.own image{filter:drop-shadow(0 4px 10px rgba(255,255,255,.55)) drop-shadow(0 -2px 18px rgba(255,255,255,.25))!important}
