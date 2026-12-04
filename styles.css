@@ -6443,3 +6443,8 @@ body.c-pulse{--glass-edge:inset 0 1px 0 rgba(255,255,255,.16),inset 1px 0 0 rgba
 .pz-today .pz-btn-split{display:flex!important;align-items:center;justify-content:space-between!important;padding:0 24px!important;text-align:left}
 .pz-today .pz-btn-split b{font-weight:700}
 .pz > section > .pz-tab.pz-tab-r{background:#EF3124!important;box-shadow:none!important}
+.pz > section > .pz-tab.pz-tab-r{height:44px!important;padding:0 20px 0 16px!important;gap:8px;font-size:16px!important}
+.pz > section > .pz-tab.pz-tab-r .ic,.pz > section > .pz-tab.pz-tab-r svg{width:20px!important;height:20px!important;color:#fff;animation:pzRing 2.4s ease-in-out infinite;transform-origin:50% 20%}
+@keyframes pzRing{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.pz > section > .pz-tab.pz-tab-r svg{animation:none}}
+.pz > section.pz-today{padding-top:92px!important}
