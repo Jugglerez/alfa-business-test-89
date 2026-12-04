@@ -132,6 +132,14 @@
 
       </section>
 
+      <section class="pz-pts" aria-labelledby="pz-p">
+        <div class="pz-pts-h"><span id="pz-p" class="pz-k">Баллы «Альфа-Выгодно»</span><button type="button" class="pz-link-all" data-task-all="1">Как потратить${icon('chevron', 16)}</button></div>
+        <b class="pz-pts-n">${points.toLocaleString('ru-RU')}<span class="pz-pts-c" aria-hidden="true">${icon('points', 24)}</span></b>
+        <span class="pz-pts-bar"><i style="width:${Math.min(100, points / 3000 * 100)}%"></i></span>
+        <span class="pz-fc">${points >= 3000 ? 'Можно вывести рублями на счёт' : `До вывода рублями — ${(3000 - points).toLocaleString('ru-RU')} баллов · это ${Math.ceil((3000 - points) / 500)} ${plural(Math.ceil((3000 - points) / 500), 'буст', 'буста', 'бустов').replace(/^\d+ /, '')}`}</span>
+        ${tasks[0] ? `<button type="button" class="pz-pts-next" data-task="${tasks[0].id}"><img src="assets/pz/ac/${tasks[0].id}.png" alt=""><span><b>${esc(tasks[0].title)}</b><i>Следующий буст</i></span><span class="qpts">+${tasks[0].points}${icon('points', 16)}</span></button>` : ''}
+      </section>
+
       <section class="pz-aside" aria-label="Альфа-ассистент">
         ${(() => {
           const head = `<span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>`;
