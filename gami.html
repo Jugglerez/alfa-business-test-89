@@ -404,6 +404,34 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .m-src .srv{display:grid;justify-items:end;gap:2px}
 .m-src .srv em{font-style:normal;font-size:16px;font-weight:700;white-space:nowrap}
 .m-src .srv small{font-size:12px;color:var(--ink3)}
+
+/* лидерборд сезона */
+.lead-b{display:grid;gap:12px}
+.lb-h h3{font:700 20px/28px 'Inter Tight',Inter,sans-serif;margin:0}
+.lb-h p{font-size:14px;line-height:20px;color:var(--ink2);margin:2px 0 0}
+.lb-tabs{display:flex;gap:4px;padding:4px;border-radius:100px;background:var(--bg)}
+.lb-tabs button{flex:1;height:32px;border-radius:100px;font-size:14px;font-weight:600;color:var(--ink2);transition:background .25s,color .25s}
+.lb-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(11,31,53,.1)}
+#lbList{display:grid;gap:2px}
+.lead-b .lb{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;margin:0;border-radius:14px;font-size:14px}
+.lead-b .lb + .lb{border-top:0}
+.lead-b .lb .a{width:36px;height:36px;border-radius:10px;object-fit:cover}
+.lead-b .lb .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:700;color:var(--ink3)}
+.lead-b .lb .n.m1{background:linear-gradient(135deg,#FFD873,#E0A82E);color:#5A3B00}
+.lead-b .lb .n.m2{background:linear-gradient(135deg,#E6E9EE,#B8BFC9);color:#3A4250}
+.lead-b .lb .n.m3{background:linear-gradient(135deg,#F2B48A,#C9763F);color:#4A2208}
+.lead-b .lb .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lead-b .lb .sc{display:inline-flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.lead-b .lb .sc .imp{width:16px;height:16px}.lead-b .lb .sc .imp svg{width:12px;height:12px}
+.lead-b .lb.me{background:#FFE7E2;font-weight:700;margin:0}
+.lb-gap{text-align:center;color:var(--ink3);font-size:14px;line-height:12px;letter-spacing:2px}
+.lb-next{display:grid;gap:6px;padding:12px;border-radius:16px;background:var(--bg)}
+.ln-t{display:flex;justify-content:space-between;gap:8px;font-size:14px}.ln-t span{color:var(--ink2)}
+.ln-b{height:6px;border-radius:6px;background:#E3E5E9;overflow:hidden}.ln-b i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#A89EFF,#EF3124);transition:width .6s var(--ease)}
+.lb-prize{font-size:12px;line-height:16px;color:var(--ink3);margin:0}
+.lb-all{height:40px;border-radius:12px;background:var(--bg);font-size:14px;font-weight:600;transition:background .2s}
+.lb-all:hover{background:#E6E8EC}
+
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
@@ -483,12 +511,12 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
           <p>Осталось <b id="kLeft">5</b> шагов</p>
         </div>
         <div class="card lead-b">
-          <span class="k">Кофейни вашего масштаба</span>
-          <div style="margin-top:8px">
-            <div class="lb"><span class="n">1</span><img class="a" src="assets/pz/em/e1.jpg" style="object-view-box:inset(8% 8% 40% 40%);filter:hue-rotate(330deg) saturate(1.1) brightness(1.08)" alt=""><span>Кофе «Зерно»</span><b>8/8</b></div>
-            <div class="lb"><span class="n">2</span><img class="a" src="assets/pz/em/e4.jpg" style="object-view-box:inset(40% 40% 8% 8%);filter:hue-rotate(290deg) saturate(1.15)" alt=""><span>Бариста Лаб</span><b>6/8</b></div>
-            <div class="lb me"><span class="n" id="kRank">5</span><img class="a" src="assets/pz/em/e6.jpg" style="object-view-box:inset(25% 5% 25% 35%);filter:hue-rotate(200deg) saturate(1.1)" alt=""><span><b>Вы · Город Нагатино</b></span><b id="kMe">3/8</b></div>
-          </div>
+          <div class="lb-h"><div><h3>Лидерборд сезона</h3><p id="lbSub">Кофейни вашего размера · 240 компаний</p></div></div>
+          <div class="lb-tabs" role="tablist"><button class="on" data-lbt="ind">Отрасль</button><button data-lbt="city">Москва</button><button data-lbt="all">Все</button></div>
+          <div id="lbList"></div>
+          <div class="lb-next" id="lbNext"></div>
+          <p class="lb-prize">Топ-3 в конце сезона получают «Бизнес+» на 3 месяца</p>
+          <button class="lb-all" data-lball>Весь рейтинг</button>
         </div>
       </div>
     </div>
@@ -584,7 +612,7 @@ let drawRoute = () => {
   $('#kBar').style.width = done / 8 * 100 + '%';
   ['cp1', 'cp2', 'cp3'].forEach((id, k) => $('#' + id).classList.toggle('got', done >= [3, 6, 8][k]));
   $('#kDoneChip').textContent = done; count($('#kPts'), done * 500); $('#kLeft').textContent = 8 - done; $('#kNext').textContent = NAMES[Math.min(done, 7)];
-  $('#kMe').textContent = done + '/8'; $('#kRank').textContent = Math.max(1, 5 - (done - 3));
+  
 };
 const stepUp = () => { if (done >= 7) return; done++; drawRoute(); const g = STEPS[done - 1][4];
   if (done === 7) celebrate('assets/pz/ac/t5.png', 'Сезон пройден!', 'Пакет «Бизнес+» подключён на три месяца. Экономия около 9 000 ₽.');
@@ -750,6 +778,31 @@ const hideTip = () => { tipEl.classList.remove('on'); tipFor = null; };
 document.addEventListener('mouseover', e => { const b = e.target.closest('[data-tip]'); if (b && b !== tipFor) showTip(b); else if (!b && tipFor && !e.target.closest('.axtip')) hideTip(); });
 document.addEventListener('click', e => { const b = e.target.closest('[data-tip]'); if (b) { tipFor === b ? hideTip() : showTip(b); return; } if (!e.target.closest('.axtip')) hideTip(); });
 addEventListener('scroll', hideTip, { passive: true }); document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('p-axes')) hideTip(); }, true);
+
+/* ===== лидерборд сезона ===== */
+const LBD = {
+  ind: { sub: 'Кофейни вашего размера · 240 компаний', rows: [['Кофе «Зерно»', 3420, 1], ['Бариста Лаб', 3180, 4], ['Утро на Тверской', 2960, 2], ['Крафт и зёрна', 2860, 5], ['Две чашки', 2410, 3], ['Пекарня № 9', 2200, 0], ['Латте Арт', 2050, 1]] },
+  city: { sub: 'Малый бизнес Москвы · 18 400 компаний', rows: [['Студия «Форма»', 5100, 2], ['Ремонт 24', 4870, 4], ['Цветы у дома', 4400, 1], ['Логистик Про', 3990, 5], ['Мастерская «Дерево»', 3720, 3], ['Город Нагатино', 0, 0], ['Фото на память', 2500, 2]] },
+  all: { sub: 'Все клиенты Альфа-Бизнеса · 1,2 млн компаний', rows: [['Северный ветер', 9800, 3], ['Юнион Плей', 9420, 1], ['Курьер Сервис', 9100, 4], ['Бизнес-Софт', 8800, 5], ['Мега Логистик', 8650, 2], ['Строй Групп', 8500, 0], ['Абсолют', 8300, 1]] },
+};
+const EMH = ['none', 'hue-rotate(250deg) saturate(1.1)', 'hue-rotate(310deg) saturate(1.2)', 'hue-rotate(330deg) saturate(1.1) brightness(1.08)', 'hue-rotate(290deg) saturate(1.15)', 'hue-rotate(200deg) saturate(1.1)'];
+let lbTab = 'ind', lbAll = false;
+const meScore = () => 2120 + done * 120 + (lbTab === 'city' ? 1100 : lbTab === 'all' ? 0 : 0);
+const drawLB = () => {
+  const D = LBD[lbTab], me = ['Вы · Город Нагатино', meScore(), 2, 1], rows = D.rows.filter(r => r[0] !== 'Город Нагатино').concat([me]).sort((a, b) => b[1] - a[1]);
+  const total = lbTab === 'all' ? 1200000 : lbTab === 'city' ? 18400 : 240, extra = lbTab === 'all' ? 4800 : 0;
+  rows.forEach((r, i) => r.rank = i + 1 + (r[3] ? extra : 0) + (lbTab === 'all' && !r[3] && i > 4 ? extra : 0));
+  const mi = rows.findIndex(r => r[3]), show = lbAll ? rows : rows.filter((r, i) => i < 3 || Math.abs(i - mi) <= 1);
+  let h = '', prev = -1;
+  show.forEach(r => { const i = rows.indexOf(r); if (prev >= 0 && i > prev + 1) h += '<div class="lb-gap">···</div>'; prev = i;
+    h += `<div class="lb ${r[3] ? 'me' : ''}"><span class="n ${i < 3 ? 'm' + (i + 1) : ''}">${r.rank}</span><img class="a" src="assets/pz/em/e${(i % 7) + 1}.jpg" style="object-view-box:inset(20% 20% 20% 20%);filter:${EMH[r[2] % 6]}" alt=""><span class="nm">${r[0]}</span><b class="sc">${fmt(r[1])}${IMP}</b></div>`; });
+  $('#lbList').innerHTML = h; $('#lbSub').textContent = D.sub;
+  const above = rows[mi - 1];
+  $('#lbNext').innerHTML = above ? `<div class="ln-t"><span>До ${above.rank}-го места</span><b>${(n => fmt(n) + NB + (n % 10 === 1 && n % 100 !== 11 ? 'импульс' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'импульса' : 'импульсов'))(above[1] - rows[mi][1] + 1)}</b></div><div class="ln-b"><i style="width:${Math.max(6, Math.min(100, rows[mi][1] / above[1] * 100))}%"></i></div>` : '<div class="ln-t"><span>Вы на первом месте</span><b>Держите темп</b></div>';
+  $('.lb-all').textContent = lbAll ? 'Свернуть' : 'Весь рейтинг';
+};
+document.addEventListener('click', e => { const tb = e.target.closest('[data-lbt]'); if (tb) { lbTab = tb.dataset.lbt; document.querySelectorAll('[data-lbt]').forEach(b => b.classList.toggle('on', b === tb)); drawLB(); } if (e.target.closest('[data-lball]')) { lbAll = !lbAll; drawLB(); } if (e.target.closest('[data-step],[data-next]')) setTimeout(drawLB, 50); });
+drawLB();
 
 show(new URLSearchParams(location.search).get('s') || 'kit');
 setTimeout(() => { drawBoard(); drawOrbit(); drawJar(); }, 60); addEventListener('resize', () => drawOrbit());
