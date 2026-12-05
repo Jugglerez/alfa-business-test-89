@@ -36,8 +36,8 @@ img{display:block}
 @keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
 .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:100px;font-size:14px;font-weight:600;white-space:nowrap}
 .social{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px}
-.avs{display:flex}.avs span{width:28px;height:28px;border-radius:50%;margin-left:-6px;box-shadow:0 2px 6px rgba(0,0,0,.15);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
-.avs span:first-child{margin-left:0}
+.avs{display:flex}.avs img{width:28px;height:28px;border-radius:50%;object-fit:cover;margin-left:-6px;box-shadow:0 2px 6px rgba(0,0,0,.15);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.avs img:first-child{margin-left:0}
 
 /* праздник */
 .cel{position:fixed;inset:0;display:grid;place-items:center;z-index:20;pointer-events:none;opacity:0;transition:opacity .3s}
@@ -100,7 +100,7 @@ body.s-kit{--bg:#F3F4F5;--card:#fff;--ink:#0B1F35;--ink2:rgba(11,31,53,.62);--in
 .lb{display:grid;grid-template-columns:24px 40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;font-size:14px}
 .lb + .lb{border-top:1px solid var(--fill)}
 .lb .n{font-weight:700;color:var(--ink3)}
-.lb .a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:700;color:#fff}
+.lb .a{width:40px;height:40px;border-radius:12px;object-fit:cover}
 .lb.me{background:#FFF1EE;margin:0 -12px;padding:10px 12px;border-radius:16px}
 
 /* ============ G2 · Здоровье бизнеса · Пульс ============ */
@@ -348,7 +348,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
     <div class="card board" id="board"><span class="k lbl">Сезонный пропуск · IV квартал</span><div class="dice"><button class="btn sm" data-step>Сделать шаг</button></div><div class="pass" id="pass"></div></div>
     <div class="k-grid">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><h2 class="h2">Ваш маршрут</h2><div class="social"><div class="avs"><span style="background:#EF3124">К</span><span style="background:#0B1F35">М</span><span style="background:#897EFF">Д</span></div><span><b>1 240 компаний</b> уже на 4-м шаге</span></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><h2 class="h2">Ваш маршрут</h2><div class="social"><div class="avs"><img src="assets/pz/em/e2.jpg" alt=""><img src="assets/pz/em/e3.jpg" alt=""><img src="assets/pz/em/e5.jpg" alt=""></div><span><b>1 240 компаний</b> уже на 4-м шаге</span></div></div>
         <div class="k-prog"><div class="tr"><i id="kBar"></i><b style="left:37.5%" id="cp1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></b><b style="left:75%" id="cp2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></b><b style="left:100%" id="cp3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></b></div></div>
         <ol class="k-steps" id="kSteps"></ol>
       </div>
@@ -365,9 +365,9 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         <div class="card lead-b">
           <span class="k">Кофейни вашего масштаба</span>
           <div style="margin-top:8px">
-            <div class="lb"><span class="n">1</span><span class="a" style="background:#EF3124">К</span><span>Кофе «Зерно»</span><b>8/8</b></div>
-            <div class="lb"><span class="n">2</span><span class="a" style="background:#0B1F35">Б</span><span>Бариста Лаб</span><b>6/8</b></div>
-            <div class="lb me"><span class="n" id="kRank">5</span><span class="a" style="background:#897EFF">Г</span><span><b>Вы · Город Нагатино</b></span><b id="kMe">3/8</b></div>
+            <div class="lb"><span class="n">1</span><img class="a" src="assets/pz/em/e1.jpg" alt=""><span>Кофе «Зерно»</span><b>8/8</b></div>
+            <div class="lb"><span class="n">2</span><img class="a" src="assets/pz/em/e4.jpg" alt=""><span>Бариста Лаб</span><b>6/8</b></div>
+            <div class="lb me"><span class="n" id="kRank">5</span><img class="a" src="assets/pz/em/e6.jpg" alt=""><span><b>Вы · Город Нагатино</b></span><b id="kMe">3/8</b></div>
           </div>
         </div>
       </div>
