@@ -7578,3 +7578,8 @@ body:not(.c-pulse) .hub-qa.main{background:#fff!important;color:rgba(3,3,6,.88)!
 .hbc-plot{position:relative}
 .hbc-plot svg{display:block;width:100%;height:96px}
 .hbc-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#EF3124;box-shadow:0 0 0 4px #fff,0 0 0 8px rgba(239,49,36,.16)}
+.hbc-bars{display:flex;align-items:flex-end;gap:6px;height:120px}
+.hbc-bars i{flex:1 1 0;min-width:0;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#C9C3FF,#E9E6FF);transition:height .6s cubic-bezier(.4,0,.2,1),background .2s}
+.hbc-bars i.now{background:linear-gradient(180deg,#897EFF,#C9C3FF)}
+.hbc-bars i.end{background:linear-gradient(180deg,#FF6B5E,#EF3124)}
+.hbc-bars i:hover{background:linear-gradient(180deg,#897EFF,#C9C3FF)}
