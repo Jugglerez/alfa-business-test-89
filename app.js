@@ -2333,7 +2333,7 @@ function viewHub() {
         <div class="hub-bal-top hub-assets"><a class="hub-asset"><img src="assets/figma/asset-accounts.svg" alt=""><span><b>Счета</b><i>3 счёта в рублях</i></span></a><a class="hub-asset"><img src="assets/figma/asset-cards.png" alt=""><span><b>Бизнес-карты</b><i>2 карты</i></span></a></div>
         ${(a => { const [r, k] = a.sum.toFixed(2).split('.'); return `<div class="bal-head"><span class="bal-k">На счетах сейчас</span><div class="hub-bal-sum">${Number(r).toLocaleString('ru-RU')}<span>,${k} ₽</span></div><button type="button" class="bal-tog" data-bal-tog="1" aria-expanded="${!!window.__balOpen}" aria-label="Подробнее о балансе">${icon('chevdown', 20)}</button></div>`; })(HUB_ACC.find(a => a.id === hubAcc))}
         <div class="hub-bal-sub">Доступно к подключению 5 000 000 ₽ · переводите себе бесплатно</div>
-        ${(() => { const v = [12.57,12.66,12.71,12.48,12.3,12.38,12.12,12.05,12.2,11.96,11.8,11.88,11.62,11.55,11.6,11.42,11.3,11.36,11.3,11.28], mn = 10.8, mx = 12.8; return `<div class="hub-bal-chart"><div class="hbc-k"><span>Прогноз остатка на 30 дней</span><b>≈ 11,3 млн ₽ к 4 января</b></div><div class="hbc-bars" aria-hidden="true">${v.map((x, i) => `<i class="${i === 0 ? 'now' : i === v.length - 1 ? 'end' : ''}" style="height:${Math.round((x - mn) / (mx - mn) * 100)}%"></i>`).join('')}</div><div class="hbc-x"><span>Сегодня</span><span>12 дек</span><span>19 дек</span><span>26 дек</span><span>4 янв</span></div></div>`; })()}
+        ${hubForecast()}
         <div class="hub-acts">
           ${HUB_ACTS.map(([ic, t, main]) => `<button class="hub-act ${main ? 'main' : ''}">${icon(ic, 20)}<span>${esc(t)}</span></button>`).join('')}
           <button class="hub-act">${icon('chevdown', 20)}<span>Ещё</span></button>
@@ -3547,12 +3547,12 @@ function isoFly(id) {
 /* Цвет бонусных блоков (Альфа-Выгодно, бусты, «Ускорим процессы», лига): фиолетовый или красный.
    Красный — вариант, чтобы не напоминать фиолетовую айдентику МТС Банка. Переключатель — в панели прототипа, ?theme=red */
 (() => {
-  const KEY = 'alfa-theme';
+  const KEY = 'alfa-theme-v2';
   const set = t => { document.documentElement.classList.toggle('theme-red', t === 'red'); localStorage.setItem(KEY, t);
     document.querySelectorAll('.theme-tab').forEach(b => b.classList.toggle('on', b.dataset.theme === t)); if (typeof render === 'function') try { render(); } catch (e) {} };
   document.addEventListener('click', e => { const b = e.target.closest('.theme-tab'); if (!b) return; e.preventDefault(); e.stopImmediatePropagation(); set(b.dataset.theme); }, true);
   const q = new URLSearchParams(location.search).get('theme');
-  set(q || localStorage.getItem(KEY) || 'violet');
+  set(q || localStorage.getItem(KEY) || 'red');
 })();
 
 /* «Инбокс» и «Пакеты»: красная кнопка «Разобрать срочные» в строке быстрых действий — открывает окно со всеми срочными */
@@ -3594,6 +3594,49 @@ document.addEventListener('click', e => {
   if (!m || !b) return;
   if (e.target.closest('[data-who-menu]')) { const open = m.hidden; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); requestAnimationFrame(() => m.classList.toggle('on', open)); return; }
   if (!m.hidden && (!e.target.closest('#whoMenu') || e.target.closest('.wm-i'))) { m.classList.remove('on'); m.hidden = true; b.setAttribute('aria-expanded', 'false'); }
+});
+
+
+/* Центр: прогноз остатка по дням — столбик = день, клик показывает платежи дня */
+function HBC_EVF() { return {
+  0: [['ООО «Моулин Роз»', -245000], ['ПАО «Ростелеком»', -8990], ['ООО «Абсолют»', -996010]],
+  5: [['Зарплата за ноябрь', -1850000]],
+  7: [['Поступление от ООО «Ромашка»', 640000]],
+  10: [['Аренда офиса', -180000]],
+  14: [['ООО «Юнион Плей»', -32000], ['Поступление от ИП Соколов', 215000]],
+  20: [['Аванс сотрудникам', -740000], ['Страховые взносы', -410000]],
+  23: [['НДС за IV квартал', -520000]],
+  25: [['Поступление от ООО «Вектор»', 1200000]],
+  29: [['Аренда офиса', -180000]],
+}; }
+
+function hbcDays() {
+  let b = 12570880.95; const out = [], HBC_EV = HBC_EVF();
+  for (let i = 0; i < 30; i++) { const d = new Date(2026, 11, 5 + i), ev = HBC_EV[i] || []; b += ev.reduce((t, e) => t + e[1], 0); out.push({ d, ev, b }); }
+  return out;
+}
+function hbcDetail(x, i) {
+  const dt = `${i === 0 ? 'Сегодня, ' : ''}${x.d.getDate()} ${['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][x.d.getMonth()]}, ${['вс','пн','вт','ср','чт','пт','сб'][x.d.getDay()]}`;
+  const fmt = v => (v > 0 ? '+' : '−') + Math.abs(v).toLocaleString('ru-RU') + NB + '₽';
+  return `<div class="hbc-dh"><b>${dt}</b><span>остаток ≈ ${(x.b / 1e6).toFixed(1).replace('.', ',')}${NB}млн${NB}₽</span></div>${x.ev.length ? `<ul class="hbc-ev">${x.ev.map(e => `<li><span>${esc(e[0])}</span><b class="${e[1] > 0 ? 'in' : ''}">${fmt(e[1])}</b></li>`).join('')}</ul>` : '<p class="hbc-none">Платежей не запланировано</p>'}`;
+}
+function hubForecast() {
+  const D = hbcDays(), sel = window.__hbcSel ?? -1, mn = Math.min(...D.map(x => x.b)) * .9, mx = Math.max(...D.map(x => x.b));
+  return `<div class="hub-bal-chart"><div class="hbc-k"><span>Прогноз остатка на 30 дней</span><b>≈ ${(D[29].b / 1e6).toFixed(1).replace('.', ',')}${NB}млн${NB}₽ к 3 января</b></div>
+    <div class="hbc-bars" role="listbox" aria-label="Дни прогноза">${D.map((x, i) => `<button type="button" class="hbc-b ${i === sel ? 'on' : ''} ${x.ev.length ? 'has' : ''}" data-hbc="${i}" role="option" aria-selected="${i === sel}" aria-label="${x.d.getDate()}.${x.d.getMonth() + 1}"><i style="height:${Math.max(8, Math.round((x.b - mn) / (mx - mn) * 100))}%"></i></button>`).join('')}</div>
+    <div class="hbc-x"><span>Сегодня</span><span>12 дек</span><span>19 дек</span><span>26 дек</span><span>3 янв</span></div>
+    <div class="hbc-d" aria-live="polite" ${sel < 0 ? "hidden" : ""}>${sel < 0 ? "" : hbcDetail(D[sel], sel)}</div></div>`;
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-hbc], .hbc-d')) document.querySelectorAll('.hbc-d:not([hidden])').forEach(t => { t.hidden = true; window.__hbcSel = -1; t.closest('.hub-bal-chart').querySelectorAll('.hbc-b.on').forEach(x => x.classList.remove('on')); });
+  const b = e.target.closest('[data-hbc]'); if (!b) return;
+  const box = b.closest('.hub-bal-chart'), tip = box.querySelector('.hbc-d'), i = window.__hbcSel === +b.dataset.hbc ? -1 : +b.dataset.hbc; window.__hbcSel = i;
+  box.querySelectorAll('[data-hbc]').forEach(x => { const on = +x.dataset.hbc === i; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+  if (i < 0) { tip.hidden = true; return; }
+  tip.innerHTML = hbcDetail(hbcDays()[i], i); tip.hidden = false;
+  const br = b.getBoundingClientRect(), cr = box.getBoundingClientRect(), bars = box.querySelector('.hbc-bars').getBoundingClientRect(), w = tip.offsetWidth;
+  tip.style.left = Math.max(0, Math.min(cr.width - w, br.left - cr.left + br.width / 2 - w / 2)) + 'px';
+  tip.style.bottom = (cr.bottom - bars.top + 8) + 'px';
 });
 
 /* Мобилка: баланс сворачивается в одну строку, шеврон раскрывает подробности */
