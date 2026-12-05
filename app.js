@@ -839,7 +839,7 @@ function growBlock() {
   }).join('');
   const body = n
     ? `<div class="quest">
-        <div class="tasks qdeck flat" data-n="1">${deck}</div>
+        ${concept === 'hub' && n > 2 ? `<div class="tasks qdeck" data-n="${n}">${deck}${deck}${deck}</div>` : `<div class="tasks qdeck flat" data-n="1">${deck}</div>`}
         <div class="qprog" role="progressbar" aria-valuenow="${points}" aria-valuemax="${POINTS.threshold}">
           <span class="qprog-t">${p.ready ? `<b>${points.toLocaleString('ru-RU')}${NB}₽ можно вывести</b>` : `Ещё <b>${(POINTS.threshold - points).toLocaleString('ru-RU')}${NB}₽</b> до${NB}вывода баллов`}</span>
           <span class="qprog-bar">${Array.from({ length: POINTS.threshold / POINTS.per }, (_, i) => `<i class="${i < Math.floor(points / POINTS.per) ? 'on' : ''}"></i>`).join('')}</span>
