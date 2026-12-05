@@ -613,6 +613,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
   .sw-l{display:none}.sw-s{display:inline}
   .draft{touch-action:pan-y}
 }
+.orbit .pl{background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.22),rgba(255,255,255,.08) 70%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 24px rgba(0,0,0,.4)}
 </style>
 </head>
 <body class="s-kit">
@@ -833,8 +834,8 @@ drawRoute();
 const drawOrbit = () => {
   const o = $('#stage'); o.querySelectorAll('.ring,.arm').forEach(e => e.remove());
   
-  const S = Math.min(1, (o.clientWidth || 760) / 760); AX.forEach((a, i) => { const R = Math.max(164, (172 + (100 - a.v) * 1.2) * S), dur = 60;
-    o.insertAdjacentHTML('beforeend', `<span class="ring" style="width:${R * 2}px;height:${R * 2}px"></span><span class="arm" style="animation-duration:${dur}s;animation-delay:-${i * dur / AX.length}s"><span class="pos" style="transform:translateX(${R}px)"><button class="pl" data-ax="${i}" style="opacity:${.35 + a.v / 160};filter:saturate(${a.v / 100});animation-duration:${dur}s;animation-delay:-${i * dur / AX.length}s" aria-label="${a.t}"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t.split(' ')[0]} ${a.v}%</b></button></span></span>`); });
+  const S = Math.min(1, (o.clientWidth || 760) / 760); AX.forEach((a, i) => { const W0 = o.clientWidth || 760, R = W0 < 560 ? Math.min(W0 / 2 - 40, Math.max(124, 130 + (100 - a.v) * .5)) : Math.max(164, (172 + (100 - a.v) * 1.2) * S), dur = 60;
+    o.insertAdjacentHTML('beforeend', `<span class="ring" style="width:${R * 2}px;height:${R * 2}px"></span><span class="arm" style="animation-duration:${dur}s;animation-delay:-${i * dur / AX.length}s"><span class="pos" style="transform:translateX(${R}px)"><button class="pl" data-ax="${i}" style="opacity:${.8 + a.v / 500};filter:saturate(${.5 + a.v / 200}) brightness(1.35);animation-duration:${dur}s;animation-delay:-${i * dur / AX.length}s" aria-label="${a.t}"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t.split(' ')[0]} ${a.v}%</b></button></span></span>`); });
 };
 const _dh = drawHealth; drawHealth = () => { _dh(); drawOrbit(); };
 drawHealth();
