@@ -3114,6 +3114,9 @@ document.addEventListener('click', e => {
     brand.addEventListener('click', () => set(!document.body.classList.contains('lab-open')));
     brand.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); brand.click(); } }); }
   set(false);
+  // клик мимо панели — закрыть (захват, чтобы клик по сайту не «проваливался» в действие)
+  document.addEventListener('pointerdown', e => { if (!document.body.classList.contains('lab-open')) return; if (e.target.closest('.lab, .lab-toggle, .brand')) return; set(false); }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('lab-open')) set(false); });
 })();
 
 /* ═══ «Охота за бустами» — концепция «Центр» ═══
