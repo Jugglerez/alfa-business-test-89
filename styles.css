@@ -7247,8 +7247,6 @@ body.c-mono .pz-qa .pz-qa-b span{min-width:0;overflow:hidden;text-overflow:ellip
 }
 
 /* бургер профиля и на планшете/узком десктопе */
-
-.who-burger,.who-menu{display:none}
 @media (min-width:769px) and (max-width:1280px){
   .topbar{position:relative}
   .who{flex-wrap:nowrap!important;min-width:0}
@@ -7433,3 +7431,20 @@ body.c-pulse :is(.pz,.pz-main,.pz-side) > section.pz-today:not(.pz-money):not(.p
 .pz-bcards .pz-bcard > b{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:0}
 .pz-bcards .pz-bcard > span:not(.pz-stage):not(.pz-bcard-f){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
 .pz-bcards .pz-bcard > .pz-bcard-f{margin-top:auto!important;padding-top:16px}
+
+/* 05.12: красный — только у «Разобрать срочно»; «Создать платёж» нейтральная */
+:is(.hub-act,.hub-qa,.pz-qa-b,.qbtn).main{background:#0B0B0D!important;color:#fff!important}
+:is(.hub-act,.hub-qa,.pz-qa-b,.qbtn).main svg{color:#fff!important}
+.hub-qa.main .hub-qa-i{background:#0B0B0D!important;color:#fff!important}
+.hub-qa.main{background:none!important;color:inherit!important}
+body.c-pulse:not(.c-mono) :is(.hub-act,.hub-qa,.pz-qa-b,.qbtn).main{background:rgba(255,255,255,.06)!important}
+/* «По одному» на мобилке: иконка и подпись в одну строку */
+@media (max-width:768px){
+  .batch-foot > .bf-sec{flex:none!important;width:auto!important;height:52px!important;flex-direction:row!important;gap:8px!important;padding:0 16px!important;white-space:nowrap}
+  .batch-foot > .bf-sec > .bf-short{font-size:14px!important;line-height:20px!important}
+}
+/* Пульс: уведомления — тёмная стеклянная плашка, читаемый текст */
+body.c-pulse:not(.c-mono) .bell-pop{background:#1A1A1D!important;color:#fff!important;box-shadow:0 24px 48px rgba(0,0,0,.5)!important}
+body.c-pulse:not(.c-mono) .bell-pop *{color:inherit}
+body.c-pulse:not(.c-mono) .bell-pop :is(p,span,small,i,time){color:rgba(255,255,255,.6)!important}
+body.c-pulse:not(.c-mono) .bell-pop :is(b,strong,h3,h4){color:#fff!important}
