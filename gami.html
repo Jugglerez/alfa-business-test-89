@@ -303,7 +303,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
       </div>
       <div class="art"><img class="float" src="assets/pz/ac/t7.png" alt=""><span class="ring"></span></div>
     </div>
-    <div class="card board" id="board"><span class="k lbl">Игровое поле сезона</span><div class="dice"><button class="btn sm" data-step>Сделать шаг</button></div><svg id="bsvg" viewBox="0 0 960 300" aria-hidden="true"></svg><div class="token" id="token"><img src="assets/pz/ac/flag.png" alt=""></div></div>
+    <div class="card board" id="board"><span class="k lbl">Игровое поле сезона</span><div class="dice"><button class="btn sm" data-step>Сделать шаг</button></div><svg id="bsvg" viewBox="0 0 960 320" aria-hidden="true"></svg><div class="token" id="token"><img src="assets/pz/ac/flag.png" alt=""></div></div>
     <div class="k-grid">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><h2 class="h2">Ваш маршрут</h2><div class="social"><div class="avs"><span style="background:#EF3124">К</span><span style="background:#0B1F35">М</span><span style="background:#897EFF">Д</span></div><span><b>1 240 компаний</b> уже на 4-м шаге</span></div></div>
@@ -475,7 +475,7 @@ drawSave();
 
 /* ===== G1 · поле ===== */
 const TP = [...Array(8)].map((_, i) => [44 + i * 116, i % 2 ? 110 : 190]);
-const ped = (cx, cy, st) => { const rx = 50, ry = 24, h = 22, d = st === 'd', n = st === 'n';
+const ped = (cx, cy, st, rx = 46) => { const ry = rx * .48, h = rx * .44, d = st === 'd', n = st === 'n';
   const top = d ? 'url(#pTopD)' : n ? 'url(#pTopN)' : 'url(#pTopL)', side = d ? 'url(#pSideD)' : 'url(#pSideL)';
   return `<ellipse cx="${cx}" cy="${cy + h + 6}" rx="${rx - 2}" ry="${ry - 8}" fill="rgba(11,31,53,.28)" filter="url(#pBlur)"/>
   <path d="M${cx - rx},${cy} v${h} a${rx},${ry} 0 0 0 ${rx * 2},0 v-${h} z" fill="${side}"/>
@@ -486,13 +486,13 @@ const drawBoard = () => {
     <radialGradient id="pTopN" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFD9D2"/></radialGradient>
     <radialGradient id="pTopL" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EEF0F2"/></radialGradient><linearGradient id="pSideL" x1="0" x2="1"><stop offset="0" stop-color="#D5D8DD"/><stop offset=".5" stop-color="#ECEEF1"/><stop offset="1" stop-color="#CDD1D6"/></linearGradient>
     <filter id="pBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
-  const path = TP.map(([x, y], i) => `${i ? 'L' : 'M'}${x + 52},${y}`).join(' ');
-  $('#bsvg').innerHTML = defs + `<path d="${path}" fill="none" stroke="#E2E5E9" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 16"/>` + TP.map(([x, y], i) => {
-    const st = i < done ? 'd' : i === done ? 'n' : 'l', gift = [2, 5].includes(i), fin = i === 7, cx = x + 52, cy = y - 8;
-    const item = fin ? 't5' : i === 2 ? 't2' : i === 5 ? 't4' : null, here = i === Math.min(done, 7);
-    return ped(cx, cy, st) + (item ? `<image href="assets/pz/ac/${item}.png" x="${cx - 32}" y="${cy - 58}" width="64" height="64" opacity="${st === 'l' ? .75 : 1}"/>` : here ? '' : `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="1" transform="translate(${cx},${cy}) scale(1,.55) translate(${-cx},${-cy})" fill="${st === 'd' ? 'rgba(255,255,255,.85)' : 'rgba(11,31,53,.28)'}">${String(i + 1).padStart(2, '0')}</text>`); }).join('');
-  const [x, y] = TP[Math.min(done, 7)], r = $('#bsvg').getBoundingClientRect(), k = r.width / 960 || 1, tk = $('#token');
-  tk.style.left = (8 + (x + 52) * k) + 'px'; tk.style.top = (16 + (y - 8) * k) + 'px';
+  const PC = [[110, 244, 44], [236, 266, 44], [362, 236, 50], [462, 176, 44], [574, 140, 44], [694, 160, 50], [784, 222, 44], [866, 132, 64]];
+  let d = `M${PC[0][0]},${PC[0][1]}`; for (let i = 1; i < PC.length; i++) { const [x0, y0] = PC[i - 1], [x1, y1] = PC[i]; d += ` C${x0 + (x1 - x0) * .5},${y0} ${x0 + (x1 - x0) * .5},${y1} ${x1},${y1}`; }
+  $('#bsvg').innerHTML = defs + `<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#EF3124" stop-opacity=".28"/><stop offset="1" stop-color="#EF3124" stop-opacity="0"/></radialGradient><ellipse cx="866" cy="132" rx="150" ry="110" fill="url(#halo)"/><path d="${d}" fill="none" stroke="#E2E5E9" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 16"/>` + PC.map(([cx, cy, r], i) => {
+    const st = i < done ? 'd' : i === done ? 'n' : 'l', fin = i === 7, item = fin ? 't5' : i === 2 ? 't2' : i === 5 ? 't4' : null, here = i === Math.min(done, 7), sz = fin ? 92 : 64;
+    return ped(cx, cy, st, r) + (item ? `<image href="assets/pz/ac/${item}.png" x="${cx - sz / 2}" y="${cy - sz + 8}" width="${sz}" height="${sz}" opacity="${st === 'l' && !fin ? .75 : 1}"/>` : here ? '' : `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="1" transform="translate(${cx},${cy}) scale(1,.55) translate(${-cx},${-cy})" fill="${st === 'd' ? 'rgba(255,255,255,.85)' : 'rgba(11,31,53,.28)'}">${String(i + 1).padStart(2, '0')}</text>`) + (fin ? `<text x="${cx}" y="${cy + r * .9 + 26}" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1" fill="#EF3124">ФИНИШ</text>` : ''); }).join('');
+  const [px, py] = PC[Math.min(done, 7)], r = $('#bsvg').getBoundingClientRect(), k = r.width / 960 || 1, tk = $('#token');
+  tk.style.left = (8 + px * k) + 'px'; tk.style.top = (16 + py * k) + 'px';
   tk.classList.remove('jump'); void tk.offsetWidth; tk.classList.add('jump');
 };
 const _dr = drawRoute; drawRoute = () => { _dr(); drawBoard(); };
