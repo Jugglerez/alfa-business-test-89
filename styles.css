@@ -7556,3 +7556,8 @@ body.c-pulse:not(.c-mono) .doc-total-k{color:rgba(255,255,255,.56)}
   body .doc-acts > .doc-acts-note{grid-column:1 / -1}
   .doc-total-v{justify-content:space-between}
 }
+.doc-acts{align-items:flex-end!important}
+.doc-total-v b{display:block;line-height:40px}
+.doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.doc-head-due{flex:none}
+.doc-head-due:empty{display:none}
