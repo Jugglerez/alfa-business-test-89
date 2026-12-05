@@ -232,14 +232,15 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .orbit .hint{position:absolute;left:24px;top:24px;max-width:280px;z-index:3}
 .orbit .hint p{font-size:14px;line-height:20px;color:var(--ink2);margin-top:4px}
 /* G3 · банка с монетами и столбы серии */
-.jar{position:relative;width:200px;height:200px;align-self:center;justify-self:center}
-.jar svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 18px rgba(137,126,255,.45))}
-.jar #jarc{transition:stroke-dasharray 1.2s var(--ease)}
-.jar .jc{position:absolute;inset:28px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.14),rgba(255,255,255,.03) 65%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.jar .jc b{font:800 40px/44px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
-.jar .jc span{font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.04em;text-transform:uppercase}
-.jar.hit{animation:jhit .5s var(--spring)}
-@keyframes jhit{40%{transform:scale(1.06)}}
+.m-hero{grid-template-columns:minmax(0,1fr)!important}
+.m-hero .l{max-width:58%}
+.rays{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rays line{stroke-linecap:round;transition:stroke .5s var(--ease),opacity .5s}
+.jar{position:absolute;right:40px;bottom:36px;text-align:right;z-index:2}
+.jar b{display:block;font:800 64px/64px 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;background:linear-gradient(135deg,#fff 30%,#C9C3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jar span{font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase}
+.jar.hit b{animation:jhit .5s var(--spring)}
+@keyframes jhit{40%{transform:scale(1.08)}}
 .coin{position:fixed;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#E4E0FF,#A89EFF 50%,#5B4FE0);box-shadow:0 0 16px rgba(137,126,255,.6);z-index:22;pointer-events:none;display:grid;place-items:center;font-size:16px;font-weight:800;color:#fff;transition:left .9s cubic-bezier(.5,0,.75,0),top .9s cubic-bezier(.5,0,.75,0),transform .9s}
 .pillars{position:relative;z-index:1}
 .pillars svg{width:100%;height:auto;display:block;overflow:visible}
@@ -270,6 +271,8 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
   .rung{min-height:0}
   .m-hero{grid-template-columns:minmax(0,1fr);padding:24px;min-height:0}
   .m-hero .art{display:none}
+  .m-hero .l{max-width:none;padding-bottom:120px}
+  .jar b{font-size:48px;line-height:48px}
   .big{font-size:52px;line-height:56px}
   .months{grid-template-columns:repeat(6,minmax(0,1fr))}
   .h2{font-size:20px;line-height:28px}
@@ -361,7 +364,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
           <div class="row"><div><b id="sH">31 ч</b><span>не потрачено на рутину</span></div><div><b>0 ₽</b><span>штрафов и пеней</span></div></div>
           <button class="btn" id="sAdd">Подключить шаблоны · +4 200 ₽ в год</button>
         </div>
-        <div class="jar" id="jar"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="jg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C3FF"/><stop offset=".5" stop-color="#897EFF"/><stop offset="1" stop-color="#EF3124"/></linearGradient></defs><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle id="jarc" cx="100" cy="100" r="84" fill="none" stroke="url(#jg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 528" transform="rotate(-90 100 100)"/></svg><div class="jc"><b id="jpct">81%</b><span>цели года</span></div></div>
+        <svg class="rays" id="rays" aria-hidden="true"></svg><div class="jar" id="jar"><b id="jpct">81%</b><span>цели года</span></div>
       </div>
       <div class="m-ach">
         <h2 class="h2">Рубежи экономии</h2>
@@ -507,10 +510,13 @@ const _dh = drawHealth; drawHealth = () => { _dh(); drawOrbit(); };
 drawHealth();
 
 /* ===== G3 · банка и столбы ===== */
-const drawJar = () => { const p = Math.min(100, Math.round(saved / 60000 * 100)), C = 2 * Math.PI * 84; $('#jarc').setAttribute('stroke-dasharray', `${C * p / 100} ${C}`); $('#jpct').textContent = p + '%'; const j = $('#jar'); j.classList.remove('hit'); void j.offsetWidth; j.classList.add('hit'); };
+const drawJar = () => { const hr = document.querySelector('.m-hero').getBoundingClientRect(), W = hr.width || 800, H = hr.height || 400; $('#rays').setAttribute('viewBox', `0 0 ${W} ${H}`); const p = Math.min(100, Math.round(saved / 60000 * 100)), N = 46, on = Math.round(p / 100 * N), cx = W + 24, cy = H + 24, R1 = W < 560 ? W * .66 : Math.min(H * .78, W * .4), a0 = 192, a1 = 262; let h = `<defs><linearGradient id="rgr" gradientUnits="userSpaceOnUse" x1="${cx - R1}" y1="${cy}" x2="${cx}" y2="${cy - R1}"><stop offset="0" stop-color="#C9C3FF"/><stop offset=".55" stop-color="#897EFF"/><stop offset="1" stop-color="#EF3124"/></linearGradient><filter id="rgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+  for (let k = 0; k < N; k++) { const a = (a0 + (a1 - a0) * k / (N - 1)) * Math.PI / 180, star = Math.pow(Math.abs(Math.cos(k / (N - 1) * Math.PI * 2)), 4), L = 14 + 34 * star + (k % 2 ? 0 : 6), x1 = cx + Math.cos(a) * R1, y1 = cy + Math.sin(a) * R1, x2 = cx + Math.cos(a) * (R1 + L), y2 = cy + Math.sin(a) * (R1 + L), lit = k < on;
+    h += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${lit ? 'url(#rgr)' : 'rgba(255,255,255,.2)'}" stroke-width="${lit ? 4 : 3}" ${lit ? 'filter="url(#rgl)" opacity=".55"' : ''}/>` + (lit ? `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="url(#rgr)" stroke-width="3"/>` : ''); }
+  $('#rays').innerHTML = h; $('#jpct').textContent = p + '%'; const j = $('#jar'); j.classList.remove('hit'); void j.offsetWidth; j.classList.add('hit'); };
 const dropCoins = n => { const j = $('#jar').getBoundingClientRect(), b = $('#sAdd').getBoundingClientRect();
   for (let i = 0; i < n; i++) setTimeout(() => { const c = document.createElement('i'); c.className = 'coin'; c.textContent = '₽'; c.style.left = (b.left + b.width / 2 - 18) + 'px'; c.style.top = (b.top - 10) + 'px'; document.body.appendChild(c);
-    requestAnimationFrame(() => requestAnimationFrame(() => { c.style.left = (j.left + j.width / 2 - 18 + (Math.random() - .5) * 40) + 'px'; c.style.top = (j.top + j.height / 2 - 18 + (Math.random() - .5) * 40) + 'px'; c.style.transform = `rotate(${Math.random() * 360}deg)`; }));
+    requestAnimationFrame(() => requestAnimationFrame(() => { c.style.left = (j.left + j.width / 2 - 18 + (Math.random() - .5) * 60) + 'px'; c.style.top = (j.top + 10 + (Math.random() - .5) * 30) + 'px'; c.style.transform = `rotate(${Math.random() * 360}deg)`; }));
     setTimeout(() => c.remove(), 1000); }, i * 90); };
 const drawPillars = () => {
   let h = '', streak = 0; const MO = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
@@ -524,13 +530,13 @@ const drawPillars = () => {
   [...$('#pil').querySelectorAll('.p')].forEach((g, i) => { g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'bottom'; g.style.transform = 'scaleY(0)'; setTimeout(() => g.style.transform = '', 60 + i * 30); });
 };
 
-const _ds = drawSave; drawSave = () => { _ds(); drawJar(); };
+const _ds = drawSave; drawSave = () => { _ds(); drawJar(); }; new ResizeObserver(() => drawJar()).observe(document.querySelector('.m-hero'));
 $('#sAdd').addEventListener('click', () => dropCoins(10), true);
 drawSave(); drawPillars();
-document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => { if (b.dataset.s === 'mono') drawPillars(); if (b.dataset.s === 'kit') setTimeout(drawBoard, 50); if (b.dataset.s === 'pulse') setTimeout(drawOrbit, 50); }));
+document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => { if (b.dataset.s === 'mono') { drawPillars(); setTimeout(drawJar, 50); } if (b.dataset.s === 'kit') setTimeout(drawBoard, 50); if (b.dataset.s === 'pulse') setTimeout(drawOrbit, 50); }));
 
 show(new URLSearchParams(location.search).get('s') || 'kit');
-setTimeout(() => { drawBoard(); drawOrbit(); }, 60); addEventListener('resize', () => drawOrbit());
+setTimeout(() => { drawBoard(); drawOrbit(); drawJar(); }, 60); addEventListener('resize', () => drawOrbit());
 
 /* типограф: короткие слова и числа не отрываются */
 (() => {
