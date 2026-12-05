@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Геймификация · драфты механик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+body{font:400 16px/24px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .4s cubic-bezier(.4,0,.2,1),color .4s}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 24px 64px}
+/* переключатель драфтов */
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:100px;font-size:14px;font-weight:600;text-decoration:none;color:inherit;background:var(--fill)}
+.sw{display:flex;gap:4px;padding:4px;border-radius:100px;background:var(--fill);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.sw button{flex:none;height:36px;padding:0 16px;border-radius:100px;font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap;transition:background .3s cubic-bezier(.4,0,.2,1),color .3s}
+.sw button.on{background:var(--ink);color:var(--bg)}
+.draft{display:none}.draft.on{display:block;animation:in .45s cubic-bezier(.4,0,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.k{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
+h1{font:700 40px/48px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;margin:8px 0 8px}
+.lead{max-width:640px;color:var(--ink2);margin-bottom:32px}
+.why{margin-top:32px;padding:20px 24px;border-radius:24px;background:var(--fill);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.why b{display:block;font-size:14px;margin-bottom:4px}.why p{font-size:14px;line-height:20px;color:var(--ink2)}
+.pill{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:100px;background:#897EFF;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;padding:12px 20px;border-radius:100px;background:#0B0B0D;color:#fff;font-size:14px;font-weight:600;transition:opacity .3s,transform .3s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ============ G1 · Сезонный маршрут · UI-кит ============ */
+body.s-kit{--bg:#F3F4F5;--card:#fff;--ink:#0B1F35;--ink2:rgba(11,31,53,.62);--ink3:rgba(11,31,53,.42);--fill:#E9EBEE;--red:#EF3124;background:var(--bg);color:var(--ink)}
+.route{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.card{background:var(--card);border-radius:24px;padding:24px}
+.rt-h{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.rt-h h2{font-size:20px;line-height:28px}
+.prog{height:8px;border-radius:8px;background:var(--fill);overflow:hidden;margin-bottom:24px}
+.prog i{display:block;height:100%;border-radius:8px;background:var(--red);transition:width .6s cubic-bezier(.4,0,.2,1)}
+.steps{list-style:none;padding:0;display:grid;gap:0}
+.st{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;align-items:start;position:relative;padding-bottom:24px}
+.st:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--fill)}
+.st.done:not(:last-child)::before{background:var(--red)}
+.dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--fill);color:var(--ink3);transition:background .3s,color .3s}
+.st.done .dot{background:var(--red);color:#fff}
+.st.now .dot{background:#fff;color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.st b{display:block;font-size:16px;line-height:24px}
+.st p{font-size:14px;line-height:20px;color:var(--ink2)}
+.st .when{font-size:12px;line-height:16px;font-weight:600;color:var(--ink3);margin-top:4px}
+.st.now .when{color:var(--red)}
+.st.lock{opacity:.55}
+.btn{min-height:40px;height:auto;padding:8px 16px;text-align:left;line-height:20px;border-radius:12px;font-size:14px;font-weight:600;background:var(--ink);color:#fff;white-space:normal;transition:opacity .2s}
+.btn:hover{opacity:.86}
+.btn.red{background:var(--red)}
+.btn.ghost{background:var(--fill);color:var(--ink)}
+.prize{text-align:center}
+.prize .art{width:160px;height:160px;margin:8px auto 16px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff 0,#F3F4F5 60%);display:grid;place-items:center}
+.prize .art img{width:136px;height:136px;object-fit:contain}
+.prize h3{font-size:20px;line-height:28px;margin-bottom:8px}
+.prize p{font-size:14px;line-height:20px;color:var(--ink2);margin-bottom:16px}
+.mini{display:grid;gap:8px;margin-top:16px}
+.mini div{display:flex;justify-content:space-between;font-size:14px;padding:12px 16px;border-radius:16px;background:var(--bg)}
+.mini b{font-weight:600}
+
+/* ============ G2 · Здоровье бизнеса · Пульс ============ */
+body.s-pulse{--bg:#0B0B0D;--card:rgba(255,255,255,.04);--ink:#fff;--ink2:rgba(255,255,255,.62);--ink3:rgba(255,255,255,.42);--fill:rgba(255,255,255,.08);background:radial-gradient(60% 50% at 80% 0,rgba(239,49,36,.28),transparent 70%),#0B0B0D;color:var(--ink)}
+.health{display:grid;grid-template-columns:420px minmax(0,1fr);gap:16px;align-items:start}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border-radius:32px;padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.gauge{position:relative;width:300px;height:300px;margin:8px auto 16px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .trk{fill:none;stroke:rgba(255,255,255,.08);stroke-width:14}
+.gauge .seg{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dasharray .8s cubic-bezier(.4,0,.2,1)}
+.gauge .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge .c b{font:700 72px/80px 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}
+.gauge .c span{font-size:14px;color:var(--ink2)}
+.verdict{text-align:center;font-size:14px;line-height:20px;color:var(--ink2);max-width:300px;margin:0 auto}
+.verdict b{color:#fff}
+.axes{display:grid;gap:12px}
+.ax{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:20px;border-radius:24px;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background .3s}
+.ax:hover{background:rgba(255,255,255,.06)}
+.ax b{font-size:16px}
+.ax .v{font:700 20px/28px 'Inter Tight',Inter,sans-serif}
+.ax .bar{grid-column:1 / -1;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.ax .bar i{display:block;height:100%;border-radius:6px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.ax p{font-size:14px;line-height:20px;color:var(--ink2)}
+.ax .go{display:flex;align-items:center;gap:8px;justify-self:end}
+.ax .go .btn{background:rgba(255,255,255,.1);color:#fff}
+.ax.low .v{color:#FF6B5E}
+.ax.ok .go{opacity:.5}
+
+/* ============ G3 · Сэкономлено и серии · Графит ============ */
+body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--ink3:rgba(11,11,13,.4);--fill:#E3E4E7;background:var(--bg);color:var(--ink)}
+.save{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.hero{grid-column:1 / 8;border-radius:32px;padding:32px;color:#fff;background:radial-gradient(140% 140% at 100% 0%,#6A1E22 0%,#3E1E35 20%,#2A2046 45%,#1C1830 72%,#121019 92%,#0B0B0D 100%);display:flex;flex-direction:column;gap:24px;min-height:360px}
+.hero .k{color:rgba(255,255,255,.55)}
+.big{font:700 72px/80px 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}
+.big span{color:rgba(255,255,255,.45)}
+.hero .row{display:flex;gap:32px;flex-wrap:wrap;margin-top:auto}
+.hero .row b{display:block;font:700 28px/36px 'Inter Tight',Inter,sans-serif}
+.hero .row span{font-size:14px;color:rgba(255,255,255,.6)}
+.src{grid-column:8 / 13;background:var(--card);border-radius:32px;padding:24px}
+.src h2,.streak h2{font-size:20px;line-height:28px;margin-bottom:16px}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid rgba(11,11,13,.06)}
+.sr:last-child{border:0}
+.sr b{font-size:14px;font-weight:600}.sr em{font-style:normal;font-size:14px;font-weight:600}
+.sr .bar{grid-column:1 / -1;height:6px;border-radius:6px;background:var(--fill);overflow:hidden}
+.sr .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#A89EFF,#EF3124)}
+.streak{grid-column:1 / 13;background:var(--card);border-radius:32px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.m{display:grid;gap:6px;justify-items:center;font-size:12px;color:var(--ink3)}
+.m i{width:100%;aspect-ratio:1;border-radius:12px;background:var(--fill);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;color:transparent;transition:background .3s}
+.m.ok i{background:#0B0B0D;color:#fff}
+.m.frz i{background:#A89EFF;color:#fff}
+.m.now i{background:#fff;box-shadow:inset 0 0 0 2px #0B0B0D;color:#0B0B0D}
+.sc{display:grid;gap:12px;justify-items:start}
+.sc .n{font:700 48px/56px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+.sc p{font-size:14px;line-height:20px;color:var(--ink2)}
+.sc .frz{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:100px;background:rgba(168,158,255,.18);color:#5B4FE0;font-size:14px;font-weight:600}
+
+/* адаптив */
+@media (max-width:1100px){
+  .route,.health{grid-template-columns:minmax(0,1fr)}
+  .hero,.src,.streak{grid-column:1 / -1}
+  .streak{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:768px){
+  .wrap{padding:16px 16px 48px}
+  h1{font-size:28px;line-height:36px}
+  .why{grid-template-columns:minmax(0,1fr);gap:16px}
+  .st{grid-template-columns:40px minmax(0,1fr)}
+  .st .act{grid-column:2;justify-self:start}
+  .gauge{width:240px;height:240px}
+  .gauge .c b{font-size:56px;line-height:64px}
+  .ax{grid-template-columns:minmax(0,1fr) auto}
+  .ax .go{grid-column:1 / -1;justify-self:start}
+  .hero{padding:24px;min-height:0}
+  .big{font-size:44px;line-height:52px}
+  .months{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+</style>
+</head>
+<body class="s-kit">
+<div class="wrap">
+  <div class="bar">
+    <a class="back" href="index.html">← К прототипу</a>
+    <div class="sw" role="tablist" aria-label="Драфты механик">
+      <button role="tab" data-s="kit" class="on">G1 · Сезонный маршрут · UI-кит</button>
+      <button role="tab" data-s="pulse">G2 · Здоровье бизнеса · Пульс</button>
+      <button role="tab" data-s="mono">G3 · Сэкономлено и серии · Графит</button>
+    </div>
+  </div>
+
+  <!-- G1 -->
+  <section class="draft" id="d-kit">
+    <span class="k">Драфт · механика вместо коллекции</span>
+    <h1>Маршрут IV квартала</h1>
+    <p class="lead">Дела и онбординг становятся одним сюжетом: восемь шагов, привязанных к&nbsp;календарю бизнеса. Шаг открывается к&nbsp;своему сроку, за&nbsp;весь маршрут&nbsp;— приз сезона.</p>
+    <div class="route">
+      <div class="card">
+        <div class="rt-h"><h2>Пройдено <span id="rtN">3</span> из&nbsp;8</h2><span class="pill">+<span id="rtP">1&nbsp;500</span> А</span></div>
+        <div class="prog"><i id="rtBar" style="width:37.5%"></i></div>
+        <ol class="steps" id="steps"></ol>
+      </div>
+      <div>
+        <div class="card prize">
+          <span class="k">Приз сезона</span>
+          <div class="art"><img src="assets/pz/ac/t7.png" alt=""></div>
+          <h3>Бесплатный пакет «Бизнес+» на&nbsp;3&nbsp;месяца</h3>
+          <p>Откроется после восьмого шага. Осталось <b id="rtLeft">5</b>&nbsp;шагов до&nbsp;31&nbsp;декабря.</p>
+          <button class="btn ghost" data-toast="Правила сезона откроются отдельным экраном">Правила сезона</button>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <span class="k">Что уже дал маршрут</span>
+          <div class="mini"><div><span>Сэкономлено на&nbsp;комиссиях</span><b>12&nbsp;400&nbsp;₽</b></div><div><span>Время на&nbsp;рутину</span><b>−6&nbsp;ч</b></div><div><span>Штрафов</span><b>0</b></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="why"><div><b>Что решает</b><p>Связывает обязательные дела и полезные продукты в&nbsp;одну понятную последовательность по&nbsp;календарю.</p></div><div><b>Чем отличается от&nbsp;коллекции</b><p>Награда за&nbsp;прогресс бизнеса во&nbsp;времени, а&nbsp;не за&nbsp;набор значков. Каждый шаг полезен сам по&nbsp;себе.</p></div><div><b>Что проверить на&nbsp;тесте</b><p>Возвращаются ли пользователи к&nbsp;маршруту без напоминаний и&nbsp;доходят ли до&nbsp;приза.</p></div></div>
+  </section>
+
+  <!-- G2 -->
+  <section class="draft" id="d-pulse">
+    <span class="k">Драфт · механика вместо коллекции</span>
+    <h1>Здоровье бизнеса</h1>
+    <p class="lead">Вместо значков&nbsp;— индекс из&nbsp;пяти шкал. Каждое действие поднимает конкретную шкалу, и&nbsp;видно, где бизнес уязвим прямо сейчас.</p>
+    <div class="health">
+      <div class="glass">
+        <div class="gauge"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="84"/><g id="segs"></g></svg><div class="c"><b id="hIdx">64</b><span>из&nbsp;100</span></div></div>
+        <p class="verdict" id="hVer"></p>
+      </div>
+      <div class="axes" id="axes"></div>
+    </div>
+    <div class="why"><div><b>Что решает</b><p>Даёт предпринимателю понятный ответ «всё ли в&nbsp;порядке» и&nbsp;приоритет следующего шага.</p></div><div><b>Чем отличается от&nbsp;коллекции</b><p>Мотивация через пользу и&nbsp;риск, а&nbsp;не через сбор. Баллы остаются бонусом за&nbsp;рост шкалы.</p></div><div><b>Что проверить на&nbsp;тесте</b><p>Понимают ли пользователи шкалы без объяснений и&nbsp;какие действия запускают чаще.</p></div></div>
+  </section>
+
+  <!-- G3 -->
+  <section class="draft" id="d-mono">
+    <span class="k">Драфт · механика вместо коллекции</span>
+    <h1>Сэкономлено с&nbsp;Альфой</h1>
+    <p class="lead">Главная цифра&nbsp;— не баллы, а&nbsp;рубли и&nbsp;часы, которые банк сберёг бизнесу. Рядом&nbsp;— серия месяцев без просрочек: привычка, которую жалко прерывать.</p>
+    <div class="save">
+      <div class="hero">
+        <span class="k">С&nbsp;начала года</span>
+        <div class="big" id="sBig">48&nbsp;600<span>&nbsp;₽</span></div>
+        <div class="row"><div><b id="sH">31&nbsp;ч</b><span>не потрачено на&nbsp;рутину</span></div><div><b>0&nbsp;₽</b><span>штрафов и&nbsp;пеней</span></div><div><b>3&nbsp;200</b><span>баллов «Альфа-Выгодно»</span></div></div>
+        <div><button class="btn" style="background:#fff;color:#0B0B0D" id="sAdd">Подключить шаблоны — ещё +4&nbsp;200&nbsp;₽ в&nbsp;год</button></div>
+      </div>
+      <div class="src"><h2>Откуда экономия</h2><div id="srcs"></div></div>
+      <div class="streak">
+        <div><h2>Серия без просрочек</h2><div class="months" id="months"></div></div>
+        <div class="sc"><span class="k">Текущая серия</span><span class="n" id="stN">9&nbsp;мес</span><p>Ни одного пропущенного налога или платежа. Пропуск обнулит серию&nbsp;— на&nbsp;такой случай есть одна заморозка в&nbsp;квартал.</p><span class="frz">❄ Заморозка доступна: 1</span></div>
+      </div>
+    </div>
+    <div class="why"><div><b>Что решает</b><p>Показывает измеримую пользу банка в&nbsp;деньгах и&nbsp;времени&nbsp;— самый честный аргумент для бизнеса.</p></div><div><b>Чем отличается от&nbsp;коллекции</b><p>Нечего «собирать»: растёт реальная экономия, а&nbsp;серия держит привычку платить вовремя.</p></div><div><b>Что проверить на&nbsp;тесте</b><p>Верят ли цифрам экономии и&nbsp;мотивирует ли серия заходить в&nbsp;банк регулярно.</p></div></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s), toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); };
+const NB = ' ';
+/* переключение драфтов */
+const show = s => { document.body.className = 's-' + s; document.querySelectorAll('.draft').forEach(d => d.classList.toggle('on', d.id === 'd-' + s)); document.querySelectorAll('.sw button').forEach(b => { b.classList.toggle('on', b.dataset.s === s); b.setAttribute('aria-selected', b.dataset.s === s); }); history.replaceState(null, '', '?s=' + s); };
+document.querySelectorAll('.sw button').forEach(b => b.onclick = () => show(b.dataset.s));
+document.addEventListener('click', e => { const t = e.target.closest('[data-toast]'); if (t) toast(t.dataset.toast); });
+
+/* G1 · маршрут */
+const STEPS = [
+  ['Подключить защиту от блокировок', 'Проверка контрагента перед крупным платежом', 'выполнено 2 окт'],
+  ['Сдать НДС за III квартал', 'Декларация и платёж до 25 октября', 'выполнено 21 окт'],
+  ['Настроить налоговую копилку', 'Банк сам откладывает на налоги', 'выполнено 14 ноя'],
+  ['Подписать акты сверки', 'Девять контрагентов без сверки за ноябрь', 'до 10 декабря'],
+  ['Подготовить зарплату за декабрь', 'Реестр и премии до праздников', 'до 25 декабря'],
+  ['Заплатить страховые взносы', 'Фиксированный платёж ИП за год', 'до 31 декабря'],
+  ['Закрыть год в бухгалтерии', 'Выписки и реестры для отчётности', 'с 1 января'],
+  ['Получить приз сезона', 'Пакет «Бизнес+» на три месяца', 'финал'],
+];
+let done = 3;
+const drawRoute = () => {
+  $('#steps').innerHTML = STEPS.map(([t, p, w], i) => { const st = i < done ? 'done' : i === done ? 'now' : 'lock';
+    return `<li class="st ${st}"><span class="dot">${i < done ? '✓' : i + 1}</span><span><b>${t}</b><p>${p}</p><span class="when">${w}</span></span>${st === 'now' && i < 7 ? `<button class="btn red act" data-step>Сделать · +500 А</button>` : ''}</li>`; }).join('');
+  $('#rtN').textContent = done; $('#rtBar').style.width = done / 8 * 100 + '%'; $('#rtP').textContent = (done * 500).toLocaleString('ru-RU'); $('#rtLeft').textContent = 8 - done;
+};
+document.addEventListener('click', e => { if (e.target.closest('[data-step]') && done < 7) { done++; drawRoute(); toast('Шаг пройден, +500 баллов'); } });
+drawRoute();
+
+/* G2 · здоровье */
+const AX = [
+  { t: 'Защита от блокировок', v: 90, p: 'Проверка контрагентов включена', a: 'Готово' },
+  { t: 'Налоги', v: 40, p: 'Копилки нет — 186 400 ₽ к 28 декабря платите из оборота', a: 'Включить копилку · +25' },
+  { t: 'Денежный поток', v: 70, p: '20 декабря остаток упадёт до 10,5 млн ₽', a: 'Перенести платёж · +10' },
+  { t: 'Автоматизация', v: 35, p: '14 ручных платежей одному контрагенту за месяц', a: 'Создать шаблон · +20' },
+  { t: 'Документы', v: 85, p: 'Акты сверки — у 9 контрагентов из 40', a: 'Отправить акты · +10' },
+];
+const COL = ['#FF6B5E', '#EF3124', '#C9C3FF', '#897EFF', '#FF9A8F'];
+const drawHealth = () => {
+  const idx = Math.round(AX.reduce((s, a) => s + a.v, 0) / AX.length), C = 2 * Math.PI * 84, part = C / AX.length;
+  $('#hIdx').textContent = idx;
+  $('#segs').innerHTML = AX.map((a, i) => `<circle class="seg" cx="100" cy="100" r="84" stroke="${COL[i]}" stroke-dasharray="${(part - 6) * a.v / 100} ${C}" stroke-dashoffset="${-part * i}"/>`).join('');
+  const low = AX.reduce((m, a) => a.v < m.v ? a : m);
+  $('#hVer').innerHTML = idx >= 80 ? `<b>Бизнес в${NB}хорошей форме.</b> Держите уровень${NB}— банк подскажет, если что-то просядет.` : `<b>Слабое место${NB}— «${low.t}».</b> Одно действие поднимет индекс до${NB}${Math.min(100, idx + 5)}.`;
+  $('#axes').innerHTML = AX.map((a, i) => `<div class="ax ${a.v < 50 ? 'low' : a.v >= 85 ? 'ok' : ''}"><b>${a.t}</b><span class="v">${a.v}%</span><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span><p>${a.p}</p><span class="go">${a.v >= 85 ? '<span class="pill" style="background:rgba(255,255,255,.1)">Готово</span>' : `<button class="btn" data-ax="${i}">${a.a}</button>`}</span></div>`).join('');
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-ax]'); if (!b) return; const a = AX[+b.dataset.ax], d = +(a.a.match(/\+(\d+)/) || [0, 15])[1]; a.v = Math.min(100, a.v + d); if (a.v >= 85) a.p = 'Шкала в норме'; drawHealth(); toast(`«${a.t}» +${d}%, начислено +500 баллов`); });
+drawHealth();
+
+/* G3 · сэкономлено и серии */
+let saved = 48600;
+const SRC = [['Бесплатные переводы себе', 21300], ['Шаблоны и импорт реестров', 11800], ['Налоговая копилка — без пеней', 9400], ['Кешбэк партнёров', 6100]];
+const drawSave = () => {
+  $('#sBig').innerHTML = saved.toLocaleString('ru-RU') + '<span>' + NB + '₽</span>';
+  const mx = Math.max(...SRC.map(s => s[1]));
+  $('#srcs').innerHTML = SRC.map(([t, v]) => `<div class="sr"><b>${t}</b><em>${v.toLocaleString('ru-RU')}${NB}₽</em><span class="bar"><i style="width:${v / mx * 100}%"></i></span></div>`).join('');
+};
+const MON = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+$('#months').innerHTML = MON.map((m, i) => `<div class="m ${i < 2 ? '' : i === 5 ? 'frz' : i < 11 ? 'ok' : 'now'}"><i>${i === 5 ? '❄' : i >= 2 && i < 11 ? '✓' : i === 11 ? '…' : ''}</i>${m}</div>`).join('');
+$('#sAdd').onclick = () => { if (SRC[1][1] < 16000) { SRC[1][1] += 4200; saved += 4200; drawSave(); toast('Шаблоны подключены: +4 200 ₽ экономии в год'); } else toast('Шаблоны уже подключены'); };
+drawSave();
+
+show(new URLSearchParams(location.search).get('s') || 'kit');
+/* типограф: короткие слова и числа не отрываются */
+(() => {
+  const NB = ' ', SH = 'в|во|и|на|с|со|к|ко|о|об|у|а|но|по|за|из|от|до|не|ни|что|как|для|без|под|над|при|или|же|то|про|через|это';
+  const re = new RegExp(String.raw`(^|[\s(« ])(` + SH + String.raw`)[ \t\r\n]+`, 'giu');
+  const fix = s => { for (let i = 0, p; i < 4 && p !== s; i++) { p = s; s = s.replace(re, (m, a, w) => a + w + NB); }
+    return s.replace(/ ([—–]) /g, NB + '$1 ').replace(/(\d) (₽|%|ч|мес|мин|баллов|шагов|раз|млн|тыс|контрагент|платеж|платёж)/gu, '$1' + NB + '$2'); };
+  const run = r => { const w = document.createTreeWalker(r, 4), l = []; while (w.nextNode()) l.push(w.currentNode);
+    l.forEach(n => { const pe = n.parentElement; if (!pe || /^(SCRIPT|STYLE)$/.test(pe.tagName)) return; const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }); };
+  let busy = false; new MutationObserver(() => { if (busy) return; busy = true; run(document.body); busy = false; }).observe(document.body, { childList: true, subtree: true });
+  run(document.body);
+})();
+</script>
+</body>
+</html>
