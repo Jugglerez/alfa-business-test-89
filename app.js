@@ -3569,12 +3569,11 @@ function isoFly(id) {
 (function typograph() {
   const NB = ' ';
   const SHORT = 'в|во|и|на|с|со|к|ко|о|об|обо|у|а|но|по|за|из|от|до|не|ни|что|как|для|без|под|над|при|или|же|ли|бы|то|из-за|про|через|это|их|её|его|мы|вы|он|она|я';
-  const reShort = new RegExp(String.raw`(^|[\s(«"„\u00A0])(` + SHORT + String.raw`)\s+`, 'giu');
-  const fix = s => s
-    .replace(reShort, (m, a, w) => a + w + NB)
-    .replace(reShort, (m, a, w) => a + w + NB)
+  const reShort = new RegExp(String.raw`(^|[\s(«"„\u00A0])(` + SHORT + String.raw`)[ \t\r\n]+`, 'giu');
+  const shorts = s => { for (let i = 0, p; i < 4 && p !== s; i++) { p = s; s = s.replace(reShort, (m, a, w) => a + w + NB); } return s; };
+  const fix = s => shorts(s)
     .replace(/\s+([—–])\s/g, NB + '$1 ')
-    .replace(/(\d)\s+(₽|%|мин|ч|дн|дней|дня|баллов|балла|балл|документ\S*|шт|млн|тыс|руб\S*|px)(?=[\s.,;:!?)»]|$)/giu, '$1' + NB + '$2')
+    .replace(/(\d)\s+(₽|%|мин|ч|дн|дней|дня|баллов|балла|балл|документ\S*|шт|млн|тыс|руб\S*|px|буст\S*|карт\S*|сч[её]т\S*|контрагент\S*|платеж\S*|платёж\S*|дел|раз)(?=[\s.,;:!?)»]|$)/giu, '$1' + NB + '$2')
     .replace(/(№|§)\s+(\d)/g, '$1' + NB + '$2')
     .replace(/\d[\d\s]*\d{3}(?!\d)/g, m => m.replace(/\s/g, NB));
   const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|svg)$/i;

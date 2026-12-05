@@ -7396,3 +7396,28 @@ body.c-pulse :is(.pz,.pz-main,.pz-side) > section.pz-today:not(.pz-money):not(.p
   :is(.pz,.pz-side,.pz-main) > section.pz-money .pz-bal-h{grid-template-columns:minmax(0,1fr) 24px!important}
   :is(.pz,.pz-side,.pz-main) > section.pz-money .pz-bal-h .pz-sum{grid-column:1 / -1!important}
 }
+/* аудит мобилки: сегменты инбокса — лентой, заголовки рекомендаций переносятся */
+@media (max-width:768px){
+  .iseg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;max-width:100%}
+  .iseg::-webkit-scrollbar{display:none}
+  .iseg > *{flex:none!important;white-space:nowrap}
+  .rec-t{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+}
+/* аудит 1024: длинные подписи не выходят за ячейки и карточки */
+.ops-head .th,.ops-head .th-btn{min-width:0;white-space:nowrap}
+.brow-pn,.rec-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.ihead{min-width:0;flex-wrap:wrap;row-gap:4px}
+.ihead > *{min-width:0;white-space:normal}
+.card :is(dl,.dgrid,.doc-grid,.fields) {min-width:0}
+.card :is(dd,dt,.wide,b,i,span){overflow-wrap:anywhere}
+
+/* таблица операций (варианты 1–4) на 769–1180: колонки нормальной ширины, таблица листается вбок */
+@media (min-width:769px) and (max-width:1180px){
+  .ops-grid{min-width:860px}
+}
+@media (min-width:769px) and (max-width:1180px){.ops-table{overflow-x:auto;scrollbar-width:thin}}
+@media (min-width:769px) and (max-width:1499px){ .pz-offer-row{grid-template-columns:repeat(2,minmax(0,1fr))!important} }
+.pz-offer span{min-width:0}.pz-offer b,.pz-offer i{overflow-wrap:anywhere}
+.pz-bal-h .pz-sum{max-width:100%;font-size:clamp(28px,2.6vw,48px)}
+@media (min-width:1101px) and (max-width:1499px){ :is(.pz,.pz-side) > section.pz-money .pz-sum{font-size:32px!important;line-height:40px!important} }
+@media (min-width:1101px) and (max-width:1499px){ body.c-mono :is(.pz,.pz-side) > section.pz-money .pz-bal-h .pz-sum{font-size:28px!important;line-height:36px!important;white-space:nowrap} }
