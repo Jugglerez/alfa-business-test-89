@@ -7575,3 +7575,6 @@ body:not(.c-pulse) .hub-act.main{background:#fff!important;color:#0B0B0D!importa
 body:not(.c-pulse) .hub-act.main svg{color:#0B0B0D!important;fill:currentColor!important;background:none!important}
 .hub-balance > .hub-bal-chart{order:3;margin-top:auto;padding-top:24px}.hub-balance > .hub-bal-top.hub-assets{order:4;margin-top:24px}
 body:not(.c-pulse) .hub-qa.main{background:#fff!important;color:rgba(3,3,6,.88)!important}body:not(.c-pulse) .hub-qa.main .hub-qa-i{background:transparent!important;color:rgba(3,3,6,.88)!important}body:not(.c-pulse) .hub-qa.main svg{color:inherit!important}
+.hbc-plot{position:relative}
+.hbc-plot svg{display:block;width:100%;height:96px}
+.hbc-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#EF3124;box-shadow:0 0 0 4px #fff,0 0 0 8px rgba(239,49,36,.16)}
