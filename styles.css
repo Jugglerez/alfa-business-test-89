@@ -7427,3 +7427,9 @@ body.c-pulse :is(.pz,.pz-main,.pz-side) > section.pz-today:not(.pz-money):not(.p
   .money > .money-side{display:grid!important;grid-auto-rows:minmax(120px,1fr)!important;align-content:stretch!important;height:auto!important;max-height:none!important}
   .money > .money-side > .tile{height:auto!important;min-height:0}
 }
+/* карточки бустов: заголовок ≤2 строк, описание ≤4 строк, баллы/подарок/время всегда прижаты к низу */
+.pz-bcards{align-items:stretch!important}
+.pz-bcards .pz-bcard{display:flex!important;flex-direction:column!important;align-items:stretch!important;height:auto!important}
+.pz-bcards .pz-bcard > b{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:0}
+.pz-bcards .pz-bcard > span:not(.pz-stage):not(.pz-bcard-f){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.pz-bcards .pz-bcard > .pz-bcard-f{margin-top:auto!important;padding-top:16px}
