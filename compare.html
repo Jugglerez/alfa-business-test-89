@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сводная таблица вариантов — Альфа-Бизнес</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0D;--ink2:rgba(11,11,13,.64);--ink3:rgba(11,11,13,.44);--bg:#F3F4F5;--card:#fff;--red:#EF3124;--line:rgba(9,12,37,.08)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1680px;margin:0 auto;padding:32px 32px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
+.back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.hero{position:relative;overflow:hidden;border-radius:32px;padding:48px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#FF5A4C 0%,#EF3124 30%,#B81E14 70%,#7A120B 100%);margin-bottom:32px}
+.hero .k{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.hero h1{margin:12px 0 16px;font:800 56px/60px 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;max-width:900px}
+.hero p{margin:0;max-width:840px;font-size:18px;line-height:28px;opacity:.92}
+.hero .how{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .how span{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:100px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;font-weight:600;white-space:nowrap}
+.hero .how b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--red);font-size:12px}
+.grp{display:flex;align-items:baseline;gap:16px;margin:40px 0 16px;flex-wrap:wrap}
+.grp h2{margin:0;font:700 32px/40px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+.grp span{color:var(--ink2)}
+.scroller{overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+table{border-collapse:separate;border-spacing:16px 0;margin:0 -16px;min-width:1200px;width:calc(100% + 32px);table-layout:fixed}
+th.rh{width:176px}
+td,th{vertical-align:top;text-align:left}
+th.rh{position:sticky;left:0;z-index:2;padding:16px 8px 16px 16px;background:var(--bg);font-size:14px;line-height:20px;font-weight:600;color:var(--ink2)}
+td{background:var(--card);padding:16px 20px;font-size:14px;line-height:20px}
+tr:first-child td{border-radius:24px 24px 0 0;padding-top:20px}
+tr:last-child td{border-radius:0 0 24px 24px;padding-bottom:24px}
+tr + tr td{border-top:1px solid var(--line)}
+.vh{display:flex;align-items:center;gap:12px}
+.vh i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;font:700 18px/1 'Inter Tight',Inter,sans-serif;font-style:normal}
+.free .vh i{background:var(--ink)}
+.vh b{display:block;font:700 20px/24px 'Inter Tight',Inter,sans-serif}
+.vh em{display:block;font-style:normal;color:var(--ink3);font-size:12px;line-height:16px}
+.shot{display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#E7E8EB}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.shot:hover img{transform:scale(1.03)}
+.hyp{font:600 16px/24px Inter,sans-serif;color:var(--ink)}
+.hyp::before{content:"";display:inline-block;width:8px;height:8px;margin:0 8px 2px 0;border-radius:50%;background:var(--red)}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+li{position:relative;padding-left:16px}
+li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--ink3)}
+.plus li::before{background:#2A9D5C}
+.minus li::before{background:var(--red)}
+.key{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:100px;background:#FFE9E7;color:#C7261B;font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
+.free .key{background:#ECECEF;color:var(--ink)}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;white-space:nowrap;transition:background .2s}
+.go:hover{background:#2B2B30}
+.free td{background:#FBFBFC}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.extra a{display:grid;gap:8px;padding:24px;border-radius:24px;background:#fff;transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s}
+.extra a:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(11,31,53,.08)}
+.extra i{font-style:normal;font:700 14px/1 'Inter Tight',Inter,sans-serif;color:var(--red)}
+.extra b{font:700 20px/24px 'Inter Tight',Inter,sans-serif}
+.extra span{color:var(--ink2);font-size:14px;line-height:20px}
+.forks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.forks div{padding:24px;border-radius:24px;background:#fff}
+.forks b{display:block;font:700 18px/24px 'Inter Tight',Inter,sans-serif;margin-bottom:8px}
+.forks p{margin:0;color:var(--ink2);font-size:14px;line-height:20px}
+@media (max-width:900px){
+  .wrap{padding:16px 16px 48px}
+  .hero{padding:32px 24px;border-radius:24px}
+  .hero h1{font-size:36px;line-height:40px}
+  .hero p{font-size:16px;line-height:24px}
+  .grp h2{font-size:24px;line-height:32px}
+  th.rh{width:120px;font-size:12px}
+  .extra,.forks{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html">← К прототипу</a>
+  </div>
+
+  <header class="hero">
+    <div class="k">Сводная таблица вариантов</div>
+    <h1>Шесть решений одной задачи — и что в каждом проверять</h1>
+    <p>Задача: объединить «Дела в работе» и «Рекомендуем» на главной Альфа-Бизнеса так, чтобы срочное не терялось, а предложения банка воспринимались как помощь, а не реклама. Каждый вариант проверяет свою гипотезу — сравнивайте их по строке «Гипотеза» и «Что проверить на тесте».</p>
+    <div class="how"><span><b>1</b>Прочитайте гипотезу</span><span><b>2</b>Откройте вариант</span><span><b>3</b>Сверьте с «Что проверить»</span></div>
+  </header>
+
+  <div class="grp"><h2>По UI-киту Альфа-Банка</h2><span>Только компоненты и токены дизайн-системы, новое — интерактив и сценарии</span></div>
+  <div class="scroller"><table id="kit"></table></div>
+
+  <div class="grp"><h2>Свободные концепты</h2><span>Вне дизайн-системы: поиск нового визуального языка</span></div>
+  <div class="scroller"><table id="free" class="free"></table></div>
+
+  <div class="grp"><h2>Развилки внутри вариантов</h2><span>Переключаются в панели прототипа</span></div>
+  <div class="forks">
+    <div><b>Как открываются документы: A · B · C</b><p>Раскрытие под строкой, модалка или таблица. Проверяем, что быстрее при подписи пачки и где меньше ошибок.</p></div>
+    <div><b>Цвет бонусов: красный · фиолетовый</b><p>Фиолетовый отделяет «бонус» от «дела», но напоминает МТС Банк. Красный — фирменный, логика та же.</p></div>
+  </div>
+
+  <div class="grp"><h2>Дополнительно: геймификация</h2><span>Отдельная песочница — черновики механик для обсуждения</span></div>
+  <div class="extra">
+    <a href="gami.html?s=kit"><i>G1 · UI-кит</i><b>Сезонный маршрут</b><span>Квартал как путь из шагов к сроку, приз сезона, лидерборд по отрасли</span></a>
+    <a href="gami.html?s=pulse"><i>G2 · Пульс</i><b>Здоровье бизнеса</b><span>Индекс из пяти шкал: что защищено, где риск, уровни с реальной выгодой</span></a>
+    <a href="gami.html?s=mono"><i>G3 · Графит</i><b>Сэкономлено и серии</b><span>Рубли и часы, которые сберёг банк, и серия без просрочек</span></a>
+  </div>
+</div>
+
+<script>
+const V = {
+  flow: { n: 1, name: 'Один поток', sub: 'Список по срочности', key: 'Одно место у каждой записи',
+    hyp: 'Если дела и рекомендации идут одним списком по срочности, внимание не делится, а предложение рядом с делом срабатывает лучше витрины.',
+    how: 'Семь категорий дел в порядке срочности, последней строкой — «Полезно для бизнеса» с баллами. Красный баннер только про горящее.',
+    news: ['Окно «Подписать срочные» прямо с главной', 'Режим «Проверить по одному»', 'Порции списка: «Показать ещё», по 10/25/50', 'Виджет баллов с прогнозом вывода'],
+    plus: ['Ближе всего к текущему интерфейсу — проще внедрить', 'Минимум нового для пользователя'],
+    minus: ['Рекомендации могут теряться в конце списка', 'Мало отличается визуально от сегодняшней главной'],
+    test: ['Находит ли горящие документы за 5 секунд', 'Замечают ли «Полезно для бизнеса»', 'A/B/C: время подписи пачки', 'Понятен ли прогноз баллов'] },
+  inbox: { n: 2, name: 'Инбокс', sub: 'Очередь + документ', key: 'Разбор без окон',
+    hyp: 'При большом потоке документов почтовый паттерн быстрее: выбрал — увидел реквизиты — подписал — следующий.',
+    how: 'Слева очередь по сроку, справа выбранный документ с реквизитами и действиями. Вкладки по действию в два ряда.',
+    news: ['Две панели 50/50 без модалок', '«Подписать срочные (N)» и массовые действия', '«Для бизнеса» — отдельные кнопки справа', 'Баллы — виджет «Кольца»'],
+    plus: ['Самый быстрый разбор пачки', 'Знакомый паттерн почты'],
+    minus: ['Рекомендации отходят на второй план', 'На узких экранах тесно'],
+    test: ['Скорость разбора 20+ документов против «Одного потока»', 'Понятны ли два ряда вкладок', 'Не путают ли «Для бизнеса» с документами'] },
+  packs: { n: 3, name: 'Пакеты', sub: 'Группы по смыслу', key: 'Задачи вместо типов',
+    hyp: 'Руководитель думает задачами — «закрыть налоги», «выплатить зарплату», — а рекомендация рядом с конкретным документом понятнее баннера.',
+    how: 'Документы сгруппированы по смыслу: налоги, зарплата, кредиты, аренда, поставщики. У каждого документа — колонка решений.',
+    news: ['Пакеты-кнопки со счётчиками, срочные с «язычком»', 'Колонка решений у документа', 'Бухгалтер: «предложить руководителю»', 'Баллы — виджет «Сегменты»'],
+    plus: ['Рекомендации в контексте конкретного платежа', 'Сценарий для бухгалтера'],
+    minus: ['Границы групп могут быть неочевидны', 'Смешанный пакет: подписать и оплатить вместе'],
+    test: ['Находят ли нужный пакет', 'Понятна ли колонка решений', 'Сценарий «предложить руководителю»'] },
+  hub: { n: 4, name: 'Центр', sub: 'Деньги и бусты', key: 'Деньги во времени',
+    hyp: 'Руководителю важны деньги во времени. Срочное с конкретными документами, план платежей и «Рекомендуем» как коллекция бустов с измеримым эффектом.',
+    how: 'Сверху быстрые действия, ниже три блока: баланс с прогнозом, «Альфа-Выгодно», срочное. Дела — на всю ширину с календарём платежей.',
+    news: ['Прогноз остатка по дням: провести пальцем — платежи дня', 'Бизнес-бусты и «Прокачка бизнеса»', 'Лига бустов', 'Календарь платежей лентой дней'],
+    plus: ['Отвечает на «хватит ли денег»', 'Рекомендации — с видимым эффектом'],
+    minus: ['Самый насыщенный экран', 'Геймификация может показаться несерьёзной'],
+    test: ['Понимают ли прогноз и пользуются ли им', 'Не спорят ли за внимание баланс, бонусы и срочное', 'Понимают ли, что сейф «А» = буст'] },
+  pulse: { n: 5, name: 'Пульс', sub: 'Тёмный необанк', key: 'Главная про деньги',
+    hyp: 'Если показать будущее счёта и привязать к нему дела и бусты, срочное разбирается быстрее, а предложения — помощь в конкретный день.',
+    how: 'Строка ассистента, «Сегодня» с горящими документами, дела компактным списком, баланс с прогнозом и неделей платежей.',
+    news: ['Ассистент: «оплати аренду», «что с деньгами в декабре»', 'Прогноз остатка на 30 дней', 'Бусты с 3D-наградами', 'Тёмная тема в духе Business Club'],
+    plus: ['Самый современный визуальный язык', 'Ассистент снижает порог входа'],
+    minus: ['Тёмная тема — доверие и читаемость у 45+', 'Вне дизайн-системы'],
+    test: ['Понимают ли за 5 секунд, хватит ли денег', 'Используют ли ассистента и как формулируют', 'Читаемость тёмной темы в течение дня'] },
+  mono: { n: 6, name: 'Графит', sub: 'Минимализм', key: 'Тишина вместо акцентов',
+    hyp: 'Чем меньше цвета и украшений, тем быстрее глаз находит срочное: единственный яркий акцент — то, что горит сегодня.',
+    how: 'Та же структура, что в «Пульсе», но чёрный, белый и размытые пятна цвета. Красный — только у срочного.',
+    news: ['Монохромная палитра', 'Светлые модалки, тёмные акценты', 'Срочное — единственный цветной элемент'],
+    plus: ['Спокойный экран для ежедневной работы', 'Срочное заметно сразу'],
+    minus: ['Может казаться холодным', 'Бонусы теряют эмоцию'],
+    test: ['Быстрее ли находят срочное, чем в «Пульсе»', 'Не теряются ли бонусы и рекомендации'] },
+};
+const ul = (a, c = '') => `<ul class="${c}">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const rows = [
+  ['', k => `<div class="vh"><i>${V[k].n}</i><span><b>${V[k].name}</b><em>${V[k].sub}</em></span></div>`],
+  ['Первый экран', k => `<a class="shot" href="index.html?c=${k}"><img src="assets/compare/${k}.png" alt="Первый экран варианта «${V[k].name}»" loading="lazy"></a>`],
+  ['Гипотеза', k => `<span class="key">${V[k].key}</span><div class="hyp">${V[k].hyp}</div>`],
+  ['Как устроены дела и рекомендации', k => V[k].how],
+  ['Ключевые нововведения', k => ul(V[k].news)],
+  ['Сильные стороны', k => ul(V[k].plus, 'plus')],
+  ['Риски', k => ul(V[k].minus, 'minus')],
+  ['Что проверить на тесте', k => ul(V[k].test)],
+  ['', k => `<a class="go" href="index.html?c=${k}">Открыть вариант →</a>`],
+];
+const table = ks => rows.map(([h, f]) => `<tr><th class="rh">${h}</th>${ks.map(k => `<td>${f(k)}</td>`).join('')}</tr>`).join('');
+document.getElementById('kit').innerHTML = table(['flow', 'inbox', 'packs', 'hub']);
+document.getElementById('free').innerHTML = table(['pulse', 'mono']);
+</script>
+</body>
+</html>

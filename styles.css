@@ -7650,3 +7650,10 @@ body:not(.c-pulse) .hub-qa.main{background:#fff!important;color:rgba(3,3,6,.88)!
   .hub-bal-chart:is([data-n="7"],[data-n="14"]) .hbc-x span{display:block!important}
   .hub-bal-chart[data-n="7"] .hbc-x span{font-size:11px}
 }
+/* панель прототипа: акцентная ссылка на сводную таблицу */
+.lab-compare{display:flex;align-items:center;gap:12px;margin:0 16px 8px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#FF5A4C,#EF3124 55%,#C7261B);color:#fff!important;text-decoration:none!important;box-shadow:0 12px 24px rgba(239,49,36,.28);transition:transform .2s cubic-bezier(.4,0,.2,1),box-shadow .2s}
+.lab-compare:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(239,49,36,.36)}
+.lab-compare .lc-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18)}
+.lab-compare b{display:block;font-size:16px;line-height:20px;font-weight:700}
+.lab-compare em{display:block;font-style:normal;font-size:12px;line-height:16px;opacity:.85;margin-top:2px}
+.lab-compare .lc-go{margin-left:auto;font-size:20px;font-weight:700}
