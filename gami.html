@@ -602,16 +602,16 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         <div class="row"><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Осталось 26 дней</span><span class="chip"><span id="kDoneChip">3</span> из 8 шагов</span><span class="chip"><i class="impw"></i> <span id="kPts">360</span> импульсов</span></div>
         <button class="btn" data-next>Сделать следующий шаг →</button>
       </div>
-      <div class="art"><img src="assets/pz/ac/t7.png" alt=""><span class="ring"></span></div>
+      <div class="art"><img src="assets/boosts/banner-gift.png" alt=""><span class="ring"></span></div>
     </div>
     <div class="card board" id="board"><span class="k lbl">Сезонный пропуск · IV квартал</span><div class="pass" id="pass"></div><div class="kcur" id="kCur"></div></div>
     <div class="k-grid k2">
         <div class="card kuse">
           <div class="ku-h"><div><span class="k">Полезно для бизнеса</span><h3>Ещё возможности банка</h3></div><span class="ku-hint">За подключение начислим импульсы сезона</span></div>
           <div class="ku-g">
-            <div class="ku th1"><div class="ku-st"><img src="assets/pz/ac/t5.png" alt=""></div><div class="ku-bd"><b>Накопительный счёт</b><p>До 16 % на остаток, снять можно в любой день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+150</b><small>импульсов</small></span><button class="ku-go" data-cel-demo aria-label="Подключить"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
-            <div class="ku th2"><div class="ku-st"><img src="assets/pz/ac/gem.png" alt=""></div><div class="ku-bd"><b>Кредитная бизнес-карта</b><p>60 дней без процентов на закупки</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+200</b><small>импульсов</small></span><button class="ku-go" data-cel-demo aria-label="Подключить"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
-            <div class="ku th3"><div class="ku-st"><img src="assets/pz/ac/t1.png" alt=""></div><div class="ku-bd"><b>Онлайн-гарантия</b><p>Для госзакупок до 300 млн ₽ за один день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+250</b><small>импульсов</small></span><button class="ku-go" data-cel-demo aria-label="Подключить"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+            <div class="ku th1"><div class="ku-st"><img src="assets/banners/savings-coin.png" alt=""></div><div class="ku-bd"><b>Накопительный счёт</b><p>До 16 % на остаток, снять можно в любой день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+150</b><small>импульсов</small></span><button class="ku-go" data-cel-demo aria-label="Подключить"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+            <div class="ku th2"><div class="ku-st"><img src="assets/banners/credit-card.png" alt=""></div><div class="ku-bd"><b>Кредитная бизнес-карта</b><p>60 дней без процентов на закупки</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+200</b><small>импульсов</small></span><button class="ku-go" data-cel-demo aria-label="Подключить"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+            <div class="ku th3"><div class="ku-st"><img src="assets/banners/guarantee.png" alt=""></div><div class="ku-bd"><b>Онлайн-гарантия</b><p>Для госзакупок до 300 млн ₽ за один день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+250</b><small>импульсов</small></span><button class="ku-go" data-cel-demo aria-label="Подключить"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
           </div>
         </div>
         <div class="card lead-b">
@@ -697,6 +697,8 @@ document.addEventListener('click', e => { if (e.target.closest('[data-cel-x]')) 
 /* плавный счётчик */
 const count = (el, to, suf = '') => { const from = +(el.dataset.v || 0), t0 = performance.now(); el.dataset.v = to; const step = t => { const k = Math.min(1, (t - t0) / 900), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); el.innerHTML = fmt(v) + suf; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
 
+const KIT = { t1: 'boosts/t1.png', t6: 'boosts/t5.png', t3: 'boosts/t2.png', t4: 'boosts/t7.png', t2: 'boosts/t6.png', flag: 'boosts/t4.png', gem: 'figma/full/task-all.png', t5: 'boosts/prize.png' };
+const kimg = ic => 'assets/' + (KIT[ic.replace('.png', '')] || 'boosts/prize.png');
 /* ===== G1 · маршрут ===== */
 const STEPS = [
   ['t1.png', 'Подключить защиту от блокировок', 'Проверка контрагента перед крупным платежом', 'выполнено 2 окт'],
@@ -713,12 +715,12 @@ let done = 3;
 let drawRoute = () => {
   $('#kDoneChip').textContent = done; count($('#kPts'), done * 120);
   const c = STEPS[Math.min(done, 7)], fin = done >= 7;
-  $('#kCur').innerHTML = `<img src="assets/pz/ac/${c[0]}" alt=""><div class="kc-b"><span class="kc-k">${fin ? 'Финал сезона' : 'Сейчас · шаг ' + (done + 1) + ' из 8'}</span><b>${c[1]}</b><p>${c[2]}</p></div><div class="kc-s"><span class="kc-w">${c[3]}</span><span class="kc-r">${c[4] ? c[4].replace('Подарок: ', 'Подарок: ') : '<i class="impw"></i> +120 импульсов'}</span></div>${fin ? '' : '<button class="btn kc-go" data-step>Сделать</button>'}`;
+  $('#kCur').innerHTML = `<img src="${kimg(c[0])}" alt=""><div class="kc-b"><span class="kc-k">${fin ? 'Финал сезона' : 'Сейчас · шаг ' + (done + 1) + ' из 8'}</span><b>${c[1]}</b><p>${c[2]}</p></div><div class="kc-s"><span class="kc-w">${c[3]}</span><span class="kc-r">${c[4] ? c[4].replace('Подарок: ', 'Подарок: ') : '<i class="impw"></i> +120 импульсов'}</span></div>${fin ? '' : '<button class="btn kc-go" data-step>Сделать</button>'}`;
   document.querySelectorAll('#kCur .impw').forEach(e => e.outerHTML = IMP);
 };
 const stepUp = () => { if (done >= 7) return; done++; drawRoute(); const g = STEPS[done - 1][4];
-  if (done === 7) celebrate('assets/pz/ac/t5.png', 'Сезон пройден!', 'Пакет «Бизнес+» подключён на три месяца. Экономия около 9 000 ₽.');
-  else celebrate('assets/pz/ac/' + STEPS[done - 1][0], g ? 'Открыт подарок' : '+120 импульсов', g ? g + '. Он уже на вашем счёте.' : 'Шаг «' + STEPS[done - 1][1] + '» пройден. До приза — ' + (8 - done) + ' шага.'); };
+  if (done === 7) celebrate(kimg('t5'), 'Сезон пройден!', 'Пакет «Бизнес+» подключён на три месяца. Экономия около 9 000 ₽.');
+  else celebrate(kimg(STEPS[done - 1][0]), g ? 'Открыт подарок' : '+120 импульсов', g ? g + '. Он уже на вашем счёте.' : 'Шаг «' + STEPS[done - 1][1] + '» пройден. До приза — ' + (8 - done) + ' шага.'); };
 document.addEventListener('click', e => { if (e.target.closest('[data-step],[data-next]')) stepUp(); });
 
 /* ===== G2 · здоровье ===== */
@@ -781,7 +783,7 @@ const PASS = [['t1', 'Защита', '+120'], ['t6', 'НДС', '+120'], ['t3', '
 const drawBoard = () => {
   const cur = Math.min(done, 7);
   $('#pass').innerHTML = `<div class="ps-row">${PASS.map(([ic, t, r], i) => { const st = i < done ? 'd' : i === cur ? 'n' : 'l', fin = i === 7;
-    return `<div class="ps ${st} ${fin ? 'fin' : ''}"><div class="ps-stage"><img src="assets/pz/ac/${ic}.png" alt=""></div><div class="ps-body"><span class="ps-n">${st === 'd' ? '<i class="ps-ok">✓</i>Пройден' : st === 'n' ? 'Сейчас · шаг ' + (i + 1) : 'Шаг ' + (i + 1)}</span><b>${t}</b><span class="ps-r ${/[А-Яа-я«]/.test(r) && r[0] !== '+' ? 'gift' : ''}">${r}</span></div></div>`; }).join('')}</div>
+    return `<div class="ps ${st} ${fin ? 'fin' : ''}"><div class="ps-stage"><img src="${kimg(ic)}" alt=""></div><div class="ps-body"><span class="ps-n">${st === 'd' ? '<i class="ps-ok">✓</i>Пройден' : st === 'n' ? 'Сейчас · шаг ' + (i + 1) : 'Шаг ' + (i + 1)}</span><b>${t}</b><span class="ps-r ${/[А-Яа-я«]/.test(r) && r[0] !== '+' ? 'gift' : ''}">${r}</span></div></div>`; }).join('')}</div>
     <div class="ps-rail"><i style="width:${(done / 7) * 100}%"></i>${PASS.map((_, i) => `<b class="${i < done ? 'd' : i === cur ? 'n' : ''}" style="left:${i / 7 * 100}%"></b>`).join('')}</div>`;
   const row = $('#pass .ps-row'), rail = $('#pass .ps-rail'), cards = [...row.children], rr = row.getBoundingClientRect(), xs = cards.map(c => { const r = c.getBoundingClientRect(); return r.left - rr.left + r.width / 2; });
   rail.style.marginLeft = xs[0] + 'px'; rail.style.width = (xs[7] - xs[0]) + 'px'; rail.querySelectorAll('b').forEach((b, i) => b.style.left = (xs[i] - xs[0]) + 'px');
@@ -835,7 +837,7 @@ document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click',
 
 const PTS = { kit: 1240, pulse: 860, mono: 1500 };
 const SHOP = {
-  kit: [['t5', 'Тариф на уровень выше', 'Месяц тарифа «Бизнес+» с бесплатными платежами', 900, 'Хит'], ['t3', 'Эквайринг −0,3 п.п.', 'Сниженная ставка на месяц', 700], ['gem', 'Карта за 0 ₽', 'Выпуск и год обслуживания бизнес-карты', 400], ['t4', 'Юрист на час', 'Проверка договора или консультация', 500], ['t2', 'Реклама на картах', 'Кредит 3 000 ₽ у партнёра', 300, 'Партнёр'], ['flag', 'Бизнес-клуб', 'Приглашение на закрытую встречу', 600]],
+  kit: [['@figma/full/task-tariff.png', 'Тариф на уровень выше', 'Месяц тарифа «Бизнес+» с бесплатными платежами', 900, 'Хит'], ['@boosts/t3.png', 'Эквайринг −0,3 п.п.', 'Сниженная ставка на месяц', 700], ['@banners/cards-stack.png', 'Карта за 0 ₽', 'Выпуск и год обслуживания бизнес-карты', 400], ['@banners/doc-download.png', 'Юрист на час', 'Проверка договора или консультация', 500], ['@banners/speed-bolt.png', 'Реклама на картах', 'Кредит 3 000 ₽ у партнёра', 300, 'Партнёр'], ['@boosts/prize.png', 'Бизнес-клуб', 'Приглашение на закрытую встречу', 600]],
   pulse: [['t4', 'Месяц шаблонов и импорта', 'Поднимет «Автоматизацию» на 30', 600, null, 3], ['t6', 'Налоговая копилка Pro', 'Автоплатёж налогов на квартал', 500, null, 1], ['t1', 'Расширенная проверка', 'Контрагенты и суды — месяц', 400, null, 0], ['t2', 'Прогноз денег', 'Финансовая аналитика на месяц', 450, null, 2], ['t5', 'Личный менеджер', 'Месяц персонального сопровождения', 1200], ['t3', 'Ставка по депозиту +1 %', 'На остаток в течение месяца', 800]],
   mono: [['t3', 'Эквайринг −0,3 п.п.', '', 700, null, null, 2600], ['t4', 'Месяц шаблонов', '', 400, null, null, 1400], ['t5', 'Бесплатные переводы физлицам', '', 600, null, null, 3100], ['gem', 'Карта за 0 ₽', '', 300, null, null, 1990], ['t6', 'Бухгалтер разберёт налоги', '', 900, null, null, 5000], ['t2', 'Аренда терминала бесплатно', '', 800, null, null, 4500]],
 };
@@ -845,14 +847,14 @@ const drawShop = v => {
   count($('#pts-' + v), PTS[v]);
   const low = AX.reduce((m, a, i) => a.v < AX[m].v ? i : m, 0), d = v === 'pulse' ? disc() : 0;
   $('#shop-' + v).innerHTML = SHOP[v].map(([ic, t, p, price, tag, ax, save], i) => { const pr = Math.round(price * (1 - d)), rec = v === 'pulse' && ax === low, own = owned[v].has(i);
-    return `<div class="si ${own ? 'own' : ''} ${rec ? 'rec' : ''}"><div class="st">${tag || rec ? `<span class="tg">${rec ? 'Совет банка' : tag}</span>` : ''}<img src="assets/pz/ac/${ic}.png" alt=""></div><div class="bd"><b>${t}</b><p class="${v === 'mono' ? 'sv' : ''}">${v === 'mono' ? `Сбережёт ≈ ${fmt(save)}${NB}₽ в${NB}год` : p}</p><button class="buy" data-buy="${v}:${i}">${own ? 'Подключено' : `<span>Взять за</span>${IMP}<b>${fmt(pr)}</b>${d && pr !== price ? `<s>${fmt(price)}</s>` : ''}`}</button></div></div>`; }).join('');
+    return `<div class="si ${own ? 'own' : ''} ${rec ? 'rec' : ''}"><div class="st">${tag || rec ? `<span class="tg">${rec ? 'Совет банка' : tag}</span>` : ''}<img src="${ic[0] === '@' ? 'assets/' + ic.slice(1) : 'assets/pz/ac/' + ic + '.png'}" alt=""></div><div class="bd"><b>${t}</b><p class="${v === 'mono' ? 'sv' : ''}">${v === 'mono' ? `Сбережёт ≈ ${fmt(save)}${NB}₽ в${NB}год` : p}</p><button class="buy" data-buy="${v}:${i}">${own ? 'Подключено' : `<span>Взять за</span>${IMP}<b>${fmt(pr)}</b>${d && pr !== price ? `<s>${fmt(price)}</s>` : ''}`}</button></div></div>`; }).join('');
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-buy]'); if (!b) return; const [v, i] = b.dataset.buy.split(':'), it = SHOP[v][+i], pr = Math.round(it[3] * (1 - (v === 'pulse' ? disc() : 0)));
-  if (PTS[v] < pr) { celebrate(`assets/pz/ac/${it[0]}.png`, 'Не хватает импульсов', `Нужно ещё ${fmt(pr - PTS[v])}. Импульсы дают за шаги маршрута, рост шкал и серию без просрочек.`); return; }
+  if (PTS[v] < pr) { celebrate(it[0][0] === '@' ? 'assets/' + it[0].slice(1) : `assets/pz/ac/${it[0]}.png`, 'Не хватает импульсов', `Нужно ещё ${fmt(pr - PTS[v])}. Импульсы дают за шаги маршрута, рост шкал и серию без просрочек.`); return; }
   PTS[v] -= pr; owned[v].add(+i);
   if (v === 'pulse' && it[5] != null) { doTop(AX[it[5]]); drawHealth(); }
   if (v === 'mono') { saved += it[6]; drawSave(); }
-  drawShop(v); celebrate(`assets/pz/ac/${it[0]}.png`, it[1], v === 'mono' ? `Подключено. Экономия выросла на ${fmt(it[6])} ₽ в год.` : v === 'pulse' && it[5] != null ? `Подключено. Шкала «${AX[it[5]].t}» выросла.` : 'Подключено и уже работает.');
+  drawShop(v); celebrate(it[0][0] === '@' ? 'assets/' + it[0].slice(1) : `assets/pz/ac/${it[0]}.png`, it[1], v === 'mono' ? `Подключено. Экономия выросла на ${fmt(it[6])} ₽ в год.` : v === 'pulse' && it[5] != null ? `Подключено. Шкала «${AX[it[5]].t}» выросла.` : 'Подключено и уже работает.');
 });
 /* очки за действия */
 document.addEventListener('click', e => { if (e.target.closest('[data-step],[data-next]')) { PTS.kit += 120; drawShop('kit'); } if (e.target.closest('[data-ax]')) { PTS.pulse += 80; setTimeout(() => drawShop('pulse'), 50); } if (e.target.closest('#sAdd')) { PTS.mono += 150; setTimeout(() => drawShop('mono'), 50); } }, true);
