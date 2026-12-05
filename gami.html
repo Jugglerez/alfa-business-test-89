@@ -356,8 +356,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .ax .chk{display:none}
 .ax .more{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:0;font-size:14px;line-height:20px;color:var(--ink2);text-align:left}
 .ax .more .mv{display:inline-flex;align-items:center;gap:4px;color:#C9C3FF;font-weight:600}
-.ax .more .mv svg{width:16px;height:16px;transition:transform .35s var(--ease)}
-.ax.open .more .mv svg{transform:rotate(180deg)}
+.ax .more .mv svg{width:16px;height:16px}
 .ax .chk-w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
 .ax.open .chk-w{grid-template-rows:1fr}
 .ax .chk-w > .chk{display:grid;gap:8px;overflow:hidden;min-height:0}
@@ -371,6 +370,15 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .ck.ok svg{width:16px;height:16px;flex:none;color:#A89EFF}
 .ax p{display:none}
 
+/* подсказка шкалы */
+.axtip{position:fixed;z-index:30;padding:16px;border-radius:20px;background:rgba(24,22,28,.96);color:#fff;box-shadow:0 24px 48px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);display:grid;gap:8px}
+.axtip.on{opacity:1;transform:none;pointer-events:auto}
+.axtip b{font-size:14px}.axtip p{font-size:12px;line-height:16px;color:rgba(255,255,255,.6);margin:0}
+.axtip .th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:4px}
+.axtip .tr{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px}
+.axtip .tr span{flex:1}
+.axtip .tr em{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:100px;background:rgba(168,158,255,.18);color:#C9C3FF}
+.axtip .tr.ok{color:rgba(255,255,255,.6)}.axtip .tr.ok svg{width:16px;height:16px;flex:none;color:#A89EFF}
 /* шкалы — карусель */
 .ax-h{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:24px 0 16px}
 .ax-nav{display:flex;gap:8px}
@@ -581,7 +589,6 @@ const AX = [
 ];
 AX.forEach(a => { Object.defineProperty(a, 'v', { get() { return a.items.reduce((s, x) => s + (x[2] ? x[1] : 0), 0); }, set() {} }); Object.defineProperty(a, 'd', { get() { const n = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1])[0]; return n ? n[1] : 0; } }); Object.defineProperty(a, 'a', { get() { const n = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1])[0]; return n ? n[0] : 'Готово'; } }); Object.defineProperty(a, 'p', { get() { const n = a.items.filter(x => !x[2]).length; return n ? `Не хватает ${n} ${n === 1 ? 'пункта' : 'пунктов'} из ${a.items.length}` : 'Все пункты выполнены'; }, set() {} }); });
 const OPEN = new Set();
-document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); if (!m) return; const i = +m.dataset.more; OPEN.has(i) ? OPEN.delete(i) : OPEN.add(i); drawHealth(); });
 const doTop = a => { const n = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1])[0]; if (n) n[2] = 1; };
 const COL = ['#FF6B5E', '#EF3124', '#C9C3FF', '#897EFF', '#FF9A8F'];
 const LV = [['Уязвимый', 0, 'gem', 'Базовые условия'], ['Стабильный', 50, 't5', 'Кешбэк 1 % на сервисы'], ['Крепкий', 70, 't2', 'Лимит переводов ×2 и кешбэк 3 %'], ['Неуязвимый', 90, 't7', 'Ставка по кредиту −1 % и личный менеджер']];
@@ -597,9 +604,8 @@ let drawHealth = () => {
   $('#ladder').innerHTML = LV.map((l, i) => `<div class="rung ${i < lv ? 'got' : i === lv ? 'cur' : 'lock'}">${i === lv ? '<span class="tag">Вы здесь</span>' : ''}<img src="assets/pz/ac/${l[2]}.png" alt=""><span>от ${l[1]} пунктов</span><b>${l[0]}</b><p>${l[3]}</p></div>`).join('');
   const CK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $('#axes').innerHTML = AX.map((a, i) => { const okN = a.items.filter(x => x[2]).length, todo = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1]), done = a.items.filter(x => x[2]), open = OPEN.has(i);
-    return `<div class="ax ${a.v < 50 ? 'low' : ''} ${open ? 'open' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span>
-      <button class="more" data-more="${i}"><span>${okN} из ${a.items.length} выполнено</span><span class="mv">${open ? 'Скрыть' : 'Подробнее'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-      <div class="chk-w"><div class="chk">${todo.length ? `<span class="ck-h">Можно добавить</span>${todo.map(x => `<div class="ck todo"><span>${x[0]}</span><em>+${x[1]}</em></div>`).join('')}` : ''}${done.length ? `<span class="ck-h">Уже есть</span>${done.map(x => `<div class="ck ok">${CK}<span>${x[0]}</span></div>`).join('')}` : ''}</div></div>
+    return `<div class="ax ${a.v < 50 ? 'low' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span>
+      <button class="more" data-tip="${i}" aria-label="Подробнее о шкале «${a.t}»"><span>${okN} из ${a.items.length} выполнено</span><span class="mv">Подробнее<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="5" r=".9" fill="currentColor"/></svg></span></button>
       <div class="go">${a.d ? `<button class="btn sm axb" data-ax="${i}"><span>${todo[0][0]}</span><em>+${a.d}</em></button>` : '<span class="ok">Все пункты выполнены</span>'}</div></div>`; }).join('');
   if (lastLv >= 0 && lv > lastLv) setTimeout(() => celebrate(`assets/pz/ac/${LV[lv][2]}.png`, `Уровень «${LV[lv][0]}»`, `Открыто: ${LV[lv][3]}.`), 400);
   lastLv = lv;
@@ -717,6 +723,20 @@ document.querySelectorAll('.impw').forEach(e => e.outerHTML = IMP);
 const axNav = () => { const q = $('.p-axes'); if (!q) return; document.querySelector('[data-scr="-1"]').disabled = q.scrollLeft < 4; document.querySelector('[data-scr="1"]').disabled = q.scrollLeft + q.clientWidth >= q.scrollWidth - 4; };
 document.addEventListener('click', e => { const b = e.target.closest('[data-scr]'); if (!b) return; const q = $('.p-axes'); q.scrollBy({ left: +b.dataset.scr * 332, behavior: 'smooth' }); });
 $('.p-axes').addEventListener('scroll', axNav, { passive: true }); setTimeout(axNav, 300);
+/* подсказка «Подробнее» по шкале */
+const tipEl = Object.assign(document.createElement('div'), { className: 'axtip', role: 'tooltip' }); document.body.appendChild(tipEl);
+const CKI = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let tipFor = null;
+const showTip = btn => { const a = AX[+btn.dataset.tip], todo = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1]), done = a.items.filter(x => x[2]);
+  tipEl.innerHTML = `<b>${a.t}: ${a.v}%</b><p>Процент — сумма весов того, что уже есть. Добавьте недостающее, чтобы поднять шкалу.</p>${todo.length ? `<span class="th">Можно добавить</span>${todo.map(x => `<div class="tr"><span>${x[0]}</span><em>+${x[1]}</em></div>`).join('')}` : ''}${done.length ? `<span class="th">Уже есть</span>${done.map(x => `<div class="tr ok">${CKI}<span>${x[0]}</span></div>`).join('')}` : ''}`;
+  const r = btn.getBoundingClientRect(), w = 300; tipEl.style.width = w + 'px'; tipEl.classList.add('on');
+  const h = tipEl.offsetHeight, left = Math.min(innerWidth - w - 12, Math.max(12, r.right - w)), top = r.bottom + 8 + h > innerHeight ? r.top - h - 8 : r.bottom + 8;
+  tipEl.style.left = left + 'px'; tipEl.style.top = top + 'px'; tipFor = btn; };
+const hideTip = () => { tipEl.classList.remove('on'); tipFor = null; };
+document.addEventListener('mouseover', e => { const b = e.target.closest('[data-tip]'); if (b && b !== tipFor) showTip(b); else if (!b && tipFor && !e.target.closest('.axtip')) hideTip(); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-tip]'); if (b) { tipFor === b ? hideTip() : showTip(b); return; } if (!e.target.closest('.axtip')) hideTip(); });
+addEventListener('scroll', hideTip, { passive: true }); document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('p-axes')) hideTip(); }, true);
+
 show(new URLSearchParams(location.search).get('s') || 'kit');
 setTimeout(() => { drawBoard(); drawOrbit(); drawJar(); }, 60); addEventListener('resize', () => drawOrbit());
 
