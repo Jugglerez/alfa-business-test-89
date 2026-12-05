@@ -3589,3 +3589,11 @@ function isoFly(id) {
   const start = () => { mo.observe(document.body, { childList: true, subtree: true, characterData: true }); try { run(document.body); } catch (e) {} };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* Мобильная шапка: бургер открывает меню профиля (компания, гид, письма, выход) */
+document.addEventListener('click', e => {
+  const m = document.getElementById('whoMenu'), b = document.querySelector('[data-who-menu]');
+  if (!m || !b) return;
+  if (e.target.closest('[data-who-menu]')) { const open = m.hidden; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); requestAnimationFrame(() => m.classList.toggle('on', open)); return; }
+  if (!m.hidden && (!e.target.closest('#whoMenu') || e.target.closest('.wm-i'))) { m.classList.remove('on'); m.hidden = true; b.setAttribute('aria-expanded', 'false'); }
+});

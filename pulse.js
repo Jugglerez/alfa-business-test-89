@@ -11,6 +11,7 @@
   const EXP = false; let ACC = 'all', OPF = 'all', OPO = -1;
   let VIEW = localStorage.getItem('pz-view') || 'line'; if (!['line', 'bars', 'flow', 'cal'].includes(VIEW)) VIEW = 'line';
   const RLBL = { 7: ['неделю', '7 дней'], 30: ['месяц', '30 дней'], 90: ['квартал', '3 месяца'], 365: ['год', 'год'] };
+  let BALO = false;
   const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
   const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
   const dayDate = i => new Date(D0.getFullYear(), D0.getMonth(), D0.getDate() + i);
@@ -135,15 +136,16 @@
       </div>
 
       <div class="pz-side">
-      <section class="pz-money" aria-labelledby="pz-h">
-        <span id="pz-h" class="pz-k">На счетах сейчас</span>
-        ${(a => `<b class="pz-sum">${Math.floor(a.sum).toLocaleString('ru-RU')}<span>,${String(Math.round(a.sum % 1 * 100)).padStart(2, '0')} ₽</span></b>`)(HUB_ACC.find(a => a.id === ACC) || HUB_ACC[0])}
-        <div class="pz-accs" role="tablist" aria-label="Счета">${HUB_ACC.map(a => `<button type="button" role="tab" data-pz-acc="${a.id}" class="${a.id === ACC ? 'on' : ''}" aria-selected="${a.id === ACC}">${a.id === 'all' ? 'Все счета' : (/Накоп/.test(a.t) ? 'Накопительный ' : '') + '··' + a.id}</button>`).join('')}</div>
+      <section class="pz-money ${BALO ? 'open' : ''}" aria-labelledby="pz-h">
+        <button type="button" class="pz-bal-h" data-pz-bal="1" aria-expanded="${BALO}"><span id="pz-h" class="pz-k">На счетах сейчас</span>
+        ${(a => `<b class="pz-sum">${Math.floor(a.sum).toLocaleString('ru-RU')}<span>,${String(Math.round(a.sum % 1 * 100)).padStart(2, '0')} ₽</span></b>`)(HUB_ACC.find(a => a.id === ACC) || HUB_ACC[0])}<span class="pz-bal-chev" aria-hidden="true">${icon('chevdown', 20)}</span></button>
+        <div class="pz-bal-more">        <div class="pz-accs" role="tablist" aria-label="Счета">${HUB_ACC.map(a => `<button type="button" role="tab" data-pz-acc="${a.id}" class="${a.id === ACC ? 'on' : ''}" aria-selected="${a.id === ACC}">${a.id === 'all' ? 'Все счета' : (/Накоп/.test(a.t) ? 'Накопительный ' : '') + '··' + a.id}</button>`).join('')}</div>
         <span class="pz-fc">После срочных платежей — <b>${short(s[0])}</b></span>
         <div class="pz-assets"><a class="pz-asset" href="#">${icon('WalletLine24Icon', 20)}<span><b>Счета</b><i>3 счёта в рублях</i></span></a><a class="pz-asset" href="#">${icon('CardLine24Icon', 20)}<span><b>Бизнес-карты</b><i>2 карты</i></span></a></div>
         <span class="pz-fc pz-credit">Доступно к подключению 5 000 000 ₽ · переводите себе бесплатно</span>
         <dl class="pz-fcl"><div><dt>Через ${RLBL[DAYS][1]}</dt><dd>≈ ${short(last)}</dd></div></dl>
 
+      </div>
       </section>
 
       <section class="pz-pts" aria-labelledby="pz-p">
@@ -293,6 +295,7 @@
     const of = e.target.closest('[data-pz-opf]'); if (of) { OPF = of.dataset.pzOpf; OPO = -1; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const op = e.target.closest('[data-pz-op]'); if (op && !e.target.closest('.pz-opd-a')) { const was = op.classList.contains('open'); document.querySelectorAll('.pz-opr.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); }); if (!was) { op.classList.add('open'); op.setAttribute('aria-expanded', 'true'); } return; }
     const qa = e.target.closest('[data-pz-qa]'); if (qa) { if (typeof toast === 'function') toast(`«${qa.dataset.pzQa}» — откроется в рабочем Альфа-Бизнесе`); return; }
+    const bl = e.target.closest('[data-pz-bal]'); if (bl) { BALO = !BALO; const s = bl.closest('.pz-money'); s.classList.toggle("open", BALO); bl.setAttribute('aria-expanded', String(BALO)); return; }
     const ac = e.target.closest('[data-pz-acc]'); if (ac) { ACC = ac.dataset.pzAcc; const keep = scrollY; render(); scrollTo(0, keep); return; }
     const vw = e.target.closest('[data-pz-view]'); if (vw) { VIEW = vw.dataset.pzView; localStorage.setItem('pz-view', VIEW); const keep = scrollY; render(); scrollTo(0, keep); return; }
     const cd = e.target.closest('[data-pz-cday]'); if (cd) { const ev = events(), sr = series(ev), pn = document.querySelector('.pz-dp'); document.querySelectorAll('.pz-cal-d.on').forEach(b => b.classList.remove('on')); cd.classList.add('on'); if (pn) pn.innerHTML = dayPanel(+cd.dataset.pzCday, ev, sr); return; }
@@ -312,4 +315,13 @@
   const mo = new MutationObserver(check);
   const startMo = () => { mo.observe(document.getElementById('unified') || document.body, { childList: true }); check(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startMo); else startMo();
+})();
+
+/* Лента быстрых действий: перетаскивание мышью */
+(() => {
+  let el = null, x0 = 0, s0 = 0, moved = false;
+  document.addEventListener('pointerdown', e => { const q = e.target.closest('.pz-qa'); if (!q || e.pointerType !== 'mouse' || q.scrollWidth <= q.clientWidth) return; el = q; x0 = e.clientX; s0 = q.scrollLeft; moved = false; });
+  document.addEventListener('pointermove', e => { if (!el) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; el.classList.add('dragging'); } if (moved) el.scrollLeft = s0 - dx; });
+  document.addEventListener('pointerup', () => { if (!el) return; const q = el; el = null; setTimeout(() => q.classList.remove('dragging'), 0); });
+  document.addEventListener('click', e => { if (moved && e.target.closest('.pz-qa')) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 })();
