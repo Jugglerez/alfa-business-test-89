@@ -372,6 +372,12 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .ax p{display:none}
 
 /* шкалы — карусель */
+.ax-h{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:24px 0 16px}
+.ax-nav{display:flex;gap:8px}
+.axn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;transition:background .2s,opacity .2s}
+.axn:hover{background:rgba(255,255,255,.16)}
+.axn svg{width:16px;height:16px}
+.axn:disabled{opacity:.3;pointer-events:none}
 .p-axes{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start;padding:4px 48px 16px 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);cursor:grab}
 .p-axes::-webkit-scrollbar{display:none}
 .p-axes .ax{flex:0 0 320px;scroll-snap-align:start}
@@ -482,7 +488,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         <div class="ladder" id="ladder"></div>
       </div>
     </div>
-    <h2 class="h2" style="margin:24px 0 16px">Что поднимет индекс прямо сейчас</h2>
+    <div class="ax-h"><h2 class="h2">Что поднимет индекс прямо сейчас</h2><div class="ax-nav"><button class="axn" data-scr="-1" aria-label="Назад"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="axn" data-scr="1" aria-label="Вперёд"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
     <div class="p-axes" id="axes"></div>
     <section class="shop shop-pulse"><div class="shop-h"><div><span class="k">Цены зависят от вашего уровня</span><h2 class="h2">Магазин сервисов</h2></div><div class="wallet"><span>Импульсы</span><b><i class="impw"></i><span id="pts-pulse">0</span></b></div></div><p class="legend-imp">Импульсы — очки сезона за действия, которые укрепляют бизнес. Тратятся только здесь, на сервисы банка и партнёров, и сгорают в конце квартала.</p><div class="shop-g" id="shop-pulse"></div></section>
     <div class="why"><div><b>Что решает</b><p>Отвечает на вопрос «всё ли в порядке с бизнесом» и подсказывает следующий шаг.</p></div><div><b>Почему хочется участвовать</b><p>Видимый рост индекса за одно действие, уровни с реальной выгодой: кешбэк, лимиты, ставка.</p></div><div><b>Что проверить на тесте</b><p>Понятны ли шкалы без объяснений и какие действия запускают чаще всего.</p></div></div>
@@ -708,6 +714,9 @@ document.querySelectorAll('.impw').forEach(e => e.outerHTML = IMP);
   document.addEventListener('pointermove', e => { if (!el) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { mv = true; el.classList.add('dragging'); } if (mv) el.scrollLeft = s0 - dx; });
   document.addEventListener('pointerup', () => { if (el) { const q = el; el = null; setTimeout(() => q.classList.remove('dragging'), 0); } });
   document.addEventListener('click', e => { if (mv && e.target.closest('.p-axes')) { e.stopPropagation(); e.preventDefault(); mv = false; } }, true); })();
+const axNav = () => { const q = $('.p-axes'); if (!q) return; document.querySelector('[data-scr="-1"]').disabled = q.scrollLeft < 4; document.querySelector('[data-scr="1"]').disabled = q.scrollLeft + q.clientWidth >= q.scrollWidth - 4; };
+document.addEventListener('click', e => { const b = e.target.closest('[data-scr]'); if (!b) return; const q = $('.p-axes'); q.scrollBy({ left: +b.dataset.scr * 332, behavior: 'smooth' }); });
+$('.p-axes').addEventListener('scroll', axNav, { passive: true }); setTimeout(axNav, 300);
 show(new URLSearchParams(location.search).get('s') || 'kit');
 setTimeout(() => { drawBoard(); drawOrbit(); drawJar(); }, 60); addEventListener('resize', () => drawOrbit());
 
