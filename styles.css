@@ -7561,3 +7561,17 @@ body.c-pulse:not(.c-mono) .doc-total-k{color:rgba(255,255,255,.56)}
 .doc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .doc-head-due{flex:none}
 .doc-head-due:empty{display:none}
+/* Центр: прогноз остатка в балансе вместо иллюстрации */
+.hub-bal-chart{grid-column:1 / -1;display:grid;gap:8px;margin-top:auto;padding-top:16px;min-width:0}
+.hbc-k{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.hbc-k span{font-size:14px;line-height:20px;color:rgba(4,4,19,.55)}
+.hbc-k b{font-size:14px;line-height:20px;font-weight:600}
+.hub-bal-chart svg{display:block;width:100%;height:96px}
+.hbc-x{display:flex;justify-content:space-between;font-size:12px;line-height:16px;color:rgba(4,4,19,.45)}
+@media (max-width:768px){.hub-bal-chart{display:none}}
+.hub-balance > :not(.hub-card-art){max-width:none!important}
+/* «Создать платёж» — белая, как соседние */
+body:not(.c-pulse) .hub-act.main{background:#fff!important;color:#0B0B0D!important}
+body:not(.c-pulse) .hub-act.main svg{color:#0B0B0D!important;fill:currentColor!important;background:none!important}
+.hub-balance > .hub-bal-chart{order:3;margin-top:auto;padding-top:24px}.hub-balance > .hub-bal-top.hub-assets{order:4;margin-top:24px}
+body:not(.c-pulse) .hub-qa.main{background:#fff!important;color:rgba(3,3,6,.88)!important}body:not(.c-pulse) .hub-qa.main .hub-qa-i{background:transparent!important;color:rgba(3,3,6,.88)!important}body:not(.c-pulse) .hub-qa.main svg{color:inherit!important}

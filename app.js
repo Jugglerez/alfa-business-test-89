@@ -2329,11 +2329,11 @@ function viewHub() {
     <div class="hub-main">
       <div class="hub-top">
       <section class="hub-balance ${window.__balOpen ? 'bal-open' : ''}">
-        <img class="hub-card-art hub-stack" src="assets/banners/cards-stack.png" alt="">
         <img class="hub-art-m" src="assets/loyalty/coin-rub.png" alt="">
         <div class="hub-bal-top hub-assets"><a class="hub-asset"><img src="assets/figma/asset-accounts.svg" alt=""><span><b>Счета</b><i>3 счёта в рублях</i></span></a><a class="hub-asset"><img src="assets/figma/asset-cards.png" alt=""><span><b>Бизнес-карты</b><i>2 карты</i></span></a></div>
         ${(a => { const [r, k] = a.sum.toFixed(2).split('.'); return `<div class="bal-head"><span class="bal-k">На счетах сейчас</span><div class="hub-bal-sum">${Number(r).toLocaleString('ru-RU')}<span>,${k} ₽</span></div><button type="button" class="bal-tog" data-bal-tog="1" aria-expanded="${!!window.__balOpen}" aria-label="Подробнее о балансе">${icon('chevdown', 20)}</button></div>`; })(HUB_ACC.find(a => a.id === hubAcc))}
         <div class="hub-bal-sub">Доступно к подключению 5 000 000 ₽ · переводите себе бесплатно</div>
+        ${(() => { const v = [12.57,12.4,12.62,12.1,11.9,12.3,12.2,11.6,11.8,11.5,11.9,11.7,11.4,11.6,11.3], W = 600, H = 96, mn = 11, mx = 12.8, X = i => (i / (v.length - 1) * W).toFixed(1), Y = x => (H - (x - mn) / (mx - mn) * H).toFixed(1), line = v.map((x, i) => `${i ? 'L' : 'M'}${X(i)},${Y(x)}`).join(''), now = 0; return `<div class="hub-bal-chart"><div class="hbc-k"><span>Прогноз остатка на 30 дней</span><b>≈ 11,3 млн ₽ к 4 января</b></div><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hbcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EF3124" stop-opacity=".16"/><stop offset="1" stop-color="#EF3124" stop-opacity="0"/></linearGradient></defs><path d="${line}L${W},${H}L0,${H}Z" fill="url(#hbcg)"/><path d="${line}" fill="none" stroke="#EF3124" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="hbc-x"><span>Сегодня</span><span>12 дек</span><span>19 дек</span><span>26 дек</span><span>4 янв</span></div></div>`; })()}
         <div class="hub-acts">
           ${HUB_ACTS.map(([ic, t, main]) => `<button class="hub-act ${main ? 'main' : ''}">${icon(ic, 20)}<span>${esc(t)}</span></button>`).join('')}
           <button class="hub-act">${icon('chevdown', 20)}<span>Ещё</span></button>
