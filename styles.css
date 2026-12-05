@@ -7489,3 +7489,7 @@ body.c-mono .card.hand{color:#0B0B0D!important}body.c-mono .card.hand :is(.hrow-
 body.c-pulse .lab-toggle svg,body.c-pulse .brand-mark svg{transform:scale(1.2)!important}
 body.c-pulse .lab-toggle svg,body.c-pulse .brand-mark svg{transform:scale(1.14)!important}
 body.c-pulse .lab-toggle{background:#EF3124!important}
+/* киты: логотип без подсветки и белой обводки, по центру шапки */
+body:not(.c-pulse) :is(.lab-toggle,.brand-mark,.brand .brand-mark){box-shadow:none!important;outline:none!important;filter:none!important}
+body:not(.c-pulse).lab-open .brand .brand-mark{box-shadow:none!important}
+@media (min-width:769px){ body:not(.c-pulse) .brand-mark{position:relative;top:-4px} }
