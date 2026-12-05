@@ -440,14 +440,20 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .ku-h h3{font:700 20px/28px 'Inter Tight',Inter,sans-serif;margin:4px 0 0}
 .ku-hint{font-size:12px;line-height:16px;color:var(--ink3)}
 .ku-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ku{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;gap:4px 12px;align-items:center;padding:14px;border-radius:20px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 1px 2px rgba(11,31,53,.06),0 8px 20px rgba(11,31,53,.06);position:relative;transition:transform .3s var(--spring),box-shadow .3s}
+.ku{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(11,31,53,.06),0 8px 20px rgba(11,31,53,.06);transition:transform .3s var(--spring),box-shadow .3s}
 .ku:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(11,31,53,.12)}
-.ku img{grid-row:1 / 3;width:64px;height:64px;object-fit:contain}
-.ku span{display:grid;gap:2px;min-width:0}
-.ku b{font-size:14px;line-height:20px}
-.ku i{font-style:normal;font-size:12px;line-height:16px;color:var(--ink2)}
-.ku em{grid-column:2;justify-self:start;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:100px;background:rgba(137,126,255,.14);color:#5B4FE0}
-.ku svg{position:absolute;right:12px;top:14px;width:16px;height:16px;color:var(--ink3)}
+.ku-st{height:112px;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 40%,#fff,#F1F2F4 90%)}
+.ku-st img{width:84px;height:84px;object-fit:contain}
+.ku-bd{flex:1;display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px}
+.ku-bd > b{font-size:16px;line-height:20px;min-height:40px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ku-bd p{font-size:14px;line-height:20px;color:var(--ink2);margin:0;min-height:40px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ku-ft{display:grid;gap:10px;margin-top:auto;padding-top:8px}
+.ku-rw{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ku-rw b{font-size:16px;font-weight:800}
+.ku-rw small{font-size:12px;color:var(--ink3)}
+.ku-go{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:40px;padding:0 14px;border-radius:12px;background:var(--bg);font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s}
+.ku-go:hover{background:#E6E8EC}
+.ku-go svg{width:16px;height:16px}
 @media (max-width:1100px){.ku-g{grid-template-columns:minmax(0,1fr)}}
 
 /* адаптив */
@@ -519,11 +525,11 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         <ol class="k-steps" id="kSteps"></ol>
       </div>
         <div class="card kuse">
-          <div class="ku-h"><div><span class="k">Полезно для бизнеса</span><h3>Ещё возможности банка</h3></div><span class="ku-hint">За подключение — импульсы сезона</span></div>
+          <div class="ku-h"><div><span class="k">Полезно для бизнеса</span><h3>Ещё возможности банка</h3></div><span class="ku-hint">За подключение начислим импульсы сезона</span></div>
           <div class="ku-g">
-            <a class="ku" href="#" data-cel-demo><img src="assets/pz/ac/t5.png" alt=""><span><b>Накопительный счёт</b><i>До 16 % на остаток, снять можно в любой день</i></span><em>+150</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="ku" href="#" data-cel-demo><img src="assets/pz/ac/gem.png" alt=""><span><b>Кредитная бизнес-карта</b><i>60 дней без процентов на закупки</i></span><em>+200</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="ku" href="#" data-cel-demo><img src="assets/pz/ac/t1.png" alt=""><span><b>Онлайн-гарантия</b><i>Для госзакупок до 300 млн ₽ за один день</i></span><em>+250</em><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <div class="ku"><div class="ku-st"><img src="assets/pz/ac/t5.png" alt=""></div><div class="ku-bd"><b>Накопительный счёт</b><p>До 16 % на остаток, снять можно в любой день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+150</b><small>импульсов</small></span><button class="ku-go" data-cel-demo>Подключить<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+            <div class="ku"><div class="ku-st"><img src="assets/pz/ac/gem.png" alt=""></div><div class="ku-bd"><b>Кредитная бизнес-карта</b><p>60 дней без процентов на закупки</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+200</b><small>импульсов</small></span><button class="ku-go" data-cel-demo>Подключить<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+            <div class="ku"><div class="ku-st"><img src="assets/pz/ac/t1.png" alt=""></div><div class="ku-bd"><b>Онлайн-гарантия</b><p>Для госзакупок до 300 млн ₽ за один день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+250</b><small>импульсов</small></span><button class="ku-go" data-cel-demo>Подключить<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
           </div>
         </div>
       </div>
@@ -831,7 +837,7 @@ const drawLB = () => {
 document.addEventListener('click', e => { const tb = e.target.closest('[data-lbt]'); if (tb) { lbTab = tb.dataset.lbt; document.querySelectorAll('[data-lbt]').forEach(b => b.classList.toggle('on', b === tb)); drawLB(); } if (e.target.closest('[data-lball]')) { lbAll = !lbAll; drawLB(); } if (e.target.closest('[data-step],[data-next]')) setTimeout(drawLB, 50); });
 drawLB();
 
-document.addEventListener('click', e => { const a = e.target.closest('[data-cel-demo]'); if (!a) return; e.preventDefault(); celebrate(a.querySelector('img').getAttribute('src'), a.querySelector('b').textContent, 'Заявка отправлена. Импульсы начислятся после подключения.'); });
+document.addEventListener('click', e => { const a0 = e.target.closest('[data-cel-demo]'); if (!a0) return; e.preventDefault(); const a = a0.closest('.ku'); celebrate(a.querySelector('img').getAttribute('src'), a.querySelector('.ku-bd > b').textContent, 'Заявка отправлена. Импульсы начислятся после подключения.'); });
 show(new URLSearchParams(location.search).get('s') || 'kit');
 setTimeout(() => { drawBoard(); drawOrbit(); drawJar(); }, 60); addEventListener('resize', () => drawOrbit());
 
