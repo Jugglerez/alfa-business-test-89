@@ -508,6 +508,19 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .s-mono .shop-mono .si{background:#fff;box-shadow:0 1px 2px rgba(11,11,13,.05),0 12px 32px rgba(11,11,13,.06)}
 .s-mono .shop-mono .wallet{background:#fff;box-shadow:0 4px 16px rgba(11,11,13,.06)}
 .s-mono .m-grid{row-gap:32px}
+/* выравнивание колонок край в край */
+.s-pulse .p-hero{align-items:stretch}
+.s-pulse .p-ladder{display:flex;flex-direction:column}
+.s-pulse .p-ladder .ladder{flex:1;grid-auto-rows:1fr}
+.s-pulse .rung{min-height:0}
+.s-mono .m-grid{align-items:stretch}
+.s-mono .m-ach{display:flex;flex-direction:column}
+.s-mono #ach{flex:1;display:flex;flex-direction:column;gap:8px}
+.s-mono #ach .ach{flex:1}
+.s-kit .k2{align-items:stretch!important}
+.s-kit .k2 .kuse{display:flex;flex-direction:column}
+.s-kit .k2 .ku-g{flex:1;align-items:stretch}
+@media (max-width:1100px){.s-pulse .p-ladder .ladder{grid-auto-rows:auto}}
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
