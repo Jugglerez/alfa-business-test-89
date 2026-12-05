@@ -7517,3 +7517,11 @@ body:not(.c-pulse) :is(.lab-toggle,.brand-mark) svg{transform:scale(1.2)}
 }
 
 .lab-tab,.lab-tab *{text-decoration:none!important}
+/* стопка карт в балансе — в своей зоне справа, никогда не налезает на текст */
+.hub-balance{container-type:inline-size;position:relative;overflow:hidden;isolation:isolate}
+.hub-balance > .hub-card-art.hub-stack{width:300px!important;right:0!important;bottom:0!important;top:auto!important;object-fit:contain;object-position:right bottom;max-height:100%}
+.hub-balance > :not(.hub-card-art){max-width:calc(100% - 300px)}
+@container (max-width:760px){
+  .hub-balance > .hub-card-art.hub-stack{display:none!important}
+  .hub-balance > :not(.hub-card-art){max-width:none}
+}
