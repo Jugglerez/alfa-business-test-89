@@ -355,7 +355,9 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 /* шкалы v2 */
 .ax .chk{display:none}
 .ax .more{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:0;font-size:14px;line-height:20px;color:var(--ink2);text-align:left}
-.ax .more .mv{color:#C9C3FF;font-weight:600}
+.ax .more .mv{display:inline-flex;align-items:center;gap:4px;color:#C9C3FF;font-weight:600}
+.ax .more .mv svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.ax.open .more .mv svg{transform:rotate(180deg)}
 .ax .chk-w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
 .ax.open .chk-w{grid-template-rows:1fr}
 .ax .chk-w > .chk{display:grid;gap:8px;overflow:hidden;min-height:0}
@@ -584,7 +586,7 @@ let drawHealth = () => {
   const CK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $('#axes').innerHTML = AX.map((a, i) => { const okN = a.items.filter(x => x[2]).length, todo = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1]), done = a.items.filter(x => x[2]), open = OPEN.has(i);
     return `<div class="ax ${a.v < 50 ? 'low' : ''} ${open ? 'open' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span>
-      <button class="more" data-more="${i}"><span>${okN} из ${a.items.length} выполнено</span><span class="mv">${open ? 'Скрыть' : 'Подробнее'}</span></button>
+      <button class="more" data-more="${i}"><span>${okN} из ${a.items.length} выполнено</span><span class="mv">${open ? 'Скрыть' : 'Подробнее'}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <div class="chk-w"><div class="chk">${todo.length ? `<span class="ck-h">Можно добавить</span>${todo.map(x => `<div class="ck todo"><span>${x[0]}</span><em>+${x[1]}</em></div>`).join('')}` : ''}${done.length ? `<span class="ck-h">Уже есть</span>${done.map(x => `<div class="ck ok">${CK}<span>${x[0]}</span></div>`).join('')}` : ''}</div></div>
       <div class="go">${a.d ? `<button class="btn sm axb" data-ax="${i}"><span>${todo[0][0]}</span><em>+${a.d}</em></button>` : '<span class="ok">Все пункты выполнены</span>'}</div></div>`; }).join('');
   if (lastLv >= 0 && lv > lastLv) setTimeout(() => celebrate(`assets/pz/ac/${LV[lv][2]}.png`, `Уровень «${LV[lv][0]}»`, `Открыто: ${LV[lv][3]}.`), 400);
