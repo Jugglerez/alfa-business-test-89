@@ -602,6 +602,14 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
   .h2{font-size:20px;line-height:28px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sw-s{display:none}
+@media (max-width:768px){
+  .bar{flex-wrap:wrap}
+  .sw{width:100%;flex:1 1 100%;overflow:visible}
+  .sw button{flex:1 1 0;min-width:0;padding:0 8px}
+  .sw-l{display:none}.sw-s{display:inline}
+  .draft{touch-action:pan-y}
+}
 </style>
 </head>
 <body class="s-kit">
@@ -609,9 +617,9 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
   <div class="bar">
     <a class="back" href="index.html">← К прототипу</a>
     <div class="sw" role="tablist" aria-label="Драфты механик">
-      <button role="tab" data-s="kit" class="on">G1 · Сезонный маршрут · UI-кит</button>
-      <button role="tab" data-s="pulse">G2 · Здоровье бизнеса · Пульс</button>
-      <button role="tab" data-s="mono">G3 · Сэкономлено и серии · Графит</button>
+      <button role="tab" data-s="kit" class="on"><span class="sw-l">G1 · Сезонный маршрут · UI-кит</span><span class="sw-s">G1 · Маршрут</span></button>
+      <button role="tab" data-s="pulse"><span class="sw-l">G2 · Здоровье бизнеса · Пульс</span><span class="sw-s">G2 · Здоровье</span></button>
+      <button role="tab" data-s="mono"><span class="sw-l">G3 · Сэкономлено и серии · Графит</span><span class="sw-s">G3 · Экономия</span></button>
     </div>
   </div>
 
@@ -712,6 +720,7 @@ const IMP = '<i class="imp" aria-hidden="true"><svg viewBox="0 0 20 20"><path d=
 /* переключение драфтов */
 const show = s => { document.body.className = 's-' + s; document.querySelectorAll('.draft').forEach(d => d.classList.toggle('on', d.id === 'd-' + s)); document.querySelectorAll('.sw button').forEach(b => { b.classList.toggle('on', b.dataset.s === s); b.setAttribute('aria-selected', b.dataset.s === s); }); history.replaceState(null, '', '?s=' + s); };
 document.querySelectorAll('.sw button').forEach(b => b.onclick = () => show(b.dataset.s));
+(() => { const order = ['kit','pulse','mono']; let x0 = null, y0 = 0; document.addEventListener('touchstart', e => { if (e.target.closest('.sw, .p-axes, .lead-b, [class*="carousel"], input')) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true }); document.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return; const cur = order.indexOf(document.body.className.replace('s-','')); const nx = order[cur + (dx < 0 ? 1 : -1)]; if (nx) { document.querySelector('.sw button[data-s="' + nx + '"]').click(); scrollTo({ top: 0, behavior: 'smooth' }); } }, { passive: true }); })();
 
 /* праздник: конфетти + карточка награды */
 const confetti = () => { const C = ['#EF3124', '#897EFF', '#FFB35C', '#fff', '#A89EFF']; for (let i = 0; i < 60; i++) { const e = document.createElement('i'); e.className = 'conf'; e.style.left = innerWidth / 2 + 'px'; e.style.top = innerHeight / 2 + 'px'; e.style.background = C[i % C.length]; e.style.setProperty('--x', (Math.random() - .5) * innerWidth * .9 + 'px'); e.style.setProperty('--y', (Math.random() - .3) * innerHeight * .9 + 'px'); e.style.setProperty('--r', Math.random() * 720 + 'deg'); document.body.appendChild(e); setTimeout(() => e.remove(), 1700); } };
