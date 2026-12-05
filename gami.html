@@ -558,6 +558,14 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .k-hero .art{align-self:stretch;justify-self:end;position:relative;margin:-40px -40px -40px 0;display:flex;align-items:flex-end;justify-content:flex-end}
 .k-hero .art img{width:400px!important;height:auto!important;max-height:none;object-fit:contain;filter:drop-shadow(0 32px 40px rgba(120,10,0,.35));transform:translate(24px,24px)}
 @media (max-width:1100px){.k-hero .art{margin:0 -24px -24px 0}.k-hero .art img{width:260px!important;transform:none}}
+/* пропуск: цельные карточки без разделения */
+.s-kit .ps{background:#fff}
+.s-kit .ps-stage{background:none!important;height:112px}
+.s-kit .ps-stage::after{display:none}
+.s-kit .ps-stage img{margin-top:16px}
+.s-kit .ps.n{background:linear-gradient(180deg,#FFE7E2,#fff 70%)}
+.s-kit .ps.n .ps-stage{background:none!important}
+.s-kit .ps-body{padding-top:8px}
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
@@ -852,7 +860,7 @@ document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click',
 
 const PTS = { kit: 1240, pulse: 860, mono: 1500 };
 const SHOP = {
-  kit: [['@figma/full/task-tariff.png', 'Тариф на уровень выше', 'Месяц тарифа «Бизнес+» с бесплатными платежами', 900, 'Хит'], ['@boosts/t3.png', 'Эквайринг −0,3 п.п.', 'Сниженная ставка на месяц', 700], ['@banners/cards-stack.png', 'Карта за 0 ₽', 'Выпуск и год обслуживания бизнес-карты', 400], ['@banners/doc-download.png', 'Юрист на час', 'Проверка договора или консультация', 500], ['@banners/speed-bolt.png', 'Реклама на картах', 'Кредит 3 000 ₽ у партнёра', 300, 'Партнёр'], ['@boosts/prize.png', 'Бизнес-клуб', 'Приглашение на закрытую встречу', 600]],
+  kit: [['@loyalty/level-gold-trim.png', 'Тариф на уровень выше', 'Месяц тарифа «Бизнес+» с бесплатными платежами', 900, 'Хит'], ['@boosts/t3.png', 'Эквайринг −0,3 п.п.', 'Сниженная ставка на месяц', 700], ['@banners/cards-stack-trim.png', 'Карта за 0 ₽', 'Выпуск и год обслуживания бизнес-карты', 400], ['@banners/doc-download.png', 'Юрист на час', 'Проверка договора или консультация', 500], ['@banners/speed-bolt-trim.png', 'Реклама на картах', 'Кредит 3 000 ₽ у партнёра', 300, 'Партнёр'], ['@boosts/t6.png', 'Бизнес-клуб', 'Приглашение на закрытую встречу', 600]],
   pulse: [['t4', 'Месяц шаблонов и импорта', 'Поднимет «Автоматизацию» на 30', 600, null, 3], ['t6', 'Налоговая копилка Pro', 'Автоплатёж налогов на квартал', 500, null, 1], ['t1', 'Расширенная проверка', 'Контрагенты и суды — месяц', 400, null, 0], ['t2', 'Прогноз денег', 'Финансовая аналитика на месяц', 450, null, 2], ['t5', 'Личный менеджер', 'Месяц персонального сопровождения', 1200], ['t3', 'Ставка по депозиту +1 %', 'На остаток в течение месяца', 800]],
   mono: [['t3', 'Эквайринг −0,3 п.п.', '', 700, null, null, 2600], ['t4', 'Месяц шаблонов', '', 400, null, null, 1400], ['t5', 'Бесплатные переводы физлицам', '', 600, null, null, 3100], ['gem', 'Карта за 0 ₽', '', 300, null, null, 1990], ['t6', 'Бухгалтер разберёт налоги', '', 900, null, null, 5000], ['t2', 'Аренда терминала бесплатно', '', 800, null, null, 4500]],
 };
