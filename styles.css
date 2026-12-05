@@ -7481,3 +7481,8 @@ body.c-mono .sheet .doc-sum .badge:not(.urgent){background:#fff!important;color:
 @media (max-width:480px){.doc-fields div:has(> dt + dd):nth-child(3){grid-column:1 / -1}}
 body.c-mono .sheet .doc-sum .due{color:rgba(11,11,13,.56)!important}
 body.c-mono .card.hand{color:#0B0B0D!important}body.c-mono .card.hand :is(.hrow-s,small,i){color:rgba(11,11,13,.56)}
+/* логотип по центру высоты шапки */
+@media (max-width:768px){
+  body.c-pulse .lab-toggle{top:14px!important;margin-top:0!important;transform:none!important}
+  body.c-pulse:not(.c-mono) .lab-toggle{top:15px!important}
+}
