@@ -543,6 +543,16 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .s-kit .ku-go svg{width:20px;height:20px}
 .s-kit .ku:hover .ku-st img{transform:translateY(-4px) rotate(-3deg);transition:transform .4s var(--spring)}
 @media (max-width:1100px){.s-kit .ku{min-height:260px}.s-kit .ku-st img{width:132px;height:132px}}
+/* уровни: сцена + текст внизу */
+.s-pulse .rung{padding:0;gap:0;overflow:hidden}
+.rg-st{flex:1;min-height:120px;display:grid;place-items:center;background:radial-gradient(60% 70% at 50% 55%,rgba(255,255,255,.08),transparent 75%)}
+.rg-st img{width:104px!important;height:104px!important;margin:0!important;filter:drop-shadow(0 16px 20px rgba(0,0,0,.45))}
+.rung.cur .rg-st{background:radial-gradient(60% 70% at 50% 55%,rgba(239,49,36,.28),transparent 75%)}
+.rg-bd{display:grid;gap:4px;padding:0 20px 20px}
+.rg-bd span{font-size:12px;color:var(--ink3);font-weight:600}
+.rg-bd b{font-size:18px;line-height:24px}
+.rg-bd p{font-size:14px;line-height:20px;color:var(--ink2);margin:0;min-height:40px}
+.rung.lock .rg-st img{filter:grayscale(1) brightness(.6) drop-shadow(0 16px 20px rgba(0,0,0,.45))}
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
@@ -746,7 +756,7 @@ let drawHealth = () => {
   $('#pLvl').textContent = `Уровень ${lv + 1} · ${LV[lv][0]}`;
   const low = AX.reduce((m, a) => a.v < m.v ? a : m);
   $('#hVer').innerHTML = nx ? `До уровня «${nx[0]}» — <b>${nx[1] - idx} пунктов</b>. Быстрее всего поднимет «${low.t}». Нажмите на эту планету.` : '<b>Максимальный уровень.</b> Все выгоды открыты.';
-  $('#ladder').innerHTML = LV.map((l, i) => `<div class="rung ${i < lv ? 'got' : i === lv ? 'cur' : 'lock'}">${i === lv ? '<span class="tag">Вы здесь</span>' : ''}<img src="assets/pz/ac/${l[2]}.png" alt=""><span>от ${l[1]} пунктов</span><b>${l[0]}</b><p>${l[3]}</p></div>`).join('');
+  $('#ladder').innerHTML = LV.map((l, i) => `<div class="rung ${i < lv ? 'got' : i === lv ? 'cur' : 'lock'}">${i === lv ? '<span class="tag">Вы здесь</span>' : ''}<div class="rg-st"><img src="assets/pz/ac/${l[2]}.png" alt=""></div><div class="rg-bd"><span>от ${l[1]} пунктов</span><b>${l[0]}</b><p>${l[3]}</p></div></div>`).join('');
   const CK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $('#axes').innerHTML = AX.map((a, i) => { const okN = a.items.filter(x => x[2]).length, todo = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1]), done = a.items.filter(x => x[2]), open = OPEN.has(i);
     return `<div class="ax ${a.v < 50 ? 'low' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span>
