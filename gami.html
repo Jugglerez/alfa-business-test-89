@@ -521,6 +521,28 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .s-kit .k2 .kuse{display:flex;flex-direction:column}
 .s-kit .k2 .ku-g{flex:1;align-items:stretch}
 @media (max-width:1100px){.s-pulse .p-ladder .ladder{grid-auto-rows:auto}}
+/* предложения банка — тематические стеклянные плитки */
+.s-kit .ku{position:relative;isolation:isolate;overflow:hidden;min-height:340px;padding:24px;border-radius:28px;background:var(--kg);box-shadow:0 1px 2px rgba(11,31,53,.05),0 16px 40px rgba(11,31,53,.08)}
+.s-kit .ku.th1{--kg:linear-gradient(150deg,#FFF4E6 0%,#FFE1C2 55%,#FFC9A3 100%);--kd:#B5541A}
+.s-kit .ku.th2{--kg:linear-gradient(150deg,#F3F1FF 0%,#E1DBFF 55%,#C9C0FF 100%);--kd:#5B4FE0}
+.s-kit .ku.th3{--kg:linear-gradient(150deg,#FFF1EE 0%,#FFD9D2 55%,#FFB8AC 100%);--kd:#D62A1E}
+.s-kit .ku::before{content:"";position:absolute;z-index:-1;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%)}
+.s-kit .ku::after{content:"";position:absolute;z-index:-1;left:-40px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,255,255,0) 70%)}
+.s-kit .ku-st{position:absolute;z-index:0;right:-8px;bottom:76px;height:auto;background:none}
+.s-kit .ku-st img{width:148px;height:148px;filter:drop-shadow(0 20px 24px rgba(11,31,53,.22))}
+.s-kit .ku-bd{position:static;padding:0;gap:8px}
+.s-kit .ku-bd > b,.s-kit .ku-bd p{position:relative;z-index:1}
+.s-kit .ku-bd p{max-width:none;-webkit-line-clamp:3;min-height:0}
+.s-kit .ku-bd > b{font:700 20px/24px 'Inter Tight',Inter,sans-serif;min-height:0}
+.s-kit .ku-bd p{color:rgba(11,31,53,.7);min-height:0}
+.s-kit .ku-ft{position:absolute;z-index:1;left:20px;right:20px;bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0;margin:0}
+.s-kit .ku-rw{padding:6px 12px 6px 6px;border-radius:100px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.s-kit .ku-rw small{color:rgba(11,31,53,.6)}
+.s-kit .ku-go{width:44px;height:44px;padding:0;font-size:0;gap:0;justify-content:center;flex:none;border-radius:50%;background:rgba(255,255,255,.75);color:var(--kd);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.s-kit .ku-go:hover{background:#fff}
+.s-kit .ku-go svg{width:20px;height:20px}
+.s-kit .ku:hover .ku-st img{transform:translateY(-4px) rotate(-3deg);transition:transform .4s var(--spring)}
+@media (max-width:1100px){.s-kit .ku{min-height:260px}.s-kit .ku-st img{width:132px;height:132px}}
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
@@ -587,9 +609,9 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         <div class="card kuse">
           <div class="ku-h"><div><span class="k">Полезно для бизнеса</span><h3>Ещё возможности банка</h3></div><span class="ku-hint">За подключение начислим импульсы сезона</span></div>
           <div class="ku-g">
-            <div class="ku"><div class="ku-st"><img src="assets/pz/ac/t5.png" alt=""></div><div class="ku-bd"><b>Накопительный счёт</b><p>До 16 % на остаток, снять можно в любой день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+150</b><small>импульсов</small></span><button class="ku-go" data-cel-demo>Подключить<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
-            <div class="ku"><div class="ku-st"><img src="assets/pz/ac/gem.png" alt=""></div><div class="ku-bd"><b>Кредитная бизнес-карта</b><p>60 дней без процентов на закупки</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+200</b><small>импульсов</small></span><button class="ku-go" data-cel-demo>Подключить<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
-            <div class="ku"><div class="ku-st"><img src="assets/pz/ac/t1.png" alt=""></div><div class="ku-bd"><b>Онлайн-гарантия</b><p>Для госзакупок до 300 млн ₽ за один день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+250</b><small>импульсов</small></span><button class="ku-go" data-cel-demo>Подключить<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+            <div class="ku th1"><div class="ku-st"><img src="assets/pz/ac/t5.png" alt=""></div><div class="ku-bd"><b>Накопительный счёт</b><p>До 16 % на остаток, снять можно в любой день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+150</b><small>импульсов</small></span><button class="ku-go" data-cel-demo aria-label="Подключить"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+            <div class="ku th2"><div class="ku-st"><img src="assets/pz/ac/gem.png" alt=""></div><div class="ku-bd"><b>Кредитная бизнес-карта</b><p>60 дней без процентов на закупки</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+200</b><small>импульсов</small></span><button class="ku-go" data-cel-demo aria-label="Подключить"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+            <div class="ku th3"><div class="ku-st"><img src="assets/pz/ac/t1.png" alt=""></div><div class="ku-bd"><b>Онлайн-гарантия</b><p>Для госзакупок до 300 млн ₽ за один день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+250</b><small>импульсов</small></span><button class="ku-go" data-cel-demo aria-label="Подключить"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
           </div>
         </div>
         <div class="card lead-b">
