@@ -467,12 +467,28 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .kc-w{font-size:14px;font-weight:600;color:#D62A1E;white-space:nowrap}
 .kc-r{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}
 .kc-go{background:#EF3124;color:#fff;min-width:140px}
-.k2{grid-template-columns:minmax(0,1fr) 380px!important;align-items:stretch!important}
-.k2 > .card{height:100%}
-.k2 > .kuse{grid-template-rows:auto 1fr;align-content:stretch}
-.k2 .ku-g{align-items:stretch}
-.k2 .ku-st{flex:1;min-height:112px;height:auto}
+.k2{grid-template-columns:minmax(0,1fr) 380px!important;align-items:start!important;gap:32px!important;margin-top:40px}
+
 @media (max-width:1100px){.kcur{grid-template-columns:64px minmax(0,1fr)}.kcur img{width:64px;height:64px}.kc-s{grid-column:2;justify-items:start;text-align:left}.kc-go{grid-column:1 / -1;width:100%}.k2{grid-template-columns:minmax(0,1fr)!important}}
+/* G1 воздушнее: без подложек-контейнеров */
+.s-kit .kuse{background:none;padding:0;box-shadow:none;border-radius:0}
+.s-kit .board{background:none;padding:0;box-shadow:none;margin-top:40px;overflow:visible}
+.s-kit .board .lbl{position:static;display:block;margin-bottom:8px}
+.s-kit .pass{padding-top:20px}
+.s-kit .shop-kit{background:none;padding:0;margin-top:48px}
+.s-kit .ku{box-shadow:0 1px 2px rgba(11,31,53,.05),0 12px 32px rgba(11,31,53,.06)}
+.s-kit .ps{box-shadow:0 1px 2px rgba(11,31,53,.05),0 12px 32px rgba(11,31,53,.06)}
+.s-kit .si{background:#fff;box-shadow:0 1px 2px rgba(11,31,53,.05),0 12px 32px rgba(11,31,53,.06)}
+.s-kit .wallet{background:#fff;box-shadow:0 4px 16px rgba(11,31,53,.06)}
+.s-kit .kcur{margin-top:20px}
+.lead-b{box-shadow:0 1px 2px rgba(11,31,53,.05),0 12px 32px rgba(11,31,53,.06)}
+.lead-b .lb-tabs{background:none;padding:0;gap:20px;border-bottom:1px solid #EEF0F3;border-radius:0}
+.lead-b .lb-tabs button{flex:none;height:36px;padding:0;border-radius:0;background:none!important;box-shadow:none!important;color:var(--ink3);position:relative}
+.lead-b .lb-tabs button.on{color:var(--ink)}
+.lead-b .lb-tabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:#EF3124}
+.lead-b .lb-next{background:none;padding:0}
+.lead-b .lb-all{background:none;height:auto;padding:0;justify-self:start;color:#EF3124}
+.lead-b .lb-all:hover{background:none;text-decoration:underline}
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
