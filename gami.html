@@ -339,10 +339,11 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 
 /* магазин v2 */
 .legend-imp{font-size:14px;line-height:20px;color:var(--ink2);max-width:640px;margin:-8px 0 20px}
-.imp{width:18px;height:18px;flex:none}
+.imp{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:linear-gradient(135deg,#A89EFF,#EF3124);box-shadow:0 2px 6px rgba(239,49,36,.3)}
+.imp svg{width:16px;height:16px}
 .wallet b{display:inline-flex;align-items:center;gap:6px}
 .wallet b span{color:#fff;font-size:inherit}
-.wallet b .imp circle{fill:rgba(255,255,255,.25)}
+.wallet b .imp{background:rgba(255,255,255,.22);box-shadow:none}
 .si .bd{gap:6px;padding:14px}
 .si b{min-height:40px}
 .si p{-webkit-line-clamp:1;min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
@@ -687,7 +688,7 @@ drawSave(); drawPillars();
 document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => { if (b.dataset.s === 'mono') { drawPillars(); setTimeout(drawJar, 50); } if (b.dataset.s === 'kit') setTimeout(drawBoard, 50); if (b.dataset.s === 'pulse') setTimeout(drawOrbit, 50); }));
 
 /* ===== экономика: импульсы и магазин ===== */
-const IMP = '<svg class="imp" viewBox="0 0 20 20" aria-hidden="true"><defs><linearGradient id="impg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A89EFF"/><stop offset="1" stop-color="#EF3124"/></linearGradient></defs><circle cx="10" cy="10" r="10" fill="url(#impg)"/><path d="M11 3.5 6 11h3.4L8.6 16.5 14 9h-3.5z" fill="#fff"/></svg>';
+const IMP = '<i class="imp" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11 3.5 6 11h3.4L8.6 16.5 14 9h-3.5z" fill="#fff"/></svg></i>';
 
 const PTS = { kit: 1240, pulse: 860, mono: 1500 };
 const SHOP = {
