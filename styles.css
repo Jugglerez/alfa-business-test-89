@@ -7471,3 +7471,13 @@ body.c-pulse .roles > :not(.roles-thumb){width:56px!important;height:40px!import
 body.c-pulse .roles-thumb{width:56px!important;height:40px!important}
 body.c-mono .roles{background:#F2F3F5!important}
 .pz-day > i{display:none!important}
+/* Графит: светлые модалки — тёмная иконка закрытия и бейджи срока */
+body.c-mono .sheet .x{background:#F2F3F5!important;color:#0B0B0D!important}
+body.c-mono .sheet .x svg{color:#0B0B0D!important;fill:#0B0B0D!important}
+body.c-mono .sheet .x:hover{background:#E7E8EB!important}
+body.c-mono .sheet .doc-sum .badge:not(.urgent){background:#fff!important;color:rgba(11,11,13,.6)!important}
+/* номер счёта не рвётся на хвост */
+.doc-fields dd{font-variant-numeric:tabular-nums}
+@media (max-width:480px){.doc-fields div:has(> dt + dd):nth-child(3){grid-column:1 / -1}}
+body.c-mono .sheet .doc-sum .due{color:rgba(11,11,13,.56)!important}
+body.c-mono .card.hand{color:#0B0B0D!important}body.c-mono .card.hand :is(.hrow-s,small,i){color:rgba(11,11,13,.56)}
