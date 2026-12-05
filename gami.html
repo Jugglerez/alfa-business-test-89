@@ -392,6 +392,18 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .p-axes .ax{flex:0 0 320px;scroll-snap-align:start}
 .p-axes.dragging{cursor:grabbing;scroll-snap-type:none}.p-axes.dragging *{pointer-events:none}
 @media (max-width:768px){.p-axes .ax{flex-basis:84%}}
+/* откуда экономия v2 */
+.m-src{display:flex;flex-direction:column}
+#srcs{flex:1;display:flex;flex-direction:column;gap:8px}
+.m-src .sr{flex:1;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px 16px 12px 12px;border:0;border-radius:20px;background:#F5F6F7}
+.m-src .sri{width:56px;height:56px;border-radius:16px;background:radial-gradient(70% 70% at 50% 40%,#fff,#ECEDF0 90%);display:grid;place-items:center}
+.m-src .sri img{width:48px;height:48px;object-fit:contain;grid-row:auto}
+.m-src .srt{display:grid;gap:8px;min-width:0}
+.m-src .srt b{font-size:14px;line-height:20px;font-weight:600}
+.m-src .bar{grid-column:auto;height:8px;border-radius:8px;background:#E3E4E7}
+.m-src .srv{display:grid;justify-items:end;gap:2px}
+.m-src .srv em{font-style:normal;font-size:16px;font-weight:700;white-space:nowrap}
+.m-src .srv small{font-size:12px;color:var(--ink3)}
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
@@ -622,7 +634,8 @@ let drawSave = (anim) => {
   $('#sGoal').style.width = Math.min(100, saved / 60000 * 100) + '%';
   $('#sGoalT').textContent = saved >= 60000 ? 'Цель года достигнута!' : `Цель года — 60${NB}000${NB}₽. Осталось ${fmt(60000 - saved)}${NB}₽`;
   const mx = Math.max(...SRC.map(s => s[2]));
-  $('#srcs').innerHTML = SRC.map(([ic, t, v]) => `<div class="sr"><img src="assets/hand/${ic === 'transfer' ? 'send' : ic}.png" alt=""><b>${t}</b><em>${fmt(v)}${NB}₽</em><span class="bar"><i style="width:${v / mx * 100}%"></i></span></div>`).join('');
+  const SIC = { transfer: 't5', template: 't4', statement: 't6', send: 't3' }, tot = SRC.reduce((s, x) => s + x[2], 0);
+  $('#srcs').innerHTML = SRC.map(([ic, t, v]) => `<div class="sr"><span class="sri"><img src="assets/pz/ac/${SIC[ic]}.png" alt=""></span><span class="srt"><b>${t}</b><span class="bar"><i style="width:${v / mx * 100}%"></i></span></span><span class="srv"><em>${fmt(v)}${NB}₽</em><small>${Math.round(v / tot * 100)}${NB}%</small></span></div>`).join('');
   $('#ach').innerHTML = ACH.map(([v, ic, t]) => `<div class="ach ${saved >= v ? 'got' : 'lock'}"><img src="assets/pz/ac/${ic}.png" alt=""><span><b>${t}</b><span>${saved >= v ? 'получено' : 'ещё ' + fmt(v - saved) + NB + '₽'}</span></span><span class="st">${saved >= v ? '<i class="achk"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>' : Math.round(saved / v * 100) + '%'}</span></div>`).join('');
 };
 const MON = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
@@ -660,8 +673,8 @@ const _dh = drawHealth; drawHealth = () => { _dh(); drawOrbit(); };
 drawHealth();
 
 /* ===== G3 · банка и столбы ===== */
-const drawJar = () => { const hr = document.querySelector('.m-hero').getBoundingClientRect(), W = hr.width || 800, H = hr.height || 400; $('#rays').setAttribute('viewBox', `0 0 ${W} ${H}`); const p = Math.min(100, Math.round(saved / 60000 * 100)), N = 20, on = Math.round(p / 100 * N), cx = W, cy = H, R1 = Math.min(H * .56, W * .34), a0 = 180, a1 = 270; let h = `<defs><linearGradient id="rgr" gradientUnits="userSpaceOnUse" x1="${cx - R1}" y1="${cy}" x2="${cx}" y2="${cy - R1}"><stop offset="0" stop-color="#C9C3FF"/><stop offset=".55" stop-color="#897EFF"/><stop offset="1" stop-color="#EF3124"/></linearGradient><filter id="rgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
-  const R2 = R1 + Math.max(36, R1 * .3), step = (a1 - a0) / N, gap = 2.2, P = (r, d) => { const q = d * Math.PI / 180; return `${(cx + Math.cos(q) * r).toFixed(1)},${(cy + Math.sin(q) * r).toFixed(1)}`; };
+const drawJar = () => { const hr = document.querySelector('.m-hero').getBoundingClientRect(), W = hr.width || 800, H = hr.height || 400; $('#rays').setAttribute('viewBox', `0 0 ${W} ${H}`); const p = Math.min(100, Math.round(saved / 60000 * 100)), N = 16, on = Math.round(p / 100 * N), cx = W, cy = H, R1 = Math.min(H * .56, W * .34), a0 = 180, a1 = 270; let h = `<defs><linearGradient id="rgr" gradientUnits="userSpaceOnUse" x1="${cx - R1}" y1="${cy}" x2="${cx}" y2="${cy - R1}"><stop offset="0" stop-color="#C9C3FF"/><stop offset=".55" stop-color="#897EFF"/><stop offset="1" stop-color="#EF3124"/></linearGradient><filter id="rgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+  const R2 = R1 + Math.max(36, R1 * .3), step = (a1 - a0) / N, gap = step - 2.53, P = (r, d) => { const q = d * Math.PI / 180; return `${(cx + Math.cos(q) * r).toFixed(1)},${(cy + Math.sin(q) * r).toFixed(1)}`; };
   for (let k = 0; k < N; k++) { const s = a0 + k * step + gap / 2, e = a0 + (k + 1) * step - gap / 2, lit = k < on;
     const d = `M${P(R1, s)} L${P(R2, s)} A${R2},${R2} 0 0 1 ${P(R2, e)} L${P(R1, e)} A${R1},${R1} 0 0 0 ${P(R1, s)} Z`;
     h += `<path d="${d}" fill="${lit ? 'url(#rgr)' : '#fff'}" stroke="${lit ? 'url(#rgr)' : '#fff'}" ${lit ? '' : 'opacity=".12"'} stroke-width="10" stroke-linejoin="round" ${lit ? 'filter="url(#rgl)" opacity=".5"' : ''}/>` + (lit ? `<path d="${d}" fill="url(#rgr)" stroke="url(#rgr)" stroke-width="10" stroke-linejoin="round"/>` : ''); }
