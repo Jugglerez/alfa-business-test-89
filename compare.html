@@ -16,7 +16,7 @@ a{color:inherit;text-decoration:none}
 .back{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
 .hero{position:relative;overflow:hidden;border-radius:32px;padding:48px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#FF5A4C 0%,#EF3124 30%,#B81E14 70%,#7A120B 100%);margin-bottom:32px}
 .hero .k{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
-.hero h1{margin:12px 0 16px;font:800 56px/60px 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;max-width:900px}
+.hero h1{margin:12px 0 16px;font:800 56px/60px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;max-width:1000px}
 .hero p{margin:0;max-width:840px;font-size:18px;line-height:28px;opacity:.92}
 .hero .how{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .hero .how span{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:100px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;font-weight:600;white-space:nowrap}
@@ -82,7 +82,7 @@ li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;bord
 
   <header class="hero">
     <div class="k">Сводная таблица вариантов</div>
-    <h1>Шесть решений одной задачи — и что в каждом проверять</h1>
+    <h1>Шесть решений одной задачи.<br>Что проверять в&nbsp;каждом</h1>
     <p>Задача: объединить «Дела в работе» и «Рекомендуем» на главной Альфа-Бизнеса так, чтобы срочное не терялось, а предложения банка воспринимались как помощь, а не реклама. Каждый вариант проверяет свою гипотезу — сравнивайте их по строке «Гипотеза» и «Что проверить на тесте».</p>
     <div class="how"><span><b>1</b>Прочитайте гипотезу</span><span><b>2</b>Откройте вариант</span><span><b>3</b>Сверьте с «Что проверить»</span></div>
   </header>
@@ -167,6 +167,11 @@ const rows = [
 const table = ks => rows.map(([h, f]) => `<tr><th class="rh">${h}</th>${ks.map(k => `<td>${f(k)}</td>`).join('')}</tr>`).join('');
 document.getElementById('kit').innerHTML = table(['flow', 'inbox', 'packs', 'hub']);
 document.getElementById('free').innerHTML = table(['pulse', 'mono']);
+
+/* типограф: без висячих предлогов, союзов, тире и единиц */
+(() => { const NB = ' ', W = /(^|[\s («])(в|во|и|а|но|на|не|ни|по|к|ко|с|со|у|о|об|от|до|из|за|для|без|при|про|над|под|что|как|или|ли|же|бы|это|то|их|его|её|все|всё)\s+/gi;
+  const fix = t => { let p; do { p = t; t = t.replace(W, (m, a, w) => a + w + NB); } while (t !== p); return t.replace(/\s+([—–])\s/g, NB + '$1 ').replace(/(\d)\s+(₽|%|млн|млрд|тыс|дн|дней|ч|мин|сек|секунд)/g, '$1' + NB + '$2').replace(/(\d)\s+(\d{3})/g, '$1' + NB + '$2'); };
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { if (n.parentElement.closest('script,style')) continue; const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } })();
 </script>
 </body>
 </html>
