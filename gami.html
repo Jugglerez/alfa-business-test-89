@@ -211,8 +211,32 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .m-str .chip{background:rgba(168,158,255,.2);color:#C9C3FF}
 .m-str .chip.r{background:rgba(255,255,255,.1);color:#fff}
 
-/* G1 · изометрическое поле с фишкой */
-.board{position:relative;margin-bottom:16px;padding:16px 8px 8px;overflow:hidden}
+/* G1 · сезонный пропуск */
+.pass{overflow-x:auto;scrollbar-width:none;padding:48px 8px 8px;margin:0 -8px}
+.pass::-webkit-scrollbar{display:none}
+.ps-row{display:grid;grid-template-columns:repeat(7,minmax(120px,1fr)) minmax(180px,1.4fr);gap:12px;align-items:end;min-width:1040px}
+.ps{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 16px;border-radius:24px;background:var(--bg);text-align:center;transition:transform .4s var(--spring),box-shadow .4s,background .4s}
+.ps img{width:72px;height:72px;object-fit:contain;transition:transform .4s var(--spring)}
+.ps b{font-size:14px;line-height:20px}
+.ps-n{font-size:12px;line-height:16px;font-weight:600;color:var(--ink3)}
+.ps-r{font-size:12px;line-height:16px;font-weight:700;padding:4px 10px;border-radius:100px;background:#fff;color:var(--ink2);white-space:nowrap}
+.ps-r.gift{background:#FFE7E2;color:#D62A1E}
+.ps-ok{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#EF3124;color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.ps.d{opacity:.7}
+.ps.n{background:#fff;box-shadow:0 20px 40px rgba(11,31,53,.14);transform:translateY(-12px)}
+.ps.n img{transform:scale(1.15)}
+.ps.n .ps-n{color:#EF3124}
+.ps.l img{filter:grayscale(1);opacity:.5}
+.ps.fin{padding:20px 16px;background:linear-gradient(160deg,#FFE7E2,#fff 70%)}
+.ps.fin img{width:112px;height:112px;filter:none;opacity:1}
+.ps.fin b{font-size:16px}
+.ps-rail{position:relative;height:6px;margin:24px 0 8px;border-radius:6px;background:var(--fill)}
+.ps-rail i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,#FF8A73,#EF3124);transition:width .8s var(--ease)}
+.ps-rail b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(11,31,53,.18)}
+.ps-rail b.d{background:#EF3124}
+.ps-rail b.n{width:22px;height:22px;margin:-11px 0 0 -11px;background:#EF3124;box-shadow:0 0 0 6px rgba(239,49,36,.18)}
+
+.board{position:relative;margin-bottom:16px;padding:24px;overflow:hidden}
 .board svg{width:100%;height:auto;display:block}
 .board .tile-t{transition:fill .5s var(--ease)}
 .board .now-t{animation:tglow 1.6s ease-in-out infinite}
@@ -265,6 +289,10 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
   .m-hero,.m-ach,.m-src,.m-str{grid-column:1 / -1}
 }
 @media (max-width:768px){
+  .board .lbl,.board .dice{position:static}
+  .board{display:flex;flex-direction:column;gap:8px}
+  .board .dice{align-self:flex-start}
+  .pass{padding-top:24px}
   .orbit .pl b{display:none}
   .orbit{height:auto;padding-top:24px}.orbit .hint{position:static;max-width:none;margin-bottom:8px}.orbit .stage{position:relative;inset:auto;height:340px}
   .orbit .pl{width:56px;height:56px;margin:-28px}.orbit .pl img{width:44px;height:44px}.orbit .core{width:104px;height:104px;margin:-52px}.orbit .core b{font-size:36px;line-height:36px}
@@ -314,7 +342,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
       </div>
       <div class="art"><img class="float" src="assets/pz/ac/t7.png" alt=""><span class="ring"></span></div>
     </div>
-    <div class="card board" id="board"><span class="k lbl">Игровое поле сезона</span><div class="dice"><button class="btn sm" data-step>Сделать шаг</button></div><svg id="bsvg" viewBox="0 0 960 320" aria-hidden="true"></svg><div class="token" id="token"><img src="assets/pz/ac/flag.png" alt=""></div></div>
+    <div class="card board" id="board"><span class="k lbl">Сезонный пропуск · IV квартал</span><div class="dice"><button class="btn sm" data-step>Сделать шаг</button></div><div class="pass" id="pass"></div></div>
     <div class="k-grid">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><h2 class="h2">Ваш маршрут</h2><div class="social"><div class="avs"><span style="background:#EF3124">К</span><span style="background:#0B1F35">М</span><span style="background:#897EFF">Д</span></div><span><b>1 240 компаний</b> уже на 4-м шаге</span></div></div>
@@ -485,25 +513,16 @@ drawSave();
 
 /* ===== G1 · поле ===== */
 const TP = [...Array(8)].map((_, i) => [44 + i * 116, i % 2 ? 110 : 190]);
-const ped = (cx, cy, st, rx = 46) => { const ry = rx * .48, h = rx * .44, d = st === 'd', n = st === 'n';
-  const top = d ? 'url(#pTopD)' : n ? 'url(#pTopN)' : 'url(#pTopL)', side = d ? 'url(#pSideD)' : 'url(#pSideL)';
-  return `<ellipse cx="${cx}" cy="${cy + h + 6}" rx="${rx - 2}" ry="${ry - 8}" fill="rgba(11,31,53,.28)" filter="url(#pBlur)"/>
-  <path d="M${cx - rx},${cy} v${h} a${rx},${ry} 0 0 0 ${rx * 2},0 v-${h} z" fill="${side}"/>
-  <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${top}" ${n ? 'class="now-t"' : ''}/>
-  <ellipse cx="${cx}" cy="${cy}" rx="${rx - 1}" ry="${ry - 1}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>`; };
+const PASS = [['t1', 'Защита', '+500'], ['t6', 'НДС', '+500'], ['t3', 'Копилка', 'Кешбэк 5 %'], ['t4', 'Акты сверки', '+500'], ['t2', 'Зарплата', '+500'], ['flag', 'Взносы', 'Карта бесплатно'], ['gem', 'Закрытие года', '+500'], ['t5', 'Приз сезона', '«Бизнес+» 3 мес']];
 const drawBoard = () => {
-  const defs = `<defs><radialGradient id="pTopD" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FF8A73"/><stop offset="1" stop-color="#EF3124"/></radialGradient><linearGradient id="pSideD" x1="0" x2="1"><stop offset="0" stop-color="#B8180E"/><stop offset=".5" stop-color="#E0281C"/><stop offset="1" stop-color="#A3140B"/></linearGradient>
-    <radialGradient id="pTopN" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#FFD9D2"/></radialGradient>
-    <radialGradient id="pTopL" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EEF0F2"/></radialGradient><linearGradient id="pSideL" x1="0" x2="1"><stop offset="0" stop-color="#D5D8DD"/><stop offset=".5" stop-color="#ECEEF1"/><stop offset="1" stop-color="#CDD1D6"/></linearGradient>
-    <filter id="pBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>`;
-  const PC = [[110, 244, 44], [236, 266, 44], [362, 236, 50], [462, 176, 44], [574, 140, 44], [694, 160, 50], [784, 222, 44], [866, 132, 64]];
-  let d = `M${PC[0][0]},${PC[0][1]}`; for (let i = 1; i < PC.length; i++) { const [x0, y0] = PC[i - 1], [x1, y1] = PC[i]; d += ` C${x0 + (x1 - x0) * .5},${y0} ${x0 + (x1 - x0) * .5},${y1} ${x1},${y1}`; }
-  $('#bsvg').innerHTML = defs + `<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#EF3124" stop-opacity=".28"/><stop offset="1" stop-color="#EF3124" stop-opacity="0"/></radialGradient><ellipse cx="866" cy="132" rx="150" ry="110" fill="url(#halo)"/><path d="${d}" fill="none" stroke="#E2E5E9" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 16"/>` + PC.map(([cx, cy, r], i) => {
-    const st = i < done ? 'd' : i === done ? 'n' : 'l', fin = i === 7, item = fin ? 't5' : i === 2 ? 't2' : i === 5 ? 't4' : null, here = i === Math.min(done, 7), sz = fin ? 92 : 64;
-    return ped(cx, cy, st, r) + (item ? `<image href="assets/pz/ac/${item}.png" x="${cx - sz / 2}" y="${cy - sz + 8}" width="${sz}" height="${sz}" opacity="${st === 'l' && !fin ? .75 : 1}"/>` : here ? '' : `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="1" transform="translate(${cx},${cy}) scale(1,.55) translate(${-cx},${-cy})" fill="${st === 'd' ? 'rgba(255,255,255,.85)' : 'rgba(11,31,53,.28)'}">${String(i + 1).padStart(2, '0')}</text>`) + (fin ? `<text x="${cx}" y="${cy + r * .9 + 26}" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1" fill="#EF3124">ФИНИШ</text>` : ''); }).join('');
-  const [px, py] = PC[Math.min(done, 7)], r = $('#bsvg').getBoundingClientRect(), k = r.width / 960 || 1, tk = $('#token');
-  tk.style.left = (8 + px * k) + 'px'; tk.style.top = (16 + py * k) + 'px';
-  tk.classList.remove('jump'); void tk.offsetWidth; tk.classList.add('jump');
+  const cur = Math.min(done, 7);
+  $('#pass').innerHTML = `<div class="ps-row">${PASS.map(([ic, t, r], i) => { const st = i < done ? 'd' : i === cur ? 'n' : 'l', fin = i === 7;
+    return `<div class="ps ${st} ${fin ? 'fin' : ''}"><span class="ps-n">Шаг ${i + 1}</span><img src="assets/pz/ac/${ic}.png" alt=""><b>${t}</b><span class="ps-r ${/[А-Яа-я«]/.test(r) && r[0] !== '+' ? 'gift' : ''}">${r}</span>${st === 'd' ? '<i class="ps-ok">✓</i>' : ''}</div>`; }).join('')}</div>
+    <div class="ps-rail"><i style="width:${(done / 7) * 100}%"></i>${PASS.map((_, i) => `<b class="${i < done ? 'd' : i === cur ? 'n' : ''}" style="left:${i / 7 * 100}%"></b>`).join('')}</div>`;
+  const row = $('#pass .ps-row'), rail = $('#pass .ps-rail'), cards = [...row.children], rr = row.getBoundingClientRect(), xs = cards.map(c => { const r = c.getBoundingClientRect(); return r.left - rr.left + r.width / 2; });
+  rail.style.marginLeft = xs[0] + 'px'; rail.style.width = (xs[7] - xs[0]) + 'px'; rail.querySelectorAll('b').forEach((b, i) => b.style.left = (xs[i] - xs[0]) + 'px');
+  rail.querySelector('i').style.width = (xs[Math.min(done, 7)] - xs[0]) + 'px';
+  const p = $('#pass'), n = $('#pass .ps.n'); if (n && p.scrollWidth > p.clientWidth) p.scrollTo({ left: n.offsetLeft - p.clientWidth / 2 + n.offsetWidth / 2, behavior: 'smooth' });
 };
 const _dr = drawRoute; drawRoute = () => { _dr(); drawBoard(); };
 addEventListener('resize', drawBoard);
