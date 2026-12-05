@@ -7493,3 +7493,9 @@ body.c-pulse .lab-toggle{background:#EF3124!important}
 body:not(.c-pulse) :is(.lab-toggle,.brand-mark,.brand .brand-mark){box-shadow:none!important;outline:none!important;filter:none!important}
 body:not(.c-pulse).lab-open .brand .brand-mark{box-shadow:none!important}
 @media (min-width:769px){ body:not(.c-pulse) .brand-mark{position:relative;top:-4px} }
+/* киты: шапка — всё 40 px, радиус 12 (внутренние 10) */
+@media (max-width:1280px){
+  body:not(.c-pulse) .who-burger{width:40px!important;height:40px!important;border-radius:12px!important}
+}
+body:not(.c-pulse) :is(.lab-toggle,.brand-mark){border-radius:12px!important;overflow:hidden;background:#EF3124!important}
+body:not(.c-pulse) :is(.lab-toggle,.brand-mark) svg{transform:scale(1.2)}
