@@ -2332,11 +2332,11 @@ function viewHub() {
   <div class="hub">
     <div class="hub-main">
       <div class="hub-top">
-      <section class="hub-balance">
+      <section class="hub-balance ${window.__balOpen ? 'bal-open' : ''}">
         <img class="hub-card-art hub-stack" src="assets/banners/cards-stack.png" alt="">
         <img class="hub-art-m" src="assets/loyalty/coin-rub.png" alt="">
         <div class="hub-bal-top hub-assets"><a class="hub-asset"><img src="assets/figma/asset-accounts.svg" alt=""><span><b>Счета</b><i>3 счёта в рублях</i></span></a><a class="hub-asset"><img src="assets/figma/asset-cards.png" alt=""><span><b>Бизнес-карты</b><i>2 карты</i></span></a></div>
-        ${(a => { const [r, k] = a.sum.toFixed(2).split('.'); return `<div class="hub-bal-sum">${Number(r).toLocaleString('ru-RU')}<span>,${k} ₽</span></div>`; })(HUB_ACC.find(a => a.id === hubAcc))}
+        ${(a => { const [r, k] = a.sum.toFixed(2).split('.'); return `<div class="bal-head"><span class="bal-k">На счетах сейчас</span><div class="hub-bal-sum">${Number(r).toLocaleString('ru-RU')}<span>,${k} ₽</span></div><button type="button" class="bal-tog" data-bal-tog="1" aria-expanded="${!!window.__balOpen}" aria-label="Подробнее о балансе">${icon('chevdown', 20)}</button></div>`; })(HUB_ACC.find(a => a.id === hubAcc))}
         <div class="hub-bal-sub">Доступно к подключению 5 000 000 ₽ · переводите себе бесплатно</div>
         <div class="hub-acts">
           ${HUB_ACTS.map(([ic, t, main]) => `<button class="hub-act ${main ? 'main' : ''}">${icon(ic, 20)}<span>${esc(t)}</span></button>`).join('')}
@@ -3596,4 +3596,12 @@ document.addEventListener('click', e => {
   if (!m || !b) return;
   if (e.target.closest('[data-who-menu]')) { const open = m.hidden; m.hidden = !open; b.setAttribute('aria-expanded', String(open)); requestAnimationFrame(() => m.classList.toggle('on', open)); return; }
   if (!m.hidden && (!e.target.closest('#whoMenu') || e.target.closest('.wm-i'))) { m.classList.remove('on'); m.hidden = true; b.setAttribute('aria-expanded', 'false'); }
+});
+
+/* Мобилка: баланс сворачивается в одну строку, шеврон раскрывает подробности */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-bal-tog]'); if (!b) return;
+  const box = b.closest('.money-col, .hub-balance'); if (!box) return;
+  window.__balOpen = !box.classList.contains('bal-open');
+  box.classList.toggle('bal-open', window.__balOpen); b.setAttribute('aria-expanded', String(window.__balOpen));
 });
