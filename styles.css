@@ -7515,3 +7515,5 @@ body:not(.c-pulse) :is(.lab-toggle,.brand-mark) svg{transform:scale(1.2)}
   body:not(.c-pulse) .topbar{padding-right:0!important}
   body:not(.c-pulse) .lab-toggle{left:16px!important}
 }
+
+.lab-tab,.lab-tab *{text-decoration:none!important}
