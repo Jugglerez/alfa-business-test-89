@@ -7448,3 +7448,11 @@ body.c-pulse:not(.c-mono) .bell-pop{background:#1A1A1D!important;color:#fff!impo
 body.c-pulse:not(.c-mono) .bell-pop *{color:inherit}
 body.c-pulse:not(.c-mono) .bell-pop :is(p,span,small,i,time){color:rgba(255,255,255,.6)!important}
 body.c-pulse:not(.c-mono) .bell-pop :is(b,strong,h3,h4){color:#fff!important}
+/* красные индикаторы — всегда белый текст */
+body .pz-n.hot, body :is(.pz-n,.pz-dc-n,.cnt,.badge,.has-n::after).hot, body.c-mono [class*="-n"].hot{color:#fff!important}
+.pz-day.hot b{color:#fff!important}
+/* колокольчик прижат к бургеру */
+@media (max-width:1280px){
+  .who > .who-ic.has-n,.who > [aria-label="Уведомления"]{margin-left:auto!important}
+  .who > .who-burger{margin-left:-4px!important}
+}
