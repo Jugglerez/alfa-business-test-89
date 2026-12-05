@@ -7421,3 +7421,9 @@ body.c-pulse :is(.pz,.pz-main,.pz-side) > section.pz-today:not(.pz-money):not(.p
 .pz-bal-h .pz-sum{max-width:100%;font-size:clamp(28px,2.6vw,48px)}
 @media (min-width:1101px) and (max-width:1499px){ :is(.pz,.pz-side) > section.pz-money .pz-sum{font-size:32px!important;line-height:40px!important} }
 @media (min-width:1101px) and (max-width:1499px){ body.c-mono :is(.pz,.pz-side) > section.pz-money .pz-bal-h .pz-sum{font-size:28px!important;line-height:36px!important;white-space:nowrap} }
+/* баннеры справа от баланса тянутся на всю высоту ряда, низ совпадает с соседними блоками */
+@media (min-width:769px){
+  .money{align-items:stretch!important}
+  .money > .money-side{display:grid!important;grid-auto-rows:minmax(120px,1fr)!important;align-content:stretch!important;height:auto!important;max-height:none!important}
+  .money > .money-side > .tile{height:auto!important;min-height:0}
+}
