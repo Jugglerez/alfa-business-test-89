@@ -5170,12 +5170,12 @@ input[type="search"]::placeholder { text-overflow: ellipsis; }
 html.shot .lab, html.shot .lab-fab, html.shot [class*="lab-"] { display: none !important; } html.shot *, html.shot *::before, html.shot *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
 /* Восстановлено: сумма у верха, счета под суммой, чётные размеры шрифта суммы, слои баланса */
 @media (min-width: 1280px) {
-  .hub-balance > .hub-bal-sum { margin-top: 0 !important; font-size: 48px !important; line-height: 56px !important; }
+  .hub-balance .hub-bal-sum { margin-top: 0 !important; font-size: 48px !important; line-height: 56px !important; }
   .hub-balance > .hub-bal-top { margin-top: 32px !important; }
   .hub-balance > .hub-card-art.hub-stack { z-index: 1 !important; }
   .hub-balance > :not(.hub-card-art) { z-index: 2 !important; position: relative; }
 }
-@media (min-width: 1800px) { .hub-balance > .hub-bal-sum { font-size: 56px !important; line-height: 64px !important; } }
+@media (min-width: 1800px) { .hub-balance .hub-bal-sum { font-size: 56px !important; line-height: 64px !important; } }
 
 /* ===== Тема «красные бонусы» =====
    Фиолетовые бонусные блоки переводятся в красный поворотом оттенка; иллюстрации внутри
@@ -5257,15 +5257,15 @@ body.lab-open .lab { z-index: 300 !important; } body.lab-open::before { z-index:
 /* Сумма баланса всегда в одну строку: шрифт уменьшается по ширине карточки чётными шагами (56/48/40/32/28) */
 .money-card, .hub-balance { container-type: inline-size; }
 .money-sum, .hub-bal-sum { white-space: nowrap !important; }
-@container (max-width: 600px) { .money-sum, .hub-balance > .hub-bal-sum { font-size: 40px !important; line-height: 48px !important; } }
-@container (max-width: 480px) { .money-sum, .hub-balance > .hub-bal-sum { font-size: 32px !important; line-height: 40px !important; } }
-@container (max-width: 360px) { .money-sum, .hub-balance > .hub-bal-sum { font-size: 28px !important; line-height: 36px !important; } }
+@container (max-width: 600px) { .money-sum, .hub-balance .hub-bal-sum { font-size: 40px !important; line-height: 48px !important; } }
+@container (max-width: 480px) { .money-sum, .hub-balance .hub-bal-sum { font-size: 32px !important; line-height: 40px !important; } }
+@container (max-width: 360px) { .money-sum, .hub-balance .hub-bal-sum { font-size: 28px !important; line-height: 36px !important; } }
 @container (min-width: 601px) { .money-sum { font-size: 48px !important; line-height: 56px !important; } }
 /* Пороги шрифта суммы по реальной ширине текста «12 570 880,95 ₽» (≈ 8 em) */
-@container (min-width: 421px) { .money-sum, .hub-balance > .hub-bal-sum { font-size: 48px !important; line-height: 56px !important; } }
-@container (min-width: 351px) and (max-width: 420px) { .money-sum, .hub-balance > .hub-bal-sum { font-size: 40px !important; line-height: 48px !important; } }
-@container (min-width: 291px) and (max-width: 350px) { .money-sum, .hub-balance > .hub-bal-sum { font-size: 32px !important; line-height: 40px !important; } }
-@container (max-width: 290px) { .money-sum, .hub-balance > .hub-bal-sum { font-size: 28px !important; line-height: 36px !important; } }
+@container (min-width: 421px) { .money-sum, .hub-balance .hub-bal-sum { font-size: 48px !important; line-height: 56px !important; } }
+@container (min-width: 351px) and (max-width: 420px) { .money-sum, .hub-balance .hub-bal-sum { font-size: 40px !important; line-height: 48px !important; } }
+@container (min-width: 291px) and (max-width: 350px) { .money-sum, .hub-balance .hub-bal-sum { font-size: 32px !important; line-height: 40px !important; } }
+@container (max-width: 290px) { .money-sum, .hub-balance .hub-bal-sum { font-size: 28px !important; line-height: 36px !important; } }
 /* «Центр» 1280–1599: три колонки слишком сужают баланс — две колонки:
    [баланс | срочное] / [Альфа-Выгодно | предложения], дела на всю ширину */
 @media (min-width: 1280px) and (max-width: 1599px) {
@@ -7385,3 +7385,14 @@ body.c-pulse :is(.pz,.pz-main,.pz-side) > section.pz-today:not(.pz-money):not(.p
   .page > .money{order:-1}
 }
 @media (max-width:768px){ .hub-top > .hub-balance{order:-1!important} .hub-top > .hub-acts-m{order:0!important} }
+/* шеврон баланса: маленький, у подписи сверху, не мешает сумме */
+@media (max-width:768px){
+  .bal-tog{grid-row:1!important;grid-column:2;align-self:center;width:24px!important;height:24px!important;background:none!important;color:var(--ink-2,rgba(3,3,6,.6))}
+  .bal-tog svg{width:16px;height:16px}
+  .money-card .bal-head,.hub-balance .bal-head{grid-template-columns:minmax(0,1fr) 24px}
+  .bal-head .money-sum,.bal-head .hub-bal-sum{grid-column:1 / -1!important}
+  .pz-bal-h .pz-bal-chev,:is(.pz,.pz-side,.pz-main) > section.pz-money .pz-bal-h .pz-bal-chev{grid-row:1!important;width:24px!important;height:24px!important;background:none!important;opacity:.6}
+  .pz-bal-h .pz-bal-chev svg{width:16px;height:16px}
+  :is(.pz,.pz-side,.pz-main) > section.pz-money .pz-bal-h{grid-template-columns:minmax(0,1fr) 24px!important}
+  :is(.pz,.pz-side,.pz-main) > section.pz-money .pz-bal-h .pz-sum{grid-column:1 / -1!important}
+}
