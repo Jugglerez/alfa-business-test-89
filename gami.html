@@ -236,7 +236,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .m-hero .l{max-width:58%}
 .rays{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .rays line{stroke-linecap:round;transition:stroke .5s var(--ease),opacity .5s}
-.jar{position:absolute;right:40px;bottom:36px;text-align:right;z-index:2}
+.jar{position:absolute;right:28px;bottom:24px;text-align:right;z-index:2}
 .jar b{display:block;font:800 64px/64px 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;background:linear-gradient(135deg,#fff 30%,#C9C3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .jar span{font-size:12px;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase}
 .jar.hit b{animation:jhit .5s var(--spring)}
@@ -510,9 +510,9 @@ const _dh = drawHealth; drawHealth = () => { _dh(); drawOrbit(); };
 drawHealth();
 
 /* ===== G3 · банка и столбы ===== */
-const drawJar = () => { const hr = document.querySelector('.m-hero').getBoundingClientRect(), W = hr.width || 800, H = hr.height || 400; $('#rays').setAttribute('viewBox', `0 0 ${W} ${H}`); const p = Math.min(100, Math.round(saved / 60000 * 100)), N = 46, on = Math.round(p / 100 * N), cx = W + 24, cy = H + 24, R1 = W < 560 ? W * .66 : Math.min(H * .78, W * .4), a0 = 192, a1 = 262; let h = `<defs><linearGradient id="rgr" gradientUnits="userSpaceOnUse" x1="${cx - R1}" y1="${cy}" x2="${cx}" y2="${cy - R1}"><stop offset="0" stop-color="#C9C3FF"/><stop offset=".55" stop-color="#897EFF"/><stop offset="1" stop-color="#EF3124"/></linearGradient><filter id="rgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
-  for (let k = 0; k < N; k++) { const a = (a0 + (a1 - a0) * k / (N - 1)) * Math.PI / 180, star = Math.pow(Math.abs(Math.cos(k / (N - 1) * Math.PI * 2)), 4), L = 14 + 34 * star + (k % 2 ? 0 : 6), x1 = cx + Math.cos(a) * R1, y1 = cy + Math.sin(a) * R1, x2 = cx + Math.cos(a) * (R1 + L), y2 = cy + Math.sin(a) * (R1 + L), lit = k < on;
-    h += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${lit ? 'url(#rgr)' : 'rgba(255,255,255,.2)'}" stroke-width="${lit ? 4 : 3}" ${lit ? 'filter="url(#rgl)" opacity=".55"' : ''}/>` + (lit ? `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="url(#rgr)" stroke-width="3"/>` : ''); }
+const drawJar = () => { const hr = document.querySelector('.m-hero').getBoundingClientRect(), W = hr.width || 800, H = hr.height || 400; $('#rays').setAttribute('viewBox', `0 0 ${W} ${H}`); const p = Math.min(100, Math.round(saved / 60000 * 100)), N = 32, on = Math.round(p / 100 * N), cx = W, cy = H, R1 = Math.min(H * .56, W * .34), a0 = 180, a1 = 270; let h = `<defs><linearGradient id="rgr" gradientUnits="userSpaceOnUse" x1="${cx - R1}" y1="${cy}" x2="${cx}" y2="${cy - R1}"><stop offset="0" stop-color="#C9C3FF"/><stop offset=".55" stop-color="#897EFF"/><stop offset="1" stop-color="#EF3124"/></linearGradient><filter id="rgl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+  for (let k = 0; k < N; k++) { const a = (a0 + (a1 - a0) * k / (N - 1)) * Math.PI / 180, star = 0, L = Math.max(24, R1 * .22), x1 = cx + Math.cos(a) * R1, y1 = cy + Math.sin(a) * R1, x2 = cx + Math.cos(a) * (R1 + L), y2 = cy + Math.sin(a) * (R1 + L), lit = k < on;
+    h += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${lit ? 'url(#rgr)' : 'rgba(255,255,255,.2)'}" stroke-width="${lit ? 6 : 4}" ${lit ? 'filter="url(#rgl)" opacity=".55"' : ''}/>` + (lit ? `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="url(#rgr)" stroke-width="3"/>` : ''); }
   $('#rays').innerHTML = h; $('#jpct').textContent = p + '%'; const j = $('#jar'); j.classList.remove('hit'); void j.offsetWidth; j.classList.add('hit'); };
 const dropCoins = n => { const j = $('#jar').getBoundingClientRect(), b = $('#sAdd').getBoundingClientRect();
   for (let i = 0; i < n; i++) setTimeout(() => { const c = document.createElement('i'); c.className = 'coin'; c.textContent = '₽'; c.style.left = (b.left + b.width / 2 - 18) + 'px'; c.style.top = (b.top - 10) + 'px'; document.body.appendChild(c);
