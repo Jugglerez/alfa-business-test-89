@@ -456,6 +456,23 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .ku-go svg{width:16px;height:16px}
 @media (max-width:1100px){.ku-g{grid-template-columns:minmax(0,1fr)}}
 
+/* G1 v3: текущий шаг под пропуском, две колонки */
+.kcur{display:grid;grid-template-columns:88px minmax(0,1fr) auto auto;gap:20px;align-items:center;margin-top:16px;padding:16px 20px 16px 16px;border-radius:24px;background:linear-gradient(90deg,#FFE7E2,#FFF6F4)}
+.kcur img{width:88px;height:88px;object-fit:contain}
+.kc-b{display:grid;gap:2px;min-width:0}
+.kc-k{font-size:12px;font-weight:700;color:#EF3124;letter-spacing:.02em}
+.kc-b b{font:700 20px/28px 'Inter Tight',Inter,sans-serif}
+.kc-b p{font-size:14px;line-height:20px;color:var(--ink2);margin:0}
+.kc-s{display:grid;justify-items:end;gap:6px;text-align:right}
+.kc-w{font-size:14px;font-weight:600;color:#D62A1E;white-space:nowrap}
+.kc-r{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;white-space:nowrap}
+.kc-go{background:#EF3124;color:#fff;min-width:140px}
+.k2{grid-template-columns:minmax(0,1fr) 380px!important;align-items:stretch!important}
+.k2 > .card{height:100%}
+.k2 > .kuse{grid-template-rows:auto 1fr;align-content:stretch}
+.k2 .ku-g{align-items:stretch}
+.k2 .ku-st{flex:1;min-height:112px;height:auto}
+@media (max-width:1100px){.kcur{grid-template-columns:64px minmax(0,1fr)}.kcur img{width:64px;height:64px}.kc-s{grid-column:2;justify-items:start;text-align:left}.kc-go{grid-column:1 / -1;width:100%}.k2{grid-template-columns:minmax(0,1fr)!important}}
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
@@ -512,18 +529,13 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         <span class="k">Сезон IV квартала · до 31 декабря</span>
         <h1>Закройте год без хвостов — заберите «Бизнес+»</h1>
         <p>Восемь шагов по календарю вашего бизнеса. Каждый шаг полезен сам по себе, а за весь маршрут — три месяца пакета «Бизнес+» в подарок.</p>
-        <div class="row"><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Осталось 26 дней</span><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg> <span id="kDoneChip">3</span> из 8 шагов</span><span class="chip">+<span id="kPts">1 500</span> баллов</span></div>
-        <button class="btn" data-next>Следующий шаг: <span id="kNext">акты сверки</span> →</button>
+        <div class="row"><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Осталось 26 дней</span><span class="chip"><span id="kDoneChip">3</span> из 8 шагов</span><span class="chip"><i class="impw"></i> <span id="kPts">360</span> импульсов</span></div>
+        <button class="btn" data-next>Сделать следующий шаг →</button>
       </div>
       <div class="art"><img src="assets/pz/ac/t7.png" alt=""><span class="ring"></span></div>
     </div>
-    <div class="card board" id="board"><span class="k lbl">Сезонный пропуск · IV квартал</span><div class="dice"><button class="btn sm" data-step>Сделать шаг</button></div><div class="pass" id="pass"></div></div>
-    <div class="k-grid">
-      <div class="kcol"><div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><h2 class="h2">Ваш маршрут</h2><div class="social"><div class="avs"><img src="assets/pz/em/e2.jpg" style="object-view-box:inset(30% 10% 10% 30%);filter:none" alt=""><img src="assets/pz/em/e3.jpg" style="object-view-box:inset(10% 30% 30% 10%);filter:hue-rotate(250deg) saturate(1.1)" alt=""><img src="assets/pz/em/e5.jpg" style="object-view-box:inset(20% 20% 20% 20%);filter:hue-rotate(310deg) saturate(1.2)" alt=""></div><span><b>1 240 компаний</b> уже на 4-м шаге</span></div></div>
-        <div class="k-prog"><div class="tr"><i id="kBar"></i><b style="left:37.5%" id="cp1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></b><b style="left:75%" id="cp2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></b><b style="left:100%" id="cp3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></b></div></div>
-        <ol class="k-steps" id="kSteps"></ol>
-      </div>
+    <div class="card board" id="board"><span class="k lbl">Сезонный пропуск · IV квартал</span><div class="pass" id="pass"></div><div class="kcur" id="kCur"></div></div>
+    <div class="k-grid k2">
         <div class="card kuse">
           <div class="ku-h"><div><span class="k">Полезно для бизнеса</span><h3>Ещё возможности банка</h3></div><span class="ku-hint">За подключение начислим импульсы сезона</span></div>
           <div class="ku-g">
@@ -531,17 +543,6 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
             <div class="ku"><div class="ku-st"><img src="assets/pz/ac/gem.png" alt=""></div><div class="ku-bd"><b>Кредитная бизнес-карта</b><p>60 дней без процентов на закупки</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+200</b><small>импульсов</small></span><button class="ku-go" data-cel-demo>Подключить<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
             <div class="ku"><div class="ku-st"><img src="assets/pz/ac/t1.png" alt=""></div><div class="ku-bd"><b>Онлайн-гарантия</b><p>Для госзакупок до 300 млн ₽ за один день</p><div class="ku-ft"><span class="ku-rw"><i class="impw"></i><b>+250</b><small>импульсов</small></span><button class="ku-go" data-cel-demo>Подключить<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
           </div>
-        </div>
-      </div>
-      <div>
-        <div class="card k-prize">
-          <span class="glow"></span>
-          <span class="k">Главный приз сезона</span>
-          <img src="assets/pz/ac/t5.png" alt="">
-          <h3>Пакет «Бизнес+» на 3 месяца</h3>
-          <p>Бесплатные платежи, выпуск карт и приоритетная поддержка. Экономия — около 9 000 ₽.</p>
-          <div class="cd"><span><b id="cdD">26</b><i>дней</i></span><span><b>14</b><i>часов</i></span><span><b>32</b><i>минуты</i></span></div>
-          <p>Осталось <b id="kLeft">5</b> шагов</p>
         </div>
         <div class="card lead-b">
           <div class="lb-h"><div><h3>Лидерборд сезона</h3><p id="lbSub">Кофейни вашего размера · 240 компаний</p></div></div>
@@ -551,7 +552,6 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
           <p class="lb-prize">Топ-3 в конце сезона получают «Бизнес+» на 3 месяца</p>
           <button class="lb-all" data-lball>Весь рейтинг</button>
         </div>
-      </div>
     </div>
     <section class="shop shop-kit"><div class="shop-h"><div><span class="k">Потратьте очки до 31 декабря</span><h2 class="h2">Магазин сезона</h2></div><div class="wallet"><span>Импульсы</span><b><i class="impw"></i><span id="pts-kit">0</span></b></div></div><p class="legend-imp">Импульсы — очки сезона за действия, которые укрепляют бизнес. Тратятся только здесь, на сервисы банка и партнёров, и сгорают в конце квартала.</p><div class="shop-g" id="shop-kit"></div></section>
     <div class="why"><div><b>Что решает</b><p>Связывает обязательные дела и полезные продукты в один сюжет по календарю.</p></div><div><b>Почему хочется участвовать</b><p>Понятный финал с ценным призом, срок, промежуточные подарки и сравнение с похожими компаниями.</p></div><div><b>Что проверить на тесте</b><p>Доходят ли до приза и возвращаются ли к маршруту без напоминаний.</p></div></div>
@@ -615,6 +615,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 
 <script>
 const $ = s => document.querySelector(s), NB = ' ', fmt = n => n.toLocaleString('ru-RU');
+const IMP = '<i class="imp" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11 3.5 6 11h3.4L8.6 16.5 14 9h-3.5z" fill="#fff"/></svg></i>';
 /* переключение драфтов */
 const show = s => { document.body.className = 's-' + s; document.querySelectorAll('.draft').forEach(d => d.classList.toggle('on', d.id === 'd-' + s)); document.querySelectorAll('.sw button').forEach(b => { b.classList.toggle('on', b.dataset.s === s); b.setAttribute('aria-selected', b.dataset.s === s); }); history.replaceState(null, '', '?s=' + s); };
 document.querySelectorAll('.sw button').forEach(b => b.onclick = () => show(b.dataset.s));
@@ -640,16 +641,14 @@ const STEPS = [
 const NAMES = ['защита', 'НДС', 'копилка', 'акты сверки', 'зарплата', 'взносы', 'закрытие года', 'приз'];
 let done = 3;
 let drawRoute = () => {
-  $('#kSteps').innerHTML = STEPS.map(([img, t, p, w, gift], i) => { const st = i < done ? 'done' : i === done ? 'now' : 'lock';
-    return `<li class="ks ${st} ${gift ? 'gift' : ''}"><span class="ic"><img src="assets/pz/ac/${img}" alt="">${i < done ? '<span class="ok">✓</span>' : ''}</span><span><b>${t}</b><p>${p}</p><span class="when">${w}${gift ? ' · ' + gift : ''}</span></span><span class="side">${st === 'now' && i < 7 ? `<span class="pts">+500 <i>A</i></span><span class="act"><button class="btn sm" data-step>Сделать</button></span>` : st === 'lock' ? '<span class="pts" style="background:var(--fill);color:var(--ink3)">+500</span>' : ''}</span></li>`; }).join('');
-  $('#kBar').style.width = done / 8 * 100 + '%';
-  ['cp1', 'cp2', 'cp3'].forEach((id, k) => $('#' + id).classList.toggle('got', done >= [3, 6, 8][k]));
-  $('#kDoneChip').textContent = done; count($('#kPts'), done * 500); $('#kLeft').textContent = 8 - done; $('#kNext').textContent = NAMES[Math.min(done, 7)];
-  
+  $('#kDoneChip').textContent = done; count($('#kPts'), done * 120);
+  const c = STEPS[Math.min(done, 7)], fin = done >= 7;
+  $('#kCur').innerHTML = `<img src="assets/pz/ac/${c[0]}" alt=""><div class="kc-b"><span class="kc-k">${fin ? 'Финал сезона' : 'Сейчас · шаг ' + (done + 1) + ' из 8'}</span><b>${c[1]}</b><p>${c[2]}</p></div><div class="kc-s"><span class="kc-w">${c[3]}</span><span class="kc-r">${c[4] ? c[4].replace('Подарок: ', 'Подарок: ') : '<i class="impw"></i> +120 импульсов'}</span></div>${fin ? '' : '<button class="btn kc-go" data-step>Сделать</button>'}`;
+  document.querySelectorAll('#kCur .impw').forEach(e => e.outerHTML = IMP);
 };
 const stepUp = () => { if (done >= 7) return; done++; drawRoute(); const g = STEPS[done - 1][4];
   if (done === 7) celebrate('assets/pz/ac/t5.png', 'Сезон пройден!', 'Пакет «Бизнес+» подключён на три месяца. Экономия около 9 000 ₽.');
-  else celebrate('assets/pz/ac/' + STEPS[done - 1][0], g ? 'Открыт подарок' : '+500 баллов', g ? g + '. Он уже на вашем счёте.' : 'Шаг «' + STEPS[done - 1][1] + '» пройден. До приза — ' + (8 - done) + ' шага.'); };
+  else celebrate('assets/pz/ac/' + STEPS[done - 1][0], g ? 'Открыт подарок' : '+120 импульсов', g ? g + '. Он уже на вашем счёте.' : 'Шаг «' + STEPS[done - 1][1] + '» пройден. До приза — ' + (8 - done) + ' шага.'); };
 document.addEventListener('click', e => { if (e.target.closest('[data-step],[data-next]')) stepUp(); });
 
 /* ===== G2 · здоровье ===== */
@@ -708,7 +707,7 @@ drawSave();
 
 /* ===== G1 · поле ===== */
 const TP = [...Array(8)].map((_, i) => [44 + i * 116, i % 2 ? 110 : 190]);
-const PASS = [['t1', 'Защита', '+500'], ['t6', 'НДС', '+500'], ['t3', 'Копилка', 'Кешбэк 5 %'], ['t4', 'Акты сверки', '+500'], ['t2', 'Зарплата', '+500'], ['flag', 'Взносы', 'Карта за 0 ₽'], ['gem', 'Закрытие года', '+500'], ['t5', 'Приз сезона', '«Бизнес+» 3 мес']];
+const PASS = [['t1', 'Защита', '+120'], ['t6', 'НДС', '+120'], ['t3', 'Копилка', 'Кешбэк 5 %'], ['t4', 'Акты сверки', '+120'], ['t2', 'Зарплата', '+120'], ['flag', 'Взносы', 'Карта за 0 ₽'], ['gem', 'Закрытие года', '+120'], ['t5', 'Приз сезона', '«Бизнес+» 3 мес']];
 const drawBoard = () => {
   const cur = Math.min(done, 7);
   $('#pass').innerHTML = `<div class="ps-row">${PASS.map(([ic, t, r], i) => { const st = i < done ? 'd' : i === cur ? 'n' : 'l', fin = i === 7;
@@ -762,7 +761,7 @@ drawSave(); drawPillars();
 document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => { if (b.dataset.s === 'mono') { drawPillars(); setTimeout(drawJar, 50); } if (b.dataset.s === 'kit') setTimeout(drawBoard, 50); if (b.dataset.s === 'pulse') setTimeout(drawOrbit, 50); }));
 
 /* ===== экономика: импульсы и магазин ===== */
-const IMP = '<i class="imp" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M11 3.5 6 11h3.4L8.6 16.5 14 9h-3.5z" fill="#fff"/></svg></i>';
+
 
 const PTS = { kit: 1240, pulse: 860, mono: 1500 };
 const SHOP = {
