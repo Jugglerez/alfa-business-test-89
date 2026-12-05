@@ -7470,3 +7470,4 @@ body.c-pulse .roles{height:44px;padding:2px}
 body.c-pulse .roles > :not(.roles-thumb){width:56px!important;height:40px!important;padding:0!important;justify-content:center}
 body.c-pulse .roles-thumb{width:56px!important;height:40px!important}
 body.c-mono .roles{background:#F2F3F5!important}
+.pz-day > i{display:none!important}
