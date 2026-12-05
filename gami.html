@@ -334,6 +334,37 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .ax .chk li{display:flex;justify-content:space-between;gap:8px}.ax .chk li.ok{color:#fff}.ax .chk li em{font-style:normal;font-weight:700;white-space:nowrap}
 .ax .chk li.no em{color:#FF6B5E}
 
+
+/* магазин v2 */
+.legend-imp{font-size:14px;line-height:20px;color:var(--ink2);max-width:640px;margin:-8px 0 20px}
+.imp{width:18px;height:18px;flex:none}
+.wallet b{display:inline-flex;align-items:center;gap:6px}
+.si .bd{gap:6px;padding:14px}
+.si b{min-height:40px}
+.si p{-webkit-line-clamp:1;min-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.si .buy{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap}
+.si .buy b{min-height:0;font-size:14px;font-weight:800;display:inline}
+.si .buy s{font-size:12px;opacity:.6}
+.si .pr,.si .ft{display:none}
+
+
+/* шкалы v2 */
+.ax .chk{display:none}
+.ax .more{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:0;font-size:14px;line-height:20px;color:var(--ink2);text-align:left}
+.ax .more .mv{color:#C9C3FF;font-weight:600}
+.ax .chk-w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.ax.open .chk-w{grid-template-rows:1fr}
+.ax .chk-w > .chk{display:grid;gap:8px;overflow:hidden;min-height:0}
+.ax.open .chk-w > .chk{padding-top:4px}
+.ck-h{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-top:4px}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px}
+.ck span{flex:1;min-width:0}
+.ck.todo{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.05);color:#fff}
+.ck.todo em{font-style:normal;font-weight:700;font-size:12px;padding:2px 8px;border-radius:100px;background:rgba(168,158,255,.18);color:#C9C3FF;white-space:nowrap}
+.ck.ok{color:var(--ink2)}
+.ck.ok svg{width:16px;height:16px;flex:none;color:#A89EFF}
+.ax p{display:none}
+
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
@@ -422,7 +453,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         </div>
       </div>
     </div>
-    <section class="shop shop-kit"><div class="shop-h"><div><span class="k">Потратьте очки до 31 декабря</span><h2 class="h2">Магазин сезона</h2></div><div class="wallet"><span>Очки сезона</span><b id="pts-kit">0</b></div></div><div class="shop-g" id="shop-kit"></div></section>
+    <section class="shop shop-kit"><div class="shop-h"><div><span class="k">Потратьте очки до 31 декабря</span><h2 class="h2">Магазин сезона</h2></div><div class="wallet"><span>Импульсы</span><b><i class="impw"></i><span id="pts-kit">0</span></b></div></div><p class="legend-imp">Импульсы — очки сезона за действия, которые укрепляют бизнес. Тратятся только здесь, на сервисы банка и партнёров, и сгорают в конце квартала.</p><div class="shop-g" id="shop-kit"></div></section>
     <div class="why"><div><b>Что решает</b><p>Связывает обязательные дела и полезные продукты в один сюжет по календарю.</p></div><div><b>Почему хочется участвовать</b><p>Понятный финал с ценным призом, срок, промежуточные подарки и сравнение с похожими компаниями.</p></div><div><b>Что проверить на тесте</b><p>Доходят ли до приза и возвращаются ли к маршруту без напоминаний.</p></div></div>
   </section>
 
@@ -441,7 +472,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
     </div>
     <h2 class="h2" style="margin:24px 0 16px">Что поднимет индекс прямо сейчас</h2>
     <div class="p-axes" id="axes"></div>
-    <section class="shop shop-pulse"><div class="shop-h"><div><span class="k">Цены зависят от вашего уровня</span><h2 class="h2">Магазин сервисов</h2></div><div class="wallet"><span>Очки сезона</span><b id="pts-pulse">0</b></div></div><div class="shop-g" id="shop-pulse"></div></section>
+    <section class="shop shop-pulse"><div class="shop-h"><div><span class="k">Цены зависят от вашего уровня</span><h2 class="h2">Магазин сервисов</h2></div><div class="wallet"><span>Импульсы</span><b><i class="impw"></i><span id="pts-pulse">0</span></b></div></div><p class="legend-imp">Импульсы — очки сезона за действия, которые укрепляют бизнес. Тратятся только здесь, на сервисы банка и партнёров, и сгорают в конце квартала.</p><div class="shop-g" id="shop-pulse"></div></section>
     <div class="why"><div><b>Что решает</b><p>Отвечает на вопрос «всё ли в порядке с бизнесом» и подсказывает следующий шаг.</p></div><div><b>Почему хочется участвовать</b><p>Видимый рост индекса за одно действие, уровни с реальной выгодой: кешбэк, лимиты, ставка.</p></div><div><b>Что проверить на тесте</b><p>Понятны ли шкалы без объяснений и какие действия запускают чаще всего.</p></div></div>
   </section>
 
@@ -471,11 +502,11 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         <div class="flame"><span class="ringp"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle cx="32" cy="32" r="27" fill="none" stroke="url(#rg)" stroke-width="6" stroke-linecap="round" stroke-dasharray="127 170" transform="rotate(-90 32 32)"/><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A89EFF"/><stop offset="1" stop-color="#EF3124"/></linearGradient></defs></svg><i>9/12</i></span><div><b id="stN">9 мес</b><span>ни одного пропущенного платежа</span></div></div>
         <div class="pillars"><svg id="pil" viewBox="0 0 600 210" aria-hidden="true"></svg></div>
         <div class="legend"><span><i style="background:#EF3124"></i>без просрочек</span><span><i style="background:#A89EFF"></i>заморозка</span><span><i style="background:rgba(255,255,255,.3)"></i>текущий месяц</span></div>
-        <p>Ещё 3 месяца — и серия «Год без штрафов»: снижение комиссии за платежи на 20 %.</p>
+        <p>Ещё 3 месяца — и серия «Год без штрафов»:<br>снижение комиссии за платежи на 20 %.</p>
         <div class="foot"><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg> Заморозка: 1 в квартал</span><span class="chip r">Лучшая серия: 9 мес</span></div>
       </div>
     </div>
-    <section class="shop shop-mono"><div class="shop-h"><div><span class="k">Каждая покупка — рубли в цель года</span><h2 class="h2">Сэкономить ещё</h2></div><div class="wallet"><span>Очки сезона</span><b id="pts-mono">0</b></div></div><div class="shop-g" id="shop-mono"></div></section>
+    <section class="shop shop-mono"><div class="shop-h"><div><span class="k">Каждая покупка — рубли в цель года</span><h2 class="h2">Сэкономить ещё</h2></div><div class="wallet"><span>Импульсы</span><b><i class="impw"></i><span id="pts-mono">0</span></b></div></div><p class="legend-imp">Импульсы — очки сезона за действия, которые укрепляют бизнес. Тратятся только здесь, на сервисы банка и партнёров, и сгорают в конце квартала.</p><div class="shop-g" id="shop-mono"></div></section>
     <div class="why"><div><b>Что решает</b><p>Показывает пользу банка в деньгах и времени — самый честный аргумент для бизнеса.</p></div><div><b>Почему хочется участвовать</b><p>Растущая цифра экономии, цель года, рубежи с наградами и серия, которую жалко прерывать.</p></div><div><b>Что проверить на тесте</b><p>Верят ли цифрам экономии и мотивирует ли серия платить вовремя через банк.</p></div></div>
   </section>
 </div>
@@ -531,6 +562,8 @@ const AX = [
   { i: 't3', t: 'Документы', items: [['Акты сверки с контрагентами', 40, 1], ['Подписанные договоры', 30, 1], ['ЭДО подключён', 15, 1], ['Счета-фактуры без ошибок', 15, 0]] },
 ];
 AX.forEach(a => { Object.defineProperty(a, 'v', { get() { return a.items.reduce((s, x) => s + (x[2] ? x[1] : 0), 0); }, set() {} }); Object.defineProperty(a, 'd', { get() { const n = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1])[0]; return n ? n[1] : 0; } }); Object.defineProperty(a, 'a', { get() { const n = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1])[0]; return n ? n[0] : 'Готово'; } }); Object.defineProperty(a, 'p', { get() { const n = a.items.filter(x => !x[2]).length; return n ? `Не хватает ${n} ${n === 1 ? 'пункта' : 'пунктов'} из ${a.items.length}` : 'Все пункты выполнены'; }, set() {} }); });
+const OPEN = new Set();
+document.addEventListener('click', e => { const m = e.target.closest('[data-more]'); if (!m) return; const i = +m.dataset.more; OPEN.has(i) ? OPEN.delete(i) : OPEN.add(i); drawHealth(); });
 const doTop = a => { const n = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1])[0]; if (n) n[2] = 1; };
 const COL = ['#FF6B5E', '#EF3124', '#C9C3FF', '#897EFF', '#FF9A8F'];
 const LV = [['Уязвимый', 0, 'gem', 'Базовые условия'], ['Стабильный', 50, 't5', 'Кешбэк 1 % на сервисы'], ['Крепкий', 70, 't2', 'Лимит переводов ×2 и кешбэк 3 %'], ['Неуязвимый', 90, 't7', 'Ставка по кредиту −1 % и личный менеджер']];
@@ -544,11 +577,16 @@ let drawHealth = () => {
   const low = AX.reduce((m, a) => a.v < m.v ? a : m);
   $('#hVer').innerHTML = nx ? `До уровня «${nx[0]}» — <b>${nx[1] - idx} пунктов</b>. Быстрее всего поднимет «${low.t}». Нажмите на эту планету.` : '<b>Максимальный уровень.</b> Все выгоды открыты.';
   $('#ladder').innerHTML = LV.map((l, i) => `<div class="rung ${i < lv ? 'got' : i === lv ? 'cur' : 'lock'}">${i === lv ? '<span class="tag">Вы здесь</span>' : ''}<img src="assets/pz/ac/${l[2]}.png" alt=""><span>от ${l[1]} пунктов</span><b>${l[0]}</b><p>${l[3]}</p></div>`).join('');
-  $('#axes').innerHTML = AX.map((a, i) => `<div class="ax ${a.v < 50 ? 'low' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span><p>${a.p}</p><ul class="chk">${a.items.map(x => `<li class="${x[2] ? 'ok' : 'no'}"><span>${x[2] ? '✓' : '○'} ${x[0]}</span><em>${x[2] ? '+' : ''}${x[1]}</em></li>`).join('')}</ul><div class="go">${a.v >= 85 ? '<span class="ok">✓ В норме</span>' : `<button class="btn sm axb" data-ax="${i}"><span>${a.a}</span><em>+${a.d}</em></button>`}</div></div>`).join('');
+  const CK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('#axes').innerHTML = AX.map((a, i) => { const okN = a.items.filter(x => x[2]).length, todo = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1]), done = a.items.filter(x => x[2]), open = OPEN.has(i);
+    return `<div class="ax ${a.v < 50 ? 'low' : ''} ${open ? 'open' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span>
+      <button class="more" data-more="${i}"><span>${okN} из ${a.items.length} выполнено</span><span class="mv">${open ? 'Скрыть' : 'Подробнее'}</span></button>
+      <div class="chk-w"><div class="chk">${todo.length ? `<span class="ck-h">Можно добавить</span>${todo.map(x => `<div class="ck todo"><span>${x[0]}</span><em>+${x[1]}</em></div>`).join('')}` : ''}${done.length ? `<span class="ck-h">Уже есть</span>${done.map(x => `<div class="ck ok">${CK}<span>${x[0]}</span></div>`).join('')}` : ''}</div></div>
+      <div class="go">${a.d ? `<button class="btn sm axb" data-ax="${i}"><span>${todo[0][0]}</span><em>+${a.d}</em></button>` : '<span class="ok">Все пункты выполнены</span>'}</div></div>`; }).join('');
   if (lastLv >= 0 && lv > lastLv) setTimeout(() => celebrate(`assets/pz/ac/${LV[lv][2]}.png`, `Уровень «${LV[lv][0]}»`, `Открыто: ${LV[lv][3]}.`), 400);
   lastLv = lv;
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-ax]'); if (!b) return; const a = AX[+b.dataset.ax], d = a.d, before = lastLv; if (!d) return; doTop(a); drawHealth(); if (lastLv === before) celebrate(`assets/pz/ac/${a.i}.png`, `«${a.t}» +${d}`, 'Пункт выполнен, шкала выросла. +80 очков сезона.'); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-ax]'); if (!b) return; const a = AX[+b.dataset.ax], d = a.d, before = lastLv; if (!d) return; doTop(a); drawHealth(); if (lastLv === before) celebrate(`assets/pz/ac/${a.i}.png`, `«${a.t}» +${d}`, 'Пункт выполнен, шкала выросла. +80 импульсов.'); });
 
 /* ===== G3 · экономия и серия ===== */
 let saved = 48600;
@@ -622,12 +660,14 @@ $('#sAdd').addEventListener('click', () => dropCoins(10), true);
 drawSave(); drawPillars();
 document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => { if (b.dataset.s === 'mono') { drawPillars(); setTimeout(drawJar, 50); } if (b.dataset.s === 'kit') setTimeout(drawBoard, 50); if (b.dataset.s === 'pulse') setTimeout(drawOrbit, 50); }));
 
-/* ===== экономика: очки сезона и магазин ===== */
+/* ===== экономика: импульсы и магазин ===== */
+const IMP = '<svg class="imp" viewBox="0 0 20 20" aria-hidden="true"><defs><linearGradient id="impg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A89EFF"/><stop offset="1" stop-color="#EF3124"/></linearGradient></defs><circle cx="10" cy="10" r="10" fill="url(#impg)"/><path d="M11 3.5 6 11h3.4L8.6 16.5 14 9h-3.5z" fill="#fff"/></svg>';
+
 const PTS = { kit: 1240, pulse: 860, mono: 1500 };
 const SHOP = {
   kit: [['t5', 'Тариф на уровень выше', 'Месяц тарифа «Бизнес+» с бесплатными платежами', 900, 'Хит'], ['t3', 'Эквайринг −0,3 п.п.', 'Сниженная ставка на месяц', 700], ['gem', 'Карта за 0 ₽', 'Выпуск и год обслуживания бизнес-карты', 400], ['t4', 'Юрист на час', 'Проверка договора или консультация', 500], ['t2', 'Реклама на картах', 'Кредит 3 000 ₽ у партнёра', 300, 'Партнёр'], ['flag', 'Бизнес-клуб', 'Приглашение на закрытую встречу', 600]],
   pulse: [['t4', 'Месяц шаблонов и импорта', 'Поднимет «Автоматизацию» на 30', 600, null, 3], ['t6', 'Налоговая копилка Pro', 'Автоплатёж налогов на квартал', 500, null, 1], ['t1', 'Расширенная проверка', 'Контрагенты и суды — месяц', 400, null, 0], ['t2', 'Прогноз денег', 'Финансовая аналитика на месяц', 450, null, 2], ['t5', 'Личный менеджер', 'Месяц персонального сопровождения', 1200], ['t3', 'Ставка по депозиту +1 %', 'На остаток в течение месяца', 800]],
-  mono: [['t3', 'Эквайринг −0,3 п.п.', '', 700, null, null, 2600], ['t4', 'Месяц шаблонов', '', 400, null, null, 1400], ['t5', 'Бесплатные переводы физлицам', '', 600, null, null, 3100], ['gem', 'Карта за 0 ₽', '', 300, null, null, 1990], ['t6', 'Бухгалтер разберёт налоги', '', 900, null, null, 5000], ['t2', 'Терминал в аренду 0 ₽', '', 800, null, null, 4500]],
+  mono: [['t3', 'Эквайринг −0,3 п.п.', '', 700, null, null, 2600], ['t4', 'Месяц шаблонов', '', 400, null, null, 1400], ['t5', 'Бесплатные переводы физлицам', '', 600, null, null, 3100], ['gem', 'Карта за 0 ₽', '', 300, null, null, 1990], ['t6', 'Бухгалтер разберёт налоги', '', 900, null, null, 5000], ['t2', 'Аренда терминала бесплатно', '', 800, null, null, 4500]],
 };
 const owned = { kit: new Set(), pulse: new Set(), mono: new Set() };
 const disc = () => { const idx = Math.round(AX.reduce((s, a) => s + a.v, 0) / AX.length); return idx >= 90 ? .2 : idx >= 70 ? .1 : 0; };
@@ -635,10 +675,10 @@ const drawShop = v => {
   count($('#pts-' + v), PTS[v]);
   const low = AX.reduce((m, a, i) => a.v < AX[m].v ? i : m, 0), d = v === 'pulse' ? disc() : 0;
   $('#shop-' + v).innerHTML = SHOP[v].map(([ic, t, p, price, tag, ax, save], i) => { const pr = Math.round(price * (1 - d)), rec = v === 'pulse' && ax === low, own = owned[v].has(i);
-    return `<div class="si ${own ? 'own' : ''} ${rec ? 'rec' : ''}"><div class="st">${tag || rec ? `<span class="tg">${rec ? 'Совет банка' : tag}</span>` : ''}<img src="assets/pz/ac/${ic}.png" alt=""></div><div class="bd"><b>${t}</b>${v === 'mono' ? `<p class="sv">Сбережёт ≈ ${fmt(save)}${NB}₽ в год</p>` : `<p>${p}</p>`}<div class="ft"><span class="pr">${fmt(pr)}${NB}оч.${d && pr !== price ? `<s>${fmt(price)}</s>` : ''}</span><button class="buy" data-buy="${v}:${i}">${own ? 'Куплено' : 'Взять'}</button></div></div></div>`; }).join('');
+    return `<div class="si ${own ? 'own' : ''} ${rec ? 'rec' : ''}"><div class="st">${tag || rec ? `<span class="tg">${rec ? 'Совет банка' : tag}</span>` : ''}<img src="assets/pz/ac/${ic}.png" alt=""></div><div class="bd"><b>${t}</b><p class="${v === 'mono' ? 'sv' : ''}">${v === 'mono' ? `Сбережёт ≈ ${fmt(save)}${NB}₽ в${NB}год` : p}</p><button class="buy" data-buy="${v}:${i}">${own ? 'Подключено' : `<span>Взять за</span>${IMP}<b>${fmt(pr)}</b>${d && pr !== price ? `<s>${fmt(price)}</s>` : ''}`}</button></div></div>`; }).join('');
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-buy]'); if (!b) return; const [v, i] = b.dataset.buy.split(':'), it = SHOP[v][+i], pr = Math.round(it[3] * (1 - (v === 'pulse' ? disc() : 0)));
-  if (PTS[v] < pr) { celebrate(`assets/pz/ac/${it[0]}.png`, 'Не хватает очков', `Нужно ещё ${fmt(pr - PTS[v])} очков. Их дают за шаги, рост шкал и серию без просрочек.`); return; }
+  if (PTS[v] < pr) { celebrate(`assets/pz/ac/${it[0]}.png`, 'Не хватает импульсов', `Нужно ещё ${fmt(pr - PTS[v])}. Импульсы дают за шаги маршрута, рост шкал и серию без просрочек.`); return; }
   PTS[v] -= pr; owned[v].add(+i);
   if (v === 'pulse' && it[5] != null) { doTop(AX[it[5]]); drawHealth(); }
   if (v === 'mono') { saved += it[6]; drawSave(); }
@@ -646,6 +686,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-buy]
 });
 /* очки за действия */
 document.addEventListener('click', e => { if (e.target.closest('[data-step],[data-next]')) { PTS.kit += 120; drawShop('kit'); } if (e.target.closest('[data-ax]')) { PTS.pulse += 80; setTimeout(() => drawShop('pulse'), 50); } if (e.target.closest('#sAdd')) { PTS.mono += 150; setTimeout(() => drawShop('mono'), 50); } }, true);
+document.querySelectorAll('.impw').forEach(e => e.outerHTML = IMP);
 ['kit', 'pulse', 'mono'].forEach(drawShop);
 
 show(new URLSearchParams(location.search).get('s') || 'kit');
@@ -656,7 +697,7 @@ setTimeout(() => { drawBoard(); drawOrbit(); drawJar(); }, 60); addEventListener
   const SH = 'в|во|и|на|с|со|к|ко|о|об|у|а|но|по|за|из|от|до|не|ни|что|как|для|без|под|над|при|или|же|то|про|через|это|уже|ещё';
   const re = new RegExp(String.raw`(^|[\s(« ])(` + SH + String.raw`)[ \t\r\n]+`, 'giu');
   const fix = s => { for (let i = 0, p; i < 4 && p !== s; i++) { p = s; s = s.replace(re, (m, a, w) => a + w + NB); }
-    return s.replace(/ ([—–]) /g, NB + '$1 ').replace(/(\d) (₽|%|ч|мес|мин|дней|часов|минуты|баллов|шагов|шага|компаний|пунктов|раз|млн|тыс|контрагент\S*|платеж\S*|платёж\S*)/gu, '$1' + NB + '$2').replace(/(\d) (\d{3})/g, '$1' + NB + '$2'); };
+    return s.replace(/ ([—–]) /g, NB + '$1 ').replace(/(\d) (₽|%|ч|мес|мин|дней|часов|минуты|баллов|шагов|шага|компаний|пунктов|раз|млн|тыс|контрагент\S*|платеж\S*|платёж\S*)/gu, '$1' + NB + '$2').replace(/(\d) (\d{3})/g, '$1' + NB + '$2').replace(/ ([^\s ]{1,4}(?: [^\s]{1,3})?)([.,!?»%]?)$/u, NB + '$1$2'); };
   const run = r => { const w = document.createTreeWalker(r, 4), l = []; while (w.nextNode()) l.push(w.currentNode);
     l.forEach(n => { const pe = n.parentElement; if (!pe || /^(SCRIPT|STYLE)$/.test(pe.tagName)) return; const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }); };
   let busy = false; new MutationObserver(() => { if (busy) return; busy = true; run(document.body); busy = false; }).observe(document.body, { childList: true, subtree: true, characterData: true });
