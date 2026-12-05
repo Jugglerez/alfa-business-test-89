@@ -24,7 +24,7 @@ img{display:block}
 @keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .k{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
 .h2{font:700 24px/32px 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:16px;font-size:16px;font-weight:600;line-height:20px;text-align:center;transition:transform .2s var(--ease),filter .2s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;white-space:nowrap;border-radius:16px;font-size:16px;font-weight:600;line-height:20px;text-align:center;transition:transform .2s var(--ease),filter .2s,background .2s}
 .btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
 .btn.sm{min-height:40px;padding:8px 16px;font-size:14px;border-radius:12px}
 .pts{display:inline-flex;align-items:center;gap:4px;height:28px;line-height:16px;padding:0 10px;border-radius:100px;background:#897EFF;color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
@@ -142,7 +142,10 @@ body.s-pulse{--bg:#0B0B0D;--card:rgba(255,255,255,.04);--ink:#fff;--ink2:rgba(25
 .ax .bar i{display:block;height:100%;border-radius:8px;transition:width 1s var(--ease)}
 .ax p{font-size:14px;line-height:20px;color:var(--ink2);flex:1}
 .ax .go{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ax .go .btn{background:#fff;color:#0B0B0D}
+.ax .go{display:block}
+.ax .go .axb{width:100%;justify-content:space-between;background:rgba(255,255,255,.08);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ax .go .axb:hover{background:rgba(255,255,255,.14);filter:none}
+.ax .go .axb em{font-style:normal;font-size:14px;font-weight:700;color:#C9C3FF}
 .ax.low{background:linear-gradient(180deg,rgba(239,49,36,.14),rgba(255,255,255,.03))}
 .ax.low .v{color:#FF6B5E}
 .ax .ok{font-size:14px;font-weight:600;color:var(--ink2)}
@@ -255,6 +258,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
   .m-hero,.m-ach,.m-src,.m-str{grid-column:1 / -1}
 }
 @media (max-width:768px){
+  .orbit .pl b{display:none}
   .orbit{height:auto;padding-top:24px}.orbit .hint{position:static;max-width:none;margin-bottom:8px}.orbit .stage{position:relative;inset:auto;height:340px}
   .orbit .pl{width:56px;height:56px;margin:-28px}.orbit .pl img{width:44px;height:44px}.orbit .core{width:104px;height:104px;margin:-52px}.orbit .core b{font-size:36px;line-height:36px}
   .wrap{padding:16px 16px 64px}
@@ -362,7 +366,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
           <div class="big" id="sBig">48 600<span> ₽</span></div>
           <div class="goal"><div class="tr"><i id="sGoal"></i></div><span id="sGoalT">Цель года — 60 000 ₽. Осталось 11 400 ₽</span></div>
           <div class="row"><div><b id="sH">31 ч</b><span>не потрачено на рутину</span></div><div><b>0 ₽</b><span>штрафов и пеней</span></div></div>
-          <button class="btn" id="sAdd">Подключить шаблоны · +4 200 ₽ в год</button>
+          <button class="btn" id="sAdd">Подключить шаблоны · +4 200 ₽</button>
         </div>
         <svg class="rays" id="rays" aria-hidden="true"></svg><div class="jar" id="jar"><b id="jpct">81%</b><span>цели года</span></div>
       </div>
@@ -448,7 +452,7 @@ let drawHealth = () => {
   const low = AX.reduce((m, a) => a.v < m.v ? a : m);
   $('#hVer').innerHTML = nx ? `До уровня «${nx[0]}» — <b>${nx[1] - idx} пунктов</b>. Быстрее всего поднимет «${low.t}».` : '<b>Максимальный уровень.</b> Все выгоды открыты.';
   $('#ladder').innerHTML = LV.map((l, i) => `<div class="rung ${i < lv ? 'got' : i === lv ? 'cur' : 'lock'}">${i === lv ? '<span class="tag">Вы здесь</span>' : ''}<img src="assets/pz/ac/${l[2]}.png" alt=""><span>от ${l[1]} пунктов</span><b>${l[0]}</b><p>${l[3]}</p></div>`).join('');
-  $('#axes').innerHTML = AX.map((a, i) => `<div class="ax ${a.v < 50 ? 'low' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span><p>${a.p}</p><div class="go">${a.v >= 85 ? '<span class="ok">✓ В норме</span>' : `<span class="pts">+${a.d} к шкале</span><button class="btn sm" data-ax="${i}">${a.a}</button>`}</div></div>`).join('');
+  $('#axes').innerHTML = AX.map((a, i) => `<div class="ax ${a.v < 50 ? 'low' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span><p>${a.p}</p><div class="go">${a.v >= 85 ? '<span class="ok">✓ В норме</span>' : `<button class="btn sm axb" data-ax="${i}"><span>${a.a}</span><em>+${a.d}</em></button>`}</div></div>`).join('');
   if (lastLv >= 0 && lv > lastLv) setTimeout(() => celebrate(`assets/pz/ac/${LV[lv][2]}.png`, `Уровень «${LV[lv][0]}»`, `Открыто: ${LV[lv][3]}.`), 400);
   lastLv = lv;
 };
