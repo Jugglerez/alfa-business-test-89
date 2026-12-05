@@ -3621,22 +3621,42 @@ function hbcDetail(x, i) {
   return `<div class="hbc-dh"><b>${dt}</b><span>остаток ≈ ${(x.b / 1e6).toFixed(1).replace('.', ',')}${NB}млн${NB}₽</span></div>${x.ev.length ? `<ul class="hbc-ev">${x.ev.map(e => `<li><span>${esc(e[0])}</span><b class="${e[1] > 0 ? 'in' : ''}">${fmt(e[1])}</b></li>`).join('')}</ul>` : '<p class="hbc-none">Платежей не запланировано</p>'}`;
 }
 function hubForecast() {
-  const D = hbcDays(), sel = window.__hbcSel ?? -1, mn = Math.min(...D.map(x => x.b)) * .9, mx = Math.max(...D.map(x => x.b));
-  return `<div class="hub-bal-chart"><div class="hbc-k"><span>Прогноз остатка на 30 дней</span><b>≈ ${(D[29].b / 1e6).toFixed(1).replace('.', ',')}${NB}млн${NB}₽ к 3 января</b></div>
-    <div class="hbc-bars" role="listbox" aria-label="Дни прогноза">${D.map((x, i) => `<button type="button" class="hbc-b ${i === sel ? 'on' : ''} ${x.ev.length ? 'has' : ''}" data-hbc="${i}" role="option" aria-selected="${i === sel}" aria-label="${x.d.getDate()}.${x.d.getMonth() + 1}"><i style="height:${Math.max(8, Math.round((x.b - mn) / (mx - mn) * 100))}%"></i></button>`).join('')}</div>
-    <div class="hbc-x"><span>Сегодня</span><span>12 дек</span><span>19 дек</span><span>26 дек</span><span>3 янв</span></div>
-    <div class="hbc-d" aria-live="polite" ${sel < 0 ? "hidden" : ""}>${sel < 0 ? "" : hbcDetail(D[sel], sel)}</div></div>`;
+  const N = window.__hbcN || 30, A = hbcDays(), D = A.slice(0, N), sel = window.__hbcSel ?? -1, mn = Math.min(...A.map(x => x.b)) * .9, mx = Math.max(...A.map(x => x.b));
+  const WD = ['вс','пн','вт','ср','чт','пт','сб'], lab = x => `${x.d.getDate()} ${['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'][x.d.getMonth()]}`;
+  const ticks = N === 7 ? D.map((x, i) => `<span>${i ? WD[x.d.getDay()] + ' ' + x.d.getDate() : 'Сегодня'}</span>`).join('') : N === 14 ? [0, 4, 9, 13].map(i => `<span>${i ? lab(D[i]) : 'Сегодня'}</span>`).join('') : '<span>Сегодня</span><span class="hbc-xm">12 дек</span><span>19 дек</span><span class="hbc-xm">26 дек</span><span>3 янв</span>';
+  const up = A.flatMap((x, i) => x.ev.map(e => ({ i, x, e }))).filter(o => o.i > 0).slice(0, 3);
+  const fmt = v => (v > 0 ? '+' : '−') + Math.abs(v).toLocaleString('ru-RU') + NB + '₽';
+  return `<div class="hub-bal-chart" data-n="${N}"><div class="hbc-k"><span>Прогноз остатка</span><span class="hbc-per" role="tablist" aria-label="Период">${[[7, 'Неделя'], [14, '2 недели'], [30, 'Месяц']].map(([n, t]) => `<button type="button" role="tab" class="${n === N ? 'on' : ''}" aria-selected="${n === N}" data-hbc-n="${n}">${t}</button>`).join('')}</span></div>
+    <div class="hbc-bars" aria-label="Проведите пальцем по графику, чтобы увидеть платежи по дням">${D.map((x, i) => `<button type="button" class="hbc-b ${i === sel ? 'on' : ''} ${x.ev.length ? 'has' : ''}" data-hbc="${i}" aria-label="${x.d.getDate()}.${x.d.getMonth() + 1}"><i style="height:${Math.max(8, Math.round((x.b - mn) / (mx - mn) * 100))}%"></i></button>`).join('')}</div>
+    <div class="hbc-x">${ticks}</div>
+    <div class="hbc-d" aria-live="polite" ${sel < 0 || sel >= N ? 'hidden' : ''}>${sel < 0 || sel >= N ? '' : hbcDetail(D[sel], sel)}</div>
+    <div class="hbc-up"><span class="hbc-up-k">Ближайшие платежи</span>${up.map(o => `<button type="button" class="hbc-up-r" data-hbc-go="${o.i}"><span>${lab(o.x)}</span><b>${esc(o.e[0])}</b><i class="${o.e[1] > 0 ? 'in' : ''}">${fmt(o.e[1])}</i></button>`).join('')}</div></div>`;
 }
-document.addEventListener('click', e => {
-  if (!e.target.closest('[data-hbc], .hbc-d')) document.querySelectorAll('.hbc-d:not([hidden])').forEach(t => { t.hidden = true; window.__hbcSel = -1; t.closest('.hub-bal-chart').querySelectorAll('.hbc-b.on').forEach(x => x.classList.remove('on')); });
-  const b = e.target.closest('[data-hbc]'); if (!b) return;
-  const box = b.closest('.hub-bal-chart'), tip = box.querySelector('.hbc-d'), i = window.__hbcSel === +b.dataset.hbc ? -1 : +b.dataset.hbc; window.__hbcSel = i;
-  box.querySelectorAll('[data-hbc]').forEach(x => { const on = +x.dataset.hbc === i; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
-  if (i < 0) { tip.hidden = true; return; }
+function hbcPick(box, i, keep) {
+  const tip = box.querySelector('.hbc-d'), b = box.querySelector(`[data-hbc="${i}"]`);
+  window.__hbcSel = i;
+  box.querySelectorAll('[data-hbc]').forEach(x => x.classList.toggle('on', +x.dataset.hbc === i));
+  if (i < 0 || !b) { tip.hidden = true; return; }
   tip.innerHTML = hbcDetail(hbcDays()[i], i); tip.hidden = false;
   const br = b.getBoundingClientRect(), cr = box.getBoundingClientRect(), bars = box.querySelector('.hbc-bars').getBoundingClientRect(), w = tip.offsetWidth;
   tip.style.left = Math.max(0, Math.min(cr.width - w, br.left - cr.left + br.width / 2 - w / 2)) + 'px';
-  tip.style.bottom = (cr.bottom - bars.top + 8) + 'px';
+  if (matchMedia('(max-width: 768px)').matches) { tip.style.bottom = 'auto'; tip.style.top = (bars.bottom - cr.top + 32) + 'px'; } else { tip.style.top = 'auto'; tip.style.bottom = (cr.bottom - bars.top + 8) + 'px'; }
+}
+const hbcAt = (bars, x) => { const r = bars.getBoundingClientRect(), n = bars.children.length; return Math.max(0, Math.min(n - 1, Math.floor((x - r.left) / r.width * n))); };
+let hbcDrag = null;
+let hbcPin = -1;
+document.addEventListener('pointerdown', e => { const bars = e.target.closest('.hbc-bars'); if (!bars) return; hbcDrag = bars; hbcPin = hbcAt(bars, e.clientX); hbcPick(bars.closest('.hub-bal-chart'), hbcAt(bars, e.clientX)); });
+document.addEventListener('pointermove', e => {
+  if (hbcDrag) { hbcPick(hbcDrag.closest('.hub-bal-chart'), hbcAt(hbcDrag, e.clientX)); return; }
+  if (e.pointerType !== 'mouse') return; const bars = e.target.closest('.hbc-bars'); if (bars) hbcPick(bars.closest('.hub-bal-chart'), hbcAt(bars, e.clientX)); else { const box = document.querySelector('.hub-bal-chart'); if (box && window.__hbcSel >= 0 && window.__hbcSel !== hbcPin && !e.target.closest('.hbc-d')) hbcPick(box, hbcPin); }
+});
+document.addEventListener('pointerup', () => { if (hbcDrag) hbcPin = window.__hbcSel; hbcDrag = null; });
+document.addEventListener('pointercancel', () => { hbcDrag = null; });
+document.addEventListener('click', e => {
+  const n = e.target.closest('[data-hbc-n]'), g = e.target.closest('[data-hbc-go]');
+  if (n) { window.__hbcN = +n.dataset.hbcN; window.__hbcSel = -1; const box = n.closest('.hub-bal-chart'); box.outerHTML = hubForecast(); return; }
+  if (g) { const i = +g.dataset.hbcGo, box = g.closest('.hub-bal-chart'); if (i >= (window.__hbcN || 30)) { window.__hbcN = 30; box.outerHTML = hubForecast(); } const nb = document.querySelector('.hub-bal-chart'); hbcPick(nb, i); return; }
+  if (!e.target.closest('.hub-bal-chart')) { hbcPin = -1; document.querySelectorAll('.hub-bal-chart').forEach(b => { if (window.__hbcSel >= 0) hbcPick(b, -1); }); }
 });
 
 /* Мобилка: баланс сворачивается в одну строку, шеврон раскрывает подробности */

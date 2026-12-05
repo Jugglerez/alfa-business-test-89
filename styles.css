@@ -7622,3 +7622,31 @@ body:not(.c-pulse) .hub-qa.main{background:#fff!important;color:rgba(3,3,6,.88)!
 .hbc-d .hbc-dh{flex-direction:column;gap:0;margin-bottom:8px}
 @keyframes hbcIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .hub-balance > .hub-bal-sub{order:1!important}
+/* прогноз: период, перетаскивание, ближайшие платежи */
+.hbc-k{align-items:center!important}
+.hbc-per{display:inline-flex;gap:2px;padding:2px;border-radius:12px;background:rgba(30,43,68,.08)}
+.hbc-per button{height:32px;padding:0 12px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;font-weight:500;color:rgba(3,3,6,.7);cursor:pointer;white-space:nowrap}
+.hbc-per button.on{background:#fff;color:#0B0B0D;box-shadow:0 1px 4px rgba(11,31,53,.12)}
+.hbc-bars{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+.hub-bal-chart[data-n="7"] .hbc-bars{gap:12px}
+.hub-bal-chart[data-n="14"] .hbc-bars{gap:8px}
+.hub-bal-chart[data-n="7"] .hbc-b i{border-radius:8px 8px 4px 4px}
+.hbc-x{display:flex;justify-content:space-between}
+.hub-bal-chart[data-n="7"] .hbc-x span{flex:1;text-align:center}
+.hbc-up{display:grid;gap:4px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(9,12,37,.08)}
+.hbc-up-k{font-size:14px;line-height:20px;color:rgba(4,4,19,.55);margin-bottom:4px}
+.hbc-up-r{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
+.hbc-up-r:hover b{text-decoration:underline}
+.hbc-up-r span{font-size:14px;color:rgba(4,4,19,.55);white-space:nowrap}
+.hbc-up-r b{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbc-up-r i{font-style:normal;font-size:14px;font-weight:600;white-space:nowrap}
+@media (max-width:768px){
+  .hbc-k{flex-direction:column;align-items:flex-start!important;gap:8px}
+  .hbc-per{width:100%}.hbc-per button{flex:1}
+  .hbc-xm{display:none}
+  .hub-bal-chart[data-n="7"] .hbc-x span{font-size:12px}
+}
+@media (max-width:768px){
+  .hub-bal-chart:is([data-n="7"],[data-n="14"]) .hbc-x span{display:block!important}
+  .hub-bal-chart[data-n="7"] .hbc-x span{font-size:11px}
+}
