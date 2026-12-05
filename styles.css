@@ -7456,3 +7456,8 @@ body .pz-n.hot, body :is(.pz-n,.pz-dc-n,.cnt,.badge,.has-n::after).hot, body.c-m
   .who > .who-ic.has-n,.who > [aria-label="Уведомления"]{margin-left:auto!important}
   .who > .who-burger{margin-left:-4px!important}
 }
+/* Пульс и Графит: логотип в круге — рифмуется с пилюлей шапки */
+body.c-pulse .brand-mark{border-radius:50%;overflow:hidden;background:#EF3124;box-shadow:0 8px 24px rgba(239,49,36,.35)}
+body.c-pulse .brand-mark svg{transform:scale(1.26)}
+body.c-pulse .lab-toggle{border-radius:50%!important;overflow:hidden}
+body.c-pulse .lab-toggle svg{transform:scale(1.26)}
