@@ -7525,3 +7525,13 @@ body:not(.c-pulse) :is(.lab-toggle,.brand-mark) svg{transform:scale(1.2)}
   .hub-balance > .hub-card-art.hub-stack{display:none!important}
   .hub-balance > :not(.hub-card-art){max-width:none}
 }
+/* Инбокс: шапка очереди — перенос по содержимому, без вертикального текста */
+body .ihead{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:12px!important;row-gap:12px!important}
+body .ihead > .ck{flex:none;width:32px}
+body .ihead > span:not(.isort){flex:1 1 160px!important;min-width:160px!important;white-space:normal}
+body .ihead > .isort{flex:none}
+body .ihead > .ihead-go{flex:1 0 auto;white-space:nowrap}
+body .ihead .isort button{white-space:nowrap}
+body .ilist{grid-template-columns:minmax(0,1fr)!important;min-width:0}body .ilist > *{min-width:0}
+body .pager{flex-wrap:wrap!important;row-gap:8px;column-gap:12px}body .pager > *{flex:none;white-space:nowrap}body .pager .pager-size{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:4px}
+.doc-fields > div:nth-child(3){grid-column:1 / -1}.doc-fields > div:nth-child(3) dd{white-space:nowrap}
