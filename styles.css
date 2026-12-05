@@ -7332,3 +7332,5 @@ body.c-pulse:not(.c-mono) .pz-qa .pz-qa-b.main:hover{background:rgba(255,255,255
   .pz-qa .pz-qa-b,body.c-mono .pz-qa .pz-qa-b{flex:0 0 auto!important;width:auto!important;scroll-snap-align:start}
   .pz-qa .pz-qa-b span,body.c-mono .pz-qa .pz-qa-b span{overflow:visible;text-overflow:clip;white-space:nowrap}
 }
+.pz-main > section{align-self:stretch!important}
+body .pz-main > section.pz-cases,body .pz-main > section.pz-today{align-self:stretch!important}
