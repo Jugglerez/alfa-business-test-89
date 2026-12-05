@@ -156,6 +156,7 @@ body.s-pulse{--bg:#0B0B0D;--card:rgba(255,255,255,.04);--ink:#fff;--ink2:rgba(25
 .ax .go{display:block}
 .ax .go .axb{width:100%;justify-content:space-between;background:rgba(255,255,255,.08);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .ax .go .axb:hover{background:rgba(255,255,255,.14);filter:none}
+.ax .go .axb span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .ax .go .axb em{font-style:normal;font-size:14px;font-weight:700;color:#C9C3FF}
 .ax.low{background:linear-gradient(180deg,rgba(239,49,36,.14),rgba(255,255,255,.03))}
 .ax.low .v{color:#FF6B5E}
@@ -292,6 +293,47 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
 .pillars .p{transition:transform .8s var(--spring)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.6);position:relative;z-index:1}.legend i{display:inline-block;width:8px;height:16px;border-radius:8px;margin-right:6px;vertical-align:-3px}
 
+
+/* ===== магазин сервисов (общий слой экономики) ===== */
+.shop{margin-top:16px;padding:24px;border-radius:32px;background:var(--card)}
+.shop-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.wallet{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:100px;background:var(--fill)}
+.wallet span{font-size:14px;color:var(--ink2)}
+.wallet b{font:800 20px/28px 'Inter Tight',Inter,sans-serif;padding:4px 14px;border-radius:100px;background:linear-gradient(90deg,#897EFF,#EF3124);color:#fff}
+.shop-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+@media (max-width:1280px){.shop-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.shop-g{grid-template-columns:repeat(2,minmax(0,1fr))}.si .ft{flex-direction:column;align-items:stretch}.si .buy{width:100%}}
+.si{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--bg);transition:transform .35s var(--spring),box-shadow .35s}
+.si:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.12)}
+.si .st{position:relative;height:104px;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 40%,rgba(255,255,255,.9),rgba(255,255,255,0) 90%)}
+.si .st img{width:76px;height:76px;object-fit:contain}
+.si .tg{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:100px;background:#fff;color:#0B0B0D}
+.si .bd{flex:1;display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}
+.si b{font-size:14px;line-height:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:40px}
+.si p{font-size:12px;line-height:16px;color:var(--ink2);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:32px}
+.si .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.si .pr{display:flex;align-items:baseline;gap:6px;font-weight:800;font-size:16px;white-space:nowrap}
+.si .pr s{font-size:12px;font-weight:600;color:var(--ink3)}
+.si .buy{min-height:36px;padding:6px 14px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;transition:filter .2s}
+.si.own .buy{opacity:.5;pointer-events:none}
+.si.rec{box-shadow:0 16px 32px rgba(239,49,36,.18)}
+.shop-kit .si .buy{background:#0B1F35;color:#fff}
+.shop-kit .si .st{background:radial-gradient(70% 70% at 50% 40%,#fff,#EEF0F3 90%)}
+.shop-kit{background:#fff}
+.shop-pulse{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.shop-pulse .si{background:rgba(255,255,255,.05)}
+.shop-pulse .si .st{background:radial-gradient(60% 60% at 50% 45%,rgba(239,49,36,.25),transparent 80%)}
+.shop-pulse .si .buy{background:rgba(255,255,255,.1);color:#fff}
+.shop-pulse .wallet{background:rgba(255,255,255,.08)}
+.shop-pulse .si.rec{background:linear-gradient(180deg,rgba(239,49,36,.18),rgba(255,255,255,.04));box-shadow:0 16px 32px rgba(239,49,36,.2)}
+.shop-mono{background:#fff}
+.shop-mono .si .buy{background:#0B0B0D;color:#fff}
+.shop-mono .si .sv{font-size:12px;font-weight:700;color:#5B4FE0}
+.shop-mono .si .st{background:radial-gradient(70% 70% at 50% 40%,#fff,#ECEDF0 90%)}
+.ax .chk{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:13px;line-height:18px;color:var(--ink2)}
+.ax .chk li{display:flex;justify-content:space-between;gap:8px}.ax .chk li.ok{color:#fff}.ax .chk li em{font-style:normal;font-weight:700;white-space:nowrap}
+.ax .chk li.no em{color:#FF6B5E}
+
 /* адаптив */
 @media (max-width:1100px){
   .k-hero,.k-grid,.p-hero{grid-template-columns:minmax(0,1fr)}
@@ -380,6 +422,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         </div>
       </div>
     </div>
+    <section class="shop shop-kit"><div class="shop-h"><div><span class="k">Потратьте очки до 31 декабря</span><h2 class="h2">Магазин сезона</h2></div><div class="wallet"><span>Очки сезона</span><b id="pts-kit">0</b></div></div><div class="shop-g" id="shop-kit"></div></section>
     <div class="why"><div><b>Что решает</b><p>Связывает обязательные дела и полезные продукты в один сюжет по календарю.</p></div><div><b>Почему хочется участвовать</b><p>Понятный финал с ценным призом, срок, промежуточные подарки и сравнение с похожими компаниями.</p></div><div><b>Что проверить на тесте</b><p>Доходят ли до приза и возвращаются ли к маршруту без напоминаний.</p></div></div>
   </section>
 
@@ -398,6 +441,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
     </div>
     <h2 class="h2" style="margin:24px 0 16px">Что поднимет индекс прямо сейчас</h2>
     <div class="p-axes" id="axes"></div>
+    <section class="shop shop-pulse"><div class="shop-h"><div><span class="k">Цены зависят от вашего уровня</span><h2 class="h2">Магазин сервисов</h2></div><div class="wallet"><span>Очки сезона</span><b id="pts-pulse">0</b></div></div><div class="shop-g" id="shop-pulse"></div></section>
     <div class="why"><div><b>Что решает</b><p>Отвечает на вопрос «всё ли в порядке с бизнесом» и подсказывает следующий шаг.</p></div><div><b>Почему хочется участвовать</b><p>Видимый рост индекса за одно действие, уровни с реальной выгодой: кешбэк, лимиты, ставка.</p></div><div><b>Что проверить на тесте</b><p>Понятны ли шкалы без объяснений и какие действия запускают чаще всего.</p></div></div>
   </section>
 
@@ -431,6 +475,7 @@ body.s-mono{--bg:#EDEEF0;--card:#fff;--ink:#0B0B0D;--ink2:rgba(11,11,13,.6);--in
         <div class="foot"><span class="chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg> Заморозка: 1 в квартал</span><span class="chip r">Лучшая серия: 9 мес</span></div>
       </div>
     </div>
+    <section class="shop shop-mono"><div class="shop-h"><div><span class="k">Каждая покупка — рубли в цель года</span><h2 class="h2">Сэкономить ещё</h2></div><div class="wallet"><span>Очки сезона</span><b id="pts-mono">0</b></div></div><div class="shop-g" id="shop-mono"></div></section>
     <div class="why"><div><b>Что решает</b><p>Показывает пользу банка в деньгах и времени — самый честный аргумент для бизнеса.</p></div><div><b>Почему хочется участвовать</b><p>Растущая цифра экономии, цель года, рубежи с наградами и серия, которую жалко прерывать.</p></div><div><b>Что проверить на тесте</b><p>Верят ли цифрам экономии и мотивирует ли серия платить вовремя через банк.</p></div></div>
   </section>
 </div>
@@ -479,12 +524,14 @@ document.addEventListener('click', e => { if (e.target.closest('[data-step],[dat
 /* ===== G2 · здоровье ===== */
 const _hv = () => {};
 const AX = [
-  { i: 't1', t: 'Защита от блокировок', v: 90, p: 'Проверка контрагентов включена', a: 'Готово', d: 0 },
-  { i: 't6', t: 'Налоги', v: 40, p: 'Копилки нет: 186 400 ₽ к 28 декабря платите из оборота', a: 'Включить копилку', d: 30 },
-  { i: 't2', t: 'Денежный поток', v: 70, p: '20 декабря остаток упадёт до 10,5 млн ₽', a: 'Перенести платёж', d: 15 },
-  { i: 't4', t: 'Автоматизация', v: 35, p: '14 ручных платежей одному контрагенту за месяц', a: 'Создать шаблон', d: 30 },
-  { i: 't3', t: 'Документы', v: 85, p: 'Акты сверки есть у 31 контрагента из 40', a: 'Отправить акты', d: 10 },
+  { i: 't1', t: 'Защита от блокировок', items: [['Проверка контрагентов включена', 40, 1], ['Подпись с подтверждением', 30, 1], ['Нет платежей новым получателям без проверки', 20, 1], ['Уведомления о блокировках', 10, 0]] },
+  { i: 't6', t: 'Налоги', items: [['Налоговая копилка', 40, 0], ['Налоги без просрочек 2 из 3', 30, 1], ['Календарь налогов', 10, 1], ['Автоплатёж налогов', 20, 0]] },
+  { i: 't2', t: 'Денежный поток', items: [['Остаток выше недельных расходов', 40, 1], ['Прогноз денег включён', 20, 1], ['Нет кассового разрыва 20 декабря', 30, 0], ['Резерв на счёте', 10, 1]] },
+  { i: 't4', t: 'Автоматизация', items: [['Шаблоны для частых платежей', 30, 0], ['Импорт реестров из 1С', 25, 1], ['Автовыгрузка выписки', 25, 0], ['Зарплатный реестр', 20, 1]] },
+  { i: 't3', t: 'Документы', items: [['Акты сверки с контрагентами', 40, 1], ['Подписанные договоры', 30, 1], ['ЭДО подключён', 15, 1], ['Счета-фактуры без ошибок', 15, 0]] },
 ];
+AX.forEach(a => { Object.defineProperty(a, 'v', { get() { return a.items.reduce((s, x) => s + (x[2] ? x[1] : 0), 0); }, set() {} }); Object.defineProperty(a, 'd', { get() { const n = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1])[0]; return n ? n[1] : 0; } }); Object.defineProperty(a, 'a', { get() { const n = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1])[0]; return n ? n[0] : 'Готово'; } }); Object.defineProperty(a, 'p', { get() { const n = a.items.filter(x => !x[2]).length; return n ? `Не хватает ${n} ${n === 1 ? 'пункта' : 'пунктов'} из ${a.items.length}` : 'Все пункты выполнены'; }, set() {} }); });
+const doTop = a => { const n = a.items.filter(x => !x[2]).sort((x, y) => y[1] - x[1])[0]; if (n) n[2] = 1; };
 const COL = ['#FF6B5E', '#EF3124', '#C9C3FF', '#897EFF', '#FF9A8F'];
 const LV = [['Уязвимый', 0, 'gem', 'Базовые условия'], ['Стабильный', 50, 't5', 'Кешбэк 1 % на сервисы'], ['Крепкий', 70, 't2', 'Лимит переводов ×2 и кешбэк 3 %'], ['Неуязвимый', 90, 't7', 'Ставка по кредиту −1 % и личный менеджер']];
 let lastLv = -1;
@@ -497,11 +544,11 @@ let drawHealth = () => {
   const low = AX.reduce((m, a) => a.v < m.v ? a : m);
   $('#hVer').innerHTML = nx ? `До уровня «${nx[0]}» — <b>${nx[1] - idx} пунктов</b>. Быстрее всего поднимет «${low.t}». Нажмите на эту планету.` : '<b>Максимальный уровень.</b> Все выгоды открыты.';
   $('#ladder').innerHTML = LV.map((l, i) => `<div class="rung ${i < lv ? 'got' : i === lv ? 'cur' : 'lock'}">${i === lv ? '<span class="tag">Вы здесь</span>' : ''}<img src="assets/pz/ac/${l[2]}.png" alt=""><span>от ${l[1]} пунктов</span><b>${l[0]}</b><p>${l[3]}</p></div>`).join('');
-  $('#axes').innerHTML = AX.map((a, i) => `<div class="ax ${a.v < 50 ? 'low' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span><p>${a.p}</p><div class="go">${a.v >= 85 ? '<span class="ok">✓ В норме</span>' : `<button class="btn sm axb" data-ax="${i}"><span>${a.a}</span><em>+${a.d}</em></button>`}</div></div>`).join('');
+  $('#axes').innerHTML = AX.map((a, i) => `<div class="ax ${a.v < 50 ? 'low' : ''}"><div class="top"><img src="assets/pz/ac/${a.i}.png" alt=""><b>${a.t}</b><span class="v">${a.v}%</span></div><span class="bar"><i style="width:${a.v}%;background:${COL[i]}"></i></span><p>${a.p}</p><ul class="chk">${a.items.map(x => `<li class="${x[2] ? 'ok' : 'no'}"><span>${x[2] ? '✓' : '○'} ${x[0]}</span><em>${x[2] ? '+' : ''}${x[1]}</em></li>`).join('')}</ul><div class="go">${a.v >= 85 ? '<span class="ok">✓ В норме</span>' : `<button class="btn sm axb" data-ax="${i}"><span>${a.a}</span><em>+${a.d}</em></button>`}</div></div>`).join('');
   if (lastLv >= 0 && lv > lastLv) setTimeout(() => celebrate(`assets/pz/ac/${LV[lv][2]}.png`, `Уровень «${LV[lv][0]}»`, `Открыто: ${LV[lv][3]}.`), 400);
   lastLv = lv;
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-ax]'); if (!b) return; const a = AX[+b.dataset.ax], before = lastLv; a.v = Math.min(100, a.v + a.d); a.p = a.v >= 85 ? 'Шкала в норме' : a.p; drawHealth(); if (lastLv === before) celebrate(`assets/pz/ac/${a.i}.png`, `«${a.t}» +${a.d}`, 'Индекс здоровья вырос. Начислено 500 баллов.'); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-ax]'); if (!b) return; const a = AX[+b.dataset.ax], d = a.d, before = lastLv; if (!d) return; doTop(a); drawHealth(); if (lastLv === before) celebrate(`assets/pz/ac/${a.i}.png`, `«${a.t}» +${d}`, 'Пункт выполнен, шкала выросла. +80 очков сезона.'); });
 
 /* ===== G3 · экономия и серия ===== */
 let saved = 48600;
@@ -574,6 +621,32 @@ const _ds = drawSave; drawSave = () => { _ds(); drawJar(); }; new ResizeObserver
 $('#sAdd').addEventListener('click', () => dropCoins(10), true);
 drawSave(); drawPillars();
 document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => { if (b.dataset.s === 'mono') { drawPillars(); setTimeout(drawJar, 50); } if (b.dataset.s === 'kit') setTimeout(drawBoard, 50); if (b.dataset.s === 'pulse') setTimeout(drawOrbit, 50); }));
+
+/* ===== экономика: очки сезона и магазин ===== */
+const PTS = { kit: 1240, pulse: 860, mono: 1500 };
+const SHOP = {
+  kit: [['t5', 'Тариф на уровень выше', 'Месяц тарифа «Бизнес+» с бесплатными платежами', 900, 'Хит'], ['t3', 'Эквайринг −0,3 п.п.', 'Сниженная ставка на месяц', 700], ['gem', 'Карта за 0 ₽', 'Выпуск и год обслуживания бизнес-карты', 400], ['t4', 'Юрист на час', 'Проверка договора или консультация', 500], ['t2', 'Реклама на картах', 'Кредит 3 000 ₽ у партнёра', 300, 'Партнёр'], ['flag', 'Бизнес-клуб', 'Приглашение на закрытую встречу', 600]],
+  pulse: [['t4', 'Месяц шаблонов и импорта', 'Поднимет «Автоматизацию» на 30', 600, null, 3], ['t6', 'Налоговая копилка Pro', 'Автоплатёж налогов на квартал', 500, null, 1], ['t1', 'Расширенная проверка', 'Контрагенты и суды — месяц', 400, null, 0], ['t2', 'Прогноз денег', 'Финансовая аналитика на месяц', 450, null, 2], ['t5', 'Личный менеджер', 'Месяц персонального сопровождения', 1200], ['t3', 'Ставка по депозиту +1 %', 'На остаток в течение месяца', 800]],
+  mono: [['t3', 'Эквайринг −0,3 п.п.', '', 700, null, null, 2600], ['t4', 'Месяц шаблонов', '', 400, null, null, 1400], ['t5', 'Бесплатные переводы физлицам', '', 600, null, null, 3100], ['gem', 'Карта за 0 ₽', '', 300, null, null, 1990], ['t6', 'Бухгалтер разберёт налоги', '', 900, null, null, 5000], ['t2', 'Терминал в аренду 0 ₽', '', 800, null, null, 4500]],
+};
+const owned = { kit: new Set(), pulse: new Set(), mono: new Set() };
+const disc = () => { const idx = Math.round(AX.reduce((s, a) => s + a.v, 0) / AX.length); return idx >= 90 ? .2 : idx >= 70 ? .1 : 0; };
+const drawShop = v => {
+  count($('#pts-' + v), PTS[v]);
+  const low = AX.reduce((m, a, i) => a.v < AX[m].v ? i : m, 0), d = v === 'pulse' ? disc() : 0;
+  $('#shop-' + v).innerHTML = SHOP[v].map(([ic, t, p, price, tag, ax, save], i) => { const pr = Math.round(price * (1 - d)), rec = v === 'pulse' && ax === low, own = owned[v].has(i);
+    return `<div class="si ${own ? 'own' : ''} ${rec ? 'rec' : ''}"><div class="st">${tag || rec ? `<span class="tg">${rec ? 'Совет банка' : tag}</span>` : ''}<img src="assets/pz/ac/${ic}.png" alt=""></div><div class="bd"><b>${t}</b>${v === 'mono' ? `<p class="sv">Сбережёт ≈ ${fmt(save)}${NB}₽ в год</p>` : `<p>${p}</p>`}<div class="ft"><span class="pr">${fmt(pr)}${NB}оч.${d && pr !== price ? `<s>${fmt(price)}</s>` : ''}</span><button class="buy" data-buy="${v}:${i}">${own ? 'Куплено' : 'Взять'}</button></div></div></div>`; }).join('');
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-buy]'); if (!b) return; const [v, i] = b.dataset.buy.split(':'), it = SHOP[v][+i], pr = Math.round(it[3] * (1 - (v === 'pulse' ? disc() : 0)));
+  if (PTS[v] < pr) { celebrate(`assets/pz/ac/${it[0]}.png`, 'Не хватает очков', `Нужно ещё ${fmt(pr - PTS[v])} очков. Их дают за шаги, рост шкал и серию без просрочек.`); return; }
+  PTS[v] -= pr; owned[v].add(+i);
+  if (v === 'pulse' && it[5] != null) { doTop(AX[it[5]]); drawHealth(); }
+  if (v === 'mono') { saved += it[6]; drawSave(); }
+  drawShop(v); celebrate(`assets/pz/ac/${it[0]}.png`, it[1], v === 'mono' ? `Подключено. Экономия выросла на ${fmt(it[6])} ₽ в год.` : v === 'pulse' && it[5] != null ? `Подключено. Шкала «${AX[it[5]].t}» выросла.` : 'Подключено и уже работает.');
+});
+/* очки за действия */
+document.addEventListener('click', e => { if (e.target.closest('[data-step],[data-next]')) { PTS.kit += 120; drawShop('kit'); } if (e.target.closest('[data-ax]')) { PTS.pulse += 80; setTimeout(() => drawShop('pulse'), 50); } if (e.target.closest('#sAdd')) { PTS.mono += 150; setTimeout(() => drawShop('mono'), 50); } }, true);
+['kit', 'pulse', 'mono'].forEach(drawShop);
 
 show(new URLSearchParams(location.search).get('s') || 'kit');
 setTimeout(() => { drawBoard(); drawOrbit(); drawJar(); }, 60); addEventListener('resize', () => drawOrbit());
