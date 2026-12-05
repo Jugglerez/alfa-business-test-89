@@ -7535,3 +7535,24 @@ body .ihead .isort button{white-space:nowrap}
 body .ilist{grid-template-columns:minmax(0,1fr)!important;min-width:0}body .ilist > *{min-width:0}
 body .pager{flex-wrap:wrap!important;row-gap:8px;column-gap:12px}body .pager > *{flex:none;white-space:nowrap}body .pager .pager-size{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:4px}
 .doc-fields > div:nth-child(3){grid-column:1 / -1}.doc-fields > div:nth-child(3) dd{white-space:nowrap}
+/* сумма документа — в строке действий, слева */
+.doc-acts{display:flex!important;flex-wrap:wrap;align-items:center;gap:12px}
+.doc-total{display:grid;gap:2px;margin-right:auto;min-width:0}
+.doc-total-k{font-size:14px;line-height:20px;color:rgba(4,4,19,.55)}
+.doc-total-v{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.doc-total-v b{font:700 32px/40px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.doc-acts > .btn{flex:none;white-space:nowrap}
+@media (max-width:768px){
+  .doc-total{flex:1 1 100%;margin-right:0}
+  .doc-total-v b{font-size:28px;line-height:32px}
+  .doc-acts > .btn{flex:1 1 0}
+}
+body.c-pulse:not(.c-mono) .doc-total-k{color:rgba(255,255,255,.56)}
+@media (max-width:768px){
+  body .doc-acts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+  body .doc-acts > .doc-total{grid-column:1 / -1!important;margin-bottom:4px}
+  body .doc-acts > .btn{width:100%!important;grid-column:auto!important;grid-row:auto!important}
+  body .doc-acts > .btn[data-pass]{grid-column:1 / -1!important;order:9}
+  body .doc-acts > .doc-acts-note{grid-column:1 / -1}
+  .doc-total-v{justify-content:space-between}
+}

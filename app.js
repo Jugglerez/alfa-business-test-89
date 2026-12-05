@@ -1573,13 +1573,7 @@ function docBody(d, opt = {}) {
           <div class="kicker">${esc(d.kind)} ${esc(d.num)}</div>
           <h4>${esc(d.party)}</h4>
         </div>
-        ${opt.embedded ? `<div class="doc-head-sum"><b>${d.sum ? money(d.sum) : '—'}</b></div>` : ''}
       </div>
-
-      ${opt.embedded ? '' : `<div class="doc-sum ${d.hot ? 'hot' : ''}">
-        <b>${d.sum ? money(d.sum) : '—'}</b>
-        ${dueTag(d)}
-      </div>`}
 
       ${d.note ? `<div class="note">${esc(d.note)}</div>` : ''}
 
@@ -1593,6 +1587,7 @@ function docBody(d, opt = {}) {
 
       <div class="doc-acts ${nav ? 'with-nav' : ''}">
         ${nav}
+        <div class="doc-total ${d.hot ? 'hot' : ''}"><span class="doc-total-k">Сумма</span><span class="doc-total-v"><b>${d.sum ? money(d.sum) : '—'}</b>${dueTag(d)}</span></div>
         ${d.cat === 'bank' ? (d.recall
           ? `<span class="doc-acts-note">Банк ещё не исполнил документ — его можно отозвать</span><button class="btn btn-fill" data-recall="${d.id}">Отозвать</button>`
           : `<span class="doc-acts-note">Исполняется банком — отозвать уже нельзя</span>`) : `
