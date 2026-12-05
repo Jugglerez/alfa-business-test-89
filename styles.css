@@ -7487,3 +7487,4 @@ body.c-mono .card.hand{color:#0B0B0D!important}body.c-mono .card.hand :is(.hrow-
   body.c-pulse:not(.c-mono) .lab-toggle{top:15px!important}
 }
 body.c-pulse .lab-toggle svg,body.c-pulse .brand-mark svg{transform:scale(1.2)!important}
+body.c-pulse .lab-toggle svg,body.c-pulse .brand-mark svg{transform:scale(1.14)!important}
