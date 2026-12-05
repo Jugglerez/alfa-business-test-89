@@ -101,7 +101,7 @@
       <header class="pz-hero"><h1 class="pz-title">Что важно сегодня</h1>
 </header>
       <form class="pz-cmd" data-pz-form>
-        <span class="pz-cmd-i" aria-hidden="true"><i class="pz-ai-ic">${icon('MagicWandLine24Icon', 20)}</i><span class="pz-wave"><i></i><i></i><i></i><i></i><i></i></span></span>
+        <span class="pz-cmd-i" aria-hidden="true"><i class="pz-ai-ic"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3c.4 3.9 2.6 6.1 6.5 6.5-3.9.4-6.1 2.6-6.5 6.5-.4-3.9-2.6-6.1-6.5-6.5C7.4 9.1 9.6 6.9 10 3z"/><path d="M18 13.5c.2 2 1.3 3.1 3.3 3.3-2 .2-3.1 1.3-3.3 3.3-.2-2-1.3-3.1-3.3-3.3 2-.2 3.1-1.3 3.3-3.3z"/></svg></i><span class="pz-wave"><i></i><i></i><i></i><i></i><i></i></span></span>
         <input class="pz-cmd-in" type="text" name="q" placeholder="Спросите или поручите Альфе: «оплати аренду», «что с деньгами в декабре»" aria-label="Спросить Альфу">
         <button type="button" class="pz-cmd-mic" data-pz-mic="1" aria-label="Сказать голосом">${icon('MicLine24Icon', 20)}</button>
         <button class="pz-cmd-go" type="submit" aria-label="Отправить">${icon('ArrowUpLine24Icon', 20)}</button>
@@ -172,7 +172,7 @@
                 <path d="${L} L${X(DAYS - 1)},${H - 24} L${X(0)},${H - 24} Z" fill="url(#pzAvG)"/><path d="${L}" class="ln"/>
                 ${after ? `<path d="${smooth(K.map(i => [X(i), Y(after[i])]))}" class="ln-after"/><rect x="${X(c.day)}" y="16" width="${X(inc.day) - X(c.day)}" height="${H - 40}" rx="4" class="win"/><text x="${X(c.day)}" y="12" class="lb">${esc(c.title.split(" ·")[0].toLowerCase())} −${short(-c.sum).replace(' ₽', '')}</text><text x="${X(inc.day)}" y="${H - 28}" text-anchor="end" class="lb in">+${short(inc.sum).replace(' ₽', '')}</text>` : ''}
                 ${big}<circle cx="${X(lowI)}" cy="${Y(min)}" r="5" class="low"/>${ticks}</svg></div>`; })();
-          const head = `<span class="pz-agent-k">${icon('MagicWandLine24Icon', 16)}Альфа-ассистент</span>` + viz;
+          const head = `<span class="pz-agent-k"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3c.4 3.9 2.6 6.1 6.5 6.5-3.9.4-6.1 2.6-6.5 6.5-.4-3.9-2.6-6.1-6.5-6.5C7.4 9.1 9.6 6.9 10 3z"/><path d="M18 13.5c.2 2 1.3 3.1 3.3 3.3-2 .2-3.1 1.3-3.3 3.3-.2-2-1.3-3.1-3.3-3.3 2-.2 3.1-1.3 3.3-3.3z"/></svg>Альфа-ассистент</span>` + viz;
           if (MOVE) return `<div class="pz-agent done">${head}<p>Перенесли «${esc(MOVE.title)}» на ${dLabel(MOVE.to).toLowerCase()}. Самый низкий остаток теперь <b>${short(min)}</b>.</p><span class="pz-say-a"><button type="button" class="pz-chip" data-pz-undo="1">Отменить</button></span></div>`;
           if (!c || !inc) return `<div class="pz-agent">${head}<p>Денег хватает на все платежи месяца. Минимум — <b>${short(min)}</b> ${dLabel(lowI).toLowerCase()}.</p></div>`;
           return `<div class="pz-agent">${head}<p>${dLabel(lowI)} останется <b>${short(min)}</b>. Предлагаю перенести «${esc(c.title)}» (${short(-c.sum)}) на ${dLabel(inc.day).toLowerCase()} — после поступления ${short(inc.sum)}.</p>
