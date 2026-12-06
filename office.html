@@ -80,7 +80,7 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
 .mc .foot{margin-top:20px}
 .toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;z-index:5}
 @media (max-width:1100px){.page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 56vh auto;height:auto;min-height:100%}.stage{min-height:420px}.side{overflow:visible}.top{flex-wrap:wrap}.urgent{margin-left:0;width:100%;justify-content:space-between}}
-@media (max-width:700px){.page{padding:12px;gap:12px}.urgent{flex-wrap:wrap;padding:8px 8px 8px 16px}.urgent span{white-space:normal}.urgent .btn{width:100%}.ttl span{white-space:normal}.hint span{display:none}.hint{padding:8px;left:12px;bottom:12px}.mc{padding:20px 16px}.r{grid-template-columns:1fr}.cardc{grid-template-columns:1fr}.cardc .btn{grid-row:auto;grid-column:1}}
+@media (max-width:700px){.page{padding:12px;gap:12px}.urgent{flex-wrap:wrap;padding:8px 8px 8px 16px}.urgent span{white-space:normal}.urgent .btn{width:100%}.ttl span{white-space:normal}.hint span{display:none}.hint{padding:8px;left:12px;bottom:12px}.mc{padding:20px 16px}.r{grid-template-columns:1fr}.cardc .btn{width:auto;min-width:88px;height:40px;padding:0 16px;white-space:nowrap}}
 .gift{text-align:center;position:relative;padding:8px 0 4px}.gift .gglow{position:absolute;left:50%;top:70px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(circle,rgba(137,126,255,.45),rgba(137,126,255,0) 68%);animation:gglow 2.4s ease-in-out infinite}.gift .gi{position:relative;width:176px;height:176px;object-fit:contain;animation:gpop .8s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 14px 22px rgba(11,11,13,.28))}.gift .gk{display:block;margin:6px 0 2px;font:700 12px/16px 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#897EFF}.gift h2{margin:0 0 6px}.gift .gbtn{margin-top:16px;border:0;border-radius:16px;padding:14px 24px;background:#EF3124;color:#fff;font:700 16px/1 'Inter Tight',Inter,sans-serif;cursor:pointer}@keyframes gpop{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}@keyframes gglow{50%{transform:scale(1.12);opacity:.7}}
 .wal2{display:grid;justify-items:center;gap:8px;padding:16px;overflow:visible}.wal2 .wl{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:14px;font-weight:600}.wal2 .lvl{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:100px;background:#F1F2F4;font-size:12px;font-weight:600;white-space:nowrap}.wal2 .lvl img{width:24px;height:24px}
 .gauge-sky{position:relative;width:228px;height:100px;margin-top:6px;clip-path:inset(-60px -60px 0 -60px);background:radial-gradient(44% 92% at 50% 100%,color-mix(in srgb,color-mix(in srgb,#897EFF,#EF3124 var(--gk,0%)) 26%,#FFF) 0%,color-mix(in srgb,color-mix(in srgb,#897EFF,#EF3124 var(--gk,0%)) 10%,#FFF) 55%,rgba(255,255,255,0) 100%)}.gauge-sky svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:116px;overflow:visible}.gauge-coin{position:absolute;left:50%;bottom:0;width:84px;height:84px;transform:translate(-50%,42%)}
@@ -120,7 +120,7 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
   <div class="stage" id="stage">
     <canvas id="gl" aria-label="Изометрический офис ИИ-агентов"></canvas>
     <div class="scrollpad" aria-hidden="true"><i></i></div>
-    <div class="hint"><span id="hintTxt">Нажмите на экран, сейф или сотрудника · колесо — масштаб</span><label><input type="checkbox" id="calm"> Меньше движения</label><span class="hint-task-w"><button class="btn fill hint-task" id="bTask" type="button" aria-describedby="taskTip">Задача агенту</button><span class="tbtip" id="taskTip" role="tooltip">Эта функция появится, когда будут подключены настоящие инструменты</span></span></div>
+    <div class="hint"><span id="hintTxt">Нажмите на экран, сейф или сотрудника · колесо — масштаб</span><span class="hint-task-w"><button class="btn fill hint-task" id="bTask" type="button" aria-describedby="taskTip">Задача агенту</button><span class="tbtip" id="taskTip" role="tooltip">Эта функция появится, когда будут подключены настоящие инструменты</span></span></div>
   </div>
   <aside class="side" id="side"></aside>
 </div>
@@ -141,7 +141,7 @@ const tp = s => { const W = /(^|[\s («])(в|во|и|а|но|на|не|ни|п�
 const tpNode = root => { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { if (n.parentElement.closest('script,style,input,textarea,option')) continue; const v = tp(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } };
 const money = v => Math.floor(v).toLocaleString('ru-RU').replace(/\s/g, NB);
 const rnd = a => a[Math.floor(Math.random() * a.length)];
-const calmBox = $('#calm'); calmBox.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calmBox = { checked: matchMedia('(prefers-reduced-motion: reduce)').matches };
 const AIC = '<svg class="ai" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3c.4 3.9 2.6 6.1 6.5 6.5-3.9.4-6.1 2.6-6.5 6.5-.4-3.9-2.6-6.1-6.5-6.5C7.4 9.1 9.6 6.9 10 3z"/><path d="M18 13.5c.2 2 1.3 3.1 3.3 3.3-2 .2-3.1 1.3-3.3 3.3-.2-2-1.3-3.1-3.3-3.3 2-.2 3.1-1.3 3.3-3.3z"/></svg>';
 const GLOWTEX = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 const COIN_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9B1FF"/><stop offset="1" stop-color="#6E52D7"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#g)"/><circle cx="24" cy="24" r="17" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><g transform="translate(9 9) scale(1.25)"><path fill="#fff" d="M16.228 18.413H7.772v-1.75h8.456v1.75zM10.564 6.87c.254-.72.55-1.283 1.502-1.283s1.23.566 1.471 1.283l2.493 7.411h-1.845l-.56-1.762h-3.338l-.604 1.762H7.948l2.617-7.411zm1.456.648h-.044l-1.186 3.513h2.35l-1.12-3.513z"/></g></svg>');
@@ -780,7 +780,7 @@ function nextStep(a) {
   const st = a.plan && a.plan.shift(); if (!st) { a.plan = null; if (a.mode !== 'seated') toSeat(a); return; }
   if (st.go) { const t = { room: st.room || null, pos: st.go.clone() }, cb = () => nextStep(a); if (a.mode === 'seated') leaveSeat(a, t, cb); else goTo(a, t, cb); return; }
   if (st.sit) { sitSeat(a, st.sit, st.dur, () => nextStep(a)); return; }
-  if (st.camwave) { a.mode = 'wave'; a.waveT = 0; a.waveEnd = st.dur; a.waveCb = () => nextStep(a); a.face = Math.PI / 4; play(a, CLIPS.call ? 'call' : 'idle', .2); if (st.say) say(a, st.say, st.dur - .3); return; }
+  if (st.camwave) { a.mode = 'wave'; a.waveT = 0; a.waveEnd = st.dur; a.waveCb = () => nextStep(a); a.face = Math.PI / 4; play(a, 'idle', .2); if (st.say) say(a, st.say, st.dur - .3); return; }
   a.mode = 'act'; a.actT = st.dur; a.actCb = () => nextStep(a); if (st.face !== undefined) a.face = st.face; play(a, st.anim, .2); if (st.say) say(a, st.say, Math.min(st.dur, 2.8));
 }
 function sitSeat(a, seat, dur, cb) {
@@ -843,7 +843,7 @@ function openDlg(a, reply) {
 function closeDlg() { dlgEl.style.display = 'none'; if (dlgA) dlgA.dlg = false; dlgA = null; }
 function clickAgent(a) {
   if (['open', 'enter', 'exit'].includes(a.mode)) return; const now = performance.now(); a.cl = (a.cl && now - a.clT < 6000) ? a.cl + 1 : 1; a.clT = now;
-  if (a.cl === 1) { const go = () => { a.plan = null; a.path = []; a.cb = null; a.mode = 'wave'; a.waveT = 0; a.face = Math.PI / 4; play(a, CLIPS.call ? 'call' : 'idle'); say(a, rnd(['Привет! Да-да, я тебя вижу', 'О, пользователь! Привет!', 'Эй! Ты меня кликнул?']), 3); }; if (chat && (chat.a === a || chat.b === a)) chat = null; if (a.mode === 'seated') standUp(a, go); else go(); }
+  if (a.cl === 1) { const go = () => { a.plan = null; a.path = []; a.cb = null; a.mode = 'wave'; a.waveT = 0; a.face = Math.PI / 4; play(a, 'idle'); say(a, rnd(['Привет! Да-да, я тебя вижу', 'О, пользователь! Привет!', 'Эй! Ты меня кликнул?']), 3); }; if (chat && (chat.a === a || chat.b === a)) chat = null; if (a.mode === 'seated') standUp(a, go); else go(); }
   else if (a.cl === 2) { a.mode = 'talk2'; a.face = Math.PI / 4; play(a, 'talk'); openDlg(a); }
   else { closeDlg(); a.cl = 0; a.mode = 'dance'; a.danceT = 0; a.danceMax = 4.2; play(a, 'dance'); say(a, rnd(['Ладно, держись!', 'Ты сам попросил!', 'Танцуем!']), 3); }
 }
@@ -878,7 +878,7 @@ function frameLoop() {
   docT -= dt; if (docT <= 0) { docT = 24 + Math.random() * 10; if (S.docs.length < 7) { const [w, s, k] = rnd(NEWDOCS); S.docs.push({ id: S.nextDoc++, who: w, sum: s, kind: k, due: 'до ' + (8 + Math.floor(Math.random() * 6)) + ' дек' }); log(`Пришёл документ: ${w}`, 0, '#897EFF'); redrawScreens(); if (modalKind === 'tasks') rerender(); } }
   updLife(dt); crowd(dt); S.agents.forEach(a => { if (['walk', 'meet', 'act', 'open', 'dance'].includes(a.mode)) clampWalk(a); });
   S.agents.forEach(a => {
-    const g = a.g; a.mixer.update(dt); if (a.mode === 'wave' && !CLIPS.call) applyWave(a, dt);
+    const g = a.g; a.mixer.update(dt); if (a.mode === 'wave') applyWave(a, dt);
     a.hold = a.mode === 'walk' && gateWait(a, dt);
     if (a.mode === 'walk' && !a.hold) { const tgt = a.path[0]; if (!tgt) { const cb = a.cb; a.cb = null; if (cb) cb(); else toSeat(a); } else { const dx = tgt.x - g.position.x, dz = tgt.z - g.position.z, dist = Math.hypot(dx, dz), gk = a.run && CLIPS.jog ? 'jog' : a.gait, step = (CLIPS[gk] && CLIPS[gk].speedDonor ? CLIPS[gk].speedDonor : 1) * AS * (gk === 'jog' ? 1.1 : a.gf * 1.2) * (a.run && !CLIPS.jog ? 2 : 1) * dt; if (dist <= step) { a.stk = null; g.position.x = tgt.x; g.position.z = tgt.z; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); } } else { g.position.x += dx / dist * step; g.position.z += dz / dist * step; a.face = Math.atan2(dx, dz); } a.stk = a.stk || { d: 1e9, t: 0 }; if (dist < a.stk.d - .02) { a.stk.d = dist; a.stk.t = 0; } else { a.stk.t += dt; if (a.stk.t > .5) { a.stk = null; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); else toSeat(a); } } } } }
     else if (a.mode === 'turn') { a.tt += dt; play(a, 'idle'); if (a.tt > .35) sitDown(a); }
