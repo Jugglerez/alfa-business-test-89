@@ -7664,3 +7664,17 @@ body:not(.c-pulse) .hub-qa.main{background:#fff!important;color:rgba(3,3,6,.88)!
 body.c-pulse .viewer .task-banner .tb-k { color: rgba(255, 255, 255, .62) !important; }
 body.c-pulse .viewer .task-banner .tb-t { color: #fff !important; }
 body.c-pulse .viewer .task-banner .tb-why { color: rgba(255, 255, 255, .76) !important; }
+
+/* Пакеты · мобильный список: заголовок колонок совпадает с сеткой строк (раньше «Получатель» вытягивался в столбик букв) */
+@media (max-width: 768px) {
+  .with-recs .batch-head { grid-template-columns: 38px minmax(0, 1fr) 32px !important; }
+  .with-recs .batch-head > span:not(:nth-child(2)) { display: none !important; }
+  .with-recs .batch-head > span:nth-child(2) { white-space: nowrap; }
+}
+
+/* Пакеты · мобильные чипсы: счётчик — «язычок» у нижнего края чипса (как на десктопе), лента прокручивается пальцем */
+@media (max-width: 768px) {
+  .pbtns { touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-snap-type: none; }
+  .pbtns > button { position: relative; overflow: hidden; padding: 0 56px 0 16px !important; }
+  .pbtns > button .cnt, .pbtns > button .cnt.hot { position: absolute !important; right: 14px !important; bottom: 0 !important; margin: 0 !important; }
+}
