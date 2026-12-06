@@ -830,13 +830,18 @@ function crowd(dt) {
 /* клики по персонажам: махнуть → поговорить → станцевать */
 function applyWave(a, dt) {
   const b = a.bones; if (!b.RightArm || !b.LeftArm || !b.RightForeArm || !b.RightHand) return;
-  a.waveP = (a.waveP || 0) + dt * 10;
-  const P = n => b[n].getWorldPosition(new THREE.Vector3()), up = new THREE.Vector3(0, 1, 0);
+  a.waveP = (a.waveP || 0) + dt * 7.5; const P = a.waveP, e = Math.min(1, (a.waveT || 0) / .5), ease = e * e * (3 - 2 * e);
+  const W = n => b[n].getWorldPosition(new THREE.Vector3()), up = new THREE.Vector3(0, 1, 0);
   a.mdl.updateMatrixWorld(true);
-  const side = P('RightArm').sub(P('LeftArm')); side.y = 0; side.normalize();
-  const aim = (bone, child, dir) => { a.mdl.updateMatrixWorld(true); const p = bone.getWorldPosition(new THREE.Vector3()), d = child.getWorldPosition(new THREE.Vector3()).sub(p).normalize(), qd = new THREE.Quaternion().setFromUnitVectors(d, dir.clone().normalize()), bw = bone.getWorldQuaternion(new THREE.Quaternion()), pw = bone.parent.getWorldQuaternion(new THREE.Quaternion()); bone.quaternion.copy(pw.invert().multiply(qd).multiply(bw)); };
-  aim(b.RightArm, b.RightForeArm, up.clone().multiplyScalar(1).addScaledVector(side, .45));
-  aim(b.RightForeArm, b.RightHand, up.clone().addScaledVector(side, .15 + Math.sin(a.waveP) * .75));
+  const side = W('RightArm').sub(W('LeftArm')); side.y = 0; side.normalize(); const fwd = new THREE.Vector3().crossVectors(side, up).normalize();
+  const apply = (bone, qd) => { const q0 = bone.quaternion.clone(), bw = bone.getWorldQuaternion(new THREE.Quaternion()), pw = bone.parent.getWorldQuaternion(new THREE.Quaternion()); const q1 = pw.invert().multiply(qd).multiply(bw); bone.quaternion.copy(q0.slerp(q1, ease)); a.mdl.updateMatrixWorld(true); };
+  const aim = (bone, child, dir) => { const p = bone.getWorldPosition(new THREE.Vector3()), d = child.getWorldPosition(new THREE.Vector3()).sub(p).normalize(); apply(bone, new THREE.Quaternion().setFromUnitVectors(d, dir.clone().normalize())); };
+  /* плечо: лёгкое покачивание вверх-вниз и вперёд-назад */
+  aim(b.RightArm, b.RightForeArm, up.clone().multiplyScalar(1 + Math.sin(P * .5) * .12).addScaledVector(side, .5 + Math.sin(P * .5 + .6) * .14).addScaledVector(fwd, Math.cos(P * .5) * .1));
+  /* локоть: основное качание из стороны в сторону, чуть вперёд-назад */
+  aim(b.RightForeArm, b.RightHand, up.clone().addScaledVector(side, .12 + Math.sin(P) * .62).addScaledVector(fwd, Math.cos(P) * .14));
+  /* кисть: запаздывает по фазе и продолжает волну */
+  const hq = new THREE.Quaternion().setFromAxisAngle(fwd, -Math.sin(P - 1.2) * .55 * ease); apply(b.RightHand, hq);
 }
 const JOKES = ['Почему бухгалтер не боится привидений? Они все списаны.', 'Я бы рассказал шутку про НДС, но она облагается налогом.', 'Знаешь, чем мы отличаемся от настоящих людей? Нас не надо кормить. Только баллами.', 'Тест на реальность: если ты читаешь это — ты тоже в прототипе.', 'Заходит ИИ-агент в бар… а бара нет, у нас только кулер.'];
 const ANSW = { how: ['Живее всех живых… ну, почти.', 'Баланс сходится, кофе заканчивается. Классика.', 'Лучше, чем у моего прошлого запуска.'], real: ['Я персонаж на WebGL. Но чувствую себя вполне настоящим.', 'Это вопрос не ко мне, а к тому, кто меня нарисовал.', 'Спроси у четвёртой стены. Она где-то здесь.'] };
