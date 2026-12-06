@@ -36,7 +36,7 @@ export function handDrawn(c, W, H, seed = 1, k = 1, wrap = true) {
   for (let i = 0; i < nd; i++) { c.fillStyle = r() < 0.5 ? 'rgba(255,255,255,0.05)' : 'rgba(40,28,48,0.045)'; c.fillRect(r() * W, r() * H, 1, 1 + ((r() * 2) | 0)); }
   c.restore();
 }
-function mergeByMaterial(g) {
+export function mergeByMaterial(g) {
   g.updateMatrixWorld(true); const by = new Map();
   g.traverse((m) => {
     if (!m.isMesh) return; const arr = Array.isArray(m.material); const mats = arr ? m.material : [m.material]; const base = m.geometry;
