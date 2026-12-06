@@ -477,7 +477,7 @@ function catMeta(catId) {
   // Через esc → типограф: разделители и предлоги не повисают на краю строки
   // Каждая часть целиком: «сегодня до 18:00» и «1 250 000 ₽» не рвутся,
   // перенос возможен только между частями, по разделителю.
-  return parts.map(x => `<span class="nw">${esc(x)}</span>`).join(`${NB}· `);
+  return `<span class="metal">${parts.map(x => `<span class="nw">${esc(x)}</span>`).join(`<i class="dot">${NB}· </i>`)}</span>`;
 }
 
 function catRow(cat, opts = {}) {
@@ -716,7 +716,7 @@ function passRow() {
       <span class="jrow-i ${owner ? '' : 'hot'}">${icon('user', 24)}</span>
       <span>
         <span class="t">${owner ? 'Поручено бухгалтеру' : 'Поручено вам'}</span>
-        <span class="m">${meta.map(x => `<span class="nw">${esc(x)}</span>`).join(`${NB}· `)}</span>
+        <span class="m">${meta.map(x => `<span class="nw">${esc(x)}</span>`).join(`<i class="dot">${NB}· </i>`)}</span>
       </span>
       <span class="right"><span class="pill ${owner ? '' : 'hot'}">${list.length}</span><span class="chev ${open ? 'open' : ''}">${icon('chevdown', 20)}</span></span>
     </button>

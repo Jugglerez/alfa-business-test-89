@@ -7678,3 +7678,31 @@ body.c-pulse .viewer .task-banner .tb-why { color: rgba(255, 255, 255, .76) !imp
   .pbtns > button { position: relative; overflow: hidden; padding: 0 56px 0 16px !important; }
   .pbtns > button .cnt, .pbtns > button .cnt.hot { position: absolute !important; right: 14px !important; bottom: 0 !important; margin: 0 !important; }
 }
+
+/* Пакеты · мобильные рекомендации: заголовок на всю ширину колонки, плашка баллов — под ним; слова не рвутся посередине */
+@media (max-width: 768px) {
+  .with-recs .rec-t { flex-wrap: wrap; }
+  .with-recs .rec-t b { flex: 1 1 100%; min-width: 0; overflow-wrap: normal; word-break: normal; }
+}
+
+/* Мобильные строки: части подписи («11 документов», «2 452 750 ₽», «сегодня до 18:00») — каждая с новой строки, без висящих точек-разделителей */
+.dot { font-style: normal; }
+@media (max-width: 768px) {
+  .metal .dot, .m .dot { display: none; }
+  .metal .nw, .m .nw { display: block; }
+}
+
+/* Инбокс · мобильная подсказка «Ускорит раздел»: подпись над названием, плашка баллов справа — без столбиков из рваных слов */
+@media (max-width: 768px) {
+  .tip-line { display: grid !important; grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 2px; align-items: center; height: auto !important; padding: 12px 16px; text-align: left; white-space: normal; }
+  .tip-line > svg:first-child { grid-row: 1 / 3; align-self: center; }
+  .tip-line > span:not(.qpts) { grid-column: 2; grid-row: 1; white-space: normal; overflow-wrap: normal; word-break: normal; }
+  .tip-line > b { grid-column: 2; grid-row: 2; white-space: normal; overflow-wrap: normal; word-break: normal; }
+  .tip-line > .qpts { grid-column: 3; grid-row: 1 / 3; }
+  .tip-line > svg:last-child:not(:first-child) { display: none; }
+}
+
+/* Лента операций · мобильная шапка дня: суммы не вылезают за фиксированную высоту и не ложатся на разделитель */
+@media (max-width: 768px) {
+  .ops-day-head { height: auto !important; min-height: 52px; flex-wrap: wrap; row-gap: 2px; padding-top: 12px; padding-bottom: 12px; }
+}
