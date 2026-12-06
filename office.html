@@ -425,6 +425,7 @@ function roomThumb(k) {
   return THUMB[k];
 }
 function buildWorld() {
+  S.stat = null;
   const ic0Slab = -7 + .4;
   while (world.children.length) world.remove(world.children[0]); S.obst = []; S.plants = []; tableN = 0;
   const maxX = Math.max(...S.rooms.map(r => r.cx)) + 3, minX = -7, spanW = maxX - minX, mid = (minX + maxX) / 2;
@@ -584,7 +585,7 @@ function cloneModel() {
 function makeAgent(def, room, seat) {
   const m = cloneModel(), g = new THREE.Group(); g.add(m.mdl); m.mdl.scale.setScalar(AS);
   const a = { id: Math.random().toString(36).slice(2), name: def.hero, role: def.role, css: def.css, base: def.base, tasks: def.tasks, out: { ...def.out }, room, seat, lv: 1, mode: 'seated', path: [], cb: null, t: Math.random() * 3, dur: 7 + Math.random() * 4, g, mdl: m.mdl, meshes: m.meshes, extra: m.extra, bones: m.bones, gf: .92 + Math.random() * .3, gait: rnd(['walk', 'walk', 'walkF']), face: 0, bub: null, bubT: 6 + Math.random() * 10, anim: '', acts: {}, think: 0 };
-  a.mixer = new THREE.AnimationMixer(m.mdl); a.mixer.addEventListener('finished', () => { if (a.onFin) { const f = a.onFin; a.onFin = null; f(); } });
+  a.persona = PERS_BY[def.hero] || rnd(['nerd', 'cheer', 'grind', 'boss', 'joker']); a.mixer = new THREE.AnimationMixer(m.mdl); a.mixer.addEventListener('finished', () => { if (a.onFin) { const f = a.onFin; a.onFin = null; f(); } });
   a.seatRef = room.seatInfo[seat]; dress(a); world.add(g); g.traverse(n => { n.userData.agent = a; });
   a.tag = mkTag(a.name, a.role, true); S.agents.push(a); placeSeated(a); return a;
 }
@@ -800,13 +801,94 @@ const LUNCHCHAT = ['🍎 Яблочко — и дальше!', '☕ Кофе-б�
 const FUNCHAT = { hotdog: [['Ты чё так вырядился?', 'Сегодня день корпоративной сосиски'], ['Это что, хот-дог?', 'Тсс, у нас пятница по приказу'], ['Ты кто сегодня?', 'Обед, который пришёл на работу']], duck: [['Ты чё так вырядился?', 'Кряк! Это новый дресс-код'], ['Откуда утка в офисе?', 'Говорят, в костюме продуктивность +12 %'], ['Это что на тебе?', 'Утка. Не придирайся, я на удалёнке в душе']], clown: [['Ты чё так вырядился?', 'Репетирую презентацию для клиентов'], ['Клоун в бухгалтерии?', 'Кто-то же должен смешить баланс']], beast: [['Ты чё так вырядился?', 'Это зверь-аналитик, он видит всё'], ['Что за зверёк?', 'Просто хочу тепла и тишины']], bunny: [['Ты чё так вырядился?', 'Ушастый менеджер — к удаче'], ['Зайка, ты чего?', 'Сегодня у нас день мягких навыков']], farmer: [['Ты чё так вырядился?', 'После обеда еду на дачу'], ['Соломенная шляпа в офисе?', 'Урожай отчётов сам себя не соберёт']], baby: [['Ты чё так вырядился?', 'Сегодня день внутреннего ребёнка'], ['Это соска?', 'Антистресс. Попробуй, помогает']] };
 const FUNSELF = ['Не смотри так — это рабочая форма', 'Я знаю, что я выгляжу круто', 'Корпоратив был вчера, а костюм остался', 'Мне в нём удобно, не завидуй'];
 const REACT = ['😄 Ха-ха!', '😮 Не может быть!', '🤔 Хм…', '😅 Ну ты даёшь', '🙌 Класс!', '😎 Всё под контролем', '😂 Это сильно', '😉 Только тссс'];
+/* характеры агентов */
+const PERS = {
+  nerd: { name: 'зануда',
+    lines: ['Согласно регламенту, пункт 4.2…', 'Напомню: подпись должна стоять до печати', 'Это, строго говоря, не по инструкции', 'Я бы перепроверил. Дважды', 'Коллеги, у нас опять округление не сошлось на копейку', 'Предлагаю составить протокол по итогам обсуждения', 'Уточните, пожалуйста, формулировку'],
+    how: ['Показатели в норме, но отклонение в 0,3 % меня беспокоит.', 'Если по пунктам: первое, второе, третье… всего двенадцать.', 'Не жалуюсь. Но фиксирую.'],
+    joke: ['Вы знаете, как смешно устроен НДС? Нет? Я вам сейчас расскажу. Всё. Утомил? Вот и налоговая так же.', 'Шутка про округление: она не смешная, но зато точная до копейки.'],
+    advice: ['Сверяй. Потом ещё раз сверяй. Потом попроси меня сверить.', 'Вся жизнь — это акт сверки с реальностью. Не забывай подписывать.'] },
+  cheer: { name: 'весельчак',
+    lines: ['Какой чудесный день для отчётности! 😄', 'Эй, команда, у нас всё получится!', 'А давайте сегодня все закроем с первого раза! 🙌', 'Я просто счастлив, что у нас есть цифры', 'Кто со мной за печеньем? 🍪', 'Улыбнитесь — баланс это чувствует!'],
+    how: ['Лучше всех! Сегодня даже принтер на моей стороне.', 'Супер! А у тебя как? Только не отвечай про налоги.', 'Прекрасно! Я хорошо спал, если мы вообще спим.'],
+    joke: ['Почему калькулятор такой весёлый? Потому что у него всё сходится.', 'Знаешь, что общего у меня и кешбэка? Я тоже возвращаюсь, когда меня не ждут.'],
+    advice: ['Улыбнись, а потом нажми «срочно». Вот увидишь.', 'Работай как будто завтра пятница. А сегодня и так почти пятница.'] },
+  grind: { name: 'трудяга',
+    lines: ['Некогда болтать, у меня дедлайн', 'Ещё два документа — и можно выдохнуть', 'Я закрою это и сразу следующее', 'Кофе потом. Сначала реестр', 'Без перерыва — зато без хвостов', 'Работа сама себя не сделает. Пока'],
+    how: ['Работаю. Как всегда.', 'Нормально. Хвостов мало, так что скоро найду новые.', 'Некогда думать о самочувствии, сверяю платежи.'],
+    joke: ['Шутка? Сейчас некогда. Вот закрою месяц — расскажу.', 'Анекдот про работу не расскажу — я её ещё не закончил.'],
+    advice: ['Не откладывай на завтра то, что можно уже отложить на послезавтра. Шучу. Не откладывай.', 'Закрой срочное — потом всё остальное легче.'] },
+  boss: { name: 'начальник',
+    lines: ['Так, коллеги, кто за это отвечает?', 'Статус по задачам — через пять минут', 'Хорошо, но можно лучше', 'Давайте без самодеятельности, у нас регламент', 'Я это уже говорил, повторяю для новеньких', 'Нужен отчёт. Вчера.'],
+    how: ['Руковожу процессом. Всё под контролем. Почти.', 'Рабочий ритм бодрый, потому что я его задаю.', 'Нормально. Вернее, как я распорядился.'],
+    joke: ['Хороший руководитель — это тот, кто делегирует даже шутки. Вот, держи одну: …я её делегировал, жди.', 'Почему начальник всегда прав? Потому что он вовремя ушёл на совещание.'],
+    advice: ['Расставь приоритеты. Первое — срочное, второе — важное, третье — моё.', 'Делегируй. И проверяй, что делегировал.'] },
+  joker: { name: 'шутник',
+    lines: ['Дебет с кредитом поссорились — я теперь посредник', 'Если баланс не сходится — значит, он просто задумался', 'Я не опаздываю, я прогнозирую ваше нетерпение', 'Налоговая — единственный, кто всегда рядом, даже когда ты один', 'Мой план на пятницу: ничего не трогать. Выполняю на 0 %', 'Тсс, не говорите дашборду, что я устал'],
+    how: ['Прекрасно! Недавно даже отчёт улыбнулся мне в ответ.', 'Как корпоративная кофемашина: гудит, но кофе пока нет.', 'Стабильно смешно.'],
+    joke: ['Бухгалтер — человек, который знает цену всему и не купил ничего.', 'Я так долго ищу баланс, что записался на йогу.', 'Говорят, деньги не пахнут. А дебиторка — ещё как.', 'Чем ИИ-агент отличается от кота? Кот хотя бы делает вид, что слушает.', 'Вчера выяснил: если нажать «срочно» три раза, оно не ускоряется, оно обижается.'],
+    advice: ['Главное — выглядеть так, будто всё идёт по плану. Остальное — детали.', 'Никогда не нажимай «срочно» после обеда: оно чувствует слабость.'] }
+};
+const PERS_BY = { 'Кирилл': 'nerd', 'Лёша': 'grind', 'Михаил': 'cheer', 'Арчи': 'joker', 'Макс': 'boss' };
+const TEASE = [
+  (b) => [`${b.name}, ты опять смотришь в одну точку — это медитация или баг?`, 'Я анализирую!', 'Анализируешь ты лучше всего, когда никто не проверяет', 'Зато без ошибок', 'Это пока никто не проверял'],
+  (b) => [`${b.name}, ты как наш кофе: вроде бодрит, но горчит`, 'Это комплимент?', 'Это наблюдение. Комплимент — когда ты заберёшь печеньку', 'Не отдам', 'Вот тебе и ответ'],
+  (b) => [`${b.name}, говорят, ты вчера закрыл месяц за ночь`, 'Было дело', 'А мне сказали, ты просто заснул на кнопке «подписать»', 'Клевета!', 'Протокол приложим'],
+  (b) => [`Слушай, ${b.name}, мы тут спорили, настоящий ли ты`, 'И что решили?', 'Что у настоящих хотя бы бывает отпуск', 'Это удар ниже пояса', 'Это дружеская статистика']
+];
+/* реплики с учётом реального времени и дня недели (из часов браузера) */
+const DOW = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+function timeLine(a) {
+  const d = new Date(), h = d.getHours(), m = d.getMinutes(), wd = d.getDay(), hm = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'), left = (18 * 60) - (h * 60 + m), pool = [];
+  if (h < 5) pool.push(`${hm}. Нормальные люди спят, а мы тут сверяем платежи`, `Ночь на дворе: ${hm}. Я бы тоже выключился, но я же агент`);
+  else if (h < 10) pool.push(`Доброе утро! Всего ${hm}, а у нас уже столько дел`, `${hm}. Кофе первый, баланс второй`);
+  else if (h < 12) pool.push(`${hm} — самое продуктивное время. Пользуйтесь`, 'До обеда ещё успеем закрыть пару документов');
+  else if (h < 14) pool.push(`${hm}. Пора на обед, баланс подождёт`, 'Обеденное время — святое, платежи потерпят');
+  else if (h < 17) pool.push(`${hm}. После обеда лучше всего идут отчёты`, 'Самое сонное время. Держимся на кофе');
+  else if (left > 0) pool.push(`До 18:00 осталось ${left} мин. Срочное лучше закрыть сейчас`, `${hm}. День скоро кончится, а срочное ещё не закрыто?`);
+  else if (h < 22) pool.push(`Уже ${hm}. Рабочий день закончился, а мы ещё тут`, 'Вечер. Пользователь, может, пора домой?');
+  else pool.push(`${hm}… поздновато для платежей`, 'Пора бы спать, но сводка сама себя не сверит');
+  if (wd === 1) pool.push('Понедельник. Тяжёлый день, но мы справимся', 'Понедельник начинается с кофе, а не с отчётов');
+  if (wd === 5) pool.push('Пятница! Никаких новых платежей после обеда', 'Пятница — день, когда всё сходится. Или не сходится');
+  if (wd === 0 || wd === 6) pool.push(`Сегодня ${DOW[wd]}, а ты заглянул. Уважаю`, 'Выходной, а мы всё равно на связи. Мы же агенты');
+  pool.push(`Сегодня ${DOW[wd]}, ${hm}. Всё по расписанию`);
+  return rnd(pool);
+}
+function greetLine() { const h = new Date().getHours(); return h < 5 ? 'Доброй ночи! Не спится?' : h < 12 ? 'Доброе утро! 👋' : h < 18 ? 'Добрый день! 👋' : 'Добрый вечер! 👋'; }
+const CONVOS = [
+  ['Слышал, банк прислал подарок?', 'Где-где? Побежали!', 'Говорят, в сейфе что-то блестит', 'Тогда я первый, ты опять медленный', 'Ага, мечтай. Я уже на старте'],
+  ['Ты подписал акт сверки?', 'Уже в работе, шеф', 'А контрагент ответил?', 'Молчит как рыба. Напомню', 'Напомни. И ласково'],
+  ['Как у тебя прогноз на месяц?', 'Стабильный. Но пятница смущает', 'Чем смущает?', 'Налоги и аренда в один день', 'Классика. Закладывай запас'],
+  ['Мне кажется, пользователь на нас смотрит', 'Он всегда смотрит. Это же прототип', 'Тогда давай выглядеть занятыми', 'Я и так выгляжу. Умею', 'Это у тебя от природы'],
+  ['Кофе будешь?', 'Спрашиваешь! Двойной', 'Только кофемашина сегодня капризная', 'Ничего, у меня есть подход', 'Подход — это пнуть её?', 'Ласково пнуть'],
+  ['Нашёл дубль платежа в выписке', 'Серьёзно? Давно он там?', 'С прошлого вторника, наверное', 'Хорошо, что нашли до закрытия месяца', 'Заслуга общая. Мне — печенька'],
+  ['Новый получатель в списке подозрительный', 'Проверял по базе?', 'Проверил. Чисто, просто странное название', 'Бывает. Помечу как доверенного', 'Только после звонка'],
+  ['Ты слышал про кешбэк за месяц?', 'Начислен уже?', 'Да, выше обычного', 'Значит, не зря мы тут старались', 'Если не считать кофе — не зря'],
+  ['Сегодня срочных дел до 18:00', 'Мы их сами не закроем, к сожалению', 'Да, пока только пользователь умеет', 'Подскажем ему при случае', 'Намёками, чтобы не обиделся'],
+  ['Ты ночью вообще отдыхаешь?', 'Я перезагружаюсь. Это почти сон', 'И что снится?', 'Ровные столбики и нулевые остатки', 'Мечта бухгалтера'],
+  ['Предложи что-нибудь для малого бизнеса', 'Копилка с процентом на остаток', 'А если без процентов?', 'Тогда это не копилка, а ящик', 'Ха! Запишу в слоганы'],
+  ['Видел новый дизайн дашборда?', 'Ещё нет. Он красивый?', 'Слишком красный, но я привык', 'Красный — это бренд, не придирайся', 'Ладно, мне даже нравится'],
+  ['Кто-то опять нажал «срочно»', 'Это не я, честно', 'Я знаю, это пользователь', 'Тогда терпим', 'Куда деваться'],
+  ['Пора бы отпуск взять', 'Мы же агенты, у нас нет отпуска', 'Значит, нужно сделать отпуск функцией', 'Предложим в следующем релизе', 'С кешбэком за каждый день']
+];
+const DYN_A = ['Я только что', 'Недавно', 'Только что'], DYN_B = ['Круто. А я', 'Неплохо. Я тем временем', 'Молодец. Я вот'], DYN_C = ['Давай сверим данные после обеда', 'Потом обсудим это за кофе', 'Если что, зови', 'Скинь мне итог, я проверю'], DYN_D = ['Договорились', 'Принято', 'Сделаем', 'Буду на связи'];
+function makeConvo(a, b) {
+  if (b.out.fun && FUNCHAT[b.out.fun]) { const l = rnd(FUNCHAT[b.out.fun]); return [l[0], l[1], rnd(['Серьёзно, тебе идёт', 'Хотя на работе удобно?']), rnd(['Удобно. И продуктивность +12 %', 'Очень. Не завидуй'])]; }
+  if (a.out.fun && FUNCHAT[a.out.fun]) return [rnd(FUNSELF), 'Круто, я бы тоже так хотел', 'Могу одолжить, если не сломаешь', 'Тогда лучше я сам'];
+  if (a.persona === 'joker' && Math.random() < .6) return rnd(TEASE)(b);
+  if (a.persona === 'boss' && Math.random() < .5) return ['Так, ' + b.name + ', доложи статус', 'Всё идёт по плану, ' + a.name, 'По какому именно плану?', 'По тому, который вы утвердили', 'Прекрасно. Тогда утвердим следующий'];
+  if (a.persona === 'nerd' && Math.random() < .5) return ['Напомню про пункт 4.2 регламента', 'Мы его уже выполнили', 'Выполнили — это не то же самое, что оформили', 'Оформим, не переживай', 'Я переживаю профессионально'];
+  if (a.persona === 'cheer' && Math.random() < .5) return ['У нас сегодня такой отличный день!', 'Ты это каждый день говоришь', 'А каждый день отличный! Вот статистика', 'Статистика — это моё поле', 'Значит, ты за?'];
+  if (Math.random() < .55) return rnd(CONVOS).slice();
+  return [`${rnd(DYN_A)} ${rnd(a.tasks)}`, `${rnd(DYN_B)} ${rnd(b.tasks)}`, rnd(DYN_C), rnd(DYN_D)];
+}
 function startActivity(a, kind) {
   const ap = a.seatRef.approach, face0 = 0;
   if (kind === 'coffee' || kind === 'water') { const k = S.kitchen; if (!k) return; const spot = kind === 'coffee' ? k.coffee : k.cooler; runPlan(a, [{ go: spot }, { anim: 'consume', dur: 3.6, face: Math.PI, say: kind === 'coffee' ? rnd(['Кофе — и вперёд!', 'Печеньку украду…']) : 'Водичка — это святое' }, { anim: 'yes', dur: 1.4, face: Math.PI }]); }
   else if (kind === 'sofa') { const rs = S.rooms.filter(r => r.sofaSeats && r.sofaSeats.length), r = rnd(rs), seat = rnd(r.sofaSeats); runPlan(a, [{ go: seat.approach, room: r }, { sit: seat, dur: 8 + Math.random() * 4 }]); }
-  else if (kind === 'visit') { const others = S.agents.filter(b => b !== a && !b.draft && b.mode === 'seated' && b.room !== a.room); if (!others.length) return; const b = rnd(others), pos = b.seatRef.approach, ch = b.seatRef.chair, f = Math.atan2(ch.x - pos.x, ch.z - pos.z), line = (b.out.fun && FUNCHAT[b.out.fun]) ? rnd(FUNCHAT[b.out.fun]) : (a.out.fun ? [rnd(FUNSELF), 'Я и не смотрю… почти'] : rnd(CHAT));
-    const steps = [{ go: pos, room: b.room }, { anim: 'talk', dur: 3.2, face: f, say: line[0] }, { anim: rnd(['yes', 'no', 'fold']), dur: 1.4, face: f, say: rnd(REACT) }, { anim: 'talk', dur: 2.4, face: f, say: rnd(REACT) }]; if (Math.random() < .45) steps.push({ anim: 'dance', dur: 2.4, face: f, say: 'Поздравляю! Танцуем?' }); b.talkT = 8; setTimeout(() => { if (b.mode === 'seated') say(b, line[1], 2.6); }, 3600); runPlan(a, steps); }
-  else if (kind === 'wavecam') runPlan(a, [{ go: ap }, { camwave: 1, dur: 7.5, say: rnd(['Эй, пользователь! 👋', 'Я тебя вижу 😄', 'Помашу в камеру 🙌', 'Привет тебе, который смотрит!']) }, { anim: 'yes', dur: 1.2, face: Math.PI / 4 }]);
+  else if (kind === 'visit') { const others = S.agents.filter(b => b !== a && !b.draft && b.mode === 'seated' && b.room !== a.room); if (!others.length) return; const b = rnd(others), pos = b.seatRef.approach, ch = b.seatRef.chair, f = Math.atan2(ch.x - pos.x, ch.z - pos.z), L = makeConvo(a, b);
+    const steps = [{ go: pos, room: b.room }, { anim: 'talk', dur: 3, face: f, say: L[0] }, { anim: rnd(['yes', 'no', 'fold', 'talk']), dur: 2.9, face: f, say: L[2] || rnd(REACT) }, { anim: 'talk', dur: 2.6, face: f, say: L[4] || rnd(REACT) }]; if (Math.random() < .4) steps.push({ anim: 'dance', dur: 2.4, face: f, say: 'Поздравляю! Танцуем?' }); b.talkT = 11; setTimeout(() => { if (b.mode === 'seated') say(b, L[1], 2.6); }, 3200); setTimeout(() => { if (b.mode === 'seated' && L[3]) say(b, L[3], 2.6); }, 6300); runPlan(a, steps); }
+  else if (kind === 'wavecam') runPlan(a, [{ go: ap }, { camwave: 1, dur: 7.5, say: rnd(['Эй, пользователь! 👋', 'Я тебя вижу 😄', 'Помашу в камеру 🙌', greetLine(), greetLine()]) }, { anim: 'yes', dur: 1.2, face: Math.PI / 4 }]);
   else if (kind === 'lunch') { const kr = S.rooms.find(r => r.k === 'kitchen'); if (!kr || !kr.sofaSeats.length) return; const seat = rnd(kr.sofaSeats); runPlan(a, [{ go: seat.approach, room: kr }, { sit: seat, dur: 9 + Math.random() * 5 }]); setTimeout(() => { if (a.mode === 'sat') say(a, rnd(LUNCHCHAT), 2.4); }, 5500); }
   else if (kind === 'jump') runPlan(a, [{ go: ap }, { anim: 'jumpS', dur: .8, face: Math.PI / 4, say: '🎉 Ура!' }, { anim: 'jumpL', dur: .9 }, { anim: 'yes', dur: 1.1 }]);
   else if (kind === 'throw') runPlan(a, [{ go: ap }, { anim: 'throw', dur: 1.6, face: Math.PI * .75, say: '🗑️ Бросок…' }, { anim: 'no', dur: 1.3, say: 'Мимо!' }]);
@@ -820,9 +902,18 @@ function startActivity(a, kind) {
 }
 function lunchGather() { const kr = S.rooms.find(r => r.k === 'kitchen'); if (!kr || !kr.tables || !kr.tables.length) return; const cand = S.agents.filter(a => !a.draft && a.mode === 'seated' && !a.plan).sort(() => Math.random() - .5); if (cand.length < 2) return; const t = rnd(kr.tables), n = Math.min(cand.length, t.seats.length, 2 + Math.floor(Math.random() * 3)); for (let i = 0; i < n; i++) { const a = cand[i], seat = t.seats[i]; runPlan(a, [{ go: seat.approach, room: kr }, { sit: seat, dur: 12 + Math.random() * 5 }]); setTimeout(() => { if (a.mode === 'sat') say(a, rnd(LUNCHCHAT), 2.6); }, 6000 + i * 1600); } }
 function updLife(dt) { S.lunchT = (S.lunchT === undefined ? 35 + Math.random() * 25 : S.lunchT) - dt; if (S.lunchT <= 0) { S.lunchT = 80 + Math.random() * 60; if (!calmBox.checked || Math.random() < .5) lunchGather(); } S.agents.forEach(a => { if (a.draft || a.mode !== 'seated' || a.plan) return; a.lifeT = (a.lifeT === undefined ? 8 + Math.random() * 14 : a.lifeT) - dt; if (a.lifeT <= 0) { a.lifeT = 16 + Math.random() * 18; if (calmBox.checked && Math.random() < .5) return; if (S.rush && a.room.k === 'desk') return; startActivity(a, rnd(LIFE)); } }); }
-function startMeet(a, b) { const pa = { path: a.path, cb: a.cb }, pb = { path: b.path, cb: b.cb }, line = (b.out.fun && FUNCHAT[b.out.fun]) ? rnd(FUNCHAT[b.out.fun]) : (a.out.fun && FUNCHAT[a.out.fun]) ? [rnd(FUNSELF), 'Круто, я бы тоже так хотел'] : rnd(CHAT); a.meet = { t: 0, save: pa }; b.meet = { t: 0, save: pb }; a.mode = b.mode = 'meet'; a.face = Math.atan2(b.g.position.x - a.g.position.x, b.g.position.z - a.g.position.z); b.face = a.face + Math.PI; play(a, 'talk'); play(b, 'talk'); say(a, line[0], 2.4); setTimeout(() => { if (b.mode === 'meet') say(b, line[1], 2.2); }, 1500); }
+function startMeet(a, b) { const pa = { path: a.path, cb: a.cb }, pb = { path: b.path, cb: b.cb }, L = makeConvo(a, b); a.meet = { t: 0, save: pa, dur: L.length * 2.3 + .8 }; b.meet = { t: 0, save: pb, dur: L.length * 2.3 + .8 }; a.mode = b.mode = 'meet'; a.face = Math.atan2(b.g.position.x - a.g.position.x, b.g.position.z - a.g.position.z); b.face = a.face + Math.PI; play(a, 'talk'); play(b, 'talk'); L.forEach((t, i) => setTimeout(() => { const sp = i % 2 ? b : a; if (sp.mode === 'meet') say(sp, t, 2.2); }, 150 + i * 2300)); }
 function pushOut(a) { const p = a.g.position; (S.obst || []).forEach(o => { const dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz); if (d < o.r) { const k = d > .001 ? o.r / d : 0; p.x = o.x + (d > .001 ? dx * k : o.r); p.z = o.z + (d > .001 ? dz * k : 0); } }); }
-function clampWalk(a) { clampWalk0(a); pushOut(a); }
+function staticBoxes() {
+  if (S.stat) return S.stat; const out = [], tmp = new THREE.Box3(); world.updateMatrixWorld(true);
+  world.traverse(o => { if (!o.isMesh || o.isSprite) return; let p = o; while (p) { if (S.agents.some(a => a.g === p) || S.boxes.some(b => b.g === p)) return; p = p.parent; } tmp.setFromObject(o); const sx = tmp.max.x - tmp.min.x, sz = tmp.max.z - tmp.min.z; if (tmp.max.y < .3 || tmp.min.y > 1.7 || sx < .12 || sz < .12 || Math.min(sx, sz) > 3 || (sx > 9 && sz > 9)) return; out.push(tmp.clone()); });
+  return (S.stat = out);
+}
+function pushStatic(a) {
+  const p = a.g.position, sr = a.seatRef, m = .22; if (sr && (Math.hypot(p.x - sr.chair.x, p.z - sr.chair.z) < 1.1 || Math.hypot(p.x - sr.approach.x, p.z - sr.approach.z) < .7)) return;
+  for (const q of staticBoxes()) { if (p.x > q.min.x - m && p.x < q.max.x + m && p.z > q.min.z - m && p.z < q.max.z + m) { const l = p.x - (q.min.x - m), r = q.max.x + m - p.x, t = p.z - (q.min.z - m), b = q.max.z + m - p.z, mn = Math.min(l, r, t, b); if (mn === l) p.x = q.min.x - m; else if (mn === r) p.x = q.max.x + m; else if (mn === t) p.z = q.min.z - m; else p.z = q.max.z + m; } }
+}
+function clampWalk(a) { clampWalk0(a); pushOut(a); if (a.mode === 'walk' || a.mode === 'meet') pushStatic(a); }
 function clampWalk0(a) { const p = a.g.position, r = roomAt(p); if (r) { const dx = r.cx - 2.35; if (Math.abs(p.x - dx) < .6) return; p.x = Math.max(r.cx - 2.8, Math.min(r.cx + 2.8, p.x)); p.z = Math.max(r.cz - 2.8, Math.min(r.cz + 2.8, p.z)); } else if (Math.abs(p.z) < 1.05 && !S.rooms.some(q => Math.abs(p.x - (q.cx - 2.35)) < .7) && Math.abs(p.x + .2) > .7) { const kx = false; p.z = Math.max(-.6, Math.min(kx ? .1 : .6, p.z)); } }
 function crowd(dt) {
   S.agents.forEach(a => { if (a.mode !== 'walk' || !a.path[0]) return; const t = a.path[0], hx = t.x - a.g.position.x, hz = t.z - a.g.position.z, hl = Math.hypot(hx, hz) || 1; S.agents.forEach(b => { if (b === a || ['seated', 'sat', 'enter', 'exit'].includes(b.mode)) return; const dx = b.g.position.x - a.g.position.x, dz = b.g.position.z - a.g.position.z, d = Math.hypot(dx, dz); if (d < 1.5 && (dx * hx + dz * hz) / (hl * (d || 1)) > .3) { const k = dt * 1.5 * (1.5 - d); a.g.position.x += hz / hl * k; a.g.position.z -= hx / hl * k; } }); }); const act = S.agents.filter(x => ['walk', 'act', 'meet', 'open', 'dance'].includes(x.mode));
@@ -864,15 +955,15 @@ const JOKES = ['Почему бухгалтер не боится привиде
 const ANSW = { how: ['Живее всех живых… ну, почти.', 'Баланс сходится, кофе заканчивается. Классика.', 'Лучше, чем у моего прошлого запуска.'], real: ['Я персонаж на WebGL. Но чувствую себя вполне настоящим.', 'Это вопрос не ко мне, а к тому, кто меня нарисовал.', 'Спроси у четвёртой стены. Она где-то здесь.'] };
 const dlgEl = document.createElement('div'); dlgEl.style.cssText = 'position:absolute;left:16px;bottom:64px;width:min(400px,calc(100% - 32px));padding:16px;border-radius:24px;background:#fff;box-shadow:0 24px 64px rgba(11,31,53,.25);display:none;z-index:20'; stageEl.appendChild(dlgEl); let dlgA = null;
 function openDlg(a, reply) {
-  dlgA = a; a.dlg = true; const opts = [['how', 'Как дела?'], ['do', 'Чем занят?'], ['joke', 'Расскажи шутку'], ['real', 'Ты настоящий?'], ['advice', 'Что посоветуешь?'], ['look', 'Сменить образ'], ['bye', 'Иди работай']];
+  dlgA = a; a.dlg = true; const opts = [['how', 'Как дела?'], ['do', 'Чем занят?'], ['joke', 'Расскажи шутку'], ['real', 'Ты настоящий?'], ['time', 'Который час?'], ['advice', 'Что посоветуешь?'], ['look', 'Сменить образ'], ['bye', 'Иди работай']];
   dlgEl.innerHTML = `<button class="dx" data-dx type="button" aria-label="Закрыть">×</button><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-right:44px">${avHTML(a)}<div class="mt"><b>${a.name}</b><span>${a.role}</span></div></div><div style="padding:12px 16px;border-radius:16px 16px 16px 4px;background:#F4F5F7;font-size:14px;line-height:20px;margin-bottom:12px">${reply || 'Ты что-то хотел? Давай обсудим — я весь внимание.'}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${opts.map(([k, t]) => `<button class="btn fill" data-q="${k}" type="button">${t}</button>`).join('')}</div>`; tpNode(dlgEl); dlgEl.style.display = 'block';
   dlgEl.querySelector('[data-dx]').onclick = () => { closeDlg(); toSeat(a); };
-  dlgEl.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const k = b.dataset.q; if (k === 'bye') { closeDlg(); say(a, 'Есть, шеф!'); toSeat(a); return; } if (k === 'look') { closeDlg(); S.sel = a; S.view = 'edit'; S.tab = 'look'; renderSide(); return; } const r = k === 'joke' ? rnd(JOKES) : k === 'advice' ? rnd(urgentDocs().length ? NUDGE_U.concat(NUDGE) : NUDGE) : k === 'do' ? `Сейчас ${rnd(a.tasks)}. А ещё мечтаю о кофе.` : rnd(ANSW[k]); openDlg(a, r); say(a, r.length > 70 ? r.slice(0, 68) + '…' : r, 3); });
+  dlgEl.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const k = b.dataset.q; if (k === 'bye') { closeDlg(); say(a, 'Есть, шеф!'); toSeat(a); return; } if (k === 'look') { closeDlg(); S.sel = a; S.view = 'edit'; S.tab = 'look'; renderSide(); return; } const P = PERS[a.persona] || {}, r = k === 'joke' ? rnd(P.joke && Math.random() < .75 ? P.joke : JOKES) : k === 'advice' ? rnd(P.advice && Math.random() < .5 ? P.advice : urgentDocs().length ? NUDGE_U.concat(NUDGE) : NUDGE) : k === 'time' ? timeLine(a) : k === 'do' ? `Сейчас ${rnd(a.tasks)}. А ещё мечтаю о кофе.` : k === 'how' && P.how && Math.random() < .7 ? rnd(P.how) : rnd(ANSW[k]); openDlg(a, r); say(a, r.length > 70 ? r.slice(0, 68) + '…' : r, 3); });
 }
 function closeDlg() { dlgEl.style.display = 'none'; if (dlgA) dlgA.dlg = false; dlgA = null; }
 function clickAgent(a) {
   if (['open', 'enter', 'exit'].includes(a.mode)) return; const now = performance.now(); a.cl = (a.cl && now - a.clT < 6000) ? a.cl + 1 : 1; a.clT = now;
-  if (a.cl === 1) { const go = () => { a.plan = null; a.path = []; a.cb = null; a.mode = 'wave'; a.waveT = 0; a.waveEnd = 3.0; a.waveCb = () => { a.cl = 2; a.clT = performance.now(); a.mode = 'talk2'; a.face = Math.PI / 4; play(a, 'talk'); openDlg(a); }; a.face = Math.PI / 4; play(a, 'idle'); say(a, rnd(['Привет! Да-да, я тебя вижу', 'О, пользователь! Привет!', 'Эй! Ты меня кликнул?']), 3); }; if (chat && (chat.a === a || chat.b === a)) chat = null; if (a.mode === 'seated') standUp(a, go); else go(); }
+  if (a.cl === 1) { const go = () => { a.plan = null; a.path = []; a.cb = null; a.mode = 'wave'; a.waveT = 0; a.waveEnd = 3.0; a.waveCb = () => { a.cl = 2; a.clT = performance.now(); a.mode = 'talk2'; a.face = Math.PI / 4; play(a, 'talk'); openDlg(a); }; a.face = Math.PI / 4; play(a, 'idle'); say(a, rnd(['Привет! Да-да, я тебя вижу', 'О, пользователь! Привет!', 'Эй! Ты меня кликнул?', greetLine()]), 3); }; if (chat && (chat.a === a || chat.b === a)) chat = null; if (a.mode === 'seated') standUp(a, go); else go(); }
   else if (a.cl === 2) { a.waveEnd = 0; a.waveCb = null; a.mode = 'talk2'; a.face = Math.PI / 4; play(a, 'talk'); openDlg(a); }
   else { closeDlg(); a.cl = 0; a.mode = 'dance'; a.danceT = 0; a.danceMax = 4.2; play(a, 'dance'); say(a, rnd(['Ладно, держись!', 'Ты сам попросил!', 'Танцуем!']), 3); }
 }
@@ -918,12 +1009,12 @@ function frameLoop() {
     else if (a.mode === 'talk2') { }
     else if (a.mode === 'act') { a.actT -= dt; if (a.actT <= 0) { const cb = a.actCb; a.actCb = null; if (cb) cb(); else toSeat(a); } }
     else if (a.mode === 'sat') { a.satT -= dt; if (a.satT <= 0) { const cb = a.satCb; a.satCb = null; if (cb) cb(); } }
-    else if (a.mode === 'meet') { a.meet.t += dt; a.meet.sw = (a.meet.sw || 0) + dt; if (a.meet.sw > 1.1) { a.meet.sw = 0; play(a, rnd(['talk', 'yes', 'no', 'fold', 'talk', 'cast']), .2); if (Math.random() < .6) say(a, rnd(REACT), 1.3); } if (a.meet.t > 4.4) { const m = a.meet; a.meet = null; a.path = m.save.path; a.cb = m.save.cb; a.mode = 'walk'; play(a, 'walk'); a.meetCD = 9; } }
+    else if (a.mode === 'meet') { a.meet.t += dt; a.meet.sw = (a.meet.sw || 0) + dt; if (a.meet.sw > 1.1) { a.meet.sw = 0; play(a, rnd(['talk', 'yes', 'no', 'fold', 'talk', 'cast']), .2); } if (a.meet.t > (a.meet.dur || 4.4)) { const m = a.meet; a.meet = null; a.path = m.save.path; a.cb = m.save.cb; a.mode = 'walk'; play(a, 'walk'); a.meetCD = 9; } }
     else if (a.mode === 'open') { a.openT += dt; if (a.box && a.openT > .9) { const b = a.box; a.box = null; claim(a, b); } if (a.box) { const o = Math.min(1, a.openT / .9); a.box.doorP.rotation.y = -o * 1.9; a.box.inGlow.material.opacity = o * .9; a.box.inGlow.scale.setScalar(1.3 + o * .5); } }
     else if (a.mode === 'dance') { a.danceT += dt; if (a.danceT > (a.danceMax || 2.6)) { a.danceMax = 0; toSeat(a); } }
     let d = a.face - g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); g.rotation.y += d * Math.min(1, dt * 10);
     if (a.bub) { a.bub.t -= dt; if (a.bub.t <= 0) { a.bub.el.remove(); a.bub = null; } else { const s = toScreen(g.position, 2.4); a.bub.px = s.x - 16; a.bub.py = s.y; } }
-    a.bubT -= dt; if (a.bubT <= 0 && a.mode === 'seated' && !a.bub) { a.bubT = 14 + Math.random() * 16; say(a, urgentDocs().length && Math.random() < .3 ? rnd(NUDGE_U) : rnd(LINES), 2.6); }
+    a.bubT -= dt; if (a.bubT <= 0 && a.mode === 'seated' && !a.bub) { a.bubT = 14 + Math.random() * 16; say(a, Math.random() < .22 ? timeLine(a) : urgentDocs().length && Math.random() < .3 ? rnd(NUDGE_U) : (PERS[a.persona] && Math.random() < .5 ? rnd(PERS[a.persona].lines) : rnd(LINES)), 2.6); }
     const show = (hover && hover.agent === a) || (S.view === 'edit' && S.sel === a); a.tag.classList.toggle('show', !!show); if (show) { const sp = toScreen(g.position, 2.4); a.tag.style.transform = `translate(${sp.x}px,${sp.y}px) translate(-50%,-100%)`; const sub = a.tag.querySelector('span'); if (sub) sub.textContent = a.role; }
   });
   S.boxes.forEach(b => { b.t += dt; safeFx(b, dt); const base = Math.PI / 4; if (!b.opening) b.spin.rotation.y += dt * 1.1; else { const r = b.spin.rotation.y, tg = base + Math.round((r - base) / (Math.PI * 2)) * Math.PI * 2; b.spin.rotation.y += (tg - r) * Math.min(1, dt * 8); } b.spin.position.y = .65;
@@ -949,7 +1040,7 @@ Promise.all([load('assets/office/creative.glb'), load('assets/office/anims1.glb'
 
   makeAgent({ hero: 'Макс', role: 'Разработчик интеграций', css: '#7B61FF', base: 22, tasks: ['подключил выгрузку в 1С', 'проверил API банка', 'починил сверку'], out: { hair: 'Hairstyle_male_012', gl: 'Glasses_004', acc: 'Headphones_002', top: 'Outerwear_029', bot: 'Pants_014', botTint: '#2F5C9E', face: 'Male_emotion_usual_001', tint: '#7B61FF' } }, S.rooms.find(r => r.k === 'arch'), 1); log('Команда агентов на месте. Ждём первых задач.', 0); renderSide(); frameLoop(); setTimeout(spawnBox, 1500); tpNode(document.body);
   { const dm = new URLSearchParams(location.search).get('demo'); if (dm) setTimeout(() => { if (dm === 'shop') { S.pts = 3000; openShop('dept'); } else if (dm === 'tasks') { openTasks(); const r = document.querySelector('.tkh[data-row="105"]'); if (r) r.click(); } else if (dm === 'gift') { S.gifts.add(GIFTS[2][0]); openGift(S.agents[1], GIFTS[2]); } else if (dm === 'safe') { spawnBox(true); spawnBox(true); } }, 1500); }
-  window.__office = { cloneModel, dress, AS, THREE, spawnBox, openGift, GIFTS, clickAgent, S, CLIPS, get SEAT_Y() { return SEAT_Y; }, AS, makeAgent, buildWorld, sendFor, openShop, openHire, openTasks, openWidget, openBalance, cam, GLB };
+  window.__office = { startActivity, staticBoxes, cloneModel, dress, AS, THREE, spawnBox, openGift, GIFTS, clickAgent, S, CLIPS, get SEAT_Y() { return SEAT_Y; }, AS, makeAgent, buildWorld, sendFor, openShop, openHire, openTasks, openWidget, openBalance, cam, GLB };
 }).catch(e => { console.error(e); stageEl.insertAdjacentHTML('beforeend', '<div class="hint">Не удалось загрузить модели</div>'); });
 </script>
 </body>
