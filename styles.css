@@ -7659,3 +7659,8 @@ body:not(.c-pulse) .hub-qa.main{background:#fff!important;color:rgba(3,3,6,.88)!
 .lab-compare b{display:block;font-size:16px;line-height:20px;font-weight:700}
 .lab-compare em{display:block;font-style:normal;font-size:12px;line-height:16px;opacity:.85;margin-top:2px}
 .lab-compare .lc-go{margin-left:auto;font-size:20px;font-weight:700}
+
+/* Пульс: тёмный баннер задания — текст светлый (раньше заголовок наследовал тёмный ink) */
+body.c-pulse .viewer .task-banner .tb-k { color: rgba(255, 255, 255, .62) !important; }
+body.c-pulse .viewer .task-banner .tb-t { color: #fff !important; }
+body.c-pulse .viewer .task-banner .tb-why { color: rgba(255, 255, 255, .76) !important; }
