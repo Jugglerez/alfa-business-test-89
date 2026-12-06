@@ -879,8 +879,8 @@ function openDlg(a, reply) {
 function closeDlg() { dlgEl.style.display = 'none'; if (dlgA) dlgA.dlg = false; dlgA = null; }
 function clickAgent(a) {
   if (['open', 'enter', 'exit'].includes(a.mode)) return; const now = performance.now(); a.cl = (a.cl && now - a.clT < 6000) ? a.cl + 1 : 1; a.clT = now;
-  if (a.cl === 1) { const go = () => { a.plan = null; a.path = []; a.cb = null; a.mode = 'wave'; a.waveT = 0; a.face = Math.PI / 4; play(a, 'idle'); say(a, rnd(['Привет! Да-да, я тебя вижу', 'О, пользователь! Привет!', 'Эй! Ты меня кликнул?']), 3); }; if (chat && (chat.a === a || chat.b === a)) chat = null; if (a.mode === 'seated') standUp(a, go); else go(); }
-  else if (a.cl === 2) { a.mode = 'talk2'; a.face = Math.PI / 4; play(a, 'talk'); openDlg(a); }
+  if (a.cl === 1) { const go = () => { a.plan = null; a.path = []; a.cb = null; a.mode = 'wave'; a.waveT = 0; a.waveEnd = 3.0; a.waveCb = () => { a.cl = 2; a.clT = performance.now(); a.mode = 'talk2'; a.face = Math.PI / 4; play(a, 'talk'); openDlg(a); }; a.face = Math.PI / 4; play(a, 'idle'); say(a, rnd(['Привет! Да-да, я тебя вижу', 'О, пользователь! Привет!', 'Эй! Ты меня кликнул?']), 3); }; if (chat && (chat.a === a || chat.b === a)) chat = null; if (a.mode === 'seated') standUp(a, go); else go(); }
+  else if (a.cl === 2) { a.waveEnd = 0; a.waveCb = null; a.mode = 'talk2'; a.face = Math.PI / 4; play(a, 'talk'); openDlg(a); }
   else { closeDlg(); a.cl = 0; a.mode = 'dance'; a.danceT = 0; a.danceMax = 4.2; play(a, 'dance'); say(a, rnd(['Ладно, держись!', 'Ты сам попросил!', 'Танцуем!']), 3); }
 }
 function openOffer(ps) { openModal(`<h2>${ps[0]}</h2><p class="sub">${ps[1]}</p><div class="rows"><div class="r"><div><b>Подключение онлайн</b><span>без визита в офис, за несколько минут</span></div></div><div class="r"><div><b>Бонус за заявку</b><span>50 А-баллов в казну офиса</span></div></div></div><div class="foot"><button class="btn red" data-a="go">Оставить заявку</button><button class="btn fill" data-a="cl">Закрыть</button></div>`, 'offer'); mc.querySelector('[data-a=cl]').onclick = closeModal; mc.querySelector('[data-a=go]').onclick = () => { S.offers = S.offers || {}; if (!S.offers[ps[0]]) { S.offers[ps[0]] = 1; S.pts += 50; S.earned += 50; log(`Заявка на «${ps[0]}» отправлена`, 50, '#EF3124'); pulseWallet(); } closeModal(); }; }
@@ -921,7 +921,7 @@ function frameLoop() {
     else if (a.mode === 'turn') { a.tt += dt; play(a, 'idle'); if (a.tt > .35) sitDown(a); }
     else if (a.mode === 'enter' || a.mode === 'exit') { if (a.tween) { const tw = a.tween; tw.t = Math.min(1, tw.t + dt / tw.dur); const e = tw.t * tw.t * (3 - 2 * tw.t); g.position.lerpVectors(tw.from, tw.to, e); } }
     else if (a.mode === 'seated') { a.t += dt; a.think -= dt; if (a.think < -9 && Math.random() < .01) { a.think = 3; play(a, 'sitTalk'); } if (a.think <= 0 && a.think > -9 && a.anim === 'sitTalk' && !(a.talkT > 0)) play(a, 'sitIdle'); if (a.talkT > 0) { a.talkT -= dt; play(a, 'sitTalk'); if (a.talkT <= 0) play(a, 'sitIdle'); } a.face = a.seatRef.yaw; if (a.t >= a.dur) finishTask(a); }
-    else if (a.mode === 'wave') { a.waveT += dt; if (a.waveEnd) { if (a.waveT > a.waveEnd) { a.waveEnd = 0; const cb = a.waveCb; a.waveCb = null; if (cb) cb(); } } else if (a.waveT > 10 && !a.dlg) { toSeat(a); } }
+    else if (a.mode === 'wave') { a.waveT += dt; if (a.waveEnd) { if (a.waveT > a.waveEnd) { a.waveEnd = 0; a.wb = 0; const cb = a.waveCb; a.waveCb = null; if (cb) cb(); } } else if (a.waveT > 10 && !a.dlg) { toSeat(a); } }
     else if (a.mode === 'talk2') { }
     else if (a.mode === 'act') { a.actT -= dt; if (a.actT <= 0) { const cb = a.actCb; a.actCb = null; if (cb) cb(); else toSeat(a); } }
     else if (a.mode === 'sat') { a.satT -= dt; if (a.satT <= 0) { const cb = a.satCb; a.satCb = null; if (cb) cb(); } }
