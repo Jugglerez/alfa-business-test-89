@@ -104,6 +104,8 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
 .wal3 .wbody{display:grid;grid-template-columns:136px minmax(0,1fr);gap:8px 12px;align-items:center;width:100%}.wal3 .wring{position:relative;width:136px;height:136px;display:grid;place-items:center}.wal3 .wrays{position:absolute;inset:0;width:100%;height:100%}.wal3 .wrays line{stroke:rgba(11,31,53,.1);stroke-width:7;stroke-linecap:round;transition:stroke .6s}.wal3 .wrays line.on{stroke:url(#wRayG);filter:drop-shadow(0 0 3px rgba(137,126,255,.55))}
 .wal3 .wcoin{position:relative;width:82px;height:82px;display:grid;place-items:center}.wal3 .wcoin canvas{width:100%!important;height:100%!important}.wal3 .wcoin .gauge-coin{position:absolute!important;inset:0!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;transform:none!important;margin:0!important}
 .wal3 .winfo{display:grid;gap:6px;min-width:0}.wal3 .wnum{font:800 30px/34px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;color:#0B0B0D;transition:transform .25s}.wal3 .wnum span{font:500 14px/20px Inter,sans-serif;color:rgba(11,31,53,.5);letter-spacing:0}.wal3 .wnum.pulse{transform:scale(1.06)}.wal3 .wfc{font-size:12px;line-height:16px;color:var(--ink2)}
+.scrollpad{display:none}
+@media (max-width:700px){.stage{aspect-ratio:1/1;min-height:0!important;height:auto}.page{grid-template-rows:auto auto auto!important}#gl{bottom:52px;height:calc(100% - 52px)}.scrollpad{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;touch-action:pan-y;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(238,240,243,.9) 40%);color:#6B7280;font-size:13px;font-weight:600;border-top:1px solid rgba(11,31,53,.06)}.scrollpad i{width:36px;height:4px;border-radius:2px;background:rgba(11,31,53,.22)}.hint{bottom:64px!important}}
 </style>
 </head>
 <body>
@@ -115,13 +117,14 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
   </div>
   <div class="stage" id="stage">
     <canvas id="gl" aria-label="Изометрический офис ИИ-агентов"></canvas>
+    <div class="scrollpad" aria-hidden="true"><i></i><span>Здесь листайте страницу</span></div>
     <div class="hint"><span id="hintTxt">Нажмите на экран, сейф или сотрудника · колесо — масштаб</span><label><input type="checkbox" id="calm"> Меньше движения</label></div>
   </div>
   <aside class="side" id="side"></aside>
 </div>
 <div id="modal"><div class="mc" id="mc"></div></div>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module" src="coin3d.js"></script>
 <script type="module">
 import * as THREE from 'three';
@@ -900,7 +903,7 @@ function frameLoop() {
   layoutBubbles(); renderer.render(scene, cam);
   if (PV.t && PV.mdl && PV.canvas.isConnected) { PV.mix.update(dt); PV.mdl.rotation.y = PV.rot; PV.ren.render(PV.scene, PV.cam); }
 }
-const resize = () => { const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); fitCamera(Math.max(...S.rooms.map(r => r.cx)) + 3); resizePV(); };
+const resize = () => { const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); fitCamera(Math.max(...S.rooms.map(r => r.cx)) + 3); if (innerWidth <= 700 && !camGoal.mz) { camGoal.mz = 1; camGoal.zm = .72; } resizePV(); };
 new ResizeObserver(resize).observe(stageEl);
 
 /* ───────── старт ───────── */
