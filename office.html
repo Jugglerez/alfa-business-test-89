@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Идея · Офис команды — Альфа-Бизнес</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0D;--ink2:rgba(11,11,13,.64);--ink3:rgba(11,11,13,.44);--bg:#F3F4F5;--card:#fff;--red:#EF3124;--line:rgba(9,12,37,.08);--fill:rgba(30,43,68,.08)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 16px/24px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 384px;grid-template-rows:auto minmax(0,1fr);gap:16px;height:100%;padding:16px}
+.top{grid-column:1 / -1;display:flex;align-items:center;gap:16px;flex-wrap:nowrap;min-width:0}
+.back{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:12px;background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.ttl{display:grid;min-width:0}
+.ttl b{font:700 20px/24px 'Inter Tight',Inter,sans-serif;white-space:nowrap}
+.ttl span{font-size:14px;line-height:20px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.urgent{margin-left:auto;flex:none;display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 4px 4px 16px;border-radius:16px;background:#FFE9E7;transition:background .4s}
+.urgent.ok{background:#fff}
+.urgent .dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+.urgent.ok .dot{background:var(--ink3)}
+.urgent span{font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#D62A1E}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#2B2B30}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.stage{position:relative;min-height:0;border-radius:32px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#FFFFFF 0%,#EEF0F3 60%,#E4E7EB 100%);box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);display:grid;gap:0;padding:8px 16px;border-radius:16px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(11,31,53,.1);text-align:center;white-space:nowrap;cursor:pointer;transition:background .2s,box-shadow .2s;will-change:transform}
+.tag:hover,.tag.on{background:#fff;box-shadow:0 12px 32px rgba(11,31,53,.16)}
+.tag b{font:700 14px/20px 'Inter Tight',Inter,sans-serif}
+.tag span{font-size:12px;line-height:16px;color:var(--ink2)}
+.prog{position:absolute;left:0;top:0;transform:translate(-50%,-100%);width:44px;height:6px;border-radius:6px;background:rgba(11,11,13,.12);overflow:hidden;pointer-events:none;will-change:transform}
+.prog i{display:block;height:100%;width:0;border-radius:6px;background:var(--red)}
+.fl{position:absolute;left:0;top:0;pointer-events:none;font:700 16px/20px 'Inter Tight',Inter,sans-serif;color:var(--red);white-space:nowrap;will-change:transform,opacity}
+.coin{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F2B33D 60%,#C98613);box-shadow:0 2px 6px rgba(201,134,19,.5);pointer-events:none;z-index:50}
+.hint{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:16px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;line-height:20px;color:var(--ink2);max-width:calc(100% - 32px)}
+.hint label{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:10px;background:var(--fill);font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
+.hint input{accent-color:var(--red);margin:0}
+.side{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto;scrollbar-width:thin}
+.card{padding:16px;border-radius:24px;background:var(--card)}
+.card h3{margin:0 0 12px;font:700 16px/24px 'Inter Tight',Inter,sans-serif}
+.mate{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px;border-radius:16px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.mate + .mate{margin-top:4px}
+.mate:hover{background:#F7F8F9}
+.mate.on{background:#FFF1EF;box-shadow:0 8px 20px rgba(239,49,36,.12)}
+.av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 16px/1 'Inter Tight',Inter,sans-serif;grid-row:1 / 3}
+.mt b{display:block;font-size:14px;line-height:20px;font-weight:600}
+.mt span{display:block;font-size:12px;line-height:16px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pts{display:flex;align-items:center;gap:6px;font:700 16px/24px 'Inter Tight',Inter,sans-serif;white-space:nowrap}
+.cn{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F2B33D 60%,#C98613)}
+.up{grid-column:2 / -1;display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px;padding:0 12px;border-radius:10px;background:var(--fill);font-size:12px;font-weight:600;white-space:nowrap;transition:background .2s,opacity .2s}
+.up:hover{background:rgba(30,43,68,.14)}
+.up[disabled]{opacity:.45;pointer-events:none}
+.up i{font-style:normal;color:var(--ink2);font-weight:500}
+.sel{margin:12px 0 0;font-size:14px;line-height:20px;color:var(--ink2)}
+.sel b{color:var(--ink)}
+ul.log{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.log li{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;align-items:start;font-size:14px;line-height:20px;animation:lin .35s cubic-bezier(.4,0,.2,1)}
+ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--c,var(--ink3))}
+ul.log li b{font-weight:600;white-space:nowrap;color:var(--red)}
+@keyframes lin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.seg{display:inline-flex}
+@media (max-width:1100px){
+  .page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 56vh auto;height:auto;min-height:100%}
+  .stage{min-height:420px}
+  .side{overflow:visible}
+  .top{flex-wrap:wrap}
+  .urgent{margin-left:0;width:100%;justify-content:space-between}
+}
+@media (max-width:700px){
+  .page{padding:12px;gap:12px}
+  .urgent{flex-wrap:wrap;padding:8px 8px 8px 16px}
+  .urgent span{white-space:normal}
+  .urgent .btn{width:100%}
+  .ttl span{white-space:normal}
+  .tag{padding:4px 10px;border-radius:12px}
+  .tag span{display:none}
+  .tag b{font-size:12px;line-height:16px}
+  .hint span{display:none}
+  .hint{padding:8px;left:12px;bottom:12px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="back" href="index.html">← К прототипу</a>
+    <div class="ttl"><b>Офис команды</b><span>Идея: дашборд как офис, где каждый блок ведёт свой сотрудник</span></div>
+    <div class="urgent" id="urg"><i class="dot"></i><span id="urgT">3 документа — сегодня до 18:00</span><button class="btn red" id="urgB" type="button">Разобрать срочные</button></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-label="Изометрический офис: четыре кабинета, сотрудники ходят между ними"></canvas>
+    <div class="hint"><span>Нажмите на сотрудника, затем на подарок банка</span><label><input type="checkbox" id="calm"> Меньше движения</label></div>
+  </div>
+
+  <aside class="side">
+    <div class="card"><h3>Команда</h3><div id="team"></div><p class="sel" id="selT">Выберите сотрудника или кабинет.</p></div>
+    <div class="card"><h3>Что происходит</h3><ul class="log" id="log"></ul></div>
+  </aside>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const NB = ' ';
+const tp = s => { const W = /(^|[\s («])(в|во|и|а|но|на|не|ни|по|к|ко|с|со|у|о|об|от|до|из|за|для|без|при|про|что|как|или)\s+/gi; let p; do { p = s; s = s.replace(W, (m, a, w) => a + w + NB); } while (s !== p); return s.replace(/\s+([—–])\s/g, NB + '$1 ').replace(/(\d)\s+(₽|%|баллов|млн)/g, '$1' + NB + '$2'); };
+const money = v => Math.floor(v).toLocaleString('ru-RU').replace(/\s/g, NB);
+const $ = s => document.querySelector(s);
+const stageEl = $('#stage'), cv = $('#gl');
+
+/* ───────── состояние ───────── */
+const calmBox = $('#calm'); calmBox.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S = { balance: 12570880.95, urgent: [['ООО «Моулин Роз»', 245000], ['ПАО «Ростелеком»', 8990], ['ООО «Абсолют»', 996010]], rush: false, sel: null, boxes: [], bonusN: 0 };
+const ROOMS = [
+  { id: 'cash', name: 'Касса', sub: 'Баланс', cx: -4, cz: -4, sx: 1, hero: 'Кира', col: 0xEF3124, css: '#EF3124', base: 15, tasks: ['сверила остатки по счетам', 'обновила прогноз на 30 дней', 'проверила комиссии за месяц'] },
+  { id: 'desk', name: 'Приёмная', sub: 'Дела в работе', cx: 4, cz: -4, sx: -1, hero: 'Лёша', col: 0x897EFF, css: '#897EFF', base: 25, tasks: ['отправил документ в банк', 'разобрал входящие', 'передал акт бухгалтеру'] },
+  { id: 'shop', name: 'Витрина', sub: 'Предложения банка', cx: -4, cz: 4, sx: 1, hero: 'Мира', col: 0x1F1F24, css: '#1F1F24', base: 20, tasks: ['подобрала предложение «Накопительный счёт»', 'проверила условия кешбэка', 'сравнила ставки по кредитной карте'] },
+  { id: 'arch', name: 'Архив', sub: 'Лента операций', cx: 4, cz: 4, sx: -1, hero: 'Арчи', col: 0xF2B33D, css: '#F2B33D', base: 15, tasks: ['сверил операции за вчера', 'нашёл дубль платежа', 'выгрузил выписку за неделю'] },
+];
+const BONUS = ['Кешбэк 3 % на сервисы', 'Лимит переводов ×2', 'Ставка по кредиту −1 %', 'Бесплатная выписка', '+500 баллов Альфа-Выгодно'];
+
+/* ───────── сцена ───────── */
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const cam = new THREE.OrthographicCamera(-10, 10, 10, -10, -50, 80);
+cam.position.set(15, 14.5, 15); cam.lookAt(0, 0.4, 0);
+scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xD7DBE1, 1.05));
+const sun = new THREE.DirectionalLight(0xFFFFFF, 1.5); sun.position.set(9, 16, 5);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -0.0004;
+Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 }); scene.add(sun);
+
+const M = (c, r = .8, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+const white = M(0xFFFFFF, .9), grey = M(0xE9ECEF, .9), grey2 = M(0xDDE1E6, .9), dark = M(0x1F1F24, .6), redM = M(0xEF3124, .5), gold = M(0xF2B33D, .35, .4);
+const box = (w, h, d, mat, x, y, z, parent = scene, shadow = true) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m; };
+
+box(15, .3, 15, grey2, 0, -.3, 0);
+ROOMS.forEach(r => { box(6, .12, 6, r.id === 'cash' || r.id === 'arch' ? white : grey, r.cx, -.06, r.cz, scene, false); });
+/* внешние высокие стены */
+box(15, 2.6, .25, white, 0, 1.3, -7.4); box(.25, 2.6, 15, white, -7.4, 1.3, 0);
+/* низкие перегородки с дверными проёмами */
+const wallH = 1.05, gap = 1.9;
+function seg(x1, z1, x2, z2) { const l = Math.hypot(x2 - x1, z2 - z1); if (l < .05) return; const horiz = Math.abs(z2 - z1) < .001; box(horiz ? l : .18, wallH, horiz ? .18 : l, white, (x1 + x2) / 2, wallH / 2, (z1 + z2) / 2); }
+ROOMS.forEach(r => {
+  const ex = r.cx + r.sx * 3, ez = r.cz > 0 ? r.cz - 3 : r.cz + 3, z0 = r.cz - 3, z1 = r.cz + 3, x0 = r.cx - 3, x1 = r.cx + 3;
+  seg(ex, z0, ex, r.cz - gap / 2); seg(ex, r.cz + gap / 2, ex, z1);                 // сторона у вертикального коридора — с дверью
+  seg(x0, ez, x1, ez);                                                              // сторона у горизонтального коридора
+  if (r.cx > 0) seg(x1, z0, x1, z1);                                                // внешний бок справа
+  if (r.cz > 0) seg(x0, z1, x1, z1);                                                // внешний фронт
+});
+/* цветные плашки у дверей */
+ROOMS.forEach(r => box(.2, 1.12, .3, M(r.col, .5), r.cx + r.sx * 3, .56, r.cz - gap / 2 - .1, scene, false));
+
+/* ───────── мебель ───────── */
+const texLabel = (draw, w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); draw(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return { c, x, t, draw }; };
+const balTex = texLabel((x, w, h) => { x.fillStyle = '#0B0B0D'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '500 30px Inter, sans-serif'; x.fillText('На счетах сейчас', 36, 56); x.fillStyle = '#fff'; x.font = '800 78px "Inter Tight", Inter, sans-serif'; const r = Math.floor(S.balance); x.fillText(r.toLocaleString('ru-RU').replace(/\s/g, ' '), 36, 148); const wv = x.measureText(r.toLocaleString('ru-RU').replace(/\s/g, ' ')).width; x.fillStyle = 'rgba(255,255,255,.45)'; x.fillText(',' + (S.balance % 1).toFixed(2).slice(2) + ' ₽', 36 + wv, 148); x.fillStyle = '#EF3124'; x.fillRect(36, 176, 120, 8); }, 1024, 220);
+const R = Object.fromEntries(ROOMS.map(r => [r.id, r]));
+{ const r = R.cash, z = r.cz - 2.5;
+  box(4.4, .95, .8, white, r.cx, .475, z); box(4.4, .08, .86, redM, r.cx, .99, z, scene, false);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(3.3, .72), new THREE.MeshBasicMaterial({ map: balTex.t })); scr.position.set(r.cx, 1.72, z - .1); scr.castShadow = true; scene.add(scr); box(3.4, .82, .08, dark, r.cx, 1.72, z - .16);
+  box(.2, .5, .2, grey2, r.cx, 1.25, z - .1);
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 3 + i; k++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(.17, .17, .06, 20), gold); c.position.set(r.cx + 1.4 + (i % 2) * .4, 1.06 + k * .065, z + (i < 2 ? -.15 : .2)); c.castShadow = true; scene.add(c); } }
+{ const r = R.desk, z = r.cz - 2.5;
+  [-1.4, 1.4].forEach(dx => { box(2, .08, .85, white, r.cx + dx, .78, z); [-.9, .9].forEach(lx => box(.08, .78, .7, grey2, r.cx + dx + lx, .39, z)); });
+  for (let i = 0; i < 4; i++) box(.55, .05 * (i + 1) + .04, .4, i === 0 ? redM : white, r.cx - 1.5 + i * .02, .85 + .03 * i, z - .1, scene, false).rotation.y = i * .12;
+  for (let i = 0; i < 3; i++) box(.5, .04, .36, white, r.cx + 1.2 + i * .01, .83 + i * .04, z, scene, false).rotation.y = -i * .1;
+  box(.5, .32, .05, dark, r.cx + 1.7, 1.02, z - .25); }
+{ const r = R.shop, z = r.cz - 2.4; box(4.4, 2, .55, white, r.cx, 1, z);
+  const cols = [0xEF3124, 0x897EFF, 0xF2B33D, 0x1F1F24, 0xFFFFFF];
+  for (let y = 0; y < 3; y++) for (let x = 0; x < 6; x++) { const c = cols[(x + y * 2) % cols.length]; box(.52, .42, .06, M(c, .5), r.cx - 1.85 + x * .74, .55 + y * .6, z + .3, scene, false); }
+  box(.9, 1.3, .06, redM, r.cx + 2.6, .9, z + .8).rotation.y = -.3; box(.08, .6, .08, grey2, r.cx + 2.6, .3, z + .8); }
+{ const r = R.arch, z = r.cz - 2.4;
+  for (let i = 0; i < 5; i++) { box(.9, 1.7, .6, i % 2 ? white : grey, r.cx - 1.9 + i * .96, .85, z); for (let k = 0; k < 3; k++) box(.7, .03, .02, grey2, r.cx - 1.9 + i * .96, .35 + k * .5, z + .31, scene, false); box(.2, .1, .02, i === 2 ? redM : dark, r.cx - 1.9 + i * .96, 1.5, z + .31, scene, false); }
+  box(.8, .5, .8, white, r.cx + 2.2, .25, r.cz + .2); }
+
+/* ───────── персонажи ───────── */
+const skin = M(0xF6F2EE, .7), eyeM = M(0x0B0B0D, .4);
+function makeChar(col) {
+  const g = new THREE.Group(), accent = M(col, .45), part = (geo, mat, x, y, z, p = g) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; p.add(m); return m; };
+  part(new THREE.CapsuleGeometry(.25, .42, 6, 14), accent, 0, 1, 0);
+  const head = new THREE.Group(); head.position.set(0, 1.52, 0); g.add(head);
+  part(new THREE.SphereGeometry(.23, 28, 20), skin, 0, 0, 0, head);
+  const cap = part(new THREE.SphereGeometry(.245, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), accent, 0, .02, -.01, head); cap.rotation.x = -.15;
+  part(new THREE.SphereGeometry(.032, 10, 8), eyeM, -.08, -.01, .21, head); part(new THREE.SphereGeometry(.032, 10, 8), eyeM, .08, -.01, .21, head);
+  const mkLimb = (x, y, len, r, mat) => { const p = new THREE.Group(); p.position.set(x, y, 0); g.add(p); part(new THREE.CapsuleGeometry(r, len, 4, 10), mat, 0, -len / 2 - r * .6, 0, p); return p; };
+  const legL = mkLimb(-.11, .62, .26, .085, M(0x2A2A30, .6)), legR = mkLimb(.11, .62, .26, .085, M(0x2A2A30, .6));
+  const armL = mkLimb(-.32, 1.28, .3, .07, accent), armR = mkLimb(.32, 1.28, .3, .07, accent);
+  const ring = new THREE.Mesh(new THREE.CircleGeometry(.62, 40), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0 })); ring.rotation.x = -Math.PI / 2; ring.position.y = .02; g.add(ring);
+  return { g, head, legL, legR, armL, armR, ring };
+}
+const chars = ROOMS.map((r, i) => {
+  const m = makeChar(r.col), spot = new THREE.Vector3(r.cx, 0, r.cz - 1.35);
+  m.g.position.copy(spot); m.g.rotation.y = Math.PI; scene.add(m.g);
+  const o = { r, m, spot, mode: 'work', path: [], cb: null, t: Math.random() * 3, dur: 6 + Math.random() * 3, pts: 0, lv: 1, ph: Math.random() * 6, face: Math.PI };
+  m.g.traverse(n => { n.userData.char = o; });
+  return o;
+});
+
+/* ───────── маршруты по коридорам ───────── */
+const inRoom = p => (Math.abs(p.x) > 1.1 && Math.abs(p.z) > 1.1) ? ROOMS.find(r => Math.sign(r.cx) === Math.sign(p.x) && Math.sign(r.cz) === Math.sign(p.z)) : null;
+function route(a, b) {
+  const pts = [], v = (x, z) => new THREE.Vector3(x, 0, z); let cur = a.clone(), curT;
+  const ra = inRoom(a); if (ra) { pts.push(v(ra.cx + ra.sx * 3, ra.cz)); cur = v(0, ra.cz); pts.push(cur.clone()); curT = 'V'; } else curT = Math.abs(a.x) <= 1.1 ? 'V' : 'H';
+  const rb = inRoom(b); let c = b, cT; if (rb) { c = v(0, rb.cz); cT = 'V'; } else cT = Math.abs(b.x) <= 1.1 ? 'V' : 'H';
+  if (curT === 'V' && cT === 'V') pts.push(v(0, c.z)); else if (curT === 'V' && cT === 'H') pts.push(v(0, 0), v(c.x, 0)); else if (curT === 'H' && cT === 'V') pts.push(v(0, 0), v(0, c.z)); else pts.push(v(c.x, 0));
+  if (rb) { pts.push(v(rb.cx + rb.sx * 3, rb.cz)); }
+  pts.push(b.clone()); return pts;
+}
+const goTo = (ch, target, cb) => { ch.path = route(ch.m.g.position, target); ch.mode = 'walk'; ch.cb = cb; };
+
+/* ───────── подарки банка ───────── */
+const mats = { red: M(0xEF3124, .45), lid: M(0xC7261B, .45), rib: M(0xFFFFFF, .5) };
+function spawnBox() {
+  if (S.boxes.length >= 3) return;
+  const vert = Math.random() < .55, s = Math.random() < .5 ? -1 : 1, d = 1.7 + Math.random() * 3.4;
+  const pos = vert ? new THREE.Vector3((Math.random() - .5) * .8, 0, s * d) : new THREE.Vector3(s * d, 0, (Math.random() - .5) * .8);
+  if (S.boxes.some(b => b.pos.distanceTo(pos) < 1.5)) return;
+  const g = new THREE.Group(); g.position.copy(pos); scene.add(g);
+  const body = box(.6, .42, .6, mats.red, 0, .21, 0, g), lidP = new THREE.Group(); lidP.position.set(0, .42, -.3); g.add(lidP);
+  const lid = box(.66, .16, .66, mats.lid, 0, .08, .3, lidP);
+  box(.12, .43, .62, mats.rib, 0, .21, 0, g, false); box(.62, .43, .12, mats.rib, 0, .21, 0, g, false); box(.12, .17, .68, mats.rib, 0, .08, .3, lidP, false);
+  const glow = new THREE.Mesh(new THREE.CircleGeometry(.7, 32), new THREE.MeshBasicMaterial({ color: 0xEF3124, transparent: true, opacity: .16 })); glow.rotation.x = -Math.PI / 2; glow.position.y = .02; g.add(glow);
+  const b = { g, pos, lidP, glow, bonus: BONUS[(S.bonusN++) % BONUS.length], busy: false, t: Math.random() * 6, label: mkTag('Подарок банка', null, true) };
+  g.traverse(n => { n.userData.box = b; }); S.boxes.push(b); updateTags();
+}
+const parts = [];
+function burst(p) { for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .03, 12), gold); m.position.copy(p).setY(.6); const a = Math.random() * 6.28, sp = 1.4 + Math.random() * 1.8; parts.push({ m, v: new THREE.Vector3(Math.cos(a) * sp, 3 + Math.random() * 2.2, Math.sin(a) * sp), life: 1 }); scene.add(m); } }
+
+/* ───────── интерфейс ───────── */
+const tags = {}, bars = {};
+function mkTag(title, sub, isBox) { const d = document.createElement('div'); d.className = 'tag'; d.innerHTML = `<b>${tp(title)}</b>${sub ? `<span>${tp(sub)}</span>` : ''}`; if (isBox) d.style.cursor = 'pointer'; stageEl.appendChild(d); return d; }
+ROOMS.forEach(r => { const t = mkTag(r.name, r.sub); t.addEventListener('click', () => select(chars.find(c => c.r === r))); tags[r.id] = t; const p = document.createElement('div'); p.className = 'prog'; p.innerHTML = '<i></i>'; stageEl.appendChild(p); bars[r.id] = p; });
+const team = $('#team');
+chars.forEach(c => { const d = document.createElement('div'); d.className = 'mate'; d.innerHTML = `<div class="av" style="background:${c.r.css};${c.r.id === 'arch' ? 'color:#0B0B0D' : ''}">${c.r.hero[0]}</div><div class="mt"><b>${c.r.hero}</b><span>${tp(c.r.name + ' · ' + c.r.sub)}</span></div><div class="pts"><i class="cn"></i><span data-p>0</span></div><button class="up" type="button"><span data-lv>Уровень 1</span><i data-cost>Прокачать · 100</i></button>`; d.addEventListener('click', e => { if (e.target.closest('.up')) return; select(c); }); d.querySelector('.up').addEventListener('click', () => upgrade(c)); c.el = d; team.appendChild(d); });
+const logEl = $('#log');
+function log(text, pts, col) { const li = document.createElement('li'); li.style.setProperty('--c', col || '#0B0B0D55'); li.innerHTML = `<span>${tp(text)}</span>${pts ? `<b>+${pts}</b>` : '<span></span>'}`; logEl.prepend(li); while (logEl.children.length > 7) logEl.lastChild.remove(); }
+log('Команда на местах. Ждём первых задач.', 0);
+function refreshUI() {
+  chars.forEach(c => { c.el.querySelector('[data-p]').textContent = c.pts; c.el.querySelector('[data-lv]').textContent = 'Уровень ' + c.lv; const cost = 100 * c.lv, btn = c.el.querySelector('.up'); c.el.querySelector('[data-cost]').textContent = 'Прокачать · ' + cost; btn.disabled = c.pts < cost; c.el.classList.toggle('on', S.sel === c); c.m.ring.material.opacity = S.sel === c ? .35 : 0; });
+  const n = S.urgent.length; $('#urgT').textContent = n ? tp(`${n} ${n === 1 ? 'документ' : n < 5 ? 'документа' : 'документов'} — сегодня до 18:00`) : 'Срочного нет — всё разобрано'; $('#urg').classList.toggle('ok', !n); $('#urgB').style.display = n ? '' : 'none';
+  updateTags();
+}
+function updateTags() { const n = S.urgent.length; const set = (id, t) => { const el = tags[id].querySelector('span'); if (el) el.textContent = tp(t); }; set('cash', money(S.balance) + ' ₽'); set('desk', n ? `${n} срочных` : 'срочного нет'); set('shop', S.boxes.length ? `подарков: ${S.boxes.length}` : 'Предложения банка'); set('arch', '15 операций сегодня'); ROOMS.forEach(r => tags[r.id].classList.toggle('on', S.sel && S.sel.r === r)); }
+function select(c) { S.sel = c; $('#selT').innerHTML = c ? tp(`<b>${c.r.hero}</b> — ${c.r.name.toLowerCase()}. Нажмите на подарок банка, чтобы отправить за ним.`) : ''; refreshUI(); }
+function upgrade(c) { const cost = 100 * c.lv; if (c.pts < cost) return; c.pts -= cost; c.lv++; log(`${c.r.hero} прокачан до уровня ${c.lv}: работает быстрее, награды больше`, 0, c.r.css); flyText('Уровень ' + c.lv, c.m.g.position, 2.6); refreshUI(); }
+$('#urgB').addEventListener('click', () => { S.rush = true; const l = chars.find(c => c.r.id === 'desk'); select(l); log('Срочные документы переданы Лёше', 0, '#EF3124'); });
+
+/* проекция и вспомогательное */
+const v3 = new THREE.Vector3();
+const toScreen = (p, h = 0) => { v3.copy(p).setY(h).project(cam); const r = stageEl.getBoundingClientRect(); return { x: (v3.x * .5 + .5) * r.width, y: (-v3.y * .5 + .5) * r.height, gx: r.left + (v3.x * .5 + .5) * r.width, gy: r.top + (-v3.y * .5 + .5) * r.height }; };
+function flyText(text, p, h = 2) { const s = toScreen(p, h), d = document.createElement('div'); d.className = 'fl'; d.textContent = text; d.style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; stageEl.appendChild(d); d.animate([{ opacity: 0, transform: d.style.transform }, { opacity: 1, offset: .15 }, { opacity: 0, transform: `translate(${s.x}px,${s.y - 54}px) translate(-50%,-100%)` }], { duration: calmBox.checked ? 900 : 1400, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = () => d.remove(); }
+function coins(p, target, n = 6) { const s = toScreen(p, 1.6), t = target.getBoundingClientRect(); for (let i = 0; i < n; i++) { const c = document.createElement('i'); c.className = 'coin'; document.body.appendChild(c); const dx = (Math.random() - .5) * 90, dy = -30 - Math.random() * 40; c.animate([{ transform: `translate(${s.gx}px,${s.gy}px) scale(.6)`, opacity: 1 }, { transform: `translate(${s.gx + dx}px,${s.gy + dy}px) scale(1)`, opacity: 1, offset: .35 }, { transform: `translate(${t.left + 24}px,${t.top + 20}px) scale(.7)`, opacity: .9 }], { duration: 900 + i * 90, delay: i * 50, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = () => { c.remove(); if (i === n - 1) refreshUI(); }; } }
+function reward(c, base, text) { const v = Math.round(base * (1 + .25 * (c.lv - 1))); c.pts += v; flyText('+' + v, c.m.g.position, 2.5); coins(c.m.g.position, c.el.querySelector('.cn'), Math.min(8, 3 + Math.round(v / 40))); log(text, v, c.r.css); return v; }
+
+/* ───────── задачи ───────── */
+function finishTask(c) {
+  const r = c.r;
+  if (r.id === 'desk' && S.urgent.length) { const [who, sum] = S.urgent.shift(); S.balance -= sum; balTex.draw(balTex.x, 1024, 220); balTex.t.needsUpdate = true; reward(c, 40, `Лёша подписал платёж «${who}» · −${money(sum)} ₽`); if (!S.urgent.length) S.rush = false; }
+  else reward(c, r.base, `${r.hero} ${r.tasks[Math.floor(Math.random() * r.tasks.length)]}`);
+  c.t = 0; c.dur = (5.5 + Math.random() * 3.5) / (1 + .12 * (c.lv - 1)) * (r.id === 'desk' && S.rush ? .35 : 1); c.m.g.position.y = 0; refreshUI();
+}
+function openBox(c, b) {
+  c.mode = 'open'; c.openT = 0; c.box = b; b.busy = true; const d = b.pos.clone().sub(c.m.g.position); c.face = Math.atan2(d.x, d.z);
+}
+function claimBox(c, b) {
+  burst(b.pos); const v = reward(c, 100 + Math.floor(Math.random() * 100), `${c.r.hero} открыл подарок банка: ${b.bonus}`); flyText(b.bonus, b.pos, 1.8);
+  const i = S.boxes.indexOf(b); if (i >= 0) S.boxes.splice(i, 1); b.label.remove(); b.g.userData.dead = 1; b.dying = 0;
+  goTo(c, c.spot, () => { c.mode = 'work'; c.face = Math.PI; });
+}
+function sendFor(b) {
+  if (b.busy) return; let c = S.sel; if (!c || c.mode === 'open') c = chars.filter(x => x.mode !== 'open').sort((p, q) => p.m.g.position.distanceTo(b.pos) - q.m.g.position.distanceTo(b.pos))[0]; if (!c) return; select(c);
+  b.busy = true; goTo(c, b.pos.clone().add(new THREE.Vector3(0, 0, .95)).setY(0), () => { b.busy = false; openBox(c, b); });
+}
+
+/* ───────── ввод ───────── */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pick(e) { const r = cv.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam); const hits = ray.intersectObjects(scene.children, true); for (const h of hits) { let o = h.object; while (o) { if (o.userData.box && !o.userData.dead) return { box: o.userData.box }; if (o.userData.char) return { char: o.userData.char }; o = o.parent; } if (h.object.userData.char) return { char: h.object.userData.char }; } return null; }
+cv.addEventListener('pointermove', e => { cv.style.cursor = pick(e) ? 'pointer' : 'default'; });
+cv.addEventListener('click', e => { const h = pick(e); if (!h) return; if (h.char) select(h.char); else if (h.box) sendFor(h.box); });
+
+/* ───────── кадр ───────── */
+const clock = new THREE.Clock(); let time = 0, boxT = 3;
+function frame() {
+  requestAnimationFrame(frame); if (document.hidden) return;
+  const dt = Math.min(clock.getDelta(), .05); time += dt; const calm = calmBox.checked;
+  boxT -= dt; if (boxT <= 0) { spawnBox(); boxT = calm ? 22 : 11 + Math.random() * 6; }
+  chars.forEach(c => {
+    const g = c.m.g, m = c.m; c.ph += dt;
+    if (c.mode === 'walk') {
+      const tgt = c.path[0]; if (!tgt) { const cb = c.cb; c.cb = null; c.mode = 'work'; if (cb) cb(); return; }
+      const dx = tgt.x - g.position.x, dz = tgt.z - g.position.z, dist = Math.hypot(dx, dz), step = 2.7 * dt;
+      if (dist <= step) { g.position.x = tgt.x; g.position.z = tgt.z; c.path.shift(); if (!c.path.length) { const cb = c.cb; c.cb = null; c.mode = 'work'; if (cb) cb(); } }
+      else { g.position.x += dx / dist * step; g.position.z += dz / dist * step; c.face = Math.atan2(dx, dz); }
+      const s = Math.sin(time * 10); m.legL.rotation.x = s * .7; m.legR.rotation.x = -s * .7; m.armL.rotation.x = -s * .6; m.armR.rotation.x = s * .6; g.position.y = Math.abs(Math.sin(time * 10)) * .05; m.head.rotation.z = 0;
+    } else if (c.mode === 'open') {
+      c.openT += dt; m.legL.rotation.x = m.legR.rotation.x = 0; m.armL.rotation.x = m.armR.rotation.x = -1.2 + Math.sin(c.openT * 14) * .2; g.position.y = 0;
+      if (c.box) { const b = c.box, k = Math.min(1, c.openT / .55); b.lidP.rotation.x = -k * 1.7; }
+      if (c.openT > .6 && c.box) { const b = c.box; c.box = null; claimBox(c, b); }
+    } else {
+      /* работа за столом */
+      const atDesk = c.m.g.position.distanceTo(c.spot) < .05; c.t += atDesk ? dt : 0; m.legL.rotation.x = m.legR.rotation.x = 0; g.position.y = 0;
+      const typ = Math.sin(time * 13 + c.ph) * .22; m.armL.rotation.x = -1.05 + typ; m.armR.rotation.x = -1.05 - typ; m.head.rotation.x = Math.sin(time * 2 + c.ph) * .05;
+      if (atDesk && c.t >= c.dur) finishTask(c);
+    }
+    let d = c.face - g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); g.rotation.y += d * Math.min(1, dt * 12);
+    const b = bars[c.r.id], sp = toScreen(g.position, 2.1), pr = c.mode === 'work' ? Math.min(1, c.t / c.dur) : 0;
+    b.style.transform = `translate(${sp.x}px,${sp.y}px) translate(-50%,-100%)`; b.firstChild.style.width = pr * 100 + '%'; b.style.opacity = c.mode === 'work' ? 1 : 0;
+  });
+  S.boxes.forEach(b => { b.t += dt; if (!calm) { b.g.position.y = Math.abs(Math.sin(b.t * 2.4)) * .12; b.g.rotation.y = Math.sin(b.t * 1.2) * .3; } b.glow.material.opacity = .12 + Math.sin(b.t * 3) * .05; const s = toScreen(b.pos, 1.15); b.label.style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; });
+  for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; p.v.y -= 9 * dt; p.m.position.addScaledVector(p.v, dt); p.m.rotation.x += dt * 8; p.m.scale.setScalar(Math.max(.01, p.life)); if (p.life <= 0 || p.m.position.y < 0) { scene.remove(p.m); parts.splice(i, 1); } }
+  ROOMS.forEach(r => { const s = toScreen(new THREE.Vector3(r.cx, 0, r.cz - 2.4), 3.05); tags[r.id].style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; });
+  renderer.render(scene, cam);
+}
+function resize() { const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); const a = w / h; let hh = 9.6, hw = hh * a; if (hw < 10.4) { hw = 10.4; hh = hw / a; } Object.assign(cam, { left: -hw, right: hw, top: hh, bottom: -hh }); cam.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stageEl); resize();
+refreshUI(); frame();
+setTimeout(spawnBox, 1200);
+/* типограф для статики */
+{ const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { if (n.parentElement.closest('script,style')) continue; const v = tp(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+window.__office = { S, chars, sendFor, select };
+</script>
+</body>
+</html>
