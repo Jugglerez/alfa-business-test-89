@@ -504,10 +504,12 @@ const RC = new THREE.Raycaster();
 function spotVisible(x, z) { cam.updateMatrixWorld(); const dir = cam.getWorldDirection(new THREE.Vector3()), tgt = new THREE.Vector3(x, .9, z); RC.camera = cam; RC.set(tgt.clone().addScaledVector(dir, -40), dir); const objs = world.children.filter(c => !c.isSprite && !S.agents.some(a => a.g === c) && !S.boxes.some(b => b.g === c)); let ok = true; try { ok = !RC.intersectObjects(objs, true).some(h => h.object.isMesh && h.distance < 40 - .7); } catch (e) { ok = true; } return ok; }
 function spawnBox(force) {
   if (S.boxes.length >= 2 && !force) return;
-  const cands = [], mx = Math.max(...S.rooms.map(r => r.cx)) + 1, kx = S.kitchen ? S.kitchen.coffee.x - 1.2 : 99;
-  S.rooms.forEach(r => { for (let k = 0; k < 3; k++) cands.push({ x: r.cx + (Math.random() - .5) * .5, z: r.cz + (Math.random() - .5) * .5, room: r }); });
-  for (let k = 0; k < 2; k++) { const x = -4 + Math.random() * (kx + 4); cands.push({ x, z: (Math.random() - .5) * .2 }); }
-  const free = cands.filter(c => !S.boxes.some(b => Math.hypot(b.pos.x - c.x, b.pos.z - c.z) < 2.6) && !(S.obst || []).some(o => Math.hypot(o.x - c.x, o.z - c.z) < 1.0) && spotVisible(c.x, c.z)); if (!free.length) return; const c = rnd(free), pos = new THREE.Vector3(c.x, 0, c.z);
+  /* сейфы — только в свободных местах комнат: пустые углы и просветы без мебели, не на проходах и не у цветов */
+  world.updateMatrixWorld(true); const fb = []; const tmp = new THREE.Box3();
+  world.traverse(o => { if (!o.isMesh || o.isSprite) return; let p = o, skip = false; while (p) { if (S.agents.some(a => a.g === p) || S.boxes.some(b => b.g === p)) { skip = true; break; } p = p.parent; } if (skip) return; tmp.setFromObject(o); const sx = tmp.max.x - tmp.min.x, sz = tmp.max.z - tmp.min.z; if (sx > 5 || sz > 5 || tmp.max.y < .14 || tmp.min.y > 1.6) return; fb.push(tmp.clone()); });
+  const hit = (x, z, h) => fb.some(q => q.min.x < x + h && q.max.x > x - h && q.min.z < z + h && q.max.z > z - h);
+  const cands = []; S.rooms.forEach(r => { for (let gx = -2.4; gx <= 2.41; gx += .6) for (let gz = -2.4; gz <= 2.41; gz += .6) { if (Math.abs(gx) < 1.0 || Math.abs(gz) < 1.0) continue; cands.push({ x: r.cx + gx, z: r.cz + gz, room: r }); } });
+  const free = cands.filter(c => !S.boxes.some(b => Math.hypot(b.pos.x - c.x, b.pos.z - c.z) < 3) && !(S.obst || []).some(o => Math.hypot(o.x - c.x, o.z - c.z) < o.r + .8) && !(S.plants || []).some(p => Math.hypot((p.x ?? p.position?.x ?? 1e9) - c.x, (p.z ?? p.position?.z ?? 1e9) - c.z) < 1.3) && !hit(c.x, c.z, .62) && spotVisible(c.x, c.z)); if (!free.length) return; const c = rnd(free), pos = new THREE.Vector3(c.x, 0, c.z);
   const sf = makeSafe(); sf.g.position.copy(pos); world.add(sf.g);
   const b = { ...sf, pos, room: c.room, bonus: rnd(BONUS), busy: false, t: Math.random() * 6 }; sf.g.traverse(n => { n.userData.box = b; }); b.tag = mkTag('Сейф банка', 'нажмите, чтобы забрать'); S.boxes.push(b);
 }
@@ -801,7 +803,7 @@ function startActivity(a, kind) {
   else if (kind === 'sofa') { const rs = S.rooms.filter(r => r.sofaSeats && r.sofaSeats.length), r = rnd(rs), seat = rnd(r.sofaSeats); runPlan(a, [{ go: seat.approach, room: r }, { sit: seat, dur: 8 + Math.random() * 4 }]); }
   else if (kind === 'visit') { const others = S.agents.filter(b => b !== a && !b.draft && b.mode === 'seated' && b.room !== a.room); if (!others.length) return; const b = rnd(others), pos = b.seatRef.approach, ch = b.seatRef.chair, f = Math.atan2(ch.x - pos.x, ch.z - pos.z), line = (b.out.fun && FUNCHAT[b.out.fun]) ? rnd(FUNCHAT[b.out.fun]) : (a.out.fun ? [rnd(FUNSELF), 'Я и не смотрю… почти'] : rnd(CHAT));
     const steps = [{ go: pos, room: b.room }, { anim: 'talk', dur: 3.2, face: f, say: line[0] }, { anim: rnd(['yes', 'no', 'fold']), dur: 1.4, face: f, say: rnd(REACT) }, { anim: 'talk', dur: 2.4, face: f, say: rnd(REACT) }]; if (Math.random() < .45) steps.push({ anim: 'dance', dur: 2.4, face: f, say: 'Поздравляю! Танцуем?' }); b.talkT = 8; setTimeout(() => { if (b.mode === 'seated') say(b, line[1], 2.6); }, 3600); runPlan(a, steps); }
-  else if (kind === 'wavecam') runPlan(a, [{ go: ap }, { camwave: 1, dur: 3.8, say: rnd(['Эй, пользователь! 👋', 'Я тебя вижу 😄', 'Помашу в камеру 🙌', 'Привет тебе, который смотрит!']) }, { anim: 'yes', dur: 1.2, face: Math.PI / 4 }]);
+  else if (kind === 'wavecam') runPlan(a, [{ go: ap }, { camwave: 1, dur: 5, say: rnd(['Эй, пользователь! 👋', 'Я тебя вижу 😄', 'Помашу в камеру 🙌', 'Привет тебе, который смотрит!']) }, { anim: 'yes', dur: 1.2, face: Math.PI / 4 }]);
   else if (kind === 'lunch') { const kr = S.rooms.find(r => r.k === 'kitchen'); if (!kr || !kr.sofaSeats.length) return; const seat = rnd(kr.sofaSeats); runPlan(a, [{ go: seat.approach, room: kr }, { sit: seat, dur: 9 + Math.random() * 5 }]); setTimeout(() => { if (a.mode === 'sat') say(a, rnd(LUNCHCHAT), 2.4); }, 5500); }
   else if (kind === 'jump') runPlan(a, [{ go: ap }, { anim: 'jumpS', dur: .8, face: Math.PI / 4, say: '🎉 Ура!' }, { anim: 'jumpL', dur: .9 }, { anim: 'yes', dur: 1.1 }]);
   else if (kind === 'boxing') runPlan(a, [{ go: ap }, { anim: 'punch', dur: 2.8, face: Math.PI, say: rnd(['🥊 Разминка!', '🥊 Раз-два, раз-два']) }]);
@@ -828,24 +830,27 @@ function crowd(dt) {
     if (a.mode === 'walk' && b.mode === 'walk' && d < 1.2 && !a.meetCD && !b.meetCD && !a.chestFor && !b.chestFor && a.path.length && b.path.length) startMeet(a, b); } }
 
 /* клики по персонажам: махнуть → поговорить → станцевать */
-const PALM_SIGN = 1;
-function applyWave(a, dt) {
+function applyWave(a, dt, k) {
   const b = a.bones; if (!b.RightArm || !b.LeftArm || !b.RightForeArm || !b.RightHand) return;
-  a.waveP = (a.waveP || 0) + dt * 7.5; const P = a.waveP, e = Math.min(1, (a.waveT || 0) / .5), ease = e * e * (3 - 2 * e);
-  const W = n => b[n].getWorldPosition(new THREE.Vector3()), up = new THREE.Vector3(0, 1, 0);
+  a.waveP = (a.waveP || 0) + dt * 6.5; const P = a.waveP, Q = THREE.Quaternion, V = THREE.Vector3;
+  const W = n => b[n].getWorldPosition(new V()), up = new V(0, 1, 0);
   a.mdl.updateMatrixWorld(true);
-  const side = W('RightArm').sub(W('LeftArm')); side.y = 0; side.normalize(); const fwd = new THREE.Vector3().crossVectors(side, up).normalize();
-  const apply = (bone, qd) => { const q0 = bone.quaternion.clone(), bw = bone.getWorldQuaternion(new THREE.Quaternion()), pw = bone.parent.getWorldQuaternion(new THREE.Quaternion()); const q1 = pw.invert().multiply(qd).multiply(bw); bone.quaternion.copy(q0.slerp(q1, ease)); a.mdl.updateMatrixWorld(true); };
-  const aim = (bone, child, dir) => { const p = bone.getWorldPosition(new THREE.Vector3()), d = child.getWorldPosition(new THREE.Vector3()).sub(p).normalize(); apply(bone, new THREE.Quaternion().setFromUnitVectors(d, dir.clone().normalize())); };
-  /* плечо: лёгкое покачивание вверх-вниз и вперёд-назад */
-  aim(b.RightArm, b.RightForeArm, up.clone().multiplyScalar(1 + Math.sin(P * .5) * .12).addScaledVector(side, .5 + Math.sin(P * .5 + .6) * .14).addScaledVector(fwd, Math.cos(P * .5) * .1));
-  /* локоть: основное качание из стороны в сторону, чуть вперёд-назад */
-  aim(b.RightForeArm, b.RightHand, up.clone().addScaledVector(side, .12 + Math.sin(P) * .62).addScaledVector(fwd, Math.cos(P) * .14));
-  /* ладонь — в камеру: скручиваем предплечье вокруг своей оси */
-  { const wp = n => b[n].getWorldPosition(new THREE.Vector3()), f = n => b[n] ? wp(n) : null, ix = f('RightHandIndex1'), pk = f('RightHandPinky1'), md = f('RightHandMiddle1');
-    if (ix && pk && md) { const d = wp('RightHand').sub(wp('RightForeArm')).normalize(), hp = wp('RightHand'), n = new THREE.Vector3().crossVectors(ix.clone().sub(pk), md.clone().sub(hp)).normalize().multiplyScalar(PALM_SIGN), to = cam.position.clone().sub(camT).normalize(), pr = v => v.clone().addScaledVector(d, -v.dot(d)).normalize(), n1 = pr(n), t1 = pr(to), ang = Math.atan2(new THREE.Vector3().crossVectors(n1, t1).dot(d), n1.dot(t1)); apply(b.RightForeArm, new THREE.Quaternion().setFromAxisAngle(d, ang)); } }
-  /* кисть: запаздывает по фазе и продолжает волну */
-  const hq = new THREE.Quaternion().setFromAxisAngle(fwd, -Math.sin(P - 1.2) * .55 * ease); apply(b.RightHand, hq);
+  const side = W('RightArm').sub(W('LeftArm')); side.y = 0; side.normalize(); const fwd = new V().crossVectors(up, side).normalize();
+  const apply = (bone, qd) => { const q0 = bone.quaternion.clone(), bw = bone.getWorldQuaternion(new Q()), pw = bone.parent.getWorldQuaternion(new Q()); bone.quaternion.copy(q0.slerp(pw.invert().multiply(qd).multiply(bw), k)); a.mdl.updateMatrixWorld(true); };
+  const dirOf = (from, to) => W(to).sub(W(from)).normalize();
+  /* 1. плечо: вверх и в сторону, лёгкое живое покачивание */
+  const tgtA = side.clone().multiplyScalar(.8 + Math.sin(P * .5) * .07).addScaledVector(up, .5 + Math.sin(P * .5 + .8) * .08).addScaledVector(fwd, .2 + Math.cos(P * .5) * .05).normalize();
+  const ax = dirOf('RightArm', 'RightForeArm'); apply(b.RightArm, new Q().setFromUnitVectors(ax, tgtA));
+  /* 2. скрутка плеча (естественный разворот руки), подбирается плавно по положению ладони */
+  const axA = dirOf('RightArm', 'RightForeArm'); apply(b.RightArm, new Q().setFromAxisAngle(axA, .4));
+  /* 3. локоть: сгибание вокруг оси «вперёд», предплечье качается в плоскости лицом к камере */
+  const f0 = dirOf('RightForeArm', 'RightHand'), pj = v => v.clone().addScaledVector(fwd, -v.dot(fwd)).normalize();
+  const f1 = pj(up.clone().addScaledVector(side, .08 + Math.sin(P) * .5)), p0 = pj(f0);
+  apply(b.RightForeArm, new Q().setFromAxisAngle(fwd, Math.atan2(new V().crossVectors(p0, f1).dot(fwd), p0.dot(f1))));
+  /* 5. кисть: запаздывает и продолжает волну */
+  apply(b.RightHand, new Q().setFromAxisAngle(fwd, Math.sin(P - 1.1) * .45));
+  /* 6. голова чуть приподнята — взгляд в кадр */
+  if (b.Neck) apply(b.Neck, new Q().setFromAxisAngle(side, .1)); if (b.Head) apply(b.Head, new Q().setFromAxisAngle(side, .16 + Math.sin(P * .5) * .03));
 }
 const JOKES = ['Почему бухгалтер не боится привидений? Они все списаны.', 'Я бы рассказал шутку про НДС, но она облагается налогом.', 'Знаешь, чем мы отличаемся от настоящих людей? Нас не надо кормить. Только баллами.', 'Тест на реальность: если ты читаешь это — ты тоже в прототипе.', 'Заходит ИИ-агент в бар… а бара нет, у нас только кулер.'];
 const ANSW = { how: ['Живее всех живых… ну, почти.', 'Баланс сходится, кофе заканчивается. Классика.', 'Лучше, чем у моего прошлого запуска.'], real: ['Я персонаж на WebGL. Но чувствую себя вполне настоящим.', 'Это вопрос не ко мне, а к тому, кто меня нарисовал.', 'Спроси у четвёртой стены. Она где-то здесь.'] };
@@ -894,7 +899,8 @@ function frameLoop() {
   docT -= dt; if (docT <= 0) { docT = 24 + Math.random() * 10; if (S.docs.length < 7) { const [w, s, k] = rnd(NEWDOCS); S.docs.push({ id: S.nextDoc++, who: w, sum: s, kind: k, due: 'до ' + (8 + Math.floor(Math.random() * 6)) + ' дек' }); log(`Пришёл документ: ${w}`, 0, '#897EFF'); redrawScreens(); if (modalKind === 'tasks') rerender(); } }
   updLife(dt); crowd(dt); S.agents.forEach(a => { if (['walk', 'meet', 'act', 'open', 'dance'].includes(a.mode)) clampWalk(a); });
   S.agents.forEach(a => {
-    const g = a.g; a.mixer.update(dt); if (a.mode === 'wave') applyWave(a, dt);
+    const g = a.g; a.mixer.update(dt); a.wb = Math.max(0, Math.min(1, (a.wb || 0) + (a.mode === 'wave' ? dt / .5 : -dt / .6))); if (a.wb > 0) { let kk = a.wb * a.wb * (3 - 2 * a.wb); if (a.mode === 'wave' && a.waveEnd) { const r = Math.max(0, Math.min(1, (a.waveEnd - a.waveT) / .7)); kk *= r * r * (3 - 2 * r); } applyWave(a, dt, kk); } else a.tw = 0;
+    { const base = a.out && a.out.face, hp = a.meshes && a.meshes.Male_emotion_happy_002, bm = base && a.meshes[base]; if (hp && bm && !(a.out && a.out.fun)) { const on = a.wb > .3; if (on !== !!a.exprOn) { a.exprOn = on; if (on) { bm.visible = false; hp.visible = true; } else { hp.visible = base === 'Male_emotion_happy_002'; bm.visible = true; } } } }
     a.hold = a.mode === 'walk' && gateWait(a, dt);
     if (a.mode === 'walk' && !a.hold) { const tgt = a.path[0]; if (!tgt) { const cb = a.cb; a.cb = null; if (cb) cb(); else toSeat(a); } else { const dx = tgt.x - g.position.x, dz = tgt.z - g.position.z, dist = Math.hypot(dx, dz), gk = a.run && CLIPS.jog ? 'jog' : a.gait, step = (CLIPS[gk] && CLIPS[gk].speedDonor ? CLIPS[gk].speedDonor : 1) * AS * (gk === 'jog' ? 1.1 : a.gf * 1.2) * (a.run && !CLIPS.jog ? 2 : 1) * dt; if (dist <= step) { a.stk = null; g.position.x = tgt.x; g.position.z = tgt.z; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); } } else { g.position.x += dx / dist * step; g.position.z += dz / dist * step; a.face = Math.atan2(dx, dz); } a.stk = a.stk || { d: 1e9, t: 0 }; if (dist < a.stk.d - .02) { a.stk.d = dist; a.stk.t = 0; } else { a.stk.t += dt; if (a.stk.t > .5) { a.stk = null; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); else toSeat(a); } } } } }
     else if (a.mode === 'turn') { a.tt += dt; play(a, 'idle'); if (a.tt > .35) sitDown(a); }
