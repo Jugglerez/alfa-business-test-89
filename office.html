@@ -837,7 +837,7 @@ const WVARS = [
   { n: 'Ладонь в камеру, качание в плоскости экрана', arm: [.7, .6, .25], tw: 0, fb: .1, ax: 'cam', sw: .5, rock: 0 },
   { n: 'Ладонь в камеру, качание кистью вокруг предплечья', arm: [.7, .6, .25], tw: 0, fb: .1, ax: 'cam', sw: .12, rock: .7 },
   { n: 'Рука впереди, ладонь в камеру', arm: [.35, .6, .6], tw: 0, fb: .1, ax: 'cam', sw: .45, rock: .2 },
-  { n: 'Вариант 2 + ладонь в камеру', arm: [.8, .5, .2], tw: 0, fb: -.08, ax: 'fwd', sw: .5, rock: 0 },
+  { n: 'Рука вверх над головой, ладонь в камеру', arm: [.16, 1, 0], tw: 0, fb: -.08, ax: 'cam', sw: .32, rock: 0, as: .1 },
   { n: 'Рука вверх, почти прямая, ладонь в камеру', arm: [.35, 1, .15], tw: 0, fb: .1, ax: 'cam', sw: .4, rock: .35 }
 ];
 let WV = Math.max(0, Math.min(WVARS.length - 1, (+new URLSearchParams(location.search).get('wv') || 6) - 1));
@@ -850,11 +850,11 @@ function applyWave(a, dt, k) {
   const to = cam.position.clone().sub(camT).normalize(), hax = v.ax === 'cam' ? to : fwd;
   const apply = (bone, qd) => { const q0 = bone.quaternion.clone(), bw = bone.getWorldQuaternion(new Q()), pw = bone.parent.getWorldQuaternion(new Q()); bone.quaternion.copy(q0.slerp(pw.invert().multiply(qd).multiply(bw), k)); a.mdl.updateMatrixWorld(true); };
   const dirOf = (from, t) => W(t).sub(W(from)).normalize();
-  const tgtA = side.clone().multiplyScalar(v.arm[0] + Math.sin(P * .5) * .07).addScaledVector(up, v.arm[1] + Math.sin(P * .5 + .8) * .08).addScaledVector(fwd, v.arm[2] + Math.cos(P * .5) * .05).normalize();
+  const tgtA = side.clone().multiplyScalar(v.arm[0] + (v.as ? Math.sin(P - .6) * v.as : Math.sin(P * .5) * .07)).addScaledVector(up, v.arm[1] + (v.as ? 0 : Math.sin(P * .5 + .8) * .08)).addScaledVector(fwd, v.arm[2] + (v.as ? 0 : Math.cos(P * .5) * .05)).normalize();
   apply(b.RightArm, new Q().setFromUnitVectors(dirOf('RightArm', 'RightForeArm'), tgtA));
   apply(b.RightArm, new Q().setFromAxisAngle(dirOf('RightArm', 'RightForeArm'), (v.fb ? (a.tw || 0) : v.tw)));
   const f0 = dirOf('RightForeArm', 'RightHand'), pj = x => x.clone().addScaledVector(hax, -x.dot(hax)).normalize();
-  const f1 = pj(up.clone().addScaledVector(side, .08 + Math.sin(P) * v.sw)), p0 = pj(f0);
+  const f1 = pj(up.clone().addScaledVector(side, (v.as ? .12 : .08) + Math.sin(P) * v.sw)), p0 = pj(f0);
   apply(b.RightForeArm, new Q().setFromAxisAngle(hax, Math.atan2(new Vc().crossVectors(p0, f1).dot(hax), p0.dot(f1))));
   if (v.rock) apply(b.RightForeArm, new Q().setFromAxisAngle(dirOf('RightForeArm', 'RightHand'), Math.sin(P) * v.rock));
   if (v.fb && b.RightHandIndex1 && b.RightHandPinky1 && b.RightHandMiddle1 && k > .6) { const wp = o => o.getWorldPosition(new Vc()), hp = W('RightHand'), n = new Vc().crossVectors(wp(b.RightHandIndex1).sub(wp(b.RightHandPinky1)), wp(b.RightHandMiddle1).sub(hp)).normalize(), ar = dirOf('RightArm', 'RightForeArm'), pr = x => x.clone().addScaledVector(ar, -x.dot(ar)).normalize(), n1 = pr(n), t1 = pr(to); a.tw = Math.max(-1.6, Math.min(1.6, (a.tw || 0) + Math.atan2(new Vc().crossVectors(n1, t1).dot(ar), n1.dot(t1)) * v.fb)); }
