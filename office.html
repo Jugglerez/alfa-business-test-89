@@ -837,7 +837,7 @@ const WVARS = [
   { n: 'Ладонь в камеру, качание в плоскости экрана', arm: [.7, .6, .25], tw: 0, fb: .1, ax: 'cam', sw: .5, rock: 0 },
   { n: 'Ладонь в камеру, качание кистью вокруг предплечья', arm: [.7, .6, .25], tw: 0, fb: .1, ax: 'cam', sw: .12, rock: .7 },
   { n: 'Рука впереди, ладонь в камеру', arm: [.35, .6, .6], tw: 0, fb: .1, ax: 'cam', sw: .45, rock: .2 },
-  { n: 'Рука вверх над головой, ладонь в камеру', arm: [.16, 1, 0], tw: 0, fb: -.08, ax: 'cam', sw: .32, rock: 0, as: .1 },
+  { n: 'Вариант 2, кисть повёрнута: большой палец к голове', arm: [.8, .5, .2], tw: .4, fb: 0, ax: 'fwd', sw: .5, rock: 0, thumb: 1 },
   { n: 'Рука вверх, почти прямая, ладонь в камеру', arm: [.35, 1, .15], tw: 0, fb: .1, ax: 'cam', sw: .4, rock: .35 }
 ];
 let WV = Math.max(0, Math.min(WVARS.length - 1, (+new URLSearchParams(location.search).get('wv') || 6) - 1));
@@ -861,6 +861,7 @@ function applyWave(a, dt, k) {
   if (v.roll && b.RightHandIndex1 && b.RightHandPinky1 && b.RightHandMiddle1 && k > .5) { const wp = o => o.getWorldPosition(new Vc()), hp = W('RightHand'), n = new Vc().crossVectors(wp(b.RightHandIndex1).sub(wp(b.RightHandPinky1)), wp(b.RightHandMiddle1).sub(hp)).normalize(), ar = dirOf('RightForeArm', 'RightHand'), pr = x => x.clone().addScaledVector(ar, -x.dot(ar)).normalize(), n1 = pr(n), t1 = pr(to); a.rl = Math.max(-1.5, Math.min(1.5, (a.rl || 0) + Math.atan2(new Vc().crossVectors(n1, t1).dot(ar), n1.dot(t1)) * -v.roll));  }
   if (v.roll) apply(b.RightForeArm, new Q().setFromAxisAngle(dirOf('RightForeArm', 'RightHand'), a.rl || 0));
   apply(b.RightHand, new Q().setFromAxisAngle(hax, Math.sin(P - 1.1) * .45));
+  if (v.thumb && b.RightHandThumb1 && b.Head) { const wp = o => o.getWorldPosition(new Vc()), hp = W('RightHand'), ar = dirOf('RightForeArm', 'RightHand'), pr = x => x.clone().addScaledVector(ar, -x.dot(ar)).normalize(), th = pr(wp(b.RightHandThumb1).sub(hp)), hd = pr(wp(b.Head).sub(hp)); apply(b.RightHand, new Q().setFromAxisAngle(ar, Math.atan2(new Vc().crossVectors(th, hd).dot(ar), th.dot(hd)))); }
   if (b.Neck) apply(b.Neck, new Q().setFromAxisAngle(side, .1)); if (b.Head) apply(b.Head, new Q().setFromAxisAngle(side, .16 + Math.sin(P * .5) * .03));
 }
 /* панель выбора варианта махания: ?wv=1…6 */
