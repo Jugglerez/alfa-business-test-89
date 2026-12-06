@@ -7706,3 +7706,13 @@ body.c-pulse .viewer .task-banner .tb-why { color: rgba(255, 255, 255, .76) !imp
 @media (max-width: 768px) {
   .ops-day-head { height: auto !important; min-height: 52px; flex-wrap: wrap; row-gap: 2px; padding-top: 12px; padding-bottom: 12px; }
 }
+
+/* Пакеты · счётчик на чипсе: стоит на месте, цифра по центральной оси с названием; при наведении меняется только цвет */
+.pbtns button .cnt, .pbtns button .cnt.hot,
+.pbtns > button .cnt, .pbtns > button .cnt.hot { position: absolute !important; top: 50% !important; bottom: auto !important; right: 14px !important; margin: 0 !important;
+  transform: translateY(-50%) !important; transition: background-color 200ms var(--ease), color 200ms var(--ease) !important;
+  min-width: 24px; height: 24px !important; padding: 0 8px !important; border-radius: 8px !important; display: inline-flex; align-items: center !important; justify-content: center; line-height: 16px; }
+.pbtns button:hover .cnt, .pbtns button:hover .cnt.hot { transform: translateY(-50%) !important; }
+.pbtns button:hover:not(.on) .cnt:not(.hot) { background: rgba(9, 12, 37, .16); color: var(--ink); }
+.pbtns button.on:hover .cnt:not(.hot) { background: rgba(255, 255, 255, .26); }
+.pbtns button:hover .cnt.hot { background: #D62A1E; }
