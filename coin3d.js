@@ -14,7 +14,7 @@ const SIZE = 112;
 const VIOLET = 0x897EFF, RED = 0xEF3124;
 
 /* Контуры из кита (viewBox 0 0 24 24) */
-const PATH_A = 'M16.228 18.413H7.772v-1.75h8.456v1.75zM10.564 6.87c.254-.72.55-1.283 1.502-1.283s1.23.566 1.471 1.283l2.493 7.411h-1.845l-.56-1.762h-3.338l-.604 1.762H7.948l2.617-7.411zm1.456.648h-.044l-1.186 3.513h2.35l-1.12-3.513z';
+const PATH_A = 'M10.564 6.87c.254-.72.55-1.283 1.502-1.283s1.23.566 1.471 1.283l2.493 7.411h-1.845l-.56-1.762h-3.338l-.604 1.762H7.948l2.617-7.411zm1.456.648h-.044l-1.186 3.513h2.35l-1.12-3.513z';   // «А» без нижней черты — знак на монете стоит ровно по центру
 const PATH_R = 'M14.5 3a5.5 5.5 0 110 11H10v2h6v2h-6v3H8v-3H5v-2h3v-2H5v-2h3V3h6.5zM10 12h4.5a3.5 3.5 0 100-7H10v7z';
 
 const R = 1, THICK = .18;          // радиус и толщина монеты
@@ -164,7 +164,7 @@ function init() {
   edge.rotation.x = Math.PI / 2;
   pivot.add(edge);
 
-  const front = faceSide(VIOLET, PATH_A, 1.3); front.position.z = THICK / 2;
+  const front = faceSide(VIOLET, PATH_A, 1.2); front.position.z = THICK / 2;
   const reverse = faceSide(RED, 'RUB', 1.3);   reverse.position.z = -THICK / 2; reverse.rotation.y = Math.PI;
   pivot.add(front, reverse);
 
