@@ -256,7 +256,7 @@ function deskProps(f, lx, r, i) { const dh = DESK_H() + .03, z = -2.45;
 function furnish(r) {
   r.seatInfo = []; r.sofaSeats = []; const c = r.cfg;
   PROPS[r.k](frame(r, c.P));
-  const L = frame(r, c.L); sofaMesh(L, -.2, -2.3, 1.9, r.k === 'desk' || r.k === 'arch'); tableMesh(L, -.2, -.85); lampMesh(L, 1.7, -2.5); rugMesh(frame(r, 'N'), 0, .2, 1.3);
+  const L = frame(r, c.L); sofaMesh(L, -.2, -2.3, 1.9, r.k === 'desk' || r.k === 'arch'); tableMesh(L, -.2, -.85); lampMesh(L, 1.7, -2.5); r.sofaPlant = L.localToWorld(new THREE.Vector3(1.15, 0, -2.2)); rugMesh(frame(r, 'N'), 0, .2, 1.3);
   [-.5, .1].forEach(dx => r.sofaSeats.push({ chair: L.localToWorld(new THREE.Vector3(-.2 + dx, 0, -2.2)), approach: L.localToWorld(new THREE.Vector3(-.2 + dx, 0, -1.45)), yaw: SIDE_ROT[c.L] }));
   ['A', 'B'].forEach((key, i) => {
     const side = c[key], f = frame(r, side), lx = lxFor(r, side); if (i >= r.seats) return;
@@ -285,7 +285,7 @@ function kitchen(maxX) {
 function buildWorld() {
   while (world.children.length) world.remove(world.children[0]);
   const maxX = Math.max(...S.rooms.map(r => r.cx)) + 3, minX = -7, spanW = maxX - minX, mid = (minX + maxX) / 2;
-  slab((minX - .3 + maxX + .4) / 2, .05, maxX + .4 - (minX - .3), 14.7, .3, .7, white, -.3); slab(mid, 0, spanW, 2, .1, .3, white, -.05);
+  { const x0 = minX + .45, x1 = maxX + .4, yN = 6.55, yS = -7.4, sh = new THREE.Shape(); sh.moveTo(x0, yN); sh.lineTo(x1, yN); sh.lineTo(x1, yS + .7); sh.absarc(x1 - .7, yS + .7, .7, 0, -Math.PI / 2, true); sh.lineTo(x0, yS); sh.lineTo(x0, yN); const g = new THREE.ExtrudeGeometry(sh, { depth: .3, bevelEnabled: false, curveSegments: 8 }); g.rotateX(-Math.PI / 2); const m = mk(g, white, 0, -.3, 0, world, false); m.receiveShadow = true; } slab(mid, 0, spanW, 2, .1, .3, white, -.05);
   S.rooms.forEach(r => { const f = slab(r.cx, r.cz, 6, 6, .12, .38, ['cash', 'arch', 'tax'].includes(r.k) ? white : grey, -.06); f.userData.room = r; });
   { const R = .7, tt = .3, H = WALL_H, r0 = R - tt, rt = 1.0, ic0 = minX + r0, ic1 = -7 + r0, ZE = 7.4, XE = maxX + .4;
     const prof = L => { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(L, 0); sh.lineTo(L, H - rt); sh.absarc(L - rt, H - rt, rt, 0, Math.PI / 2, false); sh.lineTo(0, H); sh.lineTo(0, 0); return sh; };
@@ -298,11 +298,11 @@ function buildWorld() {
     const w1 = new THREE.Mesh(new THREE.ExtrudeGeometry(prof(false), { depth: 7.4 - ic1, bevelEnabled: false, steps: 1 }), mat); w1.position.set(minX, 0, ic1); w1.receiveShadow = true; world.add(w1);
     const w2 = new THREE.Mesh(new THREE.ExtrudeGeometry(prof(true), { depth: XE - ic0, bevelEnabled: false, steps: 1 }), mat); w2.position.set(ic0, 0, -7); w2.rotation.y = Math.PI / 2; w2.receiveShadow = true; world.add(w2);
     const pts = []; for (let i = 0; i <= 12; i++) { const an = -Math.PI / 2 - i / 12 * Math.PI / 2; pts.push(new THREE.Vector2(r0 + c + c * Math.cos(an), c + c * Math.sin(an))); } const cn = new THREE.Mesh(new THREE.LatheGeometry(pts, 14, Math.PI, Math.PI / 2), mat); cn.position.set(ic0, 0, ic1); cn.receiveShadow = true; world.add(cn);
-    { const T = .3, oc = c, sh = new THREE.Shape(); sh.moveTo(0, -T); sh.lineTo(oc, -T); sh.lineTo(oc, 0); sh.absarc(oc, oc, oc, -Math.PI / 2, -Math.PI, true); sh.lineTo(0, -T);
-      const o1 = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 7.4 - ic1, bevelEnabled: false, curveSegments: 16, steps: 1 }), mat); o1.scale.x = -1; o1.position.set(minX - tt, 0, ic1); o1.receiveShadow = true; world.add(o1);
-      const o2 = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: XE - ic0, bevelEnabled: false, curveSegments: 16, steps: 1 }), mat); o2.position.set(ic0, 0, -7 - tt); o2.rotation.y = Math.PI / 2; o2.receiveShadow = true; world.add(o2);
-      const q = []; q.push(new THREE.Vector2(R, oc)); for (let i = 1; i <= 12; i++) { const an = Math.PI + i / 12 * Math.PI / 2; q.push(new THREE.Vector2(R + oc + oc * Math.cos(an), oc + oc * Math.sin(an))); } q.push(new THREE.Vector2(R + oc, -T), new THREE.Vector2(R, -T), new THREE.Vector2(R, oc));
-      const oc3 = new THREE.Mesh(new THREE.LatheGeometry(q, 14, Math.PI, Math.PI / 2), mat); oc3.position.set(ic0, 0, ic1); oc3.receiveShadow = true; world.add(oc3); }
+    { const sh = new THREE.Shape(); sh.moveTo(0, .45); sh.absarc(.75, .45, .75, Math.PI, 1.5 * Math.PI, false); sh.lineTo(.75, 0); sh.absarc(.75, .45, .45, 1.5 * Math.PI, Math.PI, true); sh.lineTo(0, .45);
+      const o1 = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 7.4 - ic1, bevelEnabled: false, curveSegments: 20, steps: 1 }), mat); o1.position.set(minX - tt, 0, ic1); o1.receiveShadow = true; world.add(o1);
+      const o2 = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: XE - ic0, bevelEnabled: false, curveSegments: 20, steps: 1 }), mat); o2.scale.x = -1; o2.rotation.y = Math.PI / 2; o2.position.set(ic0, 0, -7 - tt); o2.receiveShadow = true; world.add(o2);
+      const q = []; q.push(new THREE.Vector2(.7, .45)); for (let i = 1; i <= 12; i++) { const an = -i / 12 * Math.PI / 2; q.push(new THREE.Vector2(.7 * Math.cos(an), .45 + .7 * Math.sin(an))); } q.push(new THREE.Vector2(0, 0), new THREE.Vector2(.4, 0), new THREE.Vector2(.4, .45), new THREE.Vector2(.7, .45));
+      const oc3 = new THREE.Mesh(new THREE.LatheGeometry(q, 16, Math.PI, Math.PI / 2), mat); oc3.position.set(ic0, 0, ic1); oc3.receiveShadow = true; world.add(oc3); }
 }
   S.rooms.forEach(r => wallRing(r.cx, r.cz, 6, .16, 1.05, white, r.cz < 0 ? 1 : -1, -2.35, 1.3));
   const plane = (tex, w, h, x, y, z, fn, rad = .2, tip) => { mk(rrGeo(w + .14, h + .14, rad + .06, .08), white, x, y, z - .05, world, false); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex.t, transparent: true })); m.position.set(x, y, z); m.userData.click = fn; m.userData.tip = tip; world.add(m); return m; };
@@ -310,11 +310,11 @@ function buildWorld() {
   { const g = new THREE.Group(); g.position.set(-1.9, 0, -.93); world.add(g); [-.4, .4].forEach(sx => bx(.06, 1.0, .05, grey2, sx, .5, -.09, g, false, .02)); mk(rrGeo(1.14, 2.1, .22, .08), white, 0, 1.55, -.05, g, false); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.96), new THREE.MeshBasicMaterial({ map: SCR.wid.t, transparent: true })); m.position.set(0, 1.55, 0); m.userData.click = () => openWidget(); m.userData.tip = ['Альфа-Выгодно', 'А-баллы: вывод рублями и сервисы партнёров']; g.add(m); }
   { const wp = (tex, w, h, x, y, z, rot, fn, tip) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; world.add(g); mk(rrGeo(w + .14, h + .14, .22, .08), white, 0, 0, -.05, g, false); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex.t, transparent: true })); if (fn) m.userData.click = fn; m.userData.tip = tip; g.add(m); };
     [[SCR.offers, -5.0, 1.6, 2.02, () => openWidget(), ['Предложения банка', 'Накопительный счёт, кредитная карта, гарантии — открыть Альфа-Выгодно']], [SCR.bars, -1.6, 2.6, .95, () => openForecast(), ['Прогноз остатка', 'Неделя, 2 недели, месяц — платежи по дням']], [SCR.logo, 4.3, 2.6, .96, null, ['Альфа-Бизнес', 'Банк для вашего дела']]].forEach(([t, z, w, h, fn, tip]) => wp(t, w, h, minX + .03, 3.5, z, Math.PI / 2, fn, tip)); }
-  const pl = (type, x, z) => plant(type, x, z); const PT = { cash: ['palm', -2.45, -2.4], desk: ['monstera', 2.45, -2.4], shop: ['ficus', 2.45, 2.4], arch: ['flower', 2.45, 2.4] }; S.rooms.forEach(r => { const q = PT[r.k]; if (q) pl(q[0], r.cx + q[1], r.cz + q[2]); });
   kitchen(maxX);
   S.rooms.filter(r => r.cz < 0).forEach((r, i) => { const ps = POSTERS[i % POSTERS.length], g = new THREE.Group(); g.position.set(r.cx + .5, 0, -.94); world.add(g); [-.5, .5].forEach(sx => bx(.05, .98, .04, grey2, sx, .49, -.1, g, false, .015)); mk(rrGeo(1.3, .92, .12, .06), white, 0, 1.5, -.06, g, false); const t = posterTex(ps), m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .84), new THREE.MeshBasicMaterial({ map: t.t, transparent: true })); m.position.set(0, 1.5, 0); m.userData.click = () => openOffer(ps); m.userData.tip = [ps[0], 'Предложение банка — нажмите, чтобы узнать подробнее']; g.add(m); });
   S.rooms.filter(r => r.cz > 0).forEach(r => { const x = r.cx + .6; bx(1.8, .1, .3, white, x, .42, .78, world, true, .05); [-.75, .75].forEach(sx => bx(.08, .38, .26, grey2, x + sx, .19, .78, world, false, .02)); });
   S.rooms.forEach(r => furnish(r));
+  const pl = (type, x, z) => plant(type, x, z); const PT = { cash: ['palm', -2.45, -2.4], desk: ['monstera', 2.45, -2.4], shop: ['ficus', 2.45, 2.4], arch: ['flower', 2.45, 2.4] }; S.rooms.forEach(r => { const q = PT[r.k]; if (!q) return; if (r.k === 'shop' && r.sofaPlant) pl(q[0], r.sofaPlant.x, r.sofaPlant.z); else pl(q[0], r.cx + q[1], r.cz + q[2]); });
   S.agents.forEach(a => { world.add(a.g); a.seatRef = a.room.seatInfo[a.seat]; if (a.mode === 'seated') placeSeated(a); }); S.boxes.forEach(b => world.add(b.g));
   fitCamera(maxX);
 }
