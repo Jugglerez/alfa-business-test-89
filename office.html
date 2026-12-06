@@ -106,6 +106,8 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
 .wal3 .winfo{display:grid;gap:6px;min-width:0}.wal3 .wnum{font:800 30px/34px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;color:#0B0B0D;transition:transform .25s}.wal3 .wnum span{font:500 14px/20px Inter,sans-serif;color:rgba(11,31,53,.5);letter-spacing:0}.wal3 .wnum.pulse{transform:scale(1.06)}.wal3 .wfc{font-size:12px;line-height:16px;color:var(--ink2)}
 .scrollpad{display:none}
 @media (max-width:700px){.stage{aspect-ratio:1/1;min-height:0!important;height:auto}.page{grid-template-rows:auto auto auto!important}#gl{bottom:52px;height:calc(100% - 52px)}.scrollpad{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;justify-content:center;gap:10px;touch-action:pan-y;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(238,240,243,.9) 40%);color:#6B7280;font-size:13px;font-weight:600;border-top:1px solid rgba(11,31,53,.06)}.scrollpad i{width:36px;height:4px;border-radius:2px;background:rgba(11,31,53,.22)}.hint{bottom:64px!important}}
+.hint-task-w{position:relative;display:inline-flex}.hint-task{height:36px;padding:0 14px;font-size:13px}.tbtip{position:absolute;right:0;bottom:calc(100% + 10px);width:240px;padding:10px 12px;border-radius:12px;background:#1F1F24;color:#fff;font-size:12px;line-height:16px;font-weight:500;text-align:left;box-shadow:0 8px 24px rgba(11,11,13,.35);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:5}.tbtip::after{content:'';position:absolute;right:22px;top:100%;border:6px solid transparent;border-top-color:#1F1F24}.hint-task-w.on .tbtip,.hint-task-w:hover .tbtip,.hint-task:focus-visible+.tbtip{opacity:1;transform:none}
+@media (max-width:700px){.tbtip{right:auto;left:-120px;width:min(240px,calc(100vw - 48px))}.tbtip::after{right:auto;left:150px}}
 </style>
 </head>
 <body>
@@ -113,12 +115,12 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
   <div class="top">
     <a class="back" href="index.html">← К прототипу</a>
     <div class="ttl"><b>Офис команды</b><span>Идея: ИИ-агенты ведут блоки дашборда, копят А-баллы и растут вместе с бизнесом</span></div>
-    <div class="urgent" id="urg"><i class="dot"></i><span id="urgT"></span><button class="btn red" id="urgB" type="button">Поручить Лёше</button></div>
+    <div class="urgent" id="urg"><i class="dot"></i><span id="urgT"></span><button class="btn red" id="urgB" type="button">Просмотреть</button></div>
   </div>
   <div class="stage" id="stage">
     <canvas id="gl" aria-label="Изометрический офис ИИ-агентов"></canvas>
     <div class="scrollpad" aria-hidden="true"><i></i><span>Здесь листайте страницу</span></div>
-    <div class="hint"><span id="hintTxt">Нажмите на экран, сейф или сотрудника · колесо — масштаб</span><label><input type="checkbox" id="calm"> Меньше движения</label></div>
+    <div class="hint"><span id="hintTxt">Нажмите на экран, сейф или сотрудника · колесо — масштаб</span><label><input type="checkbox" id="calm"> Меньше движения</label><span class="hint-task-w"><button class="btn fill hint-task" id="bTask" type="button" aria-describedby="taskTip">Задача агенту</button><span class="tbtip" id="taskTip" role="tooltip">Эта функция появится, когда будут подключены настоящие инструменты</span></span></div>
   </div>
   <aside class="side" id="side"></aside>
 </div>
@@ -700,7 +702,7 @@ function openTasks() {
 }
 function actDoc(id, byPlayer) { const i = S.docs.findIndex(d => d.id === id); if (i < 0) return; const d = S.docs.splice(i, 1)[0]; if (d.sum && d.kind !== 'send') S.balance -= d.sum; const l = S.agents.find(a => a.room.k === 'desk' && !a.draft) || S.agents[0]; reward(l, d.hot ? 40 : 25, `${VERB[d.kind]} «${d.who}»${d.sum ? ` · −${money(d.sum)} ₽` : ''}`, l.g.position, byPlayer); if (byPlayer) say(l, rnd(['Принято, шеф!', 'Есть подпись!', 'Ушло в банк'])); if (!urgentDocs().length) S.rush = false; urgentUI(); redrawScreens(); }
 function rush() { S.rush = true; const l = S.agents.find(a => a.room.k === 'desk'); log('Срочные документы переданы Лёше', 0, '#EF3124'); if (l) say(l, 'Беру срочное в работу!'); }
-$('#urgB').onclick = rush;
+$('#urgB').onclick = () => { S.tk = S.tk || { tab: 'all', open: null, sel: new Set() }; S.tk.tab = 'all'; openTasks(); };
 function openWidget() {
   const draw = () => { openModal(`<h2>Альфа-Выгодно</h2><p class="sub">А-баллы копят агенты за закрытые дела и сейфы банка</p><div class="r" style="background:linear-gradient(135deg,#A79EFF,#6E52D7);color:#fff"><div><span style="color:rgba(255,255,255,.8)">В казне офиса</span><b style="font:800 32px/40px 'Inter Tight'">${money(S.pts)} А-баллов</b></div></div><span class="lab">Потратить на сервисы банка</span><div class="rows">${[['Вывести рублями', 'Баллы → рубли на расчётный счёт', 3000, 'cash'], ['Бесплатные переводы на неделю', 'Услуга Альфа-Бизнеса', 600, 'free'], ['Оплатить почту и страховку', 'Сервисы партнёров банка', 1500, 'partner'], ['Сейф от банка', 'Забрать подарок прямо сейчас', 250, 'safe']].map(o => `<div class="cardc"><h4>${o[0]}</h4><p>${o[1]}</p><button class="btn dark" data-x="${o[3]}" data-c="${o[2]}" ${S.pts < o[2] ? 'disabled' : ''}>${money(o[2])} А</button></div>`).join('')}</div>`, 'wid', draw);
     mc.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { const c = +b.dataset.c, k = b.dataset.x; if (!spend(c, ({ cash: 'Баллы выведены на счёт: +3 000 ₽', free: 'Бесплатные переводы на неделю подключены', partner: 'Оплачены сервисы партнёров баллами', safe: 'Куплен сейф от банка' })[k])) return; if (k === 'cash') S.balance += 3000; if (k === 'safe') spawnBox(true); redrawScreens(); rerender(); }); };
@@ -855,6 +857,7 @@ cv.addEventListener('pointerleave', () => { hover = null; tipEl.classList.remove
 cv.addEventListener('click', e => { if (drag && drag.moved > 6) return; const h = pick(e); if (!h) return; if (h.click) h.click(); else if (h.box) sendFor(h.box); else if (h.agent && !h.agent.draft) clickAgent(h.agent); });
 cv.addEventListener('wheel', e => { e.preventDefault(); camGoal.zm = Math.min(1.1, Math.max(.16, camGoal.zm * (e.deltaY > 0 ? 1.1 : .9))); }, { passive: false });
 const ptrs = new Map(); let pinch = null;
+{ const w = document.querySelector('.hint-task-w'); let tm = 0; document.getElementById('bTask').onclick = () => { w.classList.add('on'); clearTimeout(tm); tm = setTimeout(() => w.classList.remove('on'), 3800); }; }
 if (matchMedia('(pointer:coarse)').matches) { const ht = document.getElementById('hintTxt'); if (ht) ht.textContent = 'Двумя пальцами — масштаб, одним — двигать карту · нажмите на сотрудника или сейф'; }
 const panBy = (dx, dy) => { const k = camGoal.hw * camGoal.zm * 2 / cv.clientWidth * .72; camGoal.px = Math.max(-28, Math.min(28, camGoal.px - dx * k - dy * k * 1.1)); camGoal.pz = Math.max(-16, Math.min(16, camGoal.pz + dx * k - dy * k * 1.1)); };
 cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
