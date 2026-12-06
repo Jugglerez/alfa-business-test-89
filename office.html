@@ -170,7 +170,7 @@ const LAB = { hair: ['Нет', 'Короткая', 'Объёмная'], hat: ['�
 const GTITLE = { hair: 'Причёска', hat: 'Головной убор', gl: 'Очки', face: 'Лицо', top: 'Верх', bot: 'Низ', acc: 'Аксессуар' };
 const TABS = [['look', 'Образ', ['hair', 'hat', 'gl', 'face']], ['clothes', 'Одежда', ['top', 'bot']], ['extra', 'Детали', ['acc']], ['fun', 'Смешные', []], ['color', 'Цвет', []]];
 const FUNS = { clown: { n: 'Клоун', mesh: ['Costume_10_001', 'Clown_nose_001', 'Shoe_Slippers_005', 'Hairstyle_male_012'] }, beast: { n: 'Зверёк', mesh: ['Costume_6_001', 'Shoe_Slippers_002'] }, bunny: { n: 'Зайка', mesh: ['Hat_049', 'T_Shirt_009', 'Pants_014', 'Shoe_Sneakers_009'], tint: '#FF9EC4' }, farmer: { n: 'Дачник', mesh: ['Hat_010', 'Moustache_002', 'Outerwear_029', 'Pants_014', 'Shoe_Slippers_002', 'Hairstyle_male_010'] }, baby: { n: 'Малыш', mesh: ['T_Shirt_009', 'Pants_010', 'Pacifier_001', 'Gloves_006', 'Shoe_Slippers_005', 'Hairstyle_male_012'], tint: '#9CD3FF' } };
-const FUN = [['', 'Обычный'], ...Object.entries(FUNS).map(([k, v]) => [k, v.n]), ['hotdog', 'Сосиска'], ['duck', 'Уточка']];
+const FUN = [['', 'Обычный'], ...Object.entries(FUNS).map(([k, v]) => [k, v.n]), ['duck', 'Уточка']];
 const PRICE = { hair: 0, hat: 50, gl: 40, top: 80, bot: 30, face: 40, acc: 60 };
 const isFree = (k, m, i) => S.owned.has(k + ':' + m) || m === 'Skirt' || k === 'hair' || (i === 0 && ['hat', 'gl', 'acc'].includes(k)) || (['top', 'bot', 'face'].includes(k) && i < 2);
 const priceOf = (k, m) => (k === 'top' && /Costume/.test(m)) ? 120 : PRICE[k];
