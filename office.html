@@ -828,6 +828,7 @@ function crowd(dt) {
     if (a.mode === 'walk' && b.mode === 'walk' && d < 1.2 && !a.meetCD && !b.meetCD && !a.chestFor && !b.chestFor && a.path.length && b.path.length) startMeet(a, b); } }
 
 /* клики по персонажам: махнуть → поговорить → станцевать */
+const PALM_SIGN = 1;
 function applyWave(a, dt) {
   const b = a.bones; if (!b.RightArm || !b.LeftArm || !b.RightForeArm || !b.RightHand) return;
   a.waveP = (a.waveP || 0) + dt * 7.5; const P = a.waveP, e = Math.min(1, (a.waveT || 0) / .5), ease = e * e * (3 - 2 * e);
@@ -840,6 +841,9 @@ function applyWave(a, dt) {
   aim(b.RightArm, b.RightForeArm, up.clone().multiplyScalar(1 + Math.sin(P * .5) * .12).addScaledVector(side, .5 + Math.sin(P * .5 + .6) * .14).addScaledVector(fwd, Math.cos(P * .5) * .1));
   /* локоть: основное качание из стороны в сторону, чуть вперёд-назад */
   aim(b.RightForeArm, b.RightHand, up.clone().addScaledVector(side, .12 + Math.sin(P) * .62).addScaledVector(fwd, Math.cos(P) * .14));
+  /* ладонь — в камеру: скручиваем предплечье вокруг своей оси */
+  { const wp = n => b[n].getWorldPosition(new THREE.Vector3()), f = n => b[n] ? wp(n) : null, ix = f('RightHandIndex1'), pk = f('RightHandPinky1'), md = f('RightHandMiddle1');
+    if (ix && pk && md) { const d = wp('RightHand').sub(wp('RightForeArm')).normalize(), hp = wp('RightHand'), n = new THREE.Vector3().crossVectors(ix.clone().sub(pk), md.clone().sub(hp)).normalize().multiplyScalar(PALM_SIGN), to = cam.position.clone().sub(camT).normalize(), pr = v => v.clone().addScaledVector(d, -v.dot(d)).normalize(), n1 = pr(n), t1 = pr(to), ang = Math.atan2(new THREE.Vector3().crossVectors(n1, t1).dot(d), n1.dot(t1)); apply(b.RightForeArm, new THREE.Quaternion().setFromAxisAngle(d, ang)); } }
   /* кисть: запаздывает по фазе и продолжает волну */
   const hq = new THREE.Quaternion().setFromAxisAngle(fwd, -Math.sin(P - 1.2) * .55 * ease); apply(b.RightHand, hq);
 }
