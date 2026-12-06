@@ -84,7 +84,7 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
 .gift{text-align:center;position:relative;padding:8px 0 4px}.gift .gglow{position:absolute;left:50%;top:70px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(circle,rgba(137,126,255,.45),rgba(137,126,255,0) 68%);animation:gglow 2.4s ease-in-out infinite}.gift .gi{position:relative;width:176px;height:176px;object-fit:contain;animation:gpop .8s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 14px 22px rgba(11,11,13,.28))}.gift .gk{display:block;margin:6px 0 2px;font:700 12px/16px 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#897EFF}.gift h2{margin:0 0 6px}.gift .gbtn{margin-top:16px;border:0;border-radius:16px;padding:14px 24px;background:#EF3124;color:#fff;font:700 16px/1 'Inter Tight',Inter,sans-serif;cursor:pointer}@keyframes gpop{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}@keyframes gglow{50%{transform:scale(1.12);opacity:.7}}
 .wal2{display:grid;justify-items:center;gap:8px;padding:16px;overflow:visible}.wal2 .wl{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:14px;font-weight:600}.wal2 .lvl{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:100px;background:#F1F2F4;font-size:12px;font-weight:600;white-space:nowrap}.wal2 .lvl img{width:24px;height:24px}
 .gauge-sky{position:relative;width:228px;height:100px;margin-top:6px;clip-path:inset(-60px -60px 0 -60px);background:radial-gradient(44% 92% at 50% 100%,color-mix(in srgb,color-mix(in srgb,#897EFF,#EF3124 var(--gk,0%)) 26%,#FFF) 0%,color-mix(in srgb,color-mix(in srgb,#897EFF,#EF3124 var(--gk,0%)) 10%,#FFF) 55%,rgba(255,255,255,0) 100%)}.gauge-sky svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:116px;overflow:visible}.gauge-coin{position:absolute;left:50%;bottom:0;width:84px;height:84px;transform:translate(-50%,42%)}
-.wal2 .gs{display:flex;align-items:center;gap:8px;margin-top:-2px}.wal2 .gs b{font:800 32px/36px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;transition:transform .25s}.wal2 .gs b.pulse{transform:scale(1.1)}.wal2 .ar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EF3124;color:#fff;font:800 14px/1 'Inter Tight',Inter,sans-serif}.wal2 .ln{font-size:12px;line-height:16px;color:var(--ink2);text-align:center}.wal2 .row{display:flex;gap:8px;width:100%}.wal2 .row .btn{flex:1}
+.wal2 .gs{display:flex;align-items:center;gap:8px;margin-top:-2px}.wal2 .gs b{font:800 32px/36px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;transition:transform .25s}.wal2 .gs b.pulse{transform:scale(1.1)}.wal2 .ar{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#897EFF;color:#fff;font:800 14px/1 'Inter Tight',Inter,sans-serif}.wal2 .gs b{color:#6A5BE0}.wal2 .ln{font-size:12px;line-height:16px;color:var(--ink2);text-align:center}.wal2 .row{display:flex;gap:8px;width:100%}.wal2 .row .btn{flex:1}
 </style>
 </head>
 <body>
@@ -136,14 +136,14 @@ const lvl = () => { let l = LEVELS[0], nx = null; LEVELS.forEach((x, i) => { if 
 const DEPTS = {
   cash: { name: 'Касса', sub: 'Баланс', hero: 'Кирилл', role: 'Кассир-аналитик', css: '#EF3124', base: 15, cfg: { A: 'N', B: 'E', P: 'W', L: 'S' }, tasks: ['сверил остатки по счетам', 'обновил прогноз на 30 дней', 'проверил комиссии за месяц'], out: { hair: 'Hairstyle_male_010', gl: 'Glasses_004', top: 'Outerwear_029', bot: 'Pants_010', face: 'Male_emotion_happy_002', tint: '#EF3124' } },
   desk: { name: 'Приёмная', sub: 'Дела в работе', hero: 'Лёша', role: 'Документовед', css: '#897EFF', base: 25, cfg: { A: 'E', B: 'S', P: 'N', L: 'W' }, tasks: ['разобрал входящие', 'передал акт бухгалтеру', 'подготовил документы к подписи'], out: { hair: 'Hairstyle_male_012', acc: 'Headphones_002', top: 'T_Shirt_009', bot: 'Pants_014', face: 'Male_emotion_happy_002', tint: '#897EFF' } },
-  shop: { name: 'Витрина', sub: 'Предложения банка', hero: 'Михаил', role: 'Менеджер продуктов', css: '#1F1F24', base: 20, cfg: { A: 'S', B: 'E', P: 'W', L: 'N' }, tasks: ['подобрал «Накопительный счёт»', 'проверил условия кешбэка', 'сравнил ставки по кредитной карте'], out: { hat: 'Hat_049', gl: 'Glasses_006', top: 'Outerwear_036', bot: 'Pants_010', face: 'Male_emotion_usual_001', tint: '#1F1F24' } },
+  shop: { name: 'Витрина', sub: 'Предложения банка', hero: 'Михаил', role: 'Менеджер продуктов', css: '#2F6FED', base: 20, cfg: { A: 'S', B: 'E', P: 'W', L: 'N' }, tasks: ['подобрал «Накопительный счёт»', 'проверил условия кешбэка', 'сравнил ставки по кредитной карте'], out: { hat: 'Hat_049', gl: 'Glasses_006', top: 'Outerwear_036', bot: 'Pants_010', face: 'Male_emotion_usual_001', tint: '#2F6FED' } },
   arch: { name: 'Архив', sub: 'Лента операций', hero: 'Арчи', role: 'Архивариус', css: '#F2B33D', base: 15, cfg: { A: 'E', B: 'W', P: 'N', L: 'S' }, tasks: ['сверил операции за вчера', 'нашёл дубль платежа', 'выгрузил выписку за неделю'], out: { acc: 'Moustache_001', top: 'T_Shirt_009', bot: 'Pants_014', face: 'Male_emotion_happy_002', tint: '#F2B33D' } },
   analytics: { name: 'Аналитика', sub: 'Прогнозы', hero: 'Данил', role: 'Аналитик прогнозов', css: '#2F6FED', base: 30, cost: 600, cfg: { A: 'W', B: 'S', P: 'N', L: 'E' }, tasks: ['построил прогноз остатка', 'нашёл просадку 19 декабря', 'рассчитал три сценария'], svc: 'Прогноз остатка на 30 дней', out: { hair: 'Hairstyle_male_010', gl: 'Glasses_006', top: 'Outerwear_036', bot: 'Pants_014', face: 'Male_emotion_usual_001', tint: '#2F6FED' } },
   security: { name: 'Безопасность', sub: 'Защита от блокировок', hero: 'Саша', role: 'Офицер безопасности', css: '#0B0B0D', base: 30, cost: 700, cfg: { A: 'S', B: 'E', P: 'N', L: 'W' }, tasks: ['проверил нового получателя', 'закрыл подозрительный перевод', 'настроил лимиты'], svc: 'Защитить бизнес от блокировок', out: { hat: 'Hat_057', top: 'Costume_10_001', face: 'Male_emotion_angry_003', tint: '' } },
   tax: { name: 'Налоги', sub: 'Отчётность', hero: 'Виктор', role: 'Налоговый аналитик', css: '#C7261B', base: 25, cost: 500, cfg: { A: 'N', B: 'W', P: 'E', L: 'S' }, tasks: ['подготовил декларацию УСН', 'рассчитал НДС', 'отложил налог в копилку'], svc: 'Налоговая копилка', out: { hair: 'Hairstyle_male_012', top: 'T_Shirt_009', bot: 'Pants_010', face: 'Male_emotion_happy_002', tint: '#C7261B' } },
 };
 const SLOTS = [[-4, -4], [4, -4], [-4, 4], [4, 4], [12, -4], [12, 4], [20, -4], [20, 4]];
-S.rooms = ['cash', 'desk', 'shop', 'arch'].map((k, i) => ({ k, cx: SLOTS[i][0], cz: SLOTS[i][1], seats: 1, ...DEPTS[k] }));
+S.rooms = ['cash', 'desk', 'shop', 'arch'].map((k, i) => ({ k, cx: SLOTS[i][0], cz: SLOTS[i][1], seats: 2, ...DEPTS[k] }));
 const PARTS = {
   hair: ['', 'Hairstyle_male_010', 'Hairstyle_male_012'], hat: ['', 'Hat_010', 'Hat_049', 'Hat_057'], gl: ['', 'Glasses_004', 'Glasses_006'],
   top: ['T_Shirt_009', 'Outerwear_029', 'Outerwear_036', 'Costume_6_001', 'Costume_10_001'], bot: ['Pants_010', 'Pants_014', 'Shorts_003'],
@@ -214,7 +214,7 @@ function portrait(a) {
   try {
     if (!PR.ren) { PR.ren = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); PR.ren.setSize(192, 192, false); PR.ren.setPixelRatio(1); PR.ren.outputColorSpace = THREE.SRGBColorSpace; PR.scene = new THREE.Scene(); PR.cam = new THREE.PerspectiveCamera(24, 1, .1, 30); PR.scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xD7DBE3, 1.5)); const d = new THREE.DirectionalLight(0xFFFFFF, 1.4); d.position.set(1.5, 2.5, 4); PR.scene.add(d); }
     const m = cloneModel(), T = { meshes: m.meshes, extra: m.extra, out: a.out }; m.mdl.scale.setScalar(AS * .95); PR.scene.add(m.mdl); dress(T); m.mdl.updateMatrixWorld(true);
-    const p = new THREE.Vector3(); (m.bones.Head || m.mdl).getWorldPosition(p); const hy = p.y + .035;
+    const p = new THREE.Vector3(); (m.bones.Head || m.mdl).getWorldPosition(p); const hy = p.y + .1;
     PR.cam.position.set(p.x, hy, p.z + 1.25); PR.cam.lookAt(p.x, hy, p.z); PR.ren.setClearColor(0x000000, 0); PR.ren.render(PR.scene, PR.cam);
     a._pimg = PR.ren.domElement.toDataURL('image/png'); a._pk = key; PR.scene.remove(m.mdl); return a._pimg;
   } catch (e) { console.warn('portrait', e); return ''; }
@@ -281,8 +281,17 @@ function deskProps(f, lx, r, i) { const dh = DESK_H() + .03, z = -2.45;
   if (r.k === 'analytics') [0, 1, 2].forEach(k => bx(.05, .08 + k * .05, .05, k === 2 ? redM : grey2, lx + .1 + k * .08, dh + .05 + k * .025, z + .2, f, false, .01));
   if (r.k === 'security') bx(.16, .2, .1, dark, lx + .2, dh + .1, z + .2, f, false, .03);
   if (r.k === 'tax') { bx(.18, .03, .26, grey2, lx + .2, dh + .015, z + .15, f, false, .01); bx(.14, .01, .06, dark, lx + .2, dh + .035, z + .06, f, false); } }
-const beanMat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .92 });
-function beanBag(p, x, z, sc, lean, col) { const pts = [[0, 0], [.3, .01], [.42, .1], [.45, .24], [.38, .4], [.27, .54], [.17, .64], [.12, .72], [.14, .78], [.09, .83], [0, .84]].map(([a, b]) => new THREE.Vector2(a, b)); const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 36), beanMat(col)); m.scale.set(sc, sc, sc); m.position.set(x, 0, z); m.rotation.set(lean * .4, lean * 3, lean); m.castShadow = m.receiveShadow = true; p.add(m); const sm = new THREE.Mesh(new THREE.TorusGeometry(.12 * sc, .018 * sc, 8, 18), beanMat(col)); sm.rotation.x = Math.PI / 2 - .3; sm.position.set(0, .8, 0); m.add(sm); S.obst.push({ x: p.position.x + x, z: p.position.z + z, r: .5 * sc }); return m; }
+const beanMat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .95 });
+function beanChair(p, x, z, sc, yaw) {
+  const g = new THREE.SphereGeometry(1, 64, 40), pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) { let X = pos.getX(i) * .95, Y = pos.getY(i) * .55, Z = pos.getZ(i) * .95;
+    if (Y > 0) { const d2 = X * X + (Z - .28) * (Z - .28); Y -= .52 * Math.exp(-d2 / .32); }
+    if (Z < -.2 && Y > -.1) Y += .36 * Math.min(1, (-Z - .2) / .45) * (1 - Math.min(1, Math.abs(X) / 1.1));
+    Y += .03 * Math.sin(X * 5 + Z * 3) * (Y > 0 ? 1 : 0); if (Y < -.36) Y = -.36 + (Y + .36) * .1;
+    pos.setXYZ(i, X, Y, Z); }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, beanMat(0xE8302A)); m.scale.set(sc, sc, sc); m.position.set(x, .36 * sc, z); m.rotation.y = yaw; m.castShadow = m.receiveShadow = true; p.add(m);
+  S.obst.push({ x, z, r: .85 * sc * .8 }); return m;
+}
 function furnish(r) {
   r.seatInfo = []; r.sofaSeats = []; const c = r.cfg;
   PROPS[r.k](frame(r, c.P));
@@ -347,7 +356,7 @@ function buildWorld() {
   S.rooms.forEach(r => furnish(r));
   const pl = (type, x, z) => plant(type, x, z); const PK = { cash: 'palm', desk: 'monstera', shop: 'ficus', arch: 'flower' }, PC = ['palm', 'monstera', 'ficus', 'flower', 'snake'], PT = { cash: [-2.45, -2.4], desk: [2.45, -2.4], arch: [2.45, 2.4] };
   S.rooms.forEach((r, i) => { const kind = PK[r.k] || PC[i % PC.length], q = PT[r.k]; if (q) pl(kind, r.cx + q[0], r.cz + q[1]); else if (r.sofaPlant) pl(kind, r.sofaPlant.x, r.sofaPlant.z); else pl(kind, r.cx + 2.45, r.cz + (r.cz > 0 ? 2.4 : -2.4)); });
-  { const ar = S.rooms.find(q => q.k === 'arch'); if (ar) { beanBag(world, ar.cx - 1.9, ar.cz - .85, 1.25, .1, 0xEF3124); beanBag(world, ar.cx - 1.85, ar.cz + .2, 1.1, -.08, 0xD8281C); beanBag(world, ar.cx - 1.1, ar.cz - .45, .95, .06, 0xFF4A3D); } }
+  { const ar = S.rooms.find(q => q.k === 'arch'); if (ar) beanChair(world, ar.cx - .4, ar.cz - 1.5, 1.2, Math.PI / 4); }
   S.agents.forEach(a => { world.add(a.g); a.seatRef = a.room.seatInfo[a.seat]; if (a.mode === 'seated') placeSeated(a); }); S.boxes.forEach(b => world.add(b.g));
   fitCamera(maxX);
 }
@@ -508,7 +517,7 @@ function walletHTML() { const { l, nx } = lvl(), pr = nx ? Math.min(100, (S.earn
     <defs><linearGradient id="gaugeGrad" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="186" y2="0"><stop offset="0" style="stop-color:#897EFF"/><stop offset=".45" style="stop-color:#897EFF"/><stop offset=".72" style="stop-color:#EF3124"/><stop offset="1" style="stop-color:#EF3124"/></linearGradient>
     <mask id="gaugeFill" maskUnits="userSpaceOnUse" x="-40" y="-40" width="280" height="180"><path d="M 24 118 L 24 100 A 76 76 0 0 1 176 100 L 176 118" pathLength="${100 + 2 * 100 * 18 / 238.76}" fill="none" stroke="#fff" stroke-width="40" stroke-dasharray="${gaugeDash(pct)} 300"/></mask></defs>
     ${gaugeSegs('#EEF0F3')}<g mask="url(#gaugeFill)">${gaugeSegs('url(#gaugeGrad)')}</g></svg>
-    <img class="gauge-coin" src="assets/loyalty/coin-a.png" alt="" style="opacity:${(1 - k).toFixed(2)}"><img class="gauge-coin" src="assets/loyalty/coin-rub.png" alt="" style="opacity:${k.toFixed(2)}"></div>
+    </div>
   <div class="gs"><b id="walN">${money(S.pts)}</b><span class="ar">A</span></div>
   <div class="ln">${nx ? `До уровня «${nx.n}»: ${money(nx.min - S.earned)} баллов` : 'Максимальный уровень'}${l.b ? ` · награды +${Math.round(l.b * 100)} %` : ''}</div>
   <div class="row"><button class="btn fill" id="bShop" type="button">Магазин</button><button class="btn red" id="bHire" type="button">Нанять агента</button></div></div>`; }
@@ -737,7 +746,11 @@ Promise.all([load('assets/office/creative.glb'), load('assets/office/anims1.glb'
   let bodyG = null; cr.scene.traverse(n => { if (n.isMesh && n.name === 'Body_010') bodyG = n.geometry; }); bodyG.computeBoundingBox(); GLB = { scene: cr.scene, anims: cr.animations, h: bodyG.boundingBox.max.y - bodyG.boundingBox.min.y }; AS = 2.05 / GLB.h;
   try { Object.assign(CLIPS, retarget(cr.scene, a1), retarget(cr.scene, a2)); } catch (e) { console.error('retarget', e); }
     if (CLIPS.sitIdle && CLIPS.sitIdle.sitY) SEAT_Y = Math.max(.35, CLIPS.sitIdle.sitY * AS - .1);
-  buildWorld(); resize(); S.rooms.forEach(r => makeAgent(DEPTS[r.k], r, 0)); log('Команда агентов на месте. Ждём первых задач.', 0); renderSide(); frameLoop(); setTimeout(spawnBox, 1500); tpNode(document.body);
+  buildWorld(); resize(); S.rooms.forEach(r => makeAgent(DEPTS[r.k], r, 0));
+  [['cash', { hero: 'Гоша', role: 'Стажёр-аналитик', css: '#F2B33D', base: 12, tasks: ['сверил мелкие платежи', 'проверил курс валют', 'разложил чеки'], out: { hair: 'Hairstyle_male_010', top: 'T_Shirt_009', bot: 'Pants_010', face: 'Male_emotion_happy_002', fun: 'hotdog', tint: '#F2B33D' } }],
+   ['desk', { hero: 'Дима', role: 'Помощник документоведа', css: '#FFD84A', base: 12, tasks: ['подшил акты', 'отсканировал договоры', 'отнёс бумаги на подпись'], out: { hair: 'Hairstyle_male_012', top: 'T_Shirt_009', bot: 'Pants_014', face: 'Male_emotion_happy_002', fun: 'duck', tint: '#FFD84A' } }],
+   ['shop', { hero: 'Артём', role: 'Менеджер по продажам', css: '#1FA67A', base: 18, tasks: ['рассказал про кешбэк', 'оформил заявку на карту', 'подобрал тариф'], out: { hair: 'Hairstyle_male_012', gl: 'Glasses_006', top: 'Outerwear_036', bot: 'Pants_014', face: 'Male_emotion_happy_002', tint: '#1FA67A' } }],
+   ['arch', { hero: 'Руслан', role: 'Аудитор', css: '#F2784B', base: 16, tasks: ['проверил реестр', 'нашёл расхождение', 'подготовил справку'], out: { hair: 'Hairstyle_male_010', acc: 'Headphones_002', top: 'T_Shirt_009', bot: 'Shorts_003', face: 'Male_emotion_usual_001', tint: '#F2784B' } }]].forEach(([k, d]) => makeAgent(d, S.rooms.find(r => r.k === k), 1)); log('Команда агентов на месте. Ждём первых задач.', 0); renderSide(); frameLoop(); setTimeout(spawnBox, 1500); tpNode(document.body);
   window.__office = { spawnBox, openGift, GIFTS, clickAgent, S, CLIPS, get SEAT_Y() { return SEAT_Y; }, AS, makeAgent, buildWorld, sendFor, openShop, openHire, openTasks, openWidget, openBalance, cam, GLB };
 }).catch(e => { console.error(e); stageEl.insertAdjacentHTML('beforeend', '<div class="hint">Не удалось загрузить модели</div>'); });
 </script>
