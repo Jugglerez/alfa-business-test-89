@@ -805,7 +805,7 @@ function startActivity(a, kind) {
   else if (kind === 'sofa') { const rs = S.rooms.filter(r => r.sofaSeats && r.sofaSeats.length), r = rnd(rs), seat = rnd(r.sofaSeats); runPlan(a, [{ go: seat.approach, room: r }, { sit: seat, dur: 8 + Math.random() * 4 }]); }
   else if (kind === 'visit') { const others = S.agents.filter(b => b !== a && !b.draft && b.mode === 'seated' && b.room !== a.room); if (!others.length) return; const b = rnd(others), pos = b.seatRef.approach, ch = b.seatRef.chair, f = Math.atan2(ch.x - pos.x, ch.z - pos.z), line = (b.out.fun && FUNCHAT[b.out.fun]) ? rnd(FUNCHAT[b.out.fun]) : (a.out.fun ? [rnd(FUNSELF), 'Я и не смотрю… почти'] : rnd(CHAT));
     const steps = [{ go: pos, room: b.room }, { anim: 'talk', dur: 3.2, face: f, say: line[0] }, { anim: rnd(['yes', 'no', 'fold']), dur: 1.4, face: f, say: rnd(REACT) }, { anim: 'talk', dur: 2.4, face: f, say: rnd(REACT) }]; if (Math.random() < .45) steps.push({ anim: 'dance', dur: 2.4, face: f, say: 'Поздравляю! Танцуем?' }); b.talkT = 8; setTimeout(() => { if (b.mode === 'seated') say(b, line[1], 2.6); }, 3600); runPlan(a, steps); }
-  else if (kind === 'wavecam') runPlan(a, [{ go: ap }, { camwave: 1, dur: 5, say: rnd(['Эй, пользователь! 👋', 'Я тебя вижу 😄', 'Помашу в камеру 🙌', 'Привет тебе, который смотрит!']) }, { anim: 'yes', dur: 1.2, face: Math.PI / 4 }]);
+  else if (kind === 'wavecam') runPlan(a, [{ go: ap }, { camwave: 1, dur: 7.5, say: rnd(['Эй, пользователь! 👋', 'Я тебя вижу 😄', 'Помашу в камеру 🙌', 'Привет тебе, который смотрит!']) }, { anim: 'yes', dur: 1.2, face: Math.PI / 4 }]);
   else if (kind === 'lunch') { const kr = S.rooms.find(r => r.k === 'kitchen'); if (!kr || !kr.sofaSeats.length) return; const seat = rnd(kr.sofaSeats); runPlan(a, [{ go: seat.approach, room: kr }, { sit: seat, dur: 9 + Math.random() * 5 }]); setTimeout(() => { if (a.mode === 'sat') say(a, rnd(LUNCHCHAT), 2.4); }, 5500); }
   else if (kind === 'jump') runPlan(a, [{ go: ap }, { anim: 'jumpS', dur: .8, face: Math.PI / 4, say: '🎉 Ура!' }, { anim: 'jumpL', dur: .9 }, { anim: 'yes', dur: 1.1 }]);
   else if (kind === 'throw') runPlan(a, [{ go: ap }, { anim: 'throw', dur: 1.6, face: Math.PI * .75, say: '🗑️ Бросок…' }, { anim: 'no', dur: 1.3, say: 'Мимо!' }]);
@@ -837,7 +837,7 @@ const WVARS = [
   { n: 'Ладонь в камеру, качание в плоскости экрана', arm: [.7, .6, .25], tw: 0, fb: .1, ax: 'cam', sw: .5, rock: 0 },
   { n: 'Ладонь в камеру, качание кистью вокруг предплечья', arm: [.7, .6, .25], tw: 0, fb: .1, ax: 'cam', sw: .12, rock: .7 },
   { n: 'Рука впереди, ладонь в камеру', arm: [.35, .6, .6], tw: 0, fb: .1, ax: 'cam', sw: .45, rock: .2 },
-  { n: 'Вариант 2, кисть повёрнута: большой палец к голове', arm: [1, .12, 0], tw: 0, fb: 0, ax: 'fwd', sw: .45, rock: 0, thumb: 1, full: 1 },
+  { n: 'Вариант 2, кисть повёрнута: большой палец к голове', arm: [1, .12, 0], tw: 0, fb: 0, ax: 'fwd', sw: .4, rock: 0, thumb: 1, full: 1 },
   { n: 'Рука вверх, почти прямая, ладонь в камеру', arm: [.35, 1, .15], tw: 0, fb: .1, ax: 'cam', sw: .4, rock: .35 }
 ];
 let WV = Math.max(0, Math.min(WVARS.length - 1, (+new URLSearchParams(location.search).get('wv') || 6) - 1));
@@ -855,12 +855,12 @@ function applyWave(a, dt, k) {
   apply(b.RightArm, new Q().setFromAxisAngle(dirOf('RightArm', 'RightForeArm'), (v.fb ? (a.tw || 0) : v.tw)));
   const f0 = dirOf('RightForeArm', 'RightHand'), pj = x => x.clone().addScaledVector(hax, -x.dot(hax)).normalize();
   const f1 = pj(up.clone().addScaledVector(side, (v.as ? .12 : .08) + Math.sin(P) * v.sw)), p0 = pj(f0);
-  if (v.full) apply(b.RightForeArm, new Q().setFromUnitVectors(f0, up.clone().addScaledVector(side, .05 + Math.sin(P) * v.sw).normalize())); else   apply(b.RightForeArm, new Q().setFromAxisAngle(hax, Math.atan2(new Vc().crossVectors(p0, f1).dot(hax), p0.dot(f1))));
+  if (v.full) apply(b.RightForeArm, new Q().setFromUnitVectors(f0, up.clone().addScaledVector(side, .25 + Math.sin(P) * v.sw).normalize())); else   apply(b.RightForeArm, new Q().setFromAxisAngle(hax, Math.atan2(new Vc().crossVectors(p0, f1).dot(hax), p0.dot(f1))));
   if (v.rock) apply(b.RightForeArm, new Q().setFromAxisAngle(dirOf('RightForeArm', 'RightHand'), Math.sin(P) * v.rock));
   if (v.fb && b.RightHandIndex1 && b.RightHandPinky1 && b.RightHandMiddle1 && k > .6) { const wp = o => o.getWorldPosition(new Vc()), hp = W('RightHand'), n = new Vc().crossVectors(wp(b.RightHandIndex1).sub(wp(b.RightHandPinky1)), wp(b.RightHandMiddle1).sub(hp)).normalize(), ar = dirOf('RightArm', 'RightForeArm'), pr = x => x.clone().addScaledVector(ar, -x.dot(ar)).normalize(), n1 = pr(n), t1 = pr(to); a.tw = Math.max(-1.6, Math.min(1.6, (a.tw || 0) + Math.atan2(new Vc().crossVectors(n1, t1).dot(ar), n1.dot(t1)) * v.fb)); }
   if (v.roll && b.RightHandIndex1 && b.RightHandPinky1 && b.RightHandMiddle1 && k > .5) { const wp = o => o.getWorldPosition(new Vc()), hp = W('RightHand'), n = new Vc().crossVectors(wp(b.RightHandIndex1).sub(wp(b.RightHandPinky1)), wp(b.RightHandMiddle1).sub(hp)).normalize(), ar = dirOf('RightForeArm', 'RightHand'), pr = x => x.clone().addScaledVector(ar, -x.dot(ar)).normalize(), n1 = pr(n), t1 = pr(to); a.rl = Math.max(-1.5, Math.min(1.5, (a.rl || 0) + Math.atan2(new Vc().crossVectors(n1, t1).dot(ar), n1.dot(t1)) * -v.roll));  }
   if (v.roll) apply(b.RightForeArm, new Q().setFromAxisAngle(dirOf('RightForeArm', 'RightHand'), a.rl || 0));
-  apply(b.RightHand, new Q().setFromAxisAngle(hax, Math.sin(P - 1.1) * .45));
+  apply(b.RightHand, new Q().setFromAxisAngle(v.full ? to : hax, Math.sin(P - 1.1) * (v.full ? .6 : .45)));
   if (v.lift) { const sh = W('RightArm'); apply(b.RightArm, new Q().setFromAxisAngle(fwd, -v.lift)); }
   if (v.thumb && b.RightHandThumb1 && b.Head) { const wp = o => o.getWorldPosition(new Vc()), hp = W('RightHand'), ar = dirOf('RightForeArm', 'RightHand'), pr = x => x.clone().addScaledVector(ar, -x.dot(ar)).normalize(), th = pr(wp(b.RightHandThumb1).sub(hp)), hd = pr(wp(b.Head).sub(hp)); apply(b.RightHand, new Q().setFromAxisAngle(ar, Math.atan2(new Vc().crossVectors(th, hd).dot(ar), th.dot(hd)))); }
   if (b.Neck) apply(b.Neck, new Q().setFromAxisAngle(side, .1)); if (b.Head) apply(b.Head, new Q().setFromAxisAngle(side, .16 + Math.sin(P * .5) * .03));
