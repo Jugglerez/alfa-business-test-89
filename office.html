@@ -832,15 +832,9 @@ function crowd(dt) {
 
 /* клики по персонажам: махнуть → поговорить → станцевать */
 const WVARS = [
-  { n: 'Над головой, без скрутки', arm: [.8, .5, .2], tw: 0, fb: 0, ax: 'fwd', sw: .5, rock: 0 },
-  { n: 'Лёгкая скрутка плеча', arm: [.8, .5, .2], tw: .4, fb: 0, ax: 'fwd', sw: .5, rock: 0 },
-  { n: 'Ладонь в камеру, качание в плоскости экрана', arm: [.7, .6, .25], tw: 0, fb: .1, ax: 'cam', sw: .5, rock: 0 },
-  { n: 'Ладонь в камеру, качание кистью вокруг предплечья', arm: [.7, .6, .25], tw: 0, fb: .1, ax: 'cam', sw: .12, rock: .7 },
-  { n: 'Рука впереди, ладонь в камеру', arm: [.35, .6, .6], tw: 0, fb: .1, ax: 'cam', sw: .45, rock: .2 },
-  { n: 'Вариант 2, кисть повёрнута: большой палец к голове', arm: [1, .12, 0], tw: 0, fb: 0, ax: 'fwd', sw: .4, rock: 0, thumb: 1, full: 1 },
-  { n: 'Рука вверх, почти прямая, ладонь в камеру', arm: [.35, 1, .15], tw: 0, fb: .1, ax: 'cam', sw: .4, rock: .35 }
+  { n: 'Вариант 2, кисть повёрнута: большой палец к голове', arm: [1, .12, 0], tw: 0, fb: 0, ax: 'fwd', sw: .4, rock: 0, thumb: 1, full: 1 }
 ];
-let WV = Math.max(0, Math.min(WVARS.length - 1, (+new URLSearchParams(location.search).get('wv') || 6) - 1));
+let WV = 0;
 function applyWave(a, dt, k) {
   const b = a.bones; if (!b.RightArm || !b.LeftArm || !b.RightForeArm || !b.RightHand) return;
   const v = WVARS[WV]; a.waveP = (a.waveP || 0) + dt * 6.5; const P = a.waveP, Q = THREE.Quaternion, Vc = THREE.Vector3;
@@ -865,8 +859,6 @@ function applyWave(a, dt, k) {
   if (v.thumb && b.RightHandThumb1 && b.Head) { const wp = o => o.getWorldPosition(new Vc()), hp = W('RightHand'), ar = dirOf('RightForeArm', 'RightHand'), pr = x => x.clone().addScaledVector(ar, -x.dot(ar)).normalize(), th = pr(wp(b.RightHandThumb1).sub(hp)), hd = pr(wp(b.Head).sub(hp)); apply(b.RightHand, new Q().setFromAxisAngle(ar, Math.atan2(new Vc().crossVectors(th, hd).dot(ar), th.dot(hd)))); }
   if (b.Neck) apply(b.Neck, new Q().setFromAxisAngle(side, .1)); if (b.Head) apply(b.Head, new Q().setFromAxisAngle(side, .16 + Math.sin(P * .5) * .03));
 }
-/* панель выбора варианта махания: ?wv=1…6 */
-if (new URLSearchParams(location.search).has('wv')) { const pn = document.createElement('div'); pn.style.cssText = 'position:absolute;left:12px;top:12px;z-index:30;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 8px 24px rgba(11,31,53,.18);max-width:300px'; pn.innerHTML = WVARS.map((x, i) => `<button class="btn ${i === WV ? 'dark' : 'fill'}" data-v="${i}" style="justify-content:flex-start;text-align:left;height:auto;min-height:40px;padding:8px 16px;white-space:normal">${i + 1}. ${x.n}</button>`).join(''); stageEl.appendChild(pn); pn.onclick = e => { const bt = e.target.closest('[data-v]'); if (!bt) return; WV = +bt.dataset.v; S.agents.forEach(a => { a.tw = 0; }); pn.querySelectorAll('button').forEach((q, i) => q.className = 'btn ' + (i === WV ? 'dark' : 'fill')); }; setTimeout(() => { const a = S.agents[0]; if (!a) return; setInterval(() => { if (a.mode !== 'wave') { a.mode = 'wave'; a.waveT = 0; a.face = Math.PI / 4; } a.waveEnd = 0; a.path = []; a.plan = null; const p = a.g.position; camGoal.px = p.x - camGoal.x; camGoal.pz = p.z - camGoal.z; camGoal.zm = .12; }, 30); }, 2500); }
 const JOKES = ['Почему бухгалтер не боится привидений? Они все списаны.', 'Я бы рассказал шутку про НДС, но она облагается налогом.', 'Знаешь, чем мы отличаемся от настоящих людей? Нас не надо кормить. Только баллами.', 'Тест на реальность: если ты читаешь это — ты тоже в прототипе.', 'Заходит ИИ-агент в бар… а бара нет, у нас только кулер.'];
 const ANSW = { how: ['Живее всех живых… ну, почти.', 'Баланс сходится, кофе заканчивается. Классика.', 'Лучше, чем у моего прошлого запуска.'], real: ['Я персонаж на WebGL. Но чувствую себя вполне настоящим.', 'Это вопрос не ко мне, а к тому, кто меня нарисовал.', 'Спроси у четвёртой стены. Она где-то здесь.'] };
 const dlgEl = document.createElement('div'); dlgEl.style.cssText = 'position:absolute;left:16px;bottom:64px;width:min(400px,calc(100% - 32px));padding:16px;border-radius:24px;background:#fff;box-shadow:0 24px 64px rgba(11,31,53,.25);display:none;z-index:20'; stageEl.appendChild(dlgEl); let dlgA = null;
