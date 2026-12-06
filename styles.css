@@ -7716,3 +7716,15 @@ body.c-pulse .viewer .task-banner .tb-why { color: rgba(255, 255, 255, .76) !imp
 .pbtns button:hover:not(.on) .cnt:not(.hot) { background: rgba(9, 12, 37, .16); color: var(--ink); }
 .pbtns button.on:hover .cnt:not(.hot) { background: rgba(255, 255, 255, .26); }
 .pbtns button:hover .cnt.hot { background: #D62A1E; }
+
+/* Панель прототипа · итог внизу */
+.lab-total { margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, .18); display: block !important; max-width: 920px; }
+.lab-total-h { margin: 0 0 16px; font: 700 40px/44px 'Inter Tight', Inter, sans-serif; letter-spacing: -.02em; color: #FFF; }
+.lab-total-lead { margin: 0 0 16px; font-size: 18px; line-height: 28px; color: rgba(255, 255, 255, .88); }
+.lab-total-warn { margin: 0 0 24px; padding: 16px 20px; border-radius: 16px; background: rgba(255, 255, 255, .08); font-size: 15px; line-height: 24px; color: rgba(255, 255, 255, .8); }
+.lab-total-warn b { color: #FFF; }
+.lab-total-s { margin: 24px 0 8px; font: 700 18px/24px 'Inter Tight', Inter, sans-serif; color: #FFF; text-transform: none; letter-spacing: 0; }
+.lab-total-l { margin: 0; padding-left: 22px; display: grid; gap: 8px; font-size: 15px; line-height: 24px; color: rgba(255, 255, 255, .78); }
+.lab-total-l b { color: #FFF; font-weight: 600; }
+.lab-total-end { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .14); font: 600 20px/28px 'Inter Tight', Inter, sans-serif; color: #FFF; }
+@media (max-width: 768px) { .lab-total-h { font-size: 32px; line-height: 36px; } .lab-total-lead { font-size: 16px; line-height: 24px; } .lab-total-end { font-size: 18px; line-height: 26px; } }
