@@ -23,7 +23,7 @@ a{color:inherit;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,transform .15s,opacity .2s}
 .btn:active{transform:scale(.97)}.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#D62A1E}.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#2B2B30}.btn.fill{background:var(--fill)}.btn.fill:hover{background:rgba(30,43,68,.14)}.btn.glass{background:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.btn.glass:hover{background:rgba(255,255,255,.28)}.btn[disabled]{opacity:.35;pointer-events:none}
 .stage{position:relative;min-height:0;border-radius:32px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#FFF 0%,#EEF0F3 60%,#E4E7EB 100%)}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tag{position:absolute;left:0;top:0;display:grid;padding:6px 12px;border-radius:12px;background:#1F1F24;color:#fff;box-shadow:0 8px 24px rgba(11,11,13,.35);text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform}
 .tag.show{opacity:1}
 .tag b{font:700 13px/18px 'Inter Tight',Inter,sans-serif;display:flex;align-items:center;gap:4px;justify-content:center}.tag span{font-size:11px;line-height:14px;color:rgba(255,255,255,.7)}
@@ -112,7 +112,7 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
   </div>
   <div class="stage" id="stage">
     <canvas id="gl" aria-label="Изометрический офис ИИ-агентов"></canvas>
-    <div class="hint"><span>Нажмите на экран, сейф или сотрудника · колесо — масштаб</span><label><input type="checkbox" id="calm"> Меньше движения</label></div>
+    <div class="hint"><span id="hintTxt">Нажмите на экран, сейф или сотрудника · колесо — масштаб</span><label><input type="checkbox" id="calm"> Меньше движения</label></div>
   </div>
   <aside class="side" id="side"></aside>
 </div>
@@ -847,13 +847,21 @@ function openOffer(ps) { openModal(`<h2>${ps[0]}</h2><p class="sub">${ps[1]}</p>
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let hover = null, drag = null;
 function pick(e) { const r = cv.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam); let room = null; for (const h of ray.intersectObjects(scene.children, true)) { let o = h.object; while (o) { if (o.userData.click) return { click: o.userData.click, tip: o.userData.tip }; if (o.userData.box && !o.userData.box.dying) return { box: o.userData.box }; if (o.userData.agent) return { agent: o.userData.agent }; if (o.userData.room && !room) room = o.userData.room; o = o.parent; } } return room ? { room } : null; }
 const tipEl = document.createElement('div'); tipEl.className = 'tag'; tipEl.style.maxWidth = '260px'; tipEl.style.whiteSpace = 'normal'; tipEl.style.textAlign = 'left'; tipEl.style.display = 'block'; tipEl.style.padding = '10px 14px'; stageEl.appendChild(tipEl);
-cv.addEventListener('pointermove', e => { const h = pick(e); hover = h; cv.style.cursor = h && !h.room ? 'pointer' : 'default'; const r = stageEl.getBoundingClientRect(); if (h && h.tip) { tipEl.innerHTML = `<b style="display:block;text-align:left;font-size:14px;line-height:20px">${h.tip[0]}</b><span style="display:block;text-align:left;font-size:12px;line-height:16px;margin-top:2px">${h.tip[1]}</span>`; tpNode(tipEl); tipEl.classList.add('show'); tipEl.style.transform = `translate(${Math.min(e.clientX - r.left + 16, r.width - 280)}px,${e.clientY - r.top + 16}px)`; } else tipEl.classList.remove('show'); });
+cv.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const h = pick(e); hover = h; cv.style.cursor = h && !h.room ? 'pointer' : 'default'; const r = stageEl.getBoundingClientRect(); if (h && h.tip) { tipEl.innerHTML = `<b style="display:block;text-align:left;font-size:14px;line-height:20px">${h.tip[0]}</b><span style="display:block;text-align:left;font-size:12px;line-height:16px;margin-top:2px">${h.tip[1]}</span>`; tpNode(tipEl); tipEl.classList.add('show'); tipEl.style.transform = `translate(${Math.min(e.clientX - r.left + 16, r.width - 280)}px,${e.clientY - r.top + 16}px)`; } else tipEl.classList.remove('show'); });
 cv.addEventListener('pointerleave', () => { hover = null; tipEl.classList.remove('show'); });
 cv.addEventListener('click', e => { if (drag && drag.moved > 6) return; const h = pick(e); if (!h) return; if (h.click) h.click(); else if (h.box) sendFor(h.box); else if (h.agent && !h.agent.draft) clickAgent(h.agent); });
-cv.addEventListener('wheel', e => { e.preventDefault(); camGoal.zm = Math.min(1.1, Math.max(.3, camGoal.zm * (e.deltaY > 0 ? 1.1 : .9))); }, { passive: false });
-cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
-addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy); const k = camGoal.hw * camGoal.zm * 2 / cv.clientWidth * .72; camGoal.px = Math.max(-12, Math.min(12, camGoal.px - dx * k - dy * k * 1.1)); camGoal.pz = Math.max(-9, Math.min(9, camGoal.pz + dx * k - dy * k * 1.1)); });
-addEventListener('pointerup', () => { setTimeout(() => { drag = null; }, 0); }); addEventListener('pointercancel', () => { drag = null; });
+cv.addEventListener('wheel', e => { e.preventDefault(); camGoal.zm = Math.min(1.1, Math.max(.16, camGoal.zm * (e.deltaY > 0 ? 1.1 : .9))); }, { passive: false });
+const ptrs = new Map(); let pinch = null;
+if (matchMedia('(pointer:coarse)').matches) { const ht = document.getElementById('hintTxt'); if (ht) ht.textContent = 'Двумя пальцами — масштаб, одним — двигать карту · нажмите на сотрудника или сейф'; }
+const panBy = (dx, dy) => { const k = camGoal.hw * camGoal.zm * 2 / cv.clientWidth * .72; camGoal.px = Math.max(-28, Math.min(28, camGoal.px - dx * k - dy * k * 1.1)); camGoal.pz = Math.max(-16, Math.min(16, camGoal.pz + dx * k - dy * k * 1.1)); };
+cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  if (ptrs.size === 1) drag = { x: e.clientX, y: e.clientY, moved: 0 };
+  else if (ptrs.size === 2) { const [p, q] = [...ptrs.values()]; pinch = { d0: Math.hypot(p.x - q.x, p.y - q.y) || 1, zm0: camGoal.zm, mx: (p.x + q.x) / 2, my: (p.y + q.y) / 2 }; if (drag) drag.moved = 999; } });
+addEventListener('pointermove', e => { const pt = ptrs.get(e.pointerId); if (pt) { pt.x = e.clientX; pt.y = e.clientY; }
+  if (pinch && ptrs.size >= 2) { const [p, q] = [...ptrs.values()], d = Math.hypot(p.x - q.x, p.y - q.y) || 1, mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2; camGoal.zm = Math.min(1.1, Math.max(.16, pinch.zm0 * pinch.d0 / d)); panBy(mx - pinch.mx, my - pinch.my); pinch.mx = mx; pinch.my = my; if (drag) drag.moved = 999; return; }
+  if (!drag || ptrs.size > 1) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy); panBy(dx, dy); });
+const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) setTimeout(() => { drag = null; }, 0); };
+addEventListener('pointerup', endPtr); addEventListener('pointercancel', endPtr);
 window.__zoom = v => { camGoal.zm = v; };
 
 /* ───────── цикл ───────── */
