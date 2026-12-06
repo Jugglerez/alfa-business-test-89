@@ -263,12 +263,12 @@ function buildWorld() {
   const maxX = Math.max(...S.rooms.map(r => r.cx)) + 3, minX = -7, spanW = maxX - minX, mid = (minX + maxX) / 2;
   slab(mid, 0, spanW + .8, 15.2, .3, .7, grey2, -.3); slab(mid, 0, spanW, 2, .1, .3, white, -.05);
   S.rooms.forEach(r => { const f = slab(r.cx, r.cz, 6, 6, .12, .38, ['cash', 'arch', 'tax'].includes(r.k) ? white : grey, -.06); f.userData.room = r; });
-  { const R = .7, tt = .3, H = WALL_H, a = (x, z) => new THREE.Vector2(x, -z), pts = [], inner = [], cap = [], oc0 = minX - tt + R, oc1 = -7 - tt + R, ic0 = minX + R - tt, ic1 = -7 + R - tt, ZE = 7.4, XE = maxX + .4;
-    pts.push(a(minX - tt, ZE)); for (let i = 0; i <= 10; i++) { const t = Math.PI + Math.PI / 2 * i / 10; pts.push(a(oc0 + R * Math.cos(t), oc1 + R * Math.sin(t))); } pts.push(a(XE, -7 - tt));
-    for (let i = 1; i < 10; i++) { const t = -Math.PI / 2 + Math.PI * i / 10; pts.push(a(XE + tt / 2 * Math.cos(t), -7 - tt / 2 + tt / 2 * Math.sin(t))); }
-    inner.push(a(XE, -7)); for (let i = 0; i <= 10; i++) { const t = Math.PI * 1.5 - Math.PI / 2 * i / 10; inner.push(a(ic0 + (R - tt) * Math.cos(t), ic1 + (R - tt) * Math.sin(t))); } inner.push(a(minX, ZE));
-    for (let i = 1; i < 10; i++) { const t = Math.PI * i / 10; cap.push(a(minX - tt / 2 + tt / 2 * Math.cos(t), ZE + tt / 2 * Math.sin(t))); }
-    const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.concat(inner, cap)), { depth: H, bevelEnabled: false }); g.rotateX(-Math.PI / 2); mk(g, white, 0, 0, 0); }
+  { const R = .7, tt = .3, H = WALL_H, r0 = R - tt, rt = 1.0, ic0 = minX + r0, ic1 = -7 + r0, ZE = 7.4, XE = maxX + .4;
+    const prof = L => { const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(L, 0); sh.lineTo(L, H - rt); sh.absarc(L - rt, H - rt, rt, 0, Math.PI / 2, false); sh.lineTo(0, H); sh.lineTo(0, 0); return sh; };
+    const w1 = new THREE.Mesh(new THREE.ExtrudeGeometry(prof(ZE - ic1), { depth: tt, bevelEnabled: false, curveSegments: 16 }), white); w1.position.set(minX, 0, ic1); w1.rotation.y = -Math.PI / 2; w1.castShadow = w1.receiveShadow = true; world.add(w1);
+    const w2 = new THREE.Mesh(new THREE.ExtrudeGeometry(prof(XE - ic0), { depth: tt, bevelEnabled: false, curveSegments: 16 }), white); w2.position.set(ic0, 0, -7 - tt); w2.castShadow = w2.receiveShadow = true; world.add(w2);
+    const a = (x, z) => new THREE.Vector2(x, -z), pts = []; for (let k = 0; k <= 14; k++) { const t = Math.PI + Math.PI / 2 * k / 14; pts.push(a(ic0 + R * Math.cos(t), ic1 + R * Math.sin(t))); } for (let k = 14; k >= 0; k--) { const t = Math.PI + Math.PI / 2 * k / 14; pts.push(a(ic0 + r0 * Math.cos(t), ic1 + r0 * Math.sin(t))); }
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts), { depth: H, bevelEnabled: false }); g.rotateX(-Math.PI / 2); mk(g, white, 0, 0, 0); }
   { const c = .45, R = .7, tt = .3, r0 = R - tt, mat = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: .9, side: THREE.DoubleSide }), prof = mir => { const sh = new THREE.Shape(), sg = mir ? -1 : 1; sh.moveTo(0, 0); sh.lineTo(sg * c, 0); sh.absarc(sg * c, c, c, -Math.PI / 2, mir ? 0 : Math.PI, !mir); sh.lineTo(0, 0); return sh; }, ic0 = minX + r0, ic1 = -7 + r0, XE = maxX + .4;
     const w1 = new THREE.Mesh(new THREE.ExtrudeGeometry(prof(false), { depth: 7.4 - ic1, bevelEnabled: false }), mat); w1.position.set(minX, 0, ic1); w1.receiveShadow = true; world.add(w1);
     const w2 = new THREE.Mesh(new THREE.ExtrudeGeometry(prof(true), { depth: XE - ic0, bevelEnabled: false }), mat); w2.position.set(ic0, 0, -7); w2.rotation.y = Math.PI / 2; w2.receiveShadow = true; world.add(w2);
