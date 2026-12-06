@@ -662,7 +662,7 @@ function walletHTML() { const { l, nx } = lvl(), left = Math.max(0, 3000 - S.pts
   <div class="winfo"><b id="walN" class="wnum">${money(S.pts)}<span> из 3 000</span></b><span class="wfc">${S.pts >= 3000 ? 'Можно вывести рублями на счёт' : `До вывода рублями — ${money(left)} баллов`}</span>
   <span class="wfc">${nx ? `До уровня «${nx.n}»: ${money(nx.min - S.earned)} баллов` : 'Максимальный уровень'}${l.b ? ` · награды +${Math.round(l.b * 100)} %` : ''}</span></div></div>
   <div class="row"><button class="btn fill" id="bShop" type="button">Маркет</button><button class="btn red" id="bHire" type="button">Нанять агента</button></div></div>`; }
-const attachCoin = () => { const g = side.querySelector('[data-wcoin]'); if (g && window.CoinGL && window.CoinGL.attach) window.CoinGL.attach(g, Math.min(1, S.pts / 3000)); };
+const attachCoin = () => { const g = side.querySelector('[data-wcoin]'); if (g && window.CoinGL && window.CoinGL.attach) window.CoinGL.attach(g, 0, true); };
 addEventListener('coingl-ready', attachCoin);
 function urgentUI() { const n = urgentDocs().length; $('#urgT').textContent = tp(n ? `${n} ${n === 1 ? 'документ' : n < 5 ? 'документа' : 'документов'} — сегодня до 18:00` : 'Срочного нет — всё разобрано'); $('#urg').classList.toggle('ok', !n); $('#urgB').style.display = n ? '' : 'none'; }
 function renderSide() {
