@@ -111,6 +111,13 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
 
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
 @media (max-width:700px){.dlg{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;max-height:72vh;overflow:auto;border-radius:24px 24px 0 0!important;padding:28px 16px calc(16px + env(safe-area-inset-bottom))!important;box-shadow:0 -16px 48px rgba(11,31,53,.28)!important;z-index:70!important;animation:sheetUp .28s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}.dlg::before{content:"";position:absolute;left:50%;top:10px;width:56px;height:5px;margin-left:-28px;border-radius:3px;background:rgba(11,31,53,.22)}.dlg .dx{top:20px!important}}
+
+.pm{display:flex;align-items:center;gap:16px;padding-right:40px}.pm-ill{width:80px;height:80px;border-radius:20px;object-fit:cover;flex:none;background:#F4F5F7}.pm-tag{display:inline-block;padding:2px 10px;border-radius:8px;background:#E8EEFF;color:#2F6FED;font:600 12px/20px Inter,sans-serif}.pm h2{margin:4px 0 0;font:700 24px/32px 'Inter Tight',Inter,sans-serif}.pm-txt{margin:16px 0;font-size:14px;line-height:20px;color:#3A4452}
+.pm-kpi{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:16px;background:#F4F5F7;margin-bottom:12px}.pm-kpi span{font-size:12px;line-height:16px;color:#8792A1}.pm-kpi b{font:700 32px/40px 'Inter Tight',Inter,sans-serif}.pm-kpi em{font-style:normal;font-size:14px;line-height:20px;color:#3A4452}
+.pm-bonus{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:16px;background:#F4F5F7;margin-bottom:16px}.pm-bonus>span{font-size:12px;line-height:16px;color:#8792A1}.pm-bonus div{display:flex;align-items:center;gap:12px}.pm-bonus em{font-style:normal;font-size:14px;line-height:20px}.pm-cube{width:32px;height:32px;border-radius:10px;background:#897EFF;flex:none}.pm-bonus .pt{display:inline-flex;align-items:center;gap:6px;font:700 16px/24px 'Inter Tight',Inter,sans-serif}
+.pm .foot,#mc .foot{display:flex;gap:8px}.pm-note{margin:12px 0 0;text-align:center;font-size:12px;line-height:16px;color:#8792A1}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@media (max-width:700px){#modal.sheet{align-items:flex-end;padding:0}#modal.sheet .mc{width:100%;max-height:88vh;border-radius:24px 24px 0 0;padding:28px 16px calc(16px + env(safe-area-inset-bottom));animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}#modal.sheet .mc::before{content:"";position:absolute;left:50%;top:10px;width:56px;height:5px;margin-left:-28px;border-radius:3px;background:rgba(11,31,53,.22)}#modal.sheet .mx{top:20px}}
 </style>
 </head>
 <body>
@@ -675,8 +682,8 @@ function reward(a, base, text, at, fly) { const v = Math.round(base * (1 + .25 *
 
 /* ───────── модалки (дашборды, магазин) ───────── */
 const modal = $('#modal'), mc = $('#mc'); let modalKind = '', modalRefresh = null;
-function openModal(html, kind, refresh) { mc.classList.toggle('wide', kind === 'tasks'); mc.innerHTML = `<button class="mx" type="button" aria-label="Закрыть">×</button>` + html; tpNode(mc); modal.classList.add('on'); modalKind = kind; modalRefresh = refresh; mc.querySelector('.mx').onclick = closeModal; }
-function closeModal() { modal.classList.remove('on'); modalKind = ''; modalRefresh = null; }
+function openModal(html, kind, refresh) { mc.classList.toggle('wide', kind === 'tasks'); modal.classList.toggle('sheet', kind === 'promo'); mc.innerHTML = `<button class="mx" type="button" aria-label="Закрыть">×</button>` + html; tpNode(mc); modal.classList.add('on'); modalKind = kind; modalRefresh = refresh; mc.querySelector('.mx').onclick = closeModal; }
+function closeModal() { modal.classList.remove('on'); modal.classList.remove('sheet'); modalKind = ''; modalRefresh = null; }
 modal.addEventListener('mousedown', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeModal(); });
 const rerender = () => { if (modalRefresh) { const sc = mc.scrollTop; modalRefresh(); mc.scrollTop = sc; } };
@@ -688,6 +695,15 @@ function openForecast() { const ev = [['10 дек', 'Зарплата за но�
 const DOCL = { sign: 'Договор', pay: 'Счёт на оплату', send: 'Акт сверки' };
 function docMeta(d) { const h = n => String((d.id * 7919 + n * 104729) % 1e9).padStart(9, '0'), num = 100 + d.id % 90, day = String(1 + d.id % 4).padStart(2, '0'); return { line: `${DOCL[d.kind]} № ${num} от ${day}.12.2026`, inn: '77' + h(1).slice(0, 8), acc: '40702810' + h(2) + h(3).slice(0, 3), purpose: d.kind === 'sign' ? `Подписание договора № ${num} от ${day}.12.2025. Оказание услуг, НДС 20 %` : d.kind === 'pay' ? `Оплата по счёту № ${num} от ${day}.12.2026. Без НДС` : 'Акт сверки взаиморасчётов за 4 квартал 2026 года' }; }
 const CHV = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function openPromo() {
+  openModal(`<div class="pm"><img class="pm-ill" src="assets/figma/full/task-tax.png" alt=""><div><span class="pm-tag">Налоги</span><h2>Подключить налоговую копилку</h2></div></div>
+  <p class="pm-txt">Банк будет откладывать процент с поступлений, чтобы к сроку уплаты налога деньги уже лежали.</p>
+  <div class="pm-kpi"><span>Что даст бизнесу</span><b>0</b><em>просрочек по налогам</em></div>
+  <div class="pm-bonus"><span>Бонусы за подключение</span><div><b class="pt">+500<i class="ar">A</i></b><em>Баллы на бонусный счёт</em></div><div><i class="pm-cube"></i><em>Подарок в коллекцию бизнес-бустов</em></div></div>
+  <div class="foot"><button class="btn red" data-p="go" type="button">Подключить</button><button class="btn fill" data-p="no" type="button">Не сейчас</button></div><p class="pm-note">Цифры — пример для прототипа</p>`, 'promo');
+  mc.querySelector('[data-p=no]').onclick = () => { closeModal(); openTasks(); };
+  mc.querySelector('[data-p=go]').onclick = () => { S.promoDone = 1; S.pts += 500; S.earned += 500; log('Подключена копилка', 500, '#897EFF'); pulseWallet(); closeModal(); openTasks(); celebrate && 0; };
+}
 function openTasks() {
   S.tk = S.tk || { tab: 'all', open: null, sel: new Set() };
   const draw = () => { const T = S.tk, all = S.docs.slice().sort((a, b) => (b.hot || 0) - (a.hot || 0)), ds = T.tab === 'all' ? all : all.filter(d => d.kind === T.tab), n = urgentDocs().length; T.sel = new Set([...T.sel].filter(id => all.some(d => d.id === id)));
@@ -704,7 +720,7 @@ function openTasks() {
     mc.querySelectorAll('[data-rej]').forEach(b => b.onclick = () => { const i = S.docs.findIndex(d => d.id === +b.dataset.rej); if (i >= 0) { const d = S.docs.splice(i, 1)[0]; log(`Отклонено: «${d.who}»`, 0, '#8A8F98'); urgentUI(); redrawScreens(); } T.open = null; draw(); });
     const one = mc.querySelector('[data-one]'); if (one) one.onclick = () => { T.open = pick[0] ? pick[0].id : null; draw(); const o = mc.querySelector('.tk.open'); if (o) o.scrollIntoView({ block: 'nearest' }); };
     const bk = mc.querySelector('[data-bulk]'); if (bk) bk.onclick = () => { pick.slice().forEach(d => actDoc(d.id, true)); T.sel.clear(); T.open = null; draw(); };
-    const pr = mc.querySelector('[data-promo]'); if (pr) pr.onclick = () => { S.promoDone = 1; S.pts += 500; S.earned += 500; log('Подключена копилка', 500, '#897EFF'); pulseWallet(); draw(); };
+    const pr = mc.querySelector('[data-promo]'); if (pr) pr.onclick = () => openPromo();
     const r = mc.querySelector('[data-a=rush]'); if (r) r.onclick = () => { rush(); closeModal(); }; };
   draw();
 }
