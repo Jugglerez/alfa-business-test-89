@@ -281,6 +281,8 @@ function deskProps(f, lx, r, i) { const dh = DESK_H() + .03, z = -2.45;
   if (r.k === 'analytics') [0, 1, 2].forEach(k => bx(.05, .08 + k * .05, .05, k === 2 ? redM : grey2, lx + .1 + k * .08, dh + .05 + k * .025, z + .2, f, false, .01));
   if (r.k === 'security') bx(.16, .2, .1, dark, lx + .2, dh + .1, z + .2, f, false, .03);
   if (r.k === 'tax') { bx(.18, .03, .26, grey2, lx + .2, dh + .015, z + .15, f, false, .01); bx(.14, .01, .06, dark, lx + .2, dh + .035, z + .06, f, false); } }
+const beanMat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .92 });
+function beanBag(p, x, z, sc, lean, col) { const pts = [[0, 0], [.3, .01], [.42, .1], [.45, .24], [.38, .4], [.27, .54], [.17, .64], [.12, .72], [.14, .78], [.09, .83], [0, .84]].map(([a, b]) => new THREE.Vector2(a, b)); const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 36), beanMat(col)); m.scale.set(sc, sc, sc); m.position.set(x, 0, z); m.rotation.set(lean * .4, lean * 3, lean); m.castShadow = m.receiveShadow = true; p.add(m); const sm = new THREE.Mesh(new THREE.TorusGeometry(.12 * sc, .018 * sc, 8, 18), beanMat(col)); sm.rotation.x = Math.PI / 2 - .3; sm.position.set(0, .8, 0); m.add(sm); S.obst.push({ x: p.position.x + x, z: p.position.z + z, r: .5 * sc }); return m; }
 function furnish(r) {
   r.seatInfo = []; r.sofaSeats = []; const c = r.cfg;
   PROPS[r.k](frame(r, c.P));
@@ -300,7 +302,7 @@ function getLeafTex(kind) { if (leafTex[kind]) return leafTex[kind]; const t = c
   else { x.beginPath(); x.moveTo(w / 2, h - 6); x.bezierCurveTo(w * .02, h * .85, w * .0, h * .3, w / 2, h * .04); x.bezierCurveTo(w, h * .3, w * .98, h * .85, w / 2, h - 6); const g2 = x.createLinearGradient(0, 0, w, h); g2.addColorStop(0, '#5BBB73'); g2.addColorStop(1, '#2F8A4E'); x.fillStyle = g2; x.fill(); x.strokeStyle = 'rgba(20,80,40,.55)'; x.lineWidth = 4; x.beginPath(); x.moveTo(w / 2, h - 6); x.lineTo(w / 2, h * .1); x.stroke(); x.lineWidth = 2.5; for (let k = 0; k < 5; k++) [-1, 1].forEach(sd => { x.beginPath(); x.moveTo(w / 2, h * (.82 - k * .14)); x.lineTo(w / 2 + sd * w * .38, h * (.7 - k * .14)); x.stroke(); }); x.globalCompositeOperation = 'destination-out'; [[-1, .66], [1, .66], [-1, .42], [1, .42], [-1, .24], [1, .24]].forEach(([sd, yy]) => { x.beginPath(); x.ellipse(w / 2 + sd * w * .46, h * yy, w * .13, h * .045, sd * .35, 0, 7); x.fill(); }); x.globalCompositeOperation = 'source-over'; } });
   t.t.anisotropy = 4; return leafTex[kind] = t.t; }
 function leafCard(kind, w, h, bend) { const g = new THREE.PlaneGeometry(w, h, 1, 8); g.translate(0, h / 2, 0); const pos = g.attributes.position; for (let k = 0; k < pos.count; k++) { const t = pos.getY(k) / h; pos.setZ(k, -t * t * bend * h); } g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: getLeafTex(kind), transparent: true, alphaTest: .35, side: THREE.DoubleSide, roughness: .6 })); m.castShadow = true; return m; }
-function plant(type, x, z) { const kind = { palm: 'plant_palm_tall', monstera: 'plant_monstera', flower: 'plant_flowers', ficus: 'plant_ficus', snake: 'plant_snake' }[type] || 'plant_ficus'; const g = buildPlant(kind, 1, { id: Math.round(x * 7 + z * 13) + 11 }); g.scale.setScalar(1.15); g.position.set(x, 0, z); world.add(g); return g; }
+function plant(type, x, z) { const kind = { palm: 'plant_palm_tall', monstera: 'plant_monstera', flower: 'plant_flowers', ficus: 'plant_ficus', snake: 'plant_snake' }[type] || 'plant_ficus'; const g = buildPlant(kind, 1, { id: Math.round(x * 7 + z * 13) + 11 }); g.scale.setScalar(1.15); g.position.set(x, 0, z); world.add(g); S.plants.push({ x, z }); return g; }
 
 function kitchen(maxX) {
   const x0 = maxX - 2.9, xc = x0 + 1.1, g = new THREE.Group(); g.position.set(xc, 0, 0); g.rotation.y = Math.PI; world.add(g); const L = xw => xc - xw, z = -.62;
@@ -312,7 +314,7 @@ function kitchen(maxX) {
 }
 function buildWorld() {
   const ic0Slab = -7 + .4;
-  while (world.children.length) world.remove(world.children[0]); S.obst = []; tableN = 0;
+  while (world.children.length) world.remove(world.children[0]); S.obst = []; S.plants = []; tableN = 0;
   const maxX = Math.max(...S.rooms.map(r => r.cx)) + 3, minX = -7, spanW = maxX - minX, mid = (minX + maxX) / 2;
   { const x0 = ic0Slab, x1 = maxX + .4, yN = 6.6, yS = -7.4, sh = new THREE.Shape(); sh.moveTo(x0, yN); sh.lineTo(x1, yN); sh.lineTo(x1, yS + .7); sh.absarc(x1 - .7, yS + .7, .7, 0, -Math.PI / 2, true); sh.lineTo(x0, yS); sh.lineTo(x0, yN); const g = new THREE.ExtrudeGeometry(sh, { depth: .3, bevelEnabled: false, curveSegments: 8 }); g.rotateX(-Math.PI / 2); const m = mk(g, white, 0, -.3, 0, world, false); m.receiveShadow = true; } slab(mid, 0, spanW, 2, .1, .3, white, -.05);
   S.rooms.forEach(r => { const f = slab(r.cx, r.cz, 6, 6, .12, .38, ['cash', 'arch', 'tax'].includes(r.k) ? white : grey, -.06); f.userData.room = r; });
@@ -345,6 +347,7 @@ function buildWorld() {
   S.rooms.forEach(r => furnish(r));
   const pl = (type, x, z) => plant(type, x, z); const PK = { cash: 'palm', desk: 'monstera', shop: 'ficus', arch: 'flower' }, PC = ['palm', 'monstera', 'ficus', 'flower', 'snake'], PT = { cash: [-2.45, -2.4], desk: [2.45, -2.4], arch: [2.45, 2.4] };
   S.rooms.forEach((r, i) => { const kind = PK[r.k] || PC[i % PC.length], q = PT[r.k]; if (q) pl(kind, r.cx + q[0], r.cz + q[1]); else if (r.sofaPlant) pl(kind, r.sofaPlant.x, r.sofaPlant.z); else pl(kind, r.cx + 2.45, r.cz + (r.cz > 0 ? 2.4 : -2.4)); });
+  { const ar = S.rooms.find(q => q.k === 'arch'); if (ar) { beanBag(world, ar.cx - 1.9, ar.cz - .85, 1.25, .1, 0xEF3124); beanBag(world, ar.cx - 1.85, ar.cz + .2, 1.1, -.08, 0xD8281C); beanBag(world, ar.cx - 1.1, ar.cz - .45, .95, .06, 0xFF4A3D); } }
   S.agents.forEach(a => { world.add(a.g); a.seatRef = a.room.seatInfo[a.seat]; if (a.mode === 'seated') placeSeated(a); }); S.boxes.forEach(b => world.add(b.g));
   fitCamera(maxX);
 }
@@ -396,8 +399,8 @@ const burst = p => { for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new
 
 /* ───────── анимации: паки UAL (CC0) переносятся на скелет Creative ───────── */
 let GLB = null, AS = 1; const CLIPS = {}, clock = new THREE.Clock();
-const SRC = { Idle_Loop: 'idle', Idle_Talking_Loop: 'talk', Walk_Loop: 'walk', Walk_Formal_Loop: 'walkF', Walk_Carry_Loop: 'walkC', Spell_Simple_Idle_Loop: 'cast', Sitting_Enter: 'sitEnter', Sitting_Idle_Loop: 'sitIdle', Sitting_Talking_Loop: 'sitTalk', Sitting_Exit: 'sitExit', Interact: 'interact', Dance_Loop: 'dance', PickUp_Table: 'pick', Idle_FoldArms_Loop: 'fold', Idle_No_Loop: 'no', Yes: 'yes', Idle_TalkingPhone_Loop: 'phone', Chest_Open: 'chest', Consume: 'consume' };
-const ONCE = new Set(['sitEnter', 'sitExit', 'chest', 'yes', 'no', 'pick', 'interact']);
+const SRC = { Idle_Loop: 'idle', Idle_Talking_Loop: 'talk', Walk_Loop: 'walk', Walk_Formal_Loop: 'walkF', Walk_Carry_Loop: 'walkC', Spell_Simple_Idle_Loop: 'cast', Sitting_Enter: 'sitEnter', Sitting_Idle_Loop: 'sitIdle', Sitting_Talking_Loop: 'sitTalk', Sitting_Exit: 'sitExit', Interact: 'interact', Dance_Loop: 'dance', PickUp_Table: 'pick', Idle_FoldArms_Loop: 'fold', Idle_No_Loop: 'no', Yes: 'yes', Idle_TalkingPhone_Loop: 'phone', Chest_Open: 'chest', Consume: 'consume', Jog_Fwd_Loop: 'jog', Sprint_Loop: 'sprint', Jump_Start: 'jumpS', Jump_Land: 'jumpL', Punch_Jab: 'punch', Hit_Head: 'hitHead', Fixing_Kneeling: 'fix', Idle_Rail_Call: 'call', Idle_Rail_Loop: 'rail', Farm_Watering: 'watering', OverhandThrow: 'throw', Zombie_Scratch: 'scratch' };
+const ONCE = new Set(['sitEnter', 'sitExit', 'chest', 'yes', 'no', 'pick', 'interact', 'jumpS', 'jumpL', 'throw', 'hitHead']);
 function boneMap() { const m = [['Hips', 'pelvis', ['Spine', 'spine_01']], ['Spine', 'spine_01', ['Spine1', 'spine_03']], ['Spine1', 'spine_03', ['Neck', 'neck_01']], ['Neck', 'neck_01', ['Head', 'Head']], ['Head', 'Head', null]];
   for (const [S_, s] of [['Left', 'l'], ['Right', 'r']]) m.push([S_ + 'Shoulder', 'clavicle_' + s, [S_ + 'Arm', 'upperarm_' + s]], [S_ + 'Arm', 'upperarm_' + s, [S_ + 'ForeArm', 'lowerarm_' + s]], [S_ + 'ForeArm', 'lowerarm_' + s, [S_ + 'Hand', 'hand_' + s]], [S_ + 'Hand', 'hand_' + s, [S_ + 'HandMiddle1', 'middle_01_' + s]], [S_ + 'UpLeg', 'thigh_' + s, [S_ + 'Leg', 'calf_' + s]], [S_ + 'Leg', 'calf_' + s, [S_ + 'Foot', 'foot_' + s]], [S_ + 'Foot', 'foot_' + s, [S_ + 'ToeBase', 'ball_' + s]], [S_ + 'ToeBase', 'ball_' + s, null]);
   return m; }
@@ -420,7 +423,7 @@ function retarget(body, donor) {
     const p = new Float32Array(n * 3); move.forEach((m, i) => { const q = m.clone().addScaledVector(drift, -i / (n - 1)); const w = home.clone().add(new THREE.Vector3(q.x - mean.x, m.y, q.z - mean.z)); hipsO.parent.worldToLocal(w).toArray(p, i * 3); });
     for (const b of bones) { b.quaternion.copy(rest.get(b)[0]); b.position.copy(rest.get(b)[1]); } body.updateMatrixWorld(true);
     const tr = [...[...tracks].map(([b, v]) => new THREE.QuaternionKeyframeTrack(b.name + '.quaternion', times, v)), new THREE.VectorKeyframeTrack('Hips.position', times, p)], ac = new THREE.AnimationClip(key, clip.duration, tr);
-    if (key.startsWith('walk')) { const xs = foot.map(f => f.x), zs = foot.map(f => f.z), R = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)); ac.speedDonor = 2 * R / clip.duration * k; }
+    if (/^(walk|jog|sprint)/.test(key)) { const xs = foot.map(f => f.x), zs = foot.map(f => f.z), R = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)); ac.speedDonor = 2 * R / clip.duration * k; }
     if (key === 'sitIdle') ac.sitY = p[1]; out[key] = ac; }
   mixer.stopAllAction(); return out;
 }
@@ -457,7 +460,7 @@ function makeAgent(def, room, seat) {
   a.tag = mkTag(a.name, a.role, true); S.agents.push(a); placeSeated(a); return a;
 }
 function placeSeated(a) { const s = a.seatRef; a.g.position.set(s.chair.x, 0, s.chair.z); a.g.rotation.y = a.face = s.yaw; a.mode = 'seated'; a.anim = ''; play(a, 'sitIdle'); }
-function play(a, key, fade = .25) { if (key === 'walk') key = a.gait; if (a.anim === key) return; const c = CLIPS[key]; if (!c) return; let n = a.acts[key]; if (key.startsWith('walk')) { n = a.acts[key] || (a.acts[key] = a.mixer.clipAction(c)); n.timeScale = a.gf * 1.2; } if (!n) { n = a.acts[key] = a.mixer.clipAction(c); if (ONCE.has(key)) { n.setLoop(THREE.LoopOnce, 1); n.clampWhenFinished = true; } } const p = a.acts[a.anim]; n.reset().play(); if (p) p.crossFadeTo(n, fade, false); a.anim = key; }
+function play(a, key, fade = .25) { if (key === 'walk') key = a.run && CLIPS.jog ? 'jog' : a.gait; if (a.anim === key) return; const c = CLIPS[key]; if (!c) return; let n = a.acts[key]; if (/^(walk|jog)/.test(key)) { n = a.acts[key] || (a.acts[key] = a.mixer.clipAction(c)); n.timeScale = key === 'jog' ? 1.1 : a.gf * 1.2; } if (!n) { n = a.acts[key] = a.mixer.clipAction(c); if (ONCE.has(key)) { n.setLoop(THREE.LoopOnce, 1); n.clampWhenFinished = true; } } const p = a.acts[a.anim]; n.reset().play(); if (!ONCE.has(key)) n.time = Math.random() * c.duration; if (p) p.crossFadeTo(n, fade, false); a.anim = key; }
 const say = (a, text, d = 2.8) => { if (a.bub) a.bub.el.remove(); const el = document.createElement('div'); el.className = 'bub'; el.textContent = tp(text); stageEl.appendChild(el); a.bub = { el, t: d }; };
 const doorX = r => r.cx - 2.35, doorZ = r => r.cz > 0 ? r.cz - 3 : r.cz + 3, inZ = r => r.cz > 0 ? r.cz - 2.2 : r.cz + 2.2;
 const roomAt = p => S.rooms.find(r => Math.abs(p.x - r.cx) < 3.05 && Math.abs(p.z - r.cz) < 3.05) || null;
@@ -600,7 +603,7 @@ function finishTask(a) { a.t = 0; if (a.room.k === 'desk' && S.rush && urgentDoc
 function openSafeAnim(a, b) { a.run = false; a.mixer.timeScale = 1; b.opening = true; a.mode = 'open'; a.openT = 0; a.box = b; a.face = Math.atan2(b.pos.x - a.g.position.x, b.pos.z - a.g.position.z); play(a, 'chest', .15); }
 function sendFor(b) {
   if (b.busy) return; const free = S.agents.filter(x => !x.draft && ['seated', 'walk', 'chat'].includes(x.mode) && !x.box && !x.chestFor); let a = S.sel && free.includes(S.sel) ? S.sel : free.sort((p, q) => p.g.position.distanceTo(b.pos) - q.g.position.distanceTo(b.pos))[0]; if (!a) return;
-  b.busy = true; if (chat && (chat.a === a || chat.b === a)) { const o = chat.a === a ? chat.b : chat.a; chat = null; if (o.mode === 'chat' || o.mode === 'walk') toSeat(o); } say(a, 'Бегу за подарком!'); a.chestFor = b; a.run = true; a.mixer.timeScale = 1.9;
+  b.busy = true; if (chat && (chat.a === a || chat.b === a)) { const o = chat.a === a ? chat.b : chat.a; chat = null; if (o.mode === 'chat' || o.mode === 'walk') toSeat(o); } say(a, 'Бегу за подарком!'); a.chestFor = b; a.run = true; if (!CLIPS.jog) a.mixer.timeScale = 1.9;
   const tgt = { room: b.room, pos: b.room ? new THREE.Vector3(b.pos.x, 0, b.pos.z + (b.room.cz > 0 ? -.95 : .95)) : new THREE.Vector3(b.pos.x, 0, b.pos.z + .45) };
   if (a.mode === 'seated') leaveSeat(a, tgt, () => openSafeAnim(a, b)); else goTo(a, tgt, () => openSafeAnim(a, b));
 }
@@ -615,7 +618,7 @@ function nextStep(a) {
   const st = a.plan && a.plan.shift(); if (!st) { a.plan = null; if (a.mode !== 'seated') toSeat(a); return; }
   if (st.go) { const t = { room: st.room || null, pos: st.go.clone() }, cb = () => nextStep(a); if (a.mode === 'seated') leaveSeat(a, t, cb); else goTo(a, t, cb); return; }
   if (st.sit) { sitSeat(a, st.sit, st.dur, () => nextStep(a)); return; }
-  if (st.camwave) { a.mode = 'wave'; a.waveT = 0; a.waveEnd = st.dur; a.waveCb = () => nextStep(a); a.face = Math.PI / 4; play(a, 'idle', .2); if (st.say) say(a, st.say, st.dur - .3); return; }
+  if (st.camwave) { a.mode = 'wave'; a.waveT = 0; a.waveEnd = st.dur; a.waveCb = () => nextStep(a); a.face = Math.PI / 4; play(a, CLIPS.call ? 'call' : 'idle', .2); if (st.say) say(a, st.say, st.dur - .3); return; }
   a.mode = 'act'; a.actT = st.dur; a.actCb = () => nextStep(a); if (st.face !== undefined) a.face = st.face; play(a, st.anim, .2); if (st.say) say(a, st.say, Math.min(st.dur, 2.8));
 }
 function sitSeat(a, seat, dur, cb) {
@@ -625,7 +628,7 @@ function sitSeat(a, seat, dur, cb) {
     a.satCb = () => { a.mode = 'exit'; play(a, 'sitExit', .15); const d2 = CLIPS.sitExit ? CLIPS.sitExit.duration : .8; a.tween = { t: 0, dur: d2, from: ch.clone(), to: seat.approach.clone() }; a.onFin = () => { a.tween = null; a.g.position.copy(seat.approach); cb(); }; }; };
   if (!CLIPS.sitEnter) a.onFin();
 }
-const LIFE = ['coffee', 'coffee', 'water', 'sofa', 'sofa', 'visit', 'visit', 'visit', 'dance', 'stretch', 'wavecam', 'wavecam', 'phone', 'fold'];
+const LIFE = ['coffee', 'coffee', 'water', 'sofa', 'sofa', 'visit', 'visit', 'visit', 'dance', 'stretch', 'wavecam', 'wavecam', 'phone', 'fold', 'jump', 'boxing', 'throw', 'fix', 'plantcare', 'plantcare', 'rail'];
 const REACT = ['😄 Ха-ха!', '😮 Не может быть!', '🤔 Хм…', '😅 Ну ты даёшь', '🙌 Класс!', '😎 Всё под контролем', '😂 Это сильно', '😉 Только тссс'];
 function startActivity(a, kind) {
   const ap = a.seatRef.approach, face0 = 0;
@@ -634,6 +637,12 @@ function startActivity(a, kind) {
   else if (kind === 'visit') { const others = S.agents.filter(b => b !== a && !b.draft && b.mode === 'seated' && b.room !== a.room); if (!others.length) return; const b = rnd(others), pos = b.seatRef.approach, ch = b.seatRef.chair, f = Math.atan2(ch.x - pos.x, ch.z - pos.z), line = rnd(CHAT);
     const steps = [{ go: pos, room: b.room }, { anim: 'talk', dur: 3.2, face: f, say: line[0] }, { anim: rnd(['yes', 'no', 'fold']), dur: 1.4, face: f, say: rnd(REACT) }, { anim: 'talk', dur: 2.4, face: f, say: rnd(REACT) }]; if (Math.random() < .45) steps.push({ anim: 'dance', dur: 2.4, face: f, say: 'Поздравляю! Танцуем?' }); b.talkT = 8; setTimeout(() => { if (b.mode === 'seated') say(b, line[1], 2.6); }, 3600); runPlan(a, steps); }
   else if (kind === 'wavecam') runPlan(a, [{ go: ap }, { camwave: 1, dur: 3.8, say: rnd(['Эй, пользователь! 👋', 'Я тебя вижу 😄', 'Помашу в камеру 🙌', 'Привет тебе, который смотрит!']) }, { anim: 'yes', dur: 1.2, face: Math.PI / 4 }]);
+  else if (kind === 'jump') runPlan(a, [{ go: ap }, { anim: 'jumpS', dur: .8, face: Math.PI / 4, say: '🎉 Ура!' }, { anim: 'jumpL', dur: .9 }, { anim: 'yes', dur: 1.1 }]);
+  else if (kind === 'boxing') runPlan(a, [{ go: ap }, { anim: 'punch', dur: 2.8, face: Math.PI, say: rnd(['🥊 Разминка!', '🥊 Раз-два, раз-два']) }]);
+  else if (kind === 'throw') runPlan(a, [{ go: ap }, { anim: 'throw', dur: 1.6, face: Math.PI * .75, say: '🗑️ Бросок…' }, { anim: 'hitHead', dur: 1.3, say: '😅 Мимо!' }]);
+  else if (kind === 'fix') runPlan(a, [{ go: ap }, { anim: 'fix', dur: 3.6, face: Math.PI, say: '👟 Шнурок развязался' }]);
+  else if (kind === 'rail') runPlan(a, [{ go: ap }, { anim: 'rail', dur: 4.2, face: Math.PI / 4, say: rnd(['😌 Перекур от дашбордов', '😎 Всё под контролем']) }]);
+  else if (kind === 'plantcare') { const pl = (S.plants || []).filter(q => S.rooms.some(r => Math.abs(q.x - r.cx) < 3.1 && Math.abs(q.z - r.cz) < 3.1)); if (!pl.length) return; const q = rnd(pl), r = S.rooms.find(rr => Math.abs(q.x - rr.cx) < 3.1 && Math.abs(q.z - rr.cz) < 3.1), dx = r.cx - q.x, dz = r.cz - q.z, dl = Math.hypot(dx, dz) || 1, pt = new THREE.Vector3(q.x + dx / dl * 1.0, 0, q.z + dz / dl * 1.0); runPlan(a, [{ go: pt, room: r }, { anim: 'watering', dur: 4, face: Math.atan2(q.x - pt.x, q.z - pt.z), say: '🌿 Поливаю цветочки' }]); }
   else if (kind === 'phone') runPlan(a, [{ go: ap }, { anim: 'phone', dur: 4.2, face: Math.PI + .5, say: rnd(['📞 Да-да, перезвоню', '📞 Лимит одобрили!', '📞 Алло, это сейф?']) }]);
   else if (kind === 'fold') runPlan(a, [{ go: ap }, { anim: 'fold', dur: 3.4, face: Math.PI / 4, say: rnd(['🤨 Кто там смотрит?', '😏 Всё идёт по плану']) }, { anim: 'yes', dur: 1.2, face: Math.PI / 4 }]);
   else if (kind === 'dance') runPlan(a, [{ go: ap }, { anim: 'dance', dur: 3, face: Math.PI + .6, say: rnd(['Пятница же!', 'Танцевальная пауза']) }]);
@@ -666,7 +675,7 @@ function openDlg(a, reply) {
 function closeDlg() { dlgEl.style.display = 'none'; if (dlgA) dlgA.dlg = false; dlgA = null; }
 function clickAgent(a) {
   if (['open', 'enter', 'exit'].includes(a.mode)) return; const now = performance.now(); a.cl = (a.cl && now - a.clT < 6000) ? a.cl + 1 : 1; a.clT = now;
-  if (a.cl === 1) { const go = () => { a.plan = null; a.path = []; a.cb = null; a.mode = 'wave'; a.waveT = 0; a.face = Math.PI / 4; play(a, 'idle'); say(a, rnd(['Привет! Да-да, я тебя вижу', 'О, пользователь! Привет!', 'Эй! Ты меня кликнул?']), 3); }; if (chat && (chat.a === a || chat.b === a)) chat = null; if (a.mode === 'seated') standUp(a, go); else go(); }
+  if (a.cl === 1) { const go = () => { a.plan = null; a.path = []; a.cb = null; a.mode = 'wave'; a.waveT = 0; a.face = Math.PI / 4; play(a, CLIPS.call ? 'call' : 'idle'); say(a, rnd(['Привет! Да-да, я тебя вижу', 'О, пользователь! Привет!', 'Эй! Ты меня кликнул?']), 3); }; if (chat && (chat.a === a || chat.b === a)) chat = null; if (a.mode === 'seated') standUp(a, go); else go(); }
   else if (a.cl === 2) { a.mode = 'talk2'; a.face = Math.PI / 4; play(a, 'talk'); openDlg(a); }
   else { closeDlg(); a.cl = 0; a.mode = 'dance'; a.danceT = 0; a.danceMax = 4.2; play(a, 'dance'); say(a, rnd(['Ладно, держись!', 'Ты сам попросил!', 'Танцуем!']), 3); }
 }
@@ -692,8 +701,8 @@ function frameLoop() {
   docT -= dt; if (docT <= 0) { docT = 24 + Math.random() * 10; if (S.docs.length < 7) { const [w, s, k] = rnd(NEWDOCS); S.docs.push({ id: S.nextDoc++, who: w, sum: s, kind: k, due: 'до ' + (8 + Math.floor(Math.random() * 6)) + ' дек' }); log(`Пришёл документ: ${w}`, 0, '#897EFF'); redrawScreens(); if (modalKind === 'tasks') rerender(); } }
   updLife(dt); crowd(dt); S.agents.forEach(a => { if (['walk', 'meet', 'act', 'open', 'dance'].includes(a.mode)) clampWalk(a); });
   S.agents.forEach(a => {
-    const g = a.g; a.mixer.update(dt); if (a.mode === 'wave') applyWave(a, dt);
-    if (a.mode === 'walk') { const tgt = a.path[0]; if (!tgt) { const cb = a.cb; a.cb = null; if (cb) cb(); else toSeat(a); } else { const dx = tgt.x - g.position.x, dz = tgt.z - g.position.z, dist = Math.hypot(dx, dz), step = (CLIPS[a.gait] && CLIPS[a.gait].speedDonor ? CLIPS[a.gait].speedDonor : 1) * AS * a.gf * 1.2 * (a.run ? 2 : 1) * dt; if (dist <= step) { a.stk = null; g.position.x = tgt.x; g.position.z = tgt.z; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); } } else { g.position.x += dx / dist * step; g.position.z += dz / dist * step; a.face = Math.atan2(dx, dz); } a.stk = a.stk || { d: 1e9, t: 0 }; if (dist < a.stk.d - .01) { a.stk.d = dist; a.stk.t = 0; } else { a.stk.t += dt; if (a.stk.t > 1.1) { a.stk = null; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); else toSeat(a); } } } } }
+    const g = a.g; a.mixer.update(dt); if (a.mode === 'wave' && !CLIPS.call) applyWave(a, dt);
+    if (a.mode === 'walk') { const tgt = a.path[0]; if (!tgt) { const cb = a.cb; a.cb = null; if (cb) cb(); else toSeat(a); } else { const dx = tgt.x - g.position.x, dz = tgt.z - g.position.z, dist = Math.hypot(dx, dz), gk = a.run && CLIPS.jog ? 'jog' : a.gait, step = (CLIPS[gk] && CLIPS[gk].speedDonor ? CLIPS[gk].speedDonor : 1) * AS * (gk === 'jog' ? 1.1 : a.gf * 1.2) * (a.run && !CLIPS.jog ? 2 : 1) * dt; if (dist <= step) { a.stk = null; g.position.x = tgt.x; g.position.z = tgt.z; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); } } else { g.position.x += dx / dist * step; g.position.z += dz / dist * step; a.face = Math.atan2(dx, dz); } a.stk = a.stk || { d: 1e9, t: 0 }; if (dist < a.stk.d - .02) { a.stk.d = dist; a.stk.t = 0; } else { a.stk.t += dt; if (a.stk.t > .5) { a.stk = null; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); else toSeat(a); } } } } }
     else if (a.mode === 'turn') { a.tt += dt; play(a, 'idle'); if (a.tt > .35) sitDown(a); }
     else if (a.mode === 'enter' || a.mode === 'exit') { if (a.tween) { const tw = a.tween; tw.t = Math.min(1, tw.t + dt / tw.dur); const e = tw.t * tw.t * (3 - 2 * tw.t); g.position.lerpVectors(tw.from, tw.to, e); } }
     else if (a.mode === 'seated') { a.t += dt; a.think -= dt; if (a.think < -9 && Math.random() < .01) { a.think = 3; play(a, 'sitTalk'); } if (a.think <= 0 && a.think > -9 && a.anim === 'sitTalk' && !(a.talkT > 0)) play(a, 'sitIdle'); if (a.talkT > 0) { a.talkT -= dt; play(a, 'sitTalk'); if (a.talkT <= 0) play(a, 'sitIdle'); } a.face = a.seatRef.yaw; if (a.t >= a.dur) finishTask(a); }
