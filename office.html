@@ -81,6 +81,7 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
 .toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;z-index:5}
 @media (max-width:1100px){.page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 56vh auto;height:auto;min-height:100%}.stage{min-height:420px}.side{overflow:visible}.top{flex-wrap:wrap}.urgent{margin-left:0;width:100%;justify-content:space-between}}
 @media (max-width:700px){.page{padding:12px;gap:12px}.urgent{flex-wrap:wrap;padding:8px 8px 8px 16px}.urgent span{white-space:normal}.urgent .btn{width:100%}.ttl span{white-space:normal}.hint span{display:none}.hint{padding:8px;left:12px;bottom:12px}.mc{padding:20px 16px}.r{grid-template-columns:1fr}.cardc{grid-template-columns:1fr}.cardc .btn{grid-row:auto;grid-column:1}}
+.gift{text-align:center;position:relative;padding:8px 0 4px}.gift .gglow{position:absolute;left:50%;top:70px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(circle,rgba(137,126,255,.45),rgba(137,126,255,0) 68%);animation:gglow 2.4s ease-in-out infinite}.gift .gi{position:relative;width:176px;height:176px;object-fit:contain;animation:gpop .8s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 14px 22px rgba(11,11,13,.28))}.gift .gk{display:block;margin:6px 0 2px;font:700 12px/16px 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#897EFF}.gift h2{margin:0 0 6px}.gift .gbtn{margin-top:16px;border:0;border-radius:16px;padding:14px 24px;background:#EF3124;color:#fff;font:700 16px/1 'Inter Tight',Inter,sans-serif;cursor:pointer}@keyframes gpop{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}@keyframes gglow{50%{transform:scale(1.12);opacity:.7}}
 </style>
 </head>
 <body>
@@ -114,6 +115,7 @@ const money = v => Math.floor(v).toLocaleString('ru-RU').replace(/\s/g, NB);
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const calmBox = $('#calm'); calmBox.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AIC = '<svg class="ai" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3c.4 3.9 2.6 6.1 6.5 6.5-3.9.4-6.1 2.6-6.5 6.5-.4-3.9-2.6-6.1-6.5-6.5C7.4 9.1 9.6 6.9 10 3z"/><path d="M18 13.5c.2 2 1.3 3.1 3.3 3.3-2 .2-3.1 1.3-3.3 3.3-.2-2-1.3-3.1-3.3-3.3 2-.2 3.1-1.3 3.3-3.3z"/></svg>';
+const GLOWTEX = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
 const COIN_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9B1FF"/><stop offset="1" stop-color="#6E52D7"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#g)"/><circle cx="24" cy="24" r="17" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><g transform="translate(9 9) scale(1.25)"><path fill="#fff" d="M16.228 18.413H7.772v-1.75h8.456v1.75zM10.564 6.87c.254-.72.55-1.283 1.502-1.283s1.23.566 1.471 1.283l2.493 7.411h-1.845l-.56-1.762h-3.338l-.604 1.762H7.948l2.617-7.411zm1.456.648h-.044l-1.186 3.513h2.35l-1.12-3.513z"/></g></svg>');
 const COIN = `<img src="${COIN_URI}" alt="">`;
 
@@ -349,12 +351,24 @@ let ALOGO = null; { const sv = new SVGLoader().parse(`<svg xmlns="http://www.w3.
 const glowTex = canvasTex(64, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(190,178,255,.35)'); g.addColorStop(1, 'rgba(170,150,255,.8)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }).t;
 function makeSafe() {
   const g = new THREE.Group(), spin = new THREE.Group(); spin.scale.setScalar(.4); spin.position.y = .65; g.add(spin); const inner = new THREE.Group(); inner.position.z = .73; spin.add(inner);
-  mk(ext(rrShape(1.5, 1.5, .34), 1.35, .12), gloss(0x897EFF, .22), 0, 0, -1.4, inner); const doorP = new THREE.Group(); doorP.position.set(-.5, 0, .12); inner.add(doorP);
-  mk(ext(rrShape(1.08, 1.08, .2), .06, .05), gloss(0xD9DCE3, .3, .4), .5, 0, 0, doorP); const dial = mk(new THREE.CylinderGeometry(.34, .34, .08, 48), gloss(0xF1F2F5, .25, .3), .5, 0, .16, doorP); dial.rotation.x = Math.PI / 2;
-  const am = gloss(0xEF3124, .22, .1); am.side = THREE.DoubleSide; const a = mk(ALOGO, am, .5, 0, .2, doorP); a.scale.set(.035, .035, .05);
-  [.3, -.3].forEach(yy => mk(new THREE.CylinderGeometry(.06, .06, .2, 16), gloss(0x9AA0AB, .3, .6), -.01, yy, .1, doorP));
+  const shell = rrShape(1.5, 1.5, .34); shell.holes.push(rrShape(1.2, 1.2, .2)); mk(ext(shell, 1.3, .02), gloss(0x897EFF, .22), 0, 0, -1.4, inner); mk(ext(rrShape(1.5, 1.5, .34), .15, .02), gloss(0x897EFF, .22), 0, 0, -1.4, inner); mk(new THREE.PlaneGeometry(1.2, 1.2), new THREE.MeshBasicMaterial({ color: 0xE9E4FF }), 0, 0, -1.2, inner, false);
+  [[-.6, 0, 0, .02, 1.2], [.6, 0, 0, .02, 1.2], [0, .6, 1.2, .02, 0], [0, -.6, 1.2, .02, 0]].forEach(([x, y]) => { }); const liner = new THREE.MeshStandardMaterial({ color: 0xCFC8FF, roughness: .6, emissive: 0xB9AFFF, emissiveIntensity: .35 }); mk(new THREE.BoxGeometry(.04, 1.2, 1.2), liner, -.58, 0, -.62, inner, false); mk(new THREE.BoxGeometry(.04, 1.2, 1.2), liner, .58, 0, -.62, inner, false); mk(new THREE.BoxGeometry(1.2, .04, 1.2), liner, 0, .58, -.62, inner, false); mk(new THREE.BoxGeometry(1.2, .04, 1.2), liner, 0, -.58, -.62, inner, false); mk(new THREE.BoxGeometry(1.1, .04, .9), liner, 0, -.1, -.65, inner, false);
+  const gold = gloss(0xF2B33D, .25, .5); [0, 1, 2].forEach(k => mk(new THREE.CylinderGeometry(.22, .22, .08, 24), gold, -.25 + k * .02, -.04 + k * .08, -.65 + k * .03, inner, false)); mk(new THREE.CylinderGeometry(.18, .18, .08, 24), gold, .3, -.04, -.55, inner, false); const inGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOWTEX, color: 0xFFE08A, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 })); inGlow.position.set(0, 0, -.5); inGlow.scale.set(2.6, 2.6, 1); inner.add(inGlow);
+  const doorP = new THREE.Group(); doorP.position.set(-.65, 0, .12); inner.add(doorP);
+  mk(ext(rrShape(1.3, 1.3, .22), .06, .05), gloss(0xD9DCE3, .3, .4), .65, 0, 0, doorP); const dial = mk(new THREE.CylinderGeometry(.34, .34, .08, 48), gloss(0xF1F2F5, .25, .3), .65, 0, .16, doorP); dial.rotation.x = Math.PI / 2;
+  const am = gloss(0xEF3124, .22, .1); am.side = THREE.DoubleSide; const a = mk(ALOGO, am, .65, 0, .2, doorP); a.scale.set(.035, .035, .05);
+  [.3, -.3].forEach(yy => mk(new THREE.CylinderGeometry(.06, .06, .2, 16), gloss(0x9AA0AB, .3, .6), .0, yy, .1, doorP));
   const sh = new THREE.Mesh(new THREE.CircleGeometry(.5, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .12 })); sh.rotation.x = -Math.PI / 2; sh.position.y = .02; g.add(sh);
-  return { g, spin, doorP };
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOWTEX, color: 0x897EFF, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 })); halo.position.set(0, .85, 0); halo.scale.set(2.4, 2.4, 1); g.add(halo);
+  const flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOWTEX, color: 0xB9AFFF, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 })); flash.position.set(0, .7, 0); g.add(flash);
+  return { g, spin, doorP, halo, flash, inGlow };
+}
+const bounceOut = t => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; };
+function flashFx(b, dt) { if (b.flashT === undefined || b.flashT >= 1) { if (b.flash) b.flash.material.opacity = 0; return; } b.flashT += dt * (b.flashSpd || 1.5); const f = Math.min(1, b.flashT); b.flash.material.opacity = (1 - f) * .95; b.flash.scale.setScalar((b.flashMin || 1.4) + f * (b.flashGrow || 3.4)); }
+function safeFx(b, dt) {
+  b.born = (b.born || 0) + dt; const k = Math.min(1, b.born / .9); b.g.position.y = (1 - bounceOut(k)) * 3.4; b.g.scale.setScalar(.35 + .65 * Math.min(1, b.born / .3));
+  if (!b.landed && k >= 1) { b.landed = true; b.flashT = 0; }
+  b.halo.material.opacity = (.34 + .12 * Math.sin(b.t * 3)) * k + (b.busy ? .3 : 0); flashFx(b, dt);
 }
 function spawnBox(force) {
   if (S.boxes.length >= 2 && !force) return;
@@ -546,7 +560,11 @@ function sendFor(b) {
   const tgt = { room: b.room, pos: b.room ? new THREE.Vector3(b.pos.x, 0, b.pos.z + (b.room.cz > 0 ? -.95 : .95)) : new THREE.Vector3(b.pos.x, 0, b.pos.z + .45) };
   if (a.mode === 'seated') leaveSeat(a, tgt, () => openSafeAnim(a, b)); else goTo(a, tgt, () => openSafeAnim(a, b));
 }
-function claim(a, b) { burst(b.pos); reward(a, 100 + Math.floor(Math.random() * 100), `${a.name} открыл сейф банка: ${b.bonus}`, b.pos, true); flyText(b.bonus, b.pos, 2.3); say(a, 'Ура, бонус!'); S.boxes.splice(S.boxes.indexOf(b), 1); b.tag.remove(); b.dying = 1; b.dieT = .9; S.dying.push(b); a.chestFor = null; play(a, 'dance', .2); a.mode = 'dance'; a.danceT = 0; }
+const GIFTS = [['assets/pz/ac/flag.png', 'Флаг первопроходца', 'Первый шаг к росту вашего бизнеса'], ['assets/pz/ac/gem.png', 'Кристалл надёжности', 'Банк защищает ваши платежи'], ['assets/pz/ac/lion-clean.png', 'Лев Альфы', 'Знак надёжного партнёра'], ['assets/pz/ac/t1.png', 'Отпечаток доверия', 'Вход по биометрии без паролей'], ['assets/pz/ac/t2.png', 'Портфель роста', 'За рост оборота компании'], ['assets/pz/ac/t3.png', 'Выгодный процент', 'За оптимальные ставки'], ['assets/pz/ac/t4.png', 'Письмо без бумаги', 'ЭДО без курьеров и очередей'], ['assets/pz/ac/t5.png', 'Слиток 999,9', 'За накопления на счёте'], ['assets/pz/ac/t6.png', 'Сердце клиента', 'Спасибо, что вы с нами'], ['assets/pz/ac/t7.png', 'Точка на карте', 'Новая точка роста']];
+S.gifts = S.gifts || new Set();
+function openGift(a, g) { const n = S.gifts.size; openModal(`<div class="gift"><div class="gglow"></div><img class="gi" src="${g[0]}" alt=""><span class="gk">Новая награда</span><h2>${g[1]}</h2><p class="sub">${g[2]}</p><p class="sub">${a.name} открыл сейф банка · коллекция ${n} из ${GIFTS.length}</p><button type="button" class="gbtn">Забрать в коллекцию</button></div>`, 'gift'); mc.querySelector('.gbtn').onclick = closeModal; }
+function claim(a, b) { b.flashT = 0; b.flashMin = 2; b.flashGrow = 6; b.flashSpd = 1.1; b.flash.material.color.setHex(0xFFE08A); const left = GIFTS.filter(g => !S.gifts.has(g[0])); if (left.length && Math.random() < .5) { const g = rnd(left); S.gifts.add(g[0]); b.gift = g; }
+  burst(b.pos); reward(a, 100 + Math.floor(Math.random() * 100), `${a.name} открыл сейф банка: ${b.bonus}`, b.pos, true); flyText(b.bonus, b.pos, 2.3); say(a, b.gift ? 'Ого, награда!' : 'Ура, бонус!'); if (b.gift) { log(`${a.name} получил награду «${b.gift[1]}»`, 0, a.css); const gf = b.gift; setTimeout(() => openGift(a, gf), 900); } S.boxes.splice(S.boxes.indexOf(b), 1); b.tag.remove(); b.dying = 1; b.dieT = .9; S.dying.push(b); a.chestFor = null; play(a, 'dance', .2); a.mode = 'dance'; a.danceT = 0; }
 let chat = null;
 function runPlan(a, steps) { a.plan = steps; nextStep(a); }
 function nextStep(a) {
@@ -633,16 +651,16 @@ function frameLoop() {
     else if (a.mode === 'act') { a.actT -= dt; if (a.actT <= 0) { const cb = a.actCb; a.actCb = null; if (cb) cb(); else toSeat(a); } }
     else if (a.mode === 'sat') { a.satT -= dt; if (a.satT <= 0) { const cb = a.satCb; a.satCb = null; if (cb) cb(); } }
     else if (a.mode === 'meet') { a.meet.t += dt; if (a.meet.t > 2.8) { const m = a.meet; a.meet = null; a.path = m.save.path; a.cb = m.save.cb; a.mode = 'walk'; play(a, 'walk'); a.meetCD = 9; } }
-    else if (a.mode === 'open') { a.openT += dt; if (a.box && a.openT > .9) { const b = a.box; a.box = null; claim(a, b); } if (a.box) a.box.doorP.rotation.y = -Math.min(1, a.openT / .9) * 1.9; }
+    else if (a.mode === 'open') { a.openT += dt; if (a.box && a.openT > .9) { const b = a.box; a.box = null; claim(a, b); } if (a.box) { const o = Math.min(1, a.openT / .9); a.box.doorP.rotation.y = -o * 1.9; a.box.inGlow.material.opacity = o; a.box.inGlow.scale.setScalar(2.6 + o * 1.2); a.box.halo.material.color.setHex(o > .1 ? 0xFFD36A : 0x897EFF); a.box.halo.scale.setScalar(2.4 + o * 1.4); } }
     else if (a.mode === 'dance') { a.danceT += dt; if (a.danceT > (a.danceMax || 2.6)) { a.danceMax = 0; toSeat(a); } }
     let d = a.face - g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); g.rotation.y += d * Math.min(1, dt * 10);
     if (a.bub) { a.bub.t -= dt; if (a.bub.t <= 0) { a.bub.el.remove(); a.bub = null; } else { const s = toScreen(g.position, 2.4); a.bub.el.style.transform = `translate(${s.x - 16}px,${s.y}px) translate(0,-100%)`; } }
     a.bubT -= dt; if (a.bubT <= 0 && a.mode === 'seated' && !a.bub) { a.bubT = 14 + Math.random() * 16; say(a, rnd(LINES), 2.6); }
     const show = (hover && hover.agent === a) || (S.view === 'edit' && S.sel === a); a.tag.classList.toggle('show', !!show); if (show) { const sp = toScreen(g.position, 2.4); a.tag.style.transform = `translate(${sp.x}px,${sp.y}px) translate(-50%,-100%)`; const sub = a.tag.querySelector('span'); if (sub) sub.textContent = a.role; }
   });
-  S.boxes.forEach(b => { b.t += dt; const base = Math.PI / 4; if (!b.busy) b.spin.rotation.y += dt * 1.1; else { const r = b.spin.rotation.y, tg = base + Math.round((r - base) / (Math.PI * 2)) * Math.PI * 2; b.spin.rotation.y += (tg - r) * Math.min(1, dt * 8); } b.spin.position.y = .65;
+  S.boxes.forEach(b => { b.t += dt; safeFx(b, dt); const base = Math.PI / 4; if (!b.busy) b.spin.rotation.y += dt * 1.1; else { const r = b.spin.rotation.y, tg = base + Math.round((r - base) / (Math.PI * 2)) * Math.PI * 2; b.spin.rotation.y += (tg - r) * Math.min(1, dt * 8); } b.spin.position.y = .65;
     const sh = hover && hover.box === b; b.tag.classList.toggle('show', !!sh); if (sh) { const s2 = toScreen(b.pos, 2.1); b.tag.style.transform = `translate(${s2.x}px,${s2.y}px) translate(-50%,-100%)`; } });
-  S.dying = S.dying.filter(b => { b.dieT -= dt; if (b.dieT < 0) { b.g.scale.multiplyScalar(.86); if (b.g.scale.x < .05) { world.remove(b.g); return false; } } return true; });
+  S.dying = S.dying.filter(b => { b.dieT -= dt; flashFx(b, dt); b.halo.material.opacity *= .9; b.inGlow.material.opacity *= .94; if (b.dieT < 0) { b.g.scale.multiplyScalar(.86); if (b.g.scale.x < .05) { world.remove(b.g); return false; } } return true; });
   for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; p.v.y -= 9 * dt; p.m.position.addScaledVector(p.v, dt); p.m.rotation.x += dt * 8; p.m.scale.setScalar(Math.max(.01, p.life)); if (p.life <= 0 || p.m.position.y < 0) { scene.remove(p.m); parts.splice(i, 1); } }
   S.rooms.forEach(r => { if (!r.tag) r.tag = mkTag(r.name, r.sub); const sh = hover && hover.room === r; r.tag.classList.toggle('show', !!sh); if (sh) { const s = toScreen(new THREE.Vector3(r.cx, 0, r.cz), 2.4); r.tag.style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; } });
   const k = Math.min(1, dt * 4), z = camGoal.zm; camT.x += (camGoal.x + camGoal.px - camT.x) * k; camT.z += (camGoal.z + camGoal.pz - camT.z) * k; cam.left += (-camGoal.hw * z - cam.left) * k; cam.right += (camGoal.hw * z - cam.right) * k; cam.top += (camGoal.hh * z - cam.top) * k; cam.bottom += (-camGoal.hh * z - cam.bottom) * k; cam.updateProjectionMatrix();
@@ -660,7 +678,7 @@ Promise.all([load('assets/office/creative.glb'), load('assets/office/anims1.glb'
   try { Object.assign(CLIPS, retarget(cr.scene, a1), retarget(cr.scene, a2)); } catch (e) { console.error('retarget', e); }
     if (CLIPS.sitIdle && CLIPS.sitIdle.sitY) SEAT_Y = Math.max(.35, CLIPS.sitIdle.sitY * AS - .1);
   buildWorld(); resize(); S.rooms.forEach(r => makeAgent(DEPTS[r.k], r, 0)); log('Команда агентов на месте. Ждём первых задач.', 0); renderSide(); frameLoop(); setTimeout(spawnBox, 1500); tpNode(document.body);
-  window.__office = { clickAgent, S, CLIPS, get SEAT_Y() { return SEAT_Y; }, AS, makeAgent, buildWorld, sendFor, openShop, openHire, openTasks, openWidget, openBalance, cam, GLB };
+  window.__office = { spawnBox, openGift, GIFTS, clickAgent, S, CLIPS, get SEAT_Y() { return SEAT_Y; }, AS, makeAgent, buildWorld, sendFor, openShop, openHire, openTasks, openWidget, openBalance, cam, GLB };
 }).catch(e => { console.error(e); stageEl.insertAdjacentHTML('beforeend', '<div class="hint">Не удалось загрузить модели</div>'); });
 </script>
 </body>
