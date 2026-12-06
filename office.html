@@ -828,9 +828,16 @@ function crowd(dt) {
     if (a.mode === 'walk' && b.mode === 'walk' && d < 1.2 && !a.meetCD && !b.meetCD && !a.chestFor && !b.chestFor && a.path.length && b.path.length) startMeet(a, b); } }
 
 /* клики по персонажам: махнуть → поговорить → станцевать */
-let WAVE = null;
-function applyWave(a, dt) { const b = a.bones; if (!b.RightArm) return; if (!WAVE) { const arm = b.RightArm, hand = b.RightHand; let best = null; ['x', 'y', 'z'].forEach(ax => [1, -1].forEach(sg => { const q0 = arm.quaternion.clone(), axis = new THREE.Vector3(ax === 'x' ? 1 : 0, ax === 'y' ? 1 : 0, ax === 'z' ? 1 : 0); arm.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(axis, sg * 2.2)); a.mdl.updateMatrixWorld(true); const y = hand.getWorldPosition(new THREE.Vector3()).y; arm.quaternion.copy(q0); if (!best || y > best.y) best = { axis, sg, y }; })); WAVE = best; }
-  a.waveP = (a.waveP || 0) + dt * 9; b.RightArm.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(WAVE.axis, WAVE.sg * 2.1)); b.RightForeArm.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(WAVE.axis, WAVE.sg * (.35 + Math.sin(a.waveP) * .5))); }
+function applyWave(a, dt) {
+  const b = a.bones; if (!b.RightArm || !b.LeftArm || !b.RightForeArm || !b.RightHand) return;
+  a.waveP = (a.waveP || 0) + dt * 10;
+  const P = n => b[n].getWorldPosition(new THREE.Vector3()), up = new THREE.Vector3(0, 1, 0);
+  a.mdl.updateMatrixWorld(true);
+  const side = P('RightArm').sub(P('LeftArm')); side.y = 0; side.normalize();
+  const aim = (bone, child, dir) => { a.mdl.updateMatrixWorld(true); const p = bone.getWorldPosition(new THREE.Vector3()), d = child.getWorldPosition(new THREE.Vector3()).sub(p).normalize(), qd = new THREE.Quaternion().setFromUnitVectors(d, dir.clone().normalize()), bw = bone.getWorldQuaternion(new THREE.Quaternion()), pw = bone.parent.getWorldQuaternion(new THREE.Quaternion()); bone.quaternion.copy(pw.invert().multiply(qd).multiply(bw)); };
+  aim(b.RightArm, b.RightForeArm, up.clone().multiplyScalar(1).addScaledVector(side, .45));
+  aim(b.RightForeArm, b.RightHand, up.clone().addScaledVector(side, .15 + Math.sin(a.waveP) * .75));
+}
 const JOKES = ['Почему бухгалтер не боится привидений? Они все списаны.', 'Я бы рассказал шутку про НДС, но она облагается налогом.', 'Знаешь, чем мы отличаемся от настоящих людей? Нас не надо кормить. Только баллами.', 'Тест на реальность: если ты читаешь это — ты тоже в прототипе.', 'Заходит ИИ-агент в бар… а бара нет, у нас только кулер.'];
 const ANSW = { how: ['Живее всех живых… ну, почти.', 'Баланс сходится, кофе заканчивается. Классика.', 'Лучше, чем у моего прошлого запуска.'], real: ['Я персонаж на WebGL. Но чувствую себя вполне настоящим.', 'Это вопрос не ко мне, а к тому, кто меня нарисовал.', 'Спроси у четвёртой стены. Она где-то здесь.'] };
 const dlgEl = document.createElement('div'); dlgEl.style.cssText = 'position:absolute;left:16px;bottom:64px;width:min(400px,calc(100% - 32px));padding:16px;border-radius:24px;background:#fff;box-shadow:0 24px 64px rgba(11,31,53,.25);display:none;z-index:20'; stageEl.appendChild(dlgEl); let dlgA = null;
