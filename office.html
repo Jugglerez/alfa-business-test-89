@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0B0B0D;--ink2:rgba(11,11,13,.64);--ink3:rgba(11,11,13,.44);--bg:#F3F4F5;--red:#EF3124;--line:rgba(9,12,37,.08);--fill:rgba(30,43,68,.08)}
+:root{--ink:#0B0B0D;--ink2:rgba(11,11,13,.64);--ink3:rgba(11,11,13,.44);--bg:#F3F4F5;--red:#EF3124;--vio:#897EFF;--vio2:#6E52D7;--fill:rgba(30,43,68,.08)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:400 16px/24px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
@@ -21,55 +21,66 @@ a{color:inherit;text-decoration:none}
 .urgent.ok{background:#fff}.urgent .dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}.urgent.ok .dot{background:var(--ink3)}
 .urgent span{font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,transform .15s,opacity .2s}
-.btn:active{transform:scale(.97)}.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#D62A1E}.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#2B2B30}.btn.fill{background:var(--fill)}.btn.fill:hover{background:rgba(30,43,68,.14)}.btn[disabled]{opacity:.35;pointer-events:none}
+.btn:active{transform:scale(.97)}.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#D62A1E}.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:#2B2B30}.btn.fill{background:var(--fill)}.btn.fill:hover{background:rgba(30,43,68,.14)}.btn.glass{background:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.btn.glass:hover{background:rgba(255,255,255,.28)}.btn[disabled]{opacity:.35;pointer-events:none}
 .stage{position:relative;min-height:0;border-radius:32px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#FFF 0%,#EEF0F3 60%,#E4E7EB 100%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
-.tag{position:absolute;left:0;top:0;display:grid;padding:8px 16px;border-radius:16px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(11,31,53,.1);text-align:center;white-space:nowrap;cursor:pointer;transition:background .2s,box-shadow .2s;will-change:transform}
-.tag:hover,.tag.on{background:#fff;box-shadow:0 12px 32px rgba(11,31,53,.16)}
-.tag b{font:700 14px/20px 'Inter Tight',Inter,sans-serif}.tag span{font-size:12px;line-height:16px;color:var(--ink2)}
-.tag.ag{padding:4px 12px;border-radius:12px}.tag.ag b{font-size:12px;line-height:16px;display:flex;align-items:center;gap:4px;justify-content:center}.tag.ag span{font-size:10px;line-height:12px;display:none}.tag.ag:hover span{display:block}
+.tag{position:absolute;left:0;top:0;display:grid;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(11,31,53,.12);text-align:center;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform}
+.tag.show{opacity:1}
+.tag b{font:700 13px/18px 'Inter Tight',Inter,sans-serif;display:flex;align-items:center;gap:4px;justify-content:center}.tag span{font-size:11px;line-height:14px;color:var(--ink2)}
 .ai{display:inline-block;width:12px;height:12px;color:var(--red)}
 .bub{position:absolute;left:0;top:0;max-width:200px;padding:8px 12px;border-radius:16px 16px 16px 4px;background:#fff;box-shadow:0 8px 24px rgba(11,31,53,.14);font-size:12px;line-height:16px;font-weight:500;pointer-events:none;will-change:transform}
-.fl{position:absolute;left:0;top:0;pointer-events:none;font:700 16px/20px 'Inter Tight',Inter,sans-serif;color:var(--red);white-space:nowrap}
-.coin{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F2B33D 60%,#C98613);box-shadow:0 2px 6px rgba(201,134,19,.5);pointer-events:none;z-index:80}
+.fl{position:absolute;left:0;top:0;pointer-events:none;font:700 16px/20px 'Inter Tight',Inter,sans-serif;color:var(--vio2);white-space:nowrap}
+.coin{position:fixed;left:0;top:0;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:80;filter:drop-shadow(0 2px 4px rgba(110,82,215,.5))}
 .hint{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:16px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;line-height:20px;color:var(--ink2);max-width:calc(100% - 32px)}
 .hint label{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:10px;background:var(--fill);font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap}
 .hint input{accent-color:var(--red);margin:0}
 .side{display:flex;flex-direction:column;gap:16px;min-height:0;overflow:auto;scrollbar-width:thin}
 .card{padding:16px;border-radius:24px;background:#fff}
 .card h3{margin:0 0 12px;font:700 16px/24px 'Inter Tight',Inter,sans-serif}
-.wal{display:grid;gap:12px}.wal .big{display:flex;align-items:center;gap:8px;font:800 32px/40px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}.wal .row{display:flex;gap:8px}.wal .row .btn{flex:1}
-.cn{display:inline-block;flex:none;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F2B33D 60%,#C98613)}
+.wal{display:grid;gap:12px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#A79EFF 0%,#897EFF 35%,#6E52D7 100%);position:relative;overflow:hidden}
+.wal .tp{display:flex;align-items:center;gap:12px}.wal .tp img.c{width:44px;height:44px}.wal .nm{display:grid}.wal .nm span{font-size:12px;line-height:16px;opacity:.8}.wal .nm b{font:800 32px/36px 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;transition:transform .25s}.wal .nm b.pulse{transform:scale(1.08)}
+.wal .lvl{margin-left:auto;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:100px;background:rgba(255,255,255,.18);font-size:12px;font-weight:600;white-space:nowrap}.wal .lvl img{width:24px;height:24px}
+.wal .pr{height:6px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden}.wal .pr i{display:block;height:100%;border-radius:6px;background:#fff;transition:width .6s}
+.wal .ln{font-size:12px;line-height:16px;opacity:.85}
+.wal .row{display:flex;gap:8px}.wal .row .btn{flex:1}
 .mate{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px;border-radius:16px;cursor:pointer;transition:background .2s,box-shadow .2s}
-.mate+.mate{margin-top:4px}.mate:hover{background:#F7F8F9}.mate.on{background:#FFF1EF;box-shadow:0 8px 20px rgba(239,49,36,.12)}
+.mate+.mate{margin-top:4px}.mate:hover{background:#F7F8F9}.mate.on{background:#F1EFFF;box-shadow:0 8px 20px rgba(137,126,255,.2)}
 .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font:700 16px/1 'Inter Tight',Inter,sans-serif}
 .mt b{display:block;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt span{display:block;font-size:12px;line-height:16px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lv{font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
 ul.log{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 ul.log li{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;align-items:start;font-size:14px;line-height:20px}
-ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--c,var(--ink3))}ul.log li b{font-weight:600;white-space:nowrap;color:var(--red)}
+ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--c,var(--ink3))}ul.log li b{font-weight:600;white-space:nowrap;color:var(--vio2)}
+.ed{display:grid;gap:12px}
+.ed-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.ed-top b{font:700 16px/24px 'Inter Tight',Inter,sans-serif}
+.ed-av{position:relative;height:260px;border-radius:20px;background:radial-gradient(90% 80% at 50% 30%,#FFFFFF,#E7E9EE);overflow:hidden;touch-action:none;cursor:grab}
+.ed-av canvas{width:100%;height:100%;display:block}.ed-av em{position:absolute;left:12px;bottom:8px;font-style:normal;font-size:11px;line-height:14px;color:var(--ink3);pointer-events:none}
+.inp{width:100%;height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--fill);font-size:15px;outline:none}.inp:focus{background:rgba(30,43,68,.12)}
+.sel{width:100%;height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--fill);font-size:15px;outline:none;appearance:none}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--fill);overflow-x:auto;scrollbar-width:none}.tabs button{flex:1 0 auto;height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink2)}.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(11,31,53,.12)}
+.gl{font-size:11px;line-height:16px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;margin:4px 0 -4px}
+.og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.oc{display:grid;gap:2px;justify-items:center;align-content:center;min-height:56px;padding:8px 6px;border-radius:14px;background:#F4F5F7;font-size:12px;line-height:16px;font-weight:600;text-align:center;transition:background .2s,transform .15s}.oc:hover{background:#ECEEF2}.oc:active{transform:scale(.97)}.oc.on{background:var(--ink);color:#fff}
+.oc .pr{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--vio2)}.oc .pr img{width:12px;height:12px}.oc.on .pr{color:#fff}
+.sws{display:flex;flex-wrap:wrap;gap:8px}.sw{width:36px;height:36px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.sw.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.foot{display:flex;gap:8px}.foot .btn{flex:1}
 #modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,11,13,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #modal.on{display:flex}
 .mc{position:relative;width:min(640px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:24px;border-radius:24px;background:#fff;box-shadow:0 24px 64px rgba(0,0,0,.25);scrollbar-width:thin}
-.mc.side-ed{width:min(520px,100%)}
 .mx{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:12px;background:var(--fill);display:grid;place-items:center;font-size:20px;line-height:1;color:var(--ink);z-index:2}
 .mx:hover{background:rgba(30,43,68,.14)}
 .mc h2{margin:0 48px 4px 0;font:700 24px/32px 'Inter Tight',Inter,sans-serif}.mc .sub{margin:0 0 16px;font-size:14px;line-height:20px;color:var(--ink2)}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--fill);margin:0 0 16px;overflow-x:auto;scrollbar-width:none}.tabs button{flex:1 0 auto;height:36px;padding:0 14px;border-radius:10px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--ink2)}.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(11,31,53,.12)}
+.mc .tabs{margin:0 0 16px}
 .rows{display:grid;gap:8px}
 .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;background:#F7F8F9}
 .r.hot{background:#FFF1EF}.r b{display:block;font-size:14px;line-height:20px;font-weight:600}.r span{display:block;font-size:12px;line-height:16px;color:var(--ink2)}.r .act{display:flex;align-items:center;gap:12px}.r .sum{font:700 16px/24px 'Inter Tight',Inter,sans-serif;white-space:nowrap;color:var(--ink)}
 .cardc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px;border-radius:20px;background:#F7F8F9}.cardc h4{margin:0;font:700 16px/24px 'Inter Tight',Inter,sans-serif}.cardc p{margin:0;font-size:14px;line-height:20px;color:var(--ink2);grid-column:1}.cardc .btn{grid-row:1 / 3;grid-column:2}
 .lab{display:block;margin:16px 0 8px;font-size:12px;line-height:16px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
-.inp{width:100%;height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--fill);font-size:16px;outline:none}.inp:focus{background:rgba(30,43,68,.12)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:500;white-space:nowrap;transition:background .2s}.chip:hover{background:rgba(30,43,68,.14)}.chip.on{background:var(--ink);color:#fff}.chip.lock{color:var(--ink2)}
-.sw{width:36px;height:36px;border-radius:12px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.sw.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
 .bars{display:flex;align-items:flex-end;gap:3px;height:96px;margin:8px 0}.bars i{flex:1;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#D5D8DD,#EDEEF0)}.bars i.h{background:linear-gradient(180deg,#FF6B5E,#EF3124)}
-.foot{display:flex;gap:8px;margin-top:20px}.foot .btn{flex:1}
+.mc .foot{margin-top:20px}
 .toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;z-index:5}
 @media (max-width:1100px){.page{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 56vh auto;height:auto;min-height:100%}.stage{min-height:420px}.side{overflow:visible}.top{flex-wrap:wrap}.urgent{margin-left:0;width:100%;justify-content:space-between}}
-@media (max-width:700px){.page{padding:12px;gap:12px}.urgent{flex-wrap:wrap;padding:8px 8px 8px 16px}.urgent span{white-space:normal}.urgent .btn{width:100%}.ttl span{white-space:normal}.tag{padding:4px 10px}.tag span{display:none}.tag b{font-size:12px;line-height:16px}.hint span{display:none}.hint{padding:8px;left:12px;bottom:12px}.mc{padding:20px 16px}.r{grid-template-columns:1fr}.cardc{grid-template-columns:1fr}.cardc .btn{grid-row:auto;grid-column:1}}
+@media (max-width:700px){.page{padding:12px;gap:12px}.urgent{flex-wrap:wrap;padding:8px 8px 8px 16px}.urgent span{white-space:normal}.urgent .btn{width:100%}.ttl span{white-space:normal}.hint span{display:none}.hint{padding:8px;left:12px;bottom:12px}.mc{padding:20px 16px}.r{grid-template-columns:1fr}.cardc{grid-template-columns:1fr}.cardc .btn{grid-row:auto;grid-column:1}}
 </style>
 </head>
 <body>
@@ -81,13 +92,9 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
   </div>
   <div class="stage" id="stage">
     <canvas id="gl" aria-label="Изометрический офис ИИ-агентов"></canvas>
-    <div class="hint"><span>Нажмите на экран, сейф или сотрудника</span><label><input type="checkbox" id="calm"> Меньше движения</label></div>
+    <div class="hint"><span>Нажмите на экран, сейф или сотрудника · колесо — масштаб</span><label><input type="checkbox" id="calm"> Меньше движения</label></div>
   </div>
-  <aside class="side">
-    <div class="card wal"><h3 style="margin:0">Казна офиса</h3><div class="big"><i class="cn"></i><span id="wal">0</span><span style="font:500 14px/20px Inter;color:var(--ink2)">А-баллов</span></div><div class="row"><button class="btn dark" id="bShop" type="button">Магазин</button><button class="btn fill" id="bHire" type="button">Нанять агента</button></div></div>
-    <div class="card"><h3>Команда</h3><div id="team"></div></div>
-    <div class="card"><h3>Что происходит</h3><ul class="log" id="log"></ul></div>
-  </aside>
+  <aside class="side" id="side"></aside>
 </div>
 <div id="modal"><div class="mc" id="mc"></div></div>
 
@@ -95,31 +102,37 @@ ul.log li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:5
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import * as SU from 'three/addons/utils/SkeletonUtils.js';
 const NB = ' ', $ = s => document.querySelector(s), stageEl = $('#stage'), cv = $('#gl');
 const tp = s => { const W = /(^|[\s («])(в|во|и|а|но|на|не|ни|по|к|ко|с|со|у|о|об|от|до|из|за|для|без|при|про|что|как|или)\s+/gi; let p; do { p = s; s = s.replace(W, (m, a, w) => a + w + NB); } while (s !== p); return s.replace(/\s+([—–])\s/g, NB + '$1 ').replace(/(\d)\s+(₽|%|баллов|А-баллов|млн)/g, '$1' + NB + '$2'); };
-const tpNode = root => { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { if (n.parentElement.closest('script,style,input')) continue; const v = tp(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } };
+const tpNode = root => { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) { if (n.parentElement.closest('script,style,input,textarea,option')) continue; const v = tp(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } };
 const money = v => Math.floor(v).toLocaleString('ru-RU').replace(/\s/g, NB);
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const calmBox = $('#calm'); calmBox.checked = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AIC = '<svg class="ai" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3c.4 3.9 2.6 6.1 6.5 6.5-3.9.4-6.1 2.6-6.5 6.5-.4-3.9-2.6-6.1-6.5-6.5C7.4 9.1 9.6 6.9 10 3z"/><path d="M18 13.5c.2 2 1.3 3.1 3.3 3.3-2 .2-3.1 1.3-3.3 3.3-.2-2-1.3-3.1-3.3-3.3 2-.2 3.1-1.3 3.3-3.3z"/></svg>';
+const COIN_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9B1FF"/><stop offset="1" stop-color="#6E52D7"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#g)"/><circle cx="24" cy="24" r="17" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/><g transform="translate(9 9) scale(1.25)"><path fill="#fff" d="M16.228 18.413H7.772v-1.75h8.456v1.75zM10.564 6.87c.254-.72.55-1.283 1.502-1.283s1.23.566 1.471 1.283l2.493 7.411h-1.845l-.56-1.762h-3.338l-.604 1.762H7.948l2.617-7.411zm1.456.648h-.044l-1.186 3.513h2.35l-1.12-3.513z"/></g></svg>');
+const COIN = `<img src="${COIN_URI}" alt="">`;
 
-/* ───────── данные и экономика ───────── */
-const S = { pts: 400, balance: 12570880.95, rush: false, sel: null, boxes: [], items: {}, docs: [], nextDoc: 107, agents: [], owned: new Set() };
+/* ───────── данные ───────── */
+const S = { pts: 400, earned: 400, balance: 12570880.95, rush: false, sel: null, boxes: [], items: {}, docs: [], nextDoc: 107, agents: [], owned: new Set(), view: 'team', tab: 'look', draft: null };
 S.docs = [
   { id: 101, who: 'ООО «Моулин Роз»', sum: 245000, kind: 'sign', hot: 1, due: 'сегодня до 18:00' }, { id: 102, who: 'ПАО «Ростелеком»', sum: 8990, kind: 'sign', hot: 1, due: 'сегодня до 18:00' }, { id: 103, who: 'ООО «Абсолют»', sum: 996010, kind: 'sign', hot: 1, due: 'сегодня до 18:00' },
   { id: 104, who: 'ООО «Юнион Плей»', sum: 32000, kind: 'pay', due: 'до 5 дек' }, { id: 105, who: 'ИП Соколов', sum: 54000, kind: 'pay', due: 'до 9 дек' }, { id: 106, who: 'Акт сверки · ООО «Вектор»', sum: 0, kind: 'send', due: 'до 10 дек' },
 ];
 const NEWDOCS = [['ООО «Ромашка»', 128000, 'sign'], ['АО «Вега»', 76500, 'pay'], ['ИП Кузнецов', 18400, 'pay'], ['ООО «Север»', 310000, 'sign'], ['Акт · ООО «Лотос»', 0, 'send']];
 const VERB = { sign: 'Подписать', pay: 'Оплатить', send: 'Отправить' };
+const LEVELS = [{ n: 'Бронза', min: 0, img: 'level-bronze', b: 0 }, { n: 'Серебро', min: 1000, img: 'level-silver', b: .05 }, { n: 'Золото', min: 3000, img: 'level-gold', b: .1 }];
+const lvl = () => { let l = LEVELS[0], nx = null; LEVELS.forEach((x, i) => { if (S.earned >= x.min) { l = x; nx = LEVELS[i + 1] || null; } }); return { l, nx }; };
 const DEPTS = {
-  cash: { name: 'Касса', sub: 'Баланс', hero: 'Кира', role: 'Кассир-аналитик', css: '#EF3124', base: 15, tasks: ['сверила остатки по счетам', 'обновила прогноз на 30 дней', 'проверила комиссии за месяц'], out: { hair: 'Hairstyle_male_010', gl: 'Glasses_004', top: 'Outerwear_029', bot: 'Pants_010', face: 'Male_emotion_usual_001', tint: '#EF3124' } },
-  desk: { name: 'Приёмная', sub: 'Дела в работе', hero: 'Лёша', role: 'Документовед', css: '#897EFF', base: 25, tasks: ['разобрал входящие', 'передал акт бухгалтеру', 'подготовил документы к подписи'], out: { hair: 'Hairstyle_male_012', acc: 'Headphones_002', top: 'T_Shirt_009', bot: 'Pants_014', face: 'Male_emotion_happy_002', tint: '#897EFF' } },
-  shop: { name: 'Витрина', sub: 'Предложения банка', hero: 'Мира', role: 'Менеджер продуктов', css: '#1F1F24', base: 20, tasks: ['подобрала «Накопительный счёт»', 'проверила условия кешбэка', 'сравнила ставки по кредитной карте'], out: { hat: 'Hat_049', gl: 'Glasses_006', top: 'Outerwear_036', bot: 'Pants_010', face: 'Male_emotion_usual_001', tint: '#1F1F24' } },
-  arch: { name: 'Архив', sub: 'Лента операций', hero: 'Арчи', role: 'Архивариус', css: '#F2B33D', base: 15, tasks: ['сверил операции за вчера', 'нашёл дубль платежа', 'выгрузил выписку за неделю'], out: { acc: 'Moustache_001', top: 'T_Shirt_009', bot: 'Shorts_003', face: 'Male_emotion_happy_002', tint: '#F2B33D' } },
-  analytics: { name: 'Аналитика', sub: 'Прогнозы', hero: 'Данил', role: 'Аналитик прогнозов', css: '#2F6FED', base: 30, cost: 600, tasks: ['построил прогноз остатка', 'нашёл просадку 19 декабря', 'рассчитал три сценария'], svc: 'Прогноз остатка на 30 дней', out: { hair: 'Hairstyle_male_010', gl: 'Glasses_006', top: 'Outerwear_036', bot: 'Pants_014', face: 'Male_emotion_usual_001', tint: '#2F6FED' } },
-  security: { name: 'Безопасность', sub: 'Защита от блокировок', hero: 'Саша', role: 'Офицер безопасности', css: '#0B0B0D', base: 30, cost: 700, tasks: ['проверил нового получателя', 'закрыл подозрительный перевод', 'настроил лимиты'], svc: 'Защитить бизнес от блокировок', out: { hat: 'Hat_057', top: 'Costume_10_001', face: 'Male_emotion_angry_003', tint: '' } },
-  tax: { name: 'Налоги', sub: 'Отчётность', hero: 'Вера', role: 'Налоговый аналитик', css: '#C7261B', base: 25, cost: 500, tasks: ['подготовила декларацию УСН', 'рассчитала НДС', 'отложила налог в копилку'], svc: 'Налоговая копилка', out: { hair: 'Hairstyle_male_012', top: 'T_Shirt_009', bot: 'Pants_010', face: 'Male_emotion_happy_002', tint: '#C7261B' } },
+  cash: { name: 'Касса', sub: 'Баланс', hero: 'Кира', role: 'Кассир-аналитик', css: '#EF3124', base: 15, cfg: { A: 'N', B: 'E', P: 'W', L: 'S' }, tasks: ['сверила остатки по счетам', 'обновила прогноз на 30 дней', 'проверила комиссии за месяц'], out: { hair: 'Hairstyle_male_010', gl: 'Glasses_004', top: 'Outerwear_029', bot: 'Pants_010', face: 'Male_emotion_usual_001', tint: '#EF3124' } },
+  desk: { name: 'Приёмная', sub: 'Дела в работе', hero: 'Лёша', role: 'Документовед', css: '#897EFF', base: 25, cfg: { A: 'E', B: 'S', P: 'N', L: 'W' }, tasks: ['разобрал входящие', 'передал акт бухгалтеру', 'подготовил документы к подписи'], out: { hair: 'Hairstyle_male_012', acc: 'Headphones_002', top: 'T_Shirt_009', bot: 'Pants_014', face: 'Male_emotion_happy_002', tint: '#897EFF' } },
+  shop: { name: 'Витрина', sub: 'Предложения банка', hero: 'Мира', role: 'Менеджер продуктов', css: '#1F1F24', base: 20, cfg: { A: 'S', B: 'E', P: 'W', L: 'N' }, tasks: ['подобрала «Накопительный счёт»', 'проверила условия кешбэка', 'сравнила ставки по кредитной карте'], out: { hat: 'Hat_049', gl: 'Glasses_006', top: 'Outerwear_036', bot: 'Pants_010', face: 'Male_emotion_usual_001', tint: '#1F1F24' } },
+  arch: { name: 'Архив', sub: 'Лента операций', hero: 'Арчи', role: 'Архивариус', css: '#F2B33D', base: 15, cfg: { A: 'E', B: 'W', P: 'N', L: 'S' }, tasks: ['сверил операции за вчера', 'нашёл дубль платежа', 'выгрузил выписку за неделю'], out: { acc: 'Moustache_001', top: 'T_Shirt_009', bot: 'Shorts_003', face: 'Male_emotion_happy_002', tint: '#F2B33D' } },
+  analytics: { name: 'Аналитика', sub: 'Прогнозы', hero: 'Данил', role: 'Аналитик прогнозов', css: '#2F6FED', base: 30, cost: 600, cfg: { A: 'W', B: 'S', P: 'N', L: 'E' }, tasks: ['построил прогноз остатка', 'нашёл просадку 19 декабря', 'рассчитал три сценария'], svc: 'Прогноз остатка на 30 дней', out: { hair: 'Hairstyle_male_010', gl: 'Glasses_006', top: 'Outerwear_036', bot: 'Pants_014', face: 'Male_emotion_usual_001', tint: '#2F6FED' } },
+  security: { name: 'Безопасность', sub: 'Защита от блокировок', hero: 'Саша', role: 'Офицер безопасности', css: '#0B0B0D', base: 30, cost: 700, cfg: { A: 'S', B: 'E', P: 'N', L: 'W' }, tasks: ['проверил нового получателя', 'закрыл подозрительный перевод', 'настроил лимиты'], svc: 'Защитить бизнес от блокировок', out: { hat: 'Hat_057', top: 'Costume_10_001', face: 'Male_emotion_angry_003', tint: '' } },
+  tax: { name: 'Налоги', sub: 'Отчётность', hero: 'Вера', role: 'Налоговый аналитик', css: '#C7261B', base: 25, cost: 500, cfg: { A: 'N', B: 'W', P: 'E', L: 'S' }, tasks: ['подготовила декларацию УСН', 'рассчитала НДС', 'отложила налог в копилку'], svc: 'Налоговая копилка', out: { hair: 'Hairstyle_male_012', top: 'T_Shirt_009', bot: 'Pants_010', face: 'Male_emotion_happy_002', tint: '#C7261B' } },
 };
 const SLOTS = [[-4, -4], [4, -4], [-4, 4], [4, 4], [12, -4], [12, 4], [20, -4], [20, 4]];
 S.rooms = ['cash', 'desk', 'shop', 'arch'].map((k, i) => ({ k, cx: SLOTS[i][0], cz: SLOTS[i][1], seats: 1, ...DEPTS[k] }));
@@ -128,15 +141,19 @@ const PARTS = {
   top: ['T_Shirt_009', 'Outerwear_029', 'Outerwear_036', 'Costume_6_001', 'Costume_10_001'], bot: ['Pants_010', 'Pants_014', 'Shorts_003'],
   face: ['Male_emotion_usual_001', 'Male_emotion_happy_002', 'Male_emotion_angry_003'], acc: ['', 'Headphones_002', 'Moustache_001', 'Moustache_002', 'Clown_nose_001'],
 };
-const LAB = { hair: ['Без причёски', 'Короткая', 'Объёмная'], hat: ['Без убора', 'Кепка', 'Шляпа', 'Берет'], gl: ['Без очков', 'Круглые', 'Строгие'], top: ['Футболка', 'Куртка', 'Пиджак', 'Костюм А', 'Костюм Б'], bot: ['Брюки', 'Классика', 'Шорты'], face: ['Спокойный', 'Весёлый', 'Серьёзный'], acc: ['Нет', 'Наушники', 'Усы', 'Усы 2', 'Красный нос'] };
-const PRICE = { hair: 0, hat: 50, gl: 40, top: 80, bot: 30, face: 40, acc: 60 }, FREE = { hair: 1, top: 1, bot: 1, face: 1 };
-const isFree = (k, m, i) => S.owned.has(k + ':' + m) || (k === 'hair') || (k === 'hat' && !m) || (k === 'gl' && !m) || (k === 'acc' && !m) || (k === 'top' && i < 2) || (k === 'bot' && i < 2) || (k === 'face' && i < 2);
+const LAB = { hair: ['Нет', 'Короткая', 'Объёмная'], hat: ['Нет', 'Кепка', 'Шляпа', 'Берет'], gl: ['Нет', 'Круглые', 'Строгие'], top: ['Футболка', 'Куртка', 'Пиджак', 'Костюм А', 'Костюм Б'], bot: ['Брюки', 'Классика', 'Шорты'], face: ['Спокойный', 'Весёлый', 'Серьёзный'], acc: ['Нет', 'Наушники', 'Усы', 'Усы 2', 'Красный нос'] };
+const GTITLE = { hair: 'Причёска', hat: 'Головной убор', gl: 'Очки', face: 'Лицо', top: 'Верх', bot: 'Низ', acc: 'Аксессуар' };
+const TABS = [['look', 'Образ', ['hair', 'hat', 'gl', 'face']], ['clothes', 'Одежда', ['top', 'bot']], ['extra', 'Детали', ['acc']], ['color', 'Цвет', []]];
+const PRICE = { hair: 0, hat: 50, gl: 40, top: 80, bot: 30, face: 40, acc: 60 };
+const isFree = (k, m, i) => S.owned.has(k + ':' + m) || k === 'hair' || (i === 0 && ['hat', 'gl', 'acc'].includes(k)) || (['top', 'bot', 'face'].includes(k) && i < 2);
+const priceOf = (k, m) => (k === 'top' && /Costume/.test(m)) ? 120 : PRICE[k];
 const TINTS = ['', '#EF3124', '#897EFF', '#1F1F24', '#F2B33D', '#2F6FED', '#C7261B'];
 const ROLES = ['Кассир-аналитик', 'Документовед', 'Менеджер продуктов', 'Архивариус', 'Аналитик прогнозов', 'Офицер безопасности', 'Налоговый аналитик', 'Помощник руководителя', 'Специалист по ВЭД'];
 const NAMES = ['Тимур', 'Алиса', 'Ян', 'Соня', 'Ник', 'Ева', 'Макс', 'Зара'];
-const LINES = ['Так… сверяю цифры', 'Кофе бы сейчас', 'Кто опять нажал «срочно»?', 'Дебет с кредитом подружились', 'Я не ИИ, я просто быстрый', 'Нужен ещё один монитор', 'Отчёт сам себя не подпишет', 'Минус комиссия — плюс настроение', 'Просчитываю три сценария', 'Хм, интересно…', 'Кажется, нашёл закономерность', 'Тут пахнет кешбэком'];
+const LINES = ['Так… сверяю цифры', 'Кофе бы сейчас', 'Кто опять нажал «срочно»?', 'Дебет с кредитом подружились', 'Я не ИИ, я просто быстрый', 'Нужен ещё один монитор', 'Отчёт сам себя не подпишет', 'Минус комиссия — плюс настроение', 'Просчитываю три сценария', 'Хм, интересно…', 'Тут пахнет кешбэком'];
 const CHAT = [['Слышал, банк прислал подарок?', 'Где-где? Побежали!'], ['Ты подписал акт сверки?', 'Уже в работе, шеф'], ['Как у тебя прогноз?', 'Пока стабильный'], ['Нужна помощь с документами?', 'Лучше с кофе'], ['Баланс сходится!', 'Не верю. Проверю ещё раз']];
 const BONUS = ['Кешбэк 3 % на сервисы', 'Лимит переводов ×2', 'Ставка по кредиту −1 %', 'Бесплатная выписка', '+500 баллов Альфа-Выгодно'];
+const POSTERS = [['Кешбэк 3 %', 'на сервисы партнёров', '#897EFF', '#6E52D7'], ['Накопительный счёт', '16 % на остаток', '#EF3124', '#B81E14'], ['Бизнес-карта', '0 ₽ за обслуживание', '#1F1F24', '#3A3A44'], ['Эквайринг', 'комиссия от 0,4 %', '#2F6FED', '#1E4DB0'], ['Кредит для бизнеса', 'ставка от 9,9 %', '#F2B33D', '#C98613'], ['Защитите бизнес', 'от блокировок за 1 минуту', '#897EFF', '#EF3124']];
 
 /* ───────── сцена ───────── */
 const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -145,147 +162,237 @@ scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xD7DBE1, 1.1));
 const sun = new THREE.DirectionalLight(0xFFFFFF, 1.45); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0004; Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 20, bottom: -20, near: 1, far: 70 }); scene.add(sun, sun.target);
 const world = new THREE.Group(); scene.add(world);
 const M = (c, r = .85, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
-const white = M(0xFFFFFF, .9), grey = M(0xEDEFF2, .9), grey2 = M(0xDADEE3, .9), dark = M(0x1F1F24, .55), redM = M(0xEF3124, .5), goldM = M(0xF2B33D, .35, .4), steel = M(0x8A909C, .4, .5);
+const white = M(0xFFFFFF, .9), grey = M(0xEDEFF2, .9), grey2 = M(0xDADEE3, .9), dark = M(0x1F1F24, .55), redM = M(0xEF3124, .5);
 const mk = (geo, mat, x, y, z, p = world, sh = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = sh; m.receiveShadow = true; p.add(m); return m; };
-const bx = (w, h, d, mat, x, y, z, p, sh) => mk(new THREE.BoxGeometry(w, h, d), mat, x, y, z, p, sh);
-const cyl = (r, h, mat, x, y, z, p) => mk(new THREE.CylinderGeometry(r, r, h, 24), mat, x, y, z, p);
+const rb = (w, h, d, r) => { const m = Math.min(w, h, d); return m < .04 ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, 3, Math.min(r, m / 2 - .002)); };
+const bx = (w, h, d, mat, x, y, z, p, sh, r = .045) => mk(rb(w, h, d, r), mat, x, y, z, p, sh);
+const cyl = (r, h, mat, x, y, z, p) => mk(new THREE.CylinderGeometry(r, r, h, 28), mat, x, y, z, p);
 const canvasTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const o = { c, t, redraw: () => { draw(c.getContext('2d'), w, h); t.needsUpdate = true; } }; o.redraw(); return o; };
 const rr = (x, a, b, w, h, r, fill) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fillStyle = fill; x.fill(); };
 const FD = '"Inter Tight", Inter, sans-serif';
 const urgentDocs = () => S.docs.filter(d => d.hot);
 function fcData() { let b = S.balance; const ev = { 5: -1850000, 7: 640000, 10: -180000, 14: 183000, 20: -1150000, 23: -520000, 25: 1200000, 29: -180000 }; return Array.from({ length: 30 }, (_, i) => (b += ev[i] || 0)); }
+const fmt = v => Math.floor(v).toLocaleString('ru-RU').replace(/ /g, ' ');
 const SCR = {
-  bal: canvasTex(1536, 640, (x, w, h) => { rr(x, 0, 0, w, h, 40, '#0B0B0D'); x.fillStyle = 'rgba(255,255,255,.55)'; x.font = `500 40px ${FD}`; x.fillText('На счетах сейчас', 64, 100); const r = Math.floor(S.balance).toLocaleString('ru-RU').replace(/ /g, ' '); x.font = `800 150px ${FD}`; x.fillStyle = '#fff'; x.fillText(r, 64, 270); const wv = x.measureText(r).width; x.fillStyle = 'rgba(255,255,255,.45)'; x.fillText(',' + (S.balance % 1).toFixed(2).slice(2) + ' ₽', 64 + wv, 270); rr(x, 64, 320, 200, 10, 5, '#EF3124'); x.fillStyle = 'rgba(255,255,255,.7)'; x.font = `500 38px ${FD}`; x.fillText('Счета · 3     Бизнес-карты · 2     Прогноз на 30 дней ›', 64, 440); x.fillStyle = 'rgba(255,255,255,.4)'; x.font = `500 32px ${FD}`; x.fillText('Нажмите, чтобы открыть', 64, 560); }),
-  tasks: canvasTex(1536, 640, (x, w, h) => { rr(x, 0, 0, w, h, 40, '#fff'); x.fillStyle = '#0B0B0D'; x.font = `700 56px ${FD}`; x.fillText('Важные дела', 56, 96); const n = urgentDocs().length; rr(x, 1140, 44, 340, 64, 32, n ? '#FFE9E7' : '#F1F2F4'); x.fillStyle = n ? '#C7261B' : '#777'; x.font = `600 32px ${FD}`; x.fillText(n ? 'срочных: ' + n : 'срочного нет', 1180, 88); S.docs.slice().sort((a, b) => (b.hot || 0) - (a.hot || 0)).slice(0, 4).forEach((d, i) => { const y = 150 + i * 112; rr(x, 40, y, w - 80, 96, 24, d.hot ? '#FFF1EF' : '#F5F6F7'); x.fillStyle = d.hot ? '#EF3124' : '#B6BAC1'; x.beginPath(); x.arc(92, y + 48, 11, 0, 7); x.fill(); x.fillStyle = '#0B0B0D'; x.font = `600 38px ${FD}`; x.fillText(d.who.length > 26 ? d.who.slice(0, 25) + '…' : d.who, 130, y + 44); x.fillStyle = 'rgba(11,11,13,.55)'; x.font = `500 28px ${FD}`; x.fillText(VERB[d.kind] + ' · ' + d.due, 130, y + 80); if (d.sum) { x.fillStyle = '#0B0B0D'; x.font = `700 40px ${FD}`; x.textAlign = 'right'; x.fillText(Math.floor(d.sum).toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽', w - 72, y + 62); x.textAlign = 'left'; } }); }),
-  wid: canvasTex(640, 1000, (x, w, h) => { rr(x, 0, 0, w, h, 48, '#fff'); const g = x.createLinearGradient(0, 0, w, 460); g.addColorStop(0, '#FF6B5E'); g.addColorStop(1, '#EF3124'); rr(x, 24, 24, w - 48, 440, 36, g); x.fillStyle = '#fff'; x.font = `700 46px ${FD}`; x.fillText('Альфа-Выгодно', 64, 100); x.beginPath(); x.arc(w / 2, 280, 96, 0, 7); x.fillStyle = 'rgba(255,255,255,.2)'; x.fill(); x.fillStyle = '#fff'; x.font = `800 110px ${FD}`; x.textAlign = 'center'; x.fillText('А', w / 2, 318); x.textAlign = 'left'; x.fillStyle = '#0B0B0D'; x.font = `800 120px ${FD}`; x.fillText(String(S.pts), 56, 620); x.fillStyle = 'rgba(11,11,13,.55)'; x.font = `500 38px ${FD}`; x.fillText('А-баллов в казне', 56, 676); x.fillText('Выводите рублями', 56, 770); x.fillText('от 3 000 ₽ или тратьте', 56, 818); x.fillText('на сервисы партнёров', 56, 866); }),
-  fc: canvasTex(1536, 640, (x, w, h) => { rr(x, 0, 0, w, h, 40, '#fff'); x.fillStyle = '#0B0B0D'; x.font = `700 56px ${FD}`; x.fillText('Прогноз остатка · 30 дней', 56, 96); const v = fcData(), mx = Math.max(...v), mn = Math.min(...v) * .9; v.forEach((b, i) => { const bh = 60 + (b - mn) / (mx - mn) * 330; rr(x, 56 + i * 48, 560 - bh, 36, bh, 8, i === 20 ? '#EF3124' : '#D5D8DD'); }); x.fillStyle = 'rgba(11,11,13,.55)'; x.font = `500 32px ${FD}`; x.fillText('Нажмите — платежи по дням', 56, 612); }),
+  bal: canvasTex(1536, 640, (x, w, h) => { rr(x, 0, 0, w, h, 56, '#0B0B0D'); x.fillStyle = 'rgba(255,255,255,.55)'; x.font = `500 40px ${FD}`; x.fillText('На счетах сейчас', 64, 100); x.font = `800 150px ${FD}`; x.fillStyle = '#fff'; const r = fmt(S.balance); x.fillText(r, 64, 270); const wv = x.measureText(r).width; x.fillStyle = 'rgba(255,255,255,.45)'; x.fillText(',' + (S.balance % 1).toFixed(2).slice(2) + ' ₽', 64 + wv, 270); rr(x, 64, 320, 200, 10, 5, '#EF3124'); x.fillStyle = 'rgba(255,255,255,.7)'; x.font = `500 38px ${FD}`; x.fillText('Счета · 3     Бизнес-карты · 2     Прогноз на 30 дней ›', 64, 440); x.fillStyle = 'rgba(255,255,255,.4)'; x.font = `500 32px ${FD}`; x.fillText('Нажмите, чтобы открыть', 64, 560); }),
+  tasks: canvasTex(1536, 640, (x, w, h) => { rr(x, 0, 0, w, h, 56, '#fff'); x.fillStyle = '#0B0B0D'; x.font = `700 56px ${FD}`; x.fillText('Важные дела', 56, 96); const n = urgentDocs().length; rr(x, 1140, 44, 340, 64, 32, n ? '#FFE9E7' : '#F1F2F4'); x.fillStyle = n ? '#C7261B' : '#777'; x.font = `600 32px ${FD}`; x.fillText(n ? 'срочных: ' + n : 'срочного нет', 1180, 88); S.docs.slice().sort((a, b) => (b.hot || 0) - (a.hot || 0)).slice(0, 4).forEach((d, i) => { const y = 150 + i * 112; rr(x, 40, y, w - 80, 96, 28, d.hot ? '#FFF1EF' : '#F5F6F7'); x.fillStyle = d.hot ? '#EF3124' : '#B6BAC1'; x.beginPath(); x.arc(92, y + 48, 11, 0, 7); x.fill(); x.fillStyle = '#0B0B0D'; x.font = `600 38px ${FD}`; x.fillText(d.who.length > 26 ? d.who.slice(0, 25) + '…' : d.who, 130, y + 44); x.fillStyle = 'rgba(11,11,13,.55)'; x.font = `500 28px ${FD}`; x.fillText(VERB[d.kind] + ' · ' + d.due, 130, y + 80); if (d.sum) { x.fillStyle = '#0B0B0D'; x.font = `700 40px ${FD}`; x.textAlign = 'right'; x.fillText(fmt(d.sum) + ' ₽', w - 72, y + 62); x.textAlign = 'left'; } }); }),
+  wid: canvasTex(640, 1000, (x, w, h) => { rr(x, 0, 0, w, h, 64, '#fff'); const g = x.createLinearGradient(0, 0, w, 460); g.addColorStop(0, '#A79EFF'); g.addColorStop(1, '#6E52D7'); rr(x, 24, 24, w - 48, 440, 48, g); x.fillStyle = '#fff'; x.font = `700 46px ${FD}`; x.fillText('Альфа-Выгодно', 64, 100); x.beginPath(); x.arc(w / 2, 280, 96, 0, 7); x.fillStyle = 'rgba(255,255,255,.22)'; x.fill(); x.fillStyle = '#fff'; x.font = `800 110px ${FD}`; x.textAlign = 'center'; x.fillText('А', w / 2, 318); x.textAlign = 'left'; x.fillStyle = '#0B0B0D'; x.font = `800 120px ${FD}`; x.fillText(String(S.pts), 56, 620); x.fillStyle = 'rgba(11,11,13,.55)'; x.font = `500 38px ${FD}`; x.fillText('А-баллов в казне', 56, 676); x.fillText('Выводите рублями', 56, 770); x.fillText('от 3 000 ₽ или тратьте', 56, 818); x.fillText('на сервисы партнёров', 56, 866); }),
+  fc: canvasTex(1024, 512, (x, w, h) => { rr(x, 0, 0, w, h, 40, '#fff'); x.fillStyle = '#0B0B0D'; x.font = `700 44px ${FD}`; x.fillText('Прогноз остатка · 30 дней', 40, 80); const v = fcData(), mx = Math.max(...v), mn = Math.min(...v) * .9; v.forEach((b, i) => { const bh = 40 + (b - mn) / (mx - mn) * 270; rr(x, 40 + i * 31, 460 - bh, 24, bh, 6, i === 20 ? '#EF3124' : '#D5D8DD'); }); }),
+  ui1: canvasTex(512, 320, (x, w, h) => { rr(x, 0, 0, w, h, 0, '#0F1015'); rr(x, 24, 24, 200, 18, 9, '#2A2C36'); for (let i = 0; i < 8; i++) { const bh = 40 + ((i * 53) % 90); rr(x, 24 + i * 40, 220 - bh, 28, bh, 6, i === 5 ? '#EF3124' : '#3A3D4A'); } rr(x, 24, 250, 300, 12, 6, '#2A2C36'); rr(x, 24, 276, 200, 12, 6, '#2A2C36'); }),
+  ui2: canvasTex(512, 320, (x, w, h) => { rr(x, 0, 0, w, h, 0, '#F4F5F7'); for (let i = 0; i < 5; i++) { rr(x, 20, 24 + i * 56, w - 40, 44, 12, i === 0 ? '#FFE1DE' : '#fff'); rr(x, 36, 40 + i * 56, 140, 12, 6, '#C9CDD3'); rr(x, w - 120, 40 + i * 56, 80, 12, 6, i === 0 ? '#EF3124' : '#C9CDD3'); } }),
 };
-const redrawScreens = () => Object.values(SCR).forEach(s => s.redraw());
+const posterTex = ([a, b, c1, c2]) => canvasTex(512, 360, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, c1); g.addColorStop(1, c2); rr(x, 0, 0, w, h, 36, g); x.fillStyle = 'rgba(255,255,255,.16)'; x.beginPath(); x.arc(w - 90, 90, 110, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = `800 54px ${FD}`; x.fillText(a, 36, 150); x.font = `500 30px ${FD}`; x.globalAlpha = .9; x.fillText(b, 36, 200); x.globalAlpha = 1; rr(x, 36, 270, 170, 52, 26, 'rgba(255,255,255,.22)'); x.fillStyle = '#fff'; x.font = `600 24px ${FD}`; x.fillText('Альфа-Бизнес', 56, 305); });
+const redrawScreens = () => { SCR.bal.redraw(); SCR.tasks.redraw(); SCR.wid.redraw(); SCR.fc.redraw(); };
+
+/* ───────── геометрия комнат ───────── */
+const roundedPts = (a, b, r, step = .12) => { const P = [], arc = (cx, cz, a0) => { for (let i = 0; i <= 8; i++) { const t = a0 + i / 8 * Math.PI / 2; P.push([cx + r * Math.cos(t), cz + r * Math.sin(t)]); } }, line = (x1, z1, x2, z2) => { const n = Math.max(1, Math.round(Math.hypot(x2 - x1, z2 - z1) / step)); for (let i = 1; i < n; i++) P.push([x1 + (x2 - x1) * i / n, z1 + (z2 - z1) * i / n]); };
+  P.push([-a, 0]); line(-a, 0, -a, -b + r); arc(-a + r, -b + r, Math.PI); line(-a + r, -b, a - r, -b); arc(a - r, -b + r, -Math.PI / 2); line(a, -b + r, a, b - r); arc(a - r, b - r, 0); line(a - r, b, -a + r, b); arc(-a + r, b - r, Math.PI / 2); line(-a, b - r, -a, 0); return P; };
+function wallRing(cx, cz, w, t, H, mat, gapZs, gx, gw) {
+  const a = w / 2, o = roundedPts(a, a, .38), i = roundedPts(a - t, a - t, .22);
+  const cut = (P, e) => P.filter(([x, z]) => !(Math.abs(z - gapZs * e) < .02 && x > gx - gw / 2 && x < gx + gw / 2));
+  const rot = (P, e) => { const gi = P.findIndex((p, n) => { const q = P[(n + 1) % P.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > .4 && Math.abs(p[1] - gapZs * e) < .05; }); return P.slice(gi + 1).concat(P.slice(0, gi + 1)); };
+  const O = rot(cut(o, a), a), I = rot(cut(i, a - t), a - t), pts = O.concat(I.slice().reverse()), sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], -p[1])));
+  const g = new THREE.ExtrudeGeometry(sh, { depth: H, bevelEnabled: false, curveSegments: 4 }); g.rotateX(-Math.PI / 2); return mk(g, mat, cx, 0, cz);
+}
+const slab = (cx, cz, w, d, h, r, mat, y = 0) => { const sh = new THREE.Shape(roundedPts(w / 2, d / 2, r, .3).map(p => new THREE.Vector2(p[0], -p[1]))), g = new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false, curveSegments: 4 }); g.rotateX(-Math.PI / 2); const m = mk(g, mat, cx, y, cz, world, false); m.receiveShadow = true; return m; };
 
 /* ───────── мебель ───────── */
-const flat = (w, d, mat, x, y, z, p, t = .06) => bx(w, t, d, mat, x, y, z, p);
-const chair = (x, z, p) => { const g = new THREE.Group(); g.position.set(x, 0, z); p.add(g); flat(.46, .46, white, 0, .46, 0, g); bx(.46, .4, .05, white, 0, .72, .22, g); cyl(.03, .4, grey2, 0, .23, 0, g); cyl(.2, .03, grey2, 0, .02, 0, g); };
-const desk = (x, z, w, p) => { flat(w, .8, white, x, .76, z, p, .06); [-1, 1].forEach(s => bx(.05, .76, .7, grey2, x + s * (w / 2 - .05), .38, z, p)); bx(w - .2, .05, .04, grey, x, .6, z + .3, p, false); };
-const monitor = (x, z, p, ry = 0) => { const g = new THREE.Group(); g.position.set(x, .79, z); g.rotation.y = ry; p.add(g); bx(.55, .34, .03, white, 0, .3, 0, g); bx(.5, .29, .01, dark, 0, .3, .02, g, false); bx(.05, .18, .05, grey2, 0, .1, -.02, g); cyl(.12, .02, grey2, 0, .01, 0, g); };
-function furnish(r, p) {
-  const fx = r.cx + .3, z = r.cz - 2.4;
-  if (r.k === 'cash') { bx(3.8, .95, .8, white, fx, .475, z, p); flat(3.8, .86, white, fx, .98, z, p); bx(3.6, .05, .02, redM, fx, .5, z + .41, p, false); for (let i = 0; i < 3; i++) for (let k = 0; k < 3 + i; k++) cyl(.15, .05, goldM, fx + 1.4 + i * .3, 1.04 + k * .055, z + (i % 2) * .18 - .1, p); }
-  if (r.k === 'desk') { desk(fx - .9, z, 1.9, p); desk(fx + 1.0, z, 1.5, p); monitor(fx - 1.2, z, p); monitor(fx + .9, z, p); for (let i = 0; i < 4; i++) bx(.5, .04 + .03 * i, .36, i === 0 ? redM : white, fx - .3, .8 + .03 * i, z + .05, p, false).rotation.y = i * .1; }
-  if (r.k === 'shop') { bx(3.8, 1.9, .5, white, fx, .95, z - .1, p); const cols = [0xEF3124, 0x897EFF, 0xF2B33D, 0x1F1F24, 0xFFFFFF]; for (let y = 0; y < 3; y++) for (let x = 0; x < 5; x++) bx(.58, .42, .05, M(cols[(x + y * 2) % 5], .5), fx - 1.5 + x * .75, .5 + y * .58, z + .17, p, false); }
-  if (r.k === 'arch') for (let i = 0; i < 4; i++) { bx(.88, 1.7, .55, i % 2 ? white : grey, fx - 1.4 + i * .93, .85, z - .1, p); for (let k = 0; k < 3; k++) bx(.7, .03, .02, grey2, fx - 1.4 + i * .93, .35 + k * .5, z + .18, p, false); bx(.2, .1, .02, i === 2 ? redM : dark, fx - 1.4 + i * .93, 1.5, z + .18, p, false); }
-  if (r.k === 'analytics') { desk(fx - .6, z, 2.2, p); monitor(fx - 1.1, z, p); monitor(fx - .1, z, p); bx(1.7, 1.1, .05, white, fx + 1.35, 1.35, z - .25, p); for (let i = 0; i < 5; i++) bx(.2, .25 + i * .14, .03, i === 4 ? redM : grey2, fx + .85 + i * .3, .95 + (.25 + i * .14) / 2, z - .21, p, false); }
-  if (r.k === 'security') for (let i = 0; i < 3; i++) { bx(.9, 1.8, .7, i === 1 ? dark : white, fx - 1.2 + i * 1.0, .9, z - .1, p); bx(.5, .08, .02, redM, fx - 1.2 + i * 1.0, 1.5, z + .26, p, false); for (let k = 0; k < 3; k++) bx(.5, .03, .02, grey2, fx - 1.2 + i * 1.0, .5 + k * .25, z + .26, p, false); }
-  if (r.k === 'tax') { desk(fx - .5, z, 2.0, p); monitor(fx - .9, z, p); for (let i = 0; i < 3; i++) bx(.9, .35, .45, i === 1 ? redM : white, fx + 1.3, .2 + i * .36, z - .05, p); }
-  if (r.seats > 1) { desk(fx - .1, r.cz + .85, 1.5, p); monitor(fx - .1, r.cz + .8, p, Math.PI); chair(fx - .1, r.cz + 2.1, p); }
-  chair(fx, r.cz - .85, p);
+let SEAT_Y = .52; const DESK_H = () => SEAT_Y + .4;
+const chairMesh = (p, lx, lz) => { const g = new THREE.Group(); g.position.set(lx, 0, lz); p.add(g); bx(.5, .08, .5, white, 0, SEAT_Y - .04, 0, g, true, .06); const bk = bx(.5, .5, .07, white, 0, SEAT_Y + .3, .26, g, true, .07); bk.rotation.x = -.12; cyl(.035, SEAT_Y - .1, grey2, 0, (SEAT_Y - .1) / 2 + .04, 0, g); for (let i = 0; i < 5; i++) { const a = i * 1.2566, leg = bx(.3, .03, .05, grey2, Math.cos(a) * .15, .05, Math.sin(a) * .15, g, false, .015); leg.rotation.y = -a; } return g; };
+const deskMesh = (p, lx, lz, w) => { const dh = DESK_H(); bx(w, .06, .8, white, lx, dh, lz, p, true, .05); [-1, 1].forEach(s => bx(.06, dh - .02, .7, grey2, lx + s * (w / 2 - .08), (dh - .02) / 2, lz, p)); bx(w - .2, .06, .04, grey, lx, dh - .4, lz - .34, p, false); };
+const monitorMesh = (p, lx, lz, tex) => { const g = new THREE.Group(); g.position.set(lx, DESK_H() + .03, lz); p.add(g); bx(.62, .4, .04, white, 0, .38, 0, g, true, .03); const sc = new THREE.Mesh(new THREE.PlaneGeometry(.56, .34), new THREE.MeshBasicMaterial({ map: tex.t })); sc.position.set(0, .38, .025); g.add(sc); bx(.06, .22, .06, grey2, 0, .12, -.03, g, false, .02); cyl(.13, .02, grey2, 0, .01, -.03, g); bx(.4, .02, .14, grey, 0, .01, .28, g, false, .01); };
+const sofaMesh = (p, lx, lz, w = 1.9) => { const g = new THREE.Group(); g.position.set(lx, 0, lz); p.add(g); bx(w, .28, .85, white, 0, .3, 0, g, true, .1); bx(w, .5, .22, white, 0, .62, -.32, g, true, .1); [-1, 1].forEach(s => bx(.2, .55, .85, grey, s * (w / 2 - .08), .4, 0, g, true, .1)); [-1, 1].forEach(s => bx(.7, .18, .6, grey, s * .38, .5, .06, g, false, .08)); [-1, 1].forEach(s => bx(.06, .12, .06, grey2, s * (w / 2 - .1), .06, .3, g, false, .02)); };
+const tableMesh = (p, lx, lz) => { cyl(.42, .06, white, lx, .42, lz, p); cyl(.05, .4, grey2, lx, .2, lz, p); cyl(.22, .03, grey2, lx, .02, lz, p); };
+const lampMesh = (p, lx, lz) => { cyl(.16, .03, grey2, lx, .02, lz, p); cyl(.02, 1.45, grey2, lx, .75, lz, p); mk(new THREE.SphereGeometry(.2, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), white, lx, 1.5, lz, p).rotation.x = Math.PI; };
+const rugMesh = (p, lx, lz, r = 1.1) => { const m = cyl(r, .015, M(0xE2E5EA, 1), lx, .01, lz, p); m.castShadow = false; };
+const PROPS = {
+  cash: p => { bx(3.0, 1.0, .8, white, 0, .5, -2.45, p); bx(3.0, .06, .86, white, 0, 1.03, -2.45, p); bx(2.8, .06, .02, redM, 0, .45, -2.04, p, false, .01); for (let i = 0; i < 3; i++) for (let k = 0; k < 3 + i; k++) cyl(.16, .05, M(0x897EFF, .35, .3), -.9 + i * .38, 1.09 + k * .055, -2.4, p); bx(.7, .5, .06, dark, 1.0, 1.32, -2.6, p, false, .03); },
+  desk: p => { bx(3.0, 2.0, .45, white, 0, 1.0, -2.65, p); for (let y = 0; y < 3; y++) for (let x = 0; x < 6; x++) bx(.4, .06 + (x % 3) * .03, .32, x === 2 && y === 1 ? redM : white, -1.15 + x * .46, .35 + y * .58 + .03, -2.4, p, false, .02); bx(.7, .4, .55, grey, 1.1, .22, -1.9, p); },
+  shop: p => { bx(3.0, 1.9, .5, white, 0, .95, -2.65, p); const cols = [0xEF3124, 0x897EFF, 0xF2B33D, 0x1F1F24, 0xFFFFFF]; for (let y = 0; y < 3; y++) for (let x = 0; x < 5; x++) bx(.46, .4, .05, M(cols[(x + y * 2) % 5], .5), -1.2 + x * .6, .5 + y * .58, -2.36, p, false, .03); bx(.8, 1.3, .06, redM, 1.9, .9, -1.8, p).rotation.y = -.35; },
+  arch: p => { for (let i = 0; i < 4; i++) { bx(.72, 1.75, .55, i % 2 ? white : grey, -1.1 + i * .75, .875, -2.6, p); for (let k = 0; k < 3; k++) bx(.58, .03, .02, grey2, -1.1 + i * .75, .35 + k * .5, -2.31, p, false, .01); bx(.18, .09, .02, i === 2 ? redM : dark, -1.1 + i * .75, 1.5, -2.31, p, false, .01); } },
+  analytics: p => { bx(3.0, .7, .5, white, 0, .35, -2.65, p); bx(2.6, 1.3, .05, white, 0, 1.75, -2.88, p); const pl = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.1), new THREE.MeshBasicMaterial({ map: SCR.fc.t })); pl.position.set(0, 1.75, -2.84); p.add(pl); },
+  security: p => { for (let i = 0; i < 3; i++) { bx(.85, 1.85, .7, i === 1 ? dark : white, -1 + i * 1.0, .925, -2.5, p); bx(.5, .08, .02, redM, -1 + i * 1.0, 1.5, -2.14, p, false, .01); for (let k = 0; k < 3; k++) bx(.5, .03, .02, grey2, -1 + i * 1.0, .5 + k * .25, -2.14, p, false, .01); } },
+  tax: p => { bx(3.0, .9, .6, white, 0, .45, -2.6, p); for (let i = 0; i < 4; i++) bx(.55, .34, .42, i === 1 ? redM : white, -1.1 + i * .7, 1.07, -2.6, p, false, .04); bx(2.6, .04, .5, grey, 0, 1.3, -2.6, p, false); },
+};
+const SIDE_ROT = { N: 0, E: -Math.PI / 2, S: Math.PI, W: Math.PI / 2 };
+const frame = (r, side) => { const g = new THREE.Group(); g.position.set(r.cx, 0, r.cz); g.rotation.y = SIDE_ROT[side]; world.add(g); g.updateMatrixWorld(true); return g; };
+const lxFor = (r, side) => side === 'N' ? .7 : side === 'S' ? -.7 : side === 'E' ? .5 * Math.sign(r.cz) : -.5 * Math.sign(r.cz);
+function furnish(r) {
+  r.seatInfo = []; const c = r.cfg;
+  PROPS[r.k](frame(r, c.P));
+  const L = frame(r, c.L); sofaMesh(L, -.2, -2.3); tableMesh(L, -.2, -1.3); lampMesh(L, 1.7, -2.5); rugMesh(frame(r, 'N'), 0, .2, 1.3);
+  ['A', 'B'].forEach((key, i) => {
+    const side = c[key], f = frame(r, side), lx = lxFor(r, side); if (i >= r.seats) return;
+    deskMesh(f, lx, -2.45, 1.8); monitorMesh(f, lx - .35, -2.45, i ? SCR.ui2 : SCR.ui1); monitorMesh(f, lx + .5, -2.45, i ? SCR.ui1 : SCR.ui2); chairMesh(f, lx, -1.45);
+    const sx = lx > 0 ? -1 : 1, chair = f.localToWorld(new THREE.Vector3(lx, 0, -1.45)), approach = f.localToWorld(new THREE.Vector3(lx + sx * .85, 0, -1.45));
+    r.seatInfo.push({ chair, approach, yaw: SIDE_ROT[side] + Math.PI, side });
+  });
 }
 function buildWorld() {
   while (world.children.length) world.remove(world.children[0]);
   const maxX = Math.max(...S.rooms.map(r => r.cx)) + 3, minX = -7, spanW = maxX - minX, mid = (minX + maxX) / 2;
-  bx(spanW + .8, .3, 15.2, grey2, mid, -.3, 0, world, false);
-  S.rooms.forEach(r => bx(6, .12, 6, ['cash', 'arch', 'tax'].includes(r.k) ? white : grey, r.cx, -.06, r.cz, world, false));
-  bx(spanW, .1, 2, white, mid, -.05, 0, world, false);
-  const wh = 2.6, t = .3; bx(spanW + t, wh, t, white, mid - t / 2 + .0, wh / 2, -7 - t / 2, world); bx(t, wh, 14 + t, white, minX - t / 2, wh / 2, -t / 2 * 0, world);
-  const H = 1.05, th = .18, seg = (x1, z1, x2, z2) => { const l = Math.hypot(x2 - x1, z2 - z1); if (l < .05) return; const hz = Math.abs(z2 - z1) < .001; bx(hz ? l + th : th, H, hz ? th : l + th, white, (x1 + x2) / 2, H / 2, (z1 + z2) / 2, world); };
-  S.rooms.forEach(r => { const x0 = r.cx - 3, x1 = r.cx + 3, z0 = r.cz - 3, z1 = r.cz + 3, ez = r.cz > 0 ? z0 : z1, dx = r.cx - 2.35; seg(x0, ez, dx - .65, ez); seg(dx + .65, ez, x1, ez); if (r.cz > 0) seg(x0, z1, x1, z1); seg(x0, z0, x0, z1); seg(x1, z0, x1, z1); bx(.14, 1.15, .14, M(parseInt(r.css.slice(1), 16), .5), dx - .65, .575, ez, world); });
-  const plane = (tex, w, h, x, y, z, fn) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex.t })); m.position.set(x, y, z); m.userData.click = fn; world.add(m); bx(w + .1, h + .1, .06, white, x, y, z - .035, world, false); };
-  plane(SCR.bal, 4.9, 2.04, -4, 1.55, -6.88, () => openBalance()); plane(SCR.tasks, 4.9, 2.04, 4, 1.55, -6.88, () => openTasks());
-  plane(SCR.wid, 1.25, 1.95, -1.9, 1.05, -.8, () => openWidget()); [-.5, .5].forEach(s => bx(.05, .5, .08, grey2, -1.9 + s * .5, .25, -.82, world, false));
-  const an = S.rooms.find(r => r.k === 'analytics'); if (an) plane(SCR.fc, 3.2, 1.33, an.cx + .3, 2.05, -6.88, () => openForecast());
-  if (S.items.coffee) { bx(.6, 1.0, .5, white, 1.8, .5, -.8, world); bx(.35, .12, .02, redM, 1.8, .75, -.54, world, false); cyl(.07, .12, grey2, 1.8, .6, -.54, world); }
-  S.rooms.forEach(r => { furnish(r, world); r.tagPos = new THREE.Vector3(r.cx, 3.05, r.cz - 2.4); });
-  S.agents.forEach(a => world.add(a.g)); S.boxes.forEach(b => world.add(b.g));
+  slab(mid, 0, spanW + .8, 15.2, .3, .7, grey2, -.3); slab(mid, 0, spanW, 2, .1, .3, white, -.05);
+  S.rooms.forEach(r => { const f = slab(r.cx, r.cz, 6, 6, .12, .38, ['cash', 'arch', 'tax'].includes(r.k) ? white : grey, -.06); f.userData.room = r; });
+  { const R = .7, tt = .3, H = 2.6, a = (x, z) => new THREE.Vector2(x, -z), pts = [], inner = [], oc0 = minX - tt + R, oc1 = -7 - tt + R, ic0 = minX + R - tt, ic1 = -7 + R - tt;
+    pts.push(a(minX - tt, 7.4)); for (let i = 0; i <= 10; i++) { const t = Math.PI + Math.PI / 2 * i / 10; pts.push(a(oc0 + R * Math.cos(t), oc1 + R * Math.sin(t))); } pts.push(a(maxX + .4, -7 - tt));
+    inner.push(a(maxX + .4, -7)); for (let i = 0; i <= 10; i++) { const t = Math.PI * 1.5 - Math.PI / 2 * i / 10; inner.push(a(ic0 + (R - tt) * Math.cos(t), ic1 + (R - tt) * Math.sin(t))); } inner.push(a(minX, 7.4));
+    const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.concat(inner)), { depth: H, bevelEnabled: false }); g.rotateX(-Math.PI / 2); mk(g, white, 0, 0, 0); }
+  S.rooms.forEach(r => wallRing(r.cx, r.cz, 6, .16, 1.05, white, r.cz < 0 ? 1 : -1, -2.35, 1.3));
+  const plane = (tex, w, h, x, y, z, fn) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex.t })); m.position.set(x, y, z); m.userData.click = fn; world.add(m); bx(w + .12, h + .12, .06, white, x, y, z - .035, world, false, .08); };
+  plane(SCR.bal, 5.0, 2.08, -4, 1.55, -6.85, () => openBalance()); plane(SCR.tasks, 5.0, 2.08, 4, 1.55, -6.85, () => openTasks());
+  { const g = new THREE.Group(); g.position.set(-1.9, 0, -.55); world.add(g); [-.45, .45].forEach(s => bx(.06, 1.4, .1, grey2, s, .7, -.02, g, false, .02)); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.95), new THREE.MeshBasicMaterial({ map: SCR.wid.t })); m.position.set(0, 1.5, .02); m.userData.click = () => openWidget(); g.add(m); bx(1.35, 2.05, .07, white, 0, 1.5, -.03, g, false, .1); }
+  if (S.items.coffee) { bx(.6, 1.1, .5, white, 1.8, .55, -.6, world, true, .08); bx(.35, .12, .02, redM, 1.8, .85, -.34, world, false, .02); cyl(.07, .12, grey2, 1.8, .7, -.34, world); }
+  POSTERS.forEach((ps, i) => { const x = -5.2 + i * 4.3; if (x > maxX - 1) return; const g = new THREE.Group(); g.position.set(x, 0, -.88); world.add(g); [-.55, .55].forEach(s => bx(.05, 1.6, .05, grey2, s, .8, -.04, g, false, .02)); const t = posterTex(ps), m = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .84), new THREE.MeshBasicMaterial({ map: t.t })); m.position.set(0, 1.45, 0); g.add(m); bx(1.28, .92, .05, white, 0, 1.45, -.03, g, false, .06); });
+  for (let x = -4.4; x < maxX - 1; x += 8.6) { bx(1.8, .1, .45, white, x, .42, .72, world, true, .05); [-.75, .75].forEach(s => bx(.08, .38, .4, grey2, x + s, .19, .72, world, false, .02)); }
+  S.rooms.forEach(r => furnish(r));
+  S.agents.forEach(a => { world.add(a.g); a.seatRef = a.room.seatInfo[a.seat]; if (a.mode === 'seated') placeSeated(a); }); S.boxes.forEach(b => world.add(b.g));
   fitCamera(maxX);
 }
 function fitCamera(maxX) { const sum = maxX + 7 + 14.8, hw0 = sum * .354 + 1.3, hh0 = sum * .21 + 3.4, a = cv.clientWidth / Math.max(1, cv.clientHeight); let hw = hw0, hh = hh0; if (hw / hh > a) hh = hw / a; else hw = hh * a; camGoal.x = (maxX - 7) / 2; camGoal.hw = hw; camGoal.hh = hh; }
 
-/* ───────── сейфы ───────── */
-const SAFELAB = canvasTex(96, 64, (x, w, h) => { rr(x, 0, 0, w, h, 8, '#EF3124'); x.fillStyle = '#fff'; x.font = `800 48px ${FD}`; x.textAlign = 'center'; x.fillText('А', w / 2, 48); }).t;
+/* ───────── сейф-ячейка «А» (как в бустах), подсветка ───────── */
+const SAFE_A = 'M16.228 18.413H7.772v-1.75h8.456v1.75zM10.564 6.87c.254-.72.55-1.283 1.502-1.283s1.23.566 1.471 1.283l2.493 7.411h-1.845l-.56-1.762h-3.338l-.604 1.762H7.948l2.617-7.411zm1.456.648h-.044l-1.186 3.513h2.35l-1.12-3.513z';
+const gloss = (c, r = .25, m = .15) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, metalness: m, clearcoat: 1, clearcoatRoughness: .08 });
+const rrShape = (w, h, r) => { const s = new THREE.Shape(), x = -w / 2, y = -h / 2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+const ext = (sh, d, b) => new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 5, curveSegments: 12 });
+let ALOGO = null; { const sv = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${SAFE_A}"/></svg>`); const sh = sv.paths.flatMap(p => SVGLoader.createShapes(p)); ALOGO = new THREE.ExtrudeGeometry(sh, { depth: 1.6, bevelEnabled: false }); ALOGO.translate(-12, -12, 0); ALOGO.scale(1, -1, 1); }
+const glowTex = canvasTex(64, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(190,178,255,.35)'); g.addColorStop(1, 'rgba(170,150,255,.8)'); x.fillStyle = g; x.fillRect(0, 0, w, h); }).t;
+function makeSafe() {
+  const g = new THREE.Group(), spin = new THREE.Group(); spin.scale.setScalar(.5); spin.position.y = .8; g.add(spin);
+  mk(ext(rrShape(1.5, 1.5, .34), .7, .12), gloss(0x897EFF, .22), 0, 0, -.7, spin); const doorP = new THREE.Group(); doorP.position.set(-.5, 0, .12); spin.add(doorP);
+  mk(ext(rrShape(1.08, 1.08, .2), .06, .05), gloss(0xD9DCE3, .3, .4), .5, 0, 0, doorP); const dial = mk(new THREE.CylinderGeometry(.34, .34, .08, 48), gloss(0xF1F2F5, .25, .3), .5, 0, .16, doorP); dial.rotation.x = Math.PI / 2;
+  const a = mk(ALOGO, gloss(0xEF3124, .22, .1), .5, 0, .19, doorP); a.scale.set(.035, .035, .05);
+  [.3, -.3].forEach(yy => mk(new THREE.CylinderGeometry(.06, .06, .2, 16), gloss(0x9AA0AB, .3, .6), -.01, yy, .1, doorP));
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.12, .85, 4.2, 28, 1, true), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); beam.position.y = 2.1; g.add(beam);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.5, .72, 40), new THREE.MeshBasicMaterial({ color: 0xA79EFF, transparent: true, opacity: .5, blending: THREE.AdditiveBlending, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = .03; g.add(ring);
+  const N = 18, pos = new Float32Array(N * 3), pt = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3)), new THREE.PointsMaterial({ color: 0xD8D2FF, size: .09, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); pt.frustumCulled = false; g.add(pt);
+  return { g, spin, doorP, beam, ring, pt, parr: pos, N };
+}
 function spawnBox(force) {
-  if (S.boxes.length >= 3 && !force) return; const mx = Math.max(...S.rooms.map(r => r.cx)) + 1, x = -5 + Math.random() * (mx + 5), pos = new THREE.Vector3(x, 0, (Math.random() - .5) * .4); if (S.boxes.some(b => Math.abs(b.pos.x - x) < 1.6)) return;
-  const g = new THREE.Group(), spin = new THREE.Group(); g.add(spin); g.position.copy(pos); world.add(g);
-  bx(.7, .7, .6, steel, 0, .46, 0, spin); [[-.28, -.2], [.28, -.2], [-.28, .2], [.28, .2]].forEach(([a, c]) => bx(.08, .1, .08, dark, a, .05, c, spin, false));
-  const doorP = new THREE.Group(); doorP.position.set(-.31, .46, .3); spin.add(doorP); bx(.62, .62, .06, M(0xA3A9B5, .35, .5), .31, 0, .02, doorP);
-  mk(new THREE.TorusGeometry(.12, .028, 12, 28), M(0xEF3124, .4, .3), .31, .06, .07, doorP); [0, 1, 2].forEach(i => { bx(.02, .28, .02, redM, .31, .06, .07, doorP, false).rotation.z = i * 1.05; });
-  const lab = new THREE.Mesh(new THREE.PlaneGeometry(.18, .12), new THREE.MeshBasicMaterial({ map: SAFELAB })); lab.position.set(.31, -.2, .055); doorP.add(lab);
-  const glow = new THREE.Mesh(new THREE.CircleGeometry(.85, 36), new THREE.MeshBasicMaterial({ color: 0xEF3124, transparent: true, opacity: .14 })); glow.rotation.x = -Math.PI / 2; glow.position.y = .02; g.add(glow);
-  const b = { g, spin, doorP, glow, pos, bonus: rnd(BONUS), busy: false, t: Math.random() * 6 }; g.traverse(n => { n.userData.box = b; }); b.tag = mkTag('Сейф банка'); S.boxes.push(b);
+  if (S.boxes.length >= 2 && !force) return;
+  const cands = [], mx = Math.max(...S.rooms.map(r => r.cx)) + 1; for (let i = 0; i < 3; i++) cands.push({ x: -5 + Math.random() * (mx + 5), z: (Math.random() - .5) * .3 });
+  S.rooms.forEach(r => cands.push({ x: r.cx + (Math.random() - .5) * 1.4, z: r.cz + (r.cz > 0 ? -.2 : .3) + (Math.random() - .5) * .5, room: r }));
+  const free = cands.filter(c => !S.boxes.some(b => Math.hypot(b.pos.x - c.x, b.pos.z - c.z) < 2.2)); if (!free.length) return; const c = rnd(free), pos = new THREE.Vector3(c.x, 0, c.z);
+  const sf = makeSafe(); sf.g.position.copy(pos); world.add(sf.g);
+  const b = { ...sf, pos, room: c.room, bonus: rnd(BONUS), busy: false, t: Math.random() * 6 }; sf.g.traverse(n => { n.userData.box = b; }); b.tag = mkTag('Сейф банка', 'нажмите, чтобы забрать'); S.boxes.push(b);
 }
 const parts = [];
-const burst = p => { for (let i = 0; i < 18; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .03, 12), goldM); m.position.copy(p).setY(.8); const a = Math.random() * 6.28, sp = 1.4 + Math.random() * 1.8; parts.push({ m, v: new THREE.Vector3(Math.cos(a) * sp, 3 + Math.random() * 2.2, Math.sin(a) * sp), life: 1 }); scene.add(m); } };
+const burst = p => { for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .03, 14), gloss(0x897EFF, .3, .3)); m.position.copy(p).setY(.9); const a = Math.random() * 6.28, sp = 1.4 + Math.random() * 1.8; parts.push({ m, v: new THREE.Vector3(Math.cos(a) * sp, 3 + Math.random() * 2.2, Math.sin(a) * sp), life: 1 }); scene.add(m); } };
+
+/* ───────── анимации: паки UAL (CC0) переносятся на скелет Creative ───────── */
+let GLB = null, AS = 1, WALK_SPEED = 1.4; const CLIPS = {}, clock = new THREE.Clock();
+const SRC = { Idle_Loop: 'idle', Idle_Talking_Loop: 'talk', Walk_Loop: 'walk', Sitting_Enter: 'sitEnter', Sitting_Idle_Loop: 'sitIdle', Sitting_Talking_Loop: 'sitTalk', Sitting_Exit: 'sitExit', Interact: 'interact', Dance_Loop: 'dance', PickUp_Table: 'pick', Idle_FoldArms_Loop: 'fold', Idle_No_Loop: 'no', Yes: 'yes', Idle_TalkingPhone_Loop: 'phone', Chest_Open: 'chest', Consume: 'consume' };
+const ONCE = new Set(['sitEnter', 'sitExit', 'chest', 'yes', 'no', 'pick', 'interact', 'consume']);
+function boneMap() { const m = [['Hips', 'pelvis', ['Spine', 'spine_01']], ['Spine', 'spine_01', ['Spine1', 'spine_03']], ['Spine1', 'spine_03', ['Neck', 'neck_01']], ['Neck', 'neck_01', ['Head', 'Head']], ['Head', 'Head', null]];
+  for (const [S_, s] of [['Left', 'l'], ['Right', 'r']]) m.push([S_ + 'Shoulder', 'clavicle_' + s, [S_ + 'Arm', 'upperarm_' + s]], [S_ + 'Arm', 'upperarm_' + s, [S_ + 'ForeArm', 'lowerarm_' + s]], [S_ + 'ForeArm', 'lowerarm_' + s, [S_ + 'Hand', 'hand_' + s]], [S_ + 'Hand', 'hand_' + s, [S_ + 'HandMiddle1', 'middle_01_' + s]], [S_ + 'UpLeg', 'thigh_' + s, [S_ + 'Leg', 'calf_' + s]], [S_ + 'Leg', 'calf_' + s, [S_ + 'Foot', 'foot_' + s]], [S_ + 'Foot', 'foot_' + s, [S_ + 'ToeBase', 'ball_' + s]], [S_ + 'ToeBase', 'ball_' + s, null]);
+  return m; }
+function retarget(body, donor) {
+  const Y = new THREE.Vector3(0, 1, 0), MAP = boneMap(), src = donor.scene; src.updateMatrixWorld(true); body.updateMatrixWorld(true);
+  const find = (r, n) => r.getObjectByName(n), pos = o => o.getWorldPosition(new THREE.Vector3()), quat = o => o.getWorldQuaternion(new THREE.Quaternion());
+  const side = (r, l, rr_) => { const v = pos(find(r, l)).sub(pos(find(r, rr_))); return Math.atan2(v.x, v.z); };
+  const face = side(body, 'LeftUpLeg', 'RightUpLeg'), srcFace = side(src, 'thigh_l', 'thigh_r'), Rr = new THREE.Quaternion().setFromAxisAngle(Y, face - srcFace), pairs = new Map();
+  for (const [ours, theirs, child] of MAP) { const a = find(body, ours), b = find(src, theirs); if (!a || !b) continue; const align = new THREE.Quaternion(); if (child) { const ac = find(body, child[0]), bc = find(src, child[1]); if (ac && bc) { const mine = pos(ac).sub(pos(a)), their = pos(bc).sub(pos(b)).applyQuaternion(Rr); if (/Foot|ToeBase/.test(ours)) { mine.y = 0; their.y = 0; } align.setFromUnitVectors(mine.normalize(), their.normalize()); } } pairs.set(a, { src: b, srcInv: quat(b).invert(), rest: align.multiply(quat(a)) }); }
+  const bones = []; body.traverse(o => { if (o.isBone) bones.push(o); }); const rest = new Map(bones.map(b => [b, [b.quaternion.clone(), b.position.clone()]]));
+  const hipsO = find(body, 'Hips'), hipsS = find(src, 'pelvis'), k = pos(hipsO).y / pos(hipsS).y, home = pos(hipsO), hipHome = pos(hipsS), mixer = new THREE.AnimationMixer(src), out = {};
+  for (const clip of donor.animations) { const key = SRC[clip.name]; if (!key) continue; mixer.stopAllAction(); mixer.clipAction(clip).play();
+    const n = Math.max(2, Math.round(clip.duration * 24) + 1), times = new Float32Array(n); let sx = 0, cz = 0;
+    for (let i = 0; i < n; i++) { mixer.setTime(clip.duration * i / n); src.updateMatrixWorld(true); const a = side(src, 'thigh_l', 'thigh_r'); sx += Math.sin(a); cz += Math.cos(a); }
+    const C = new THREE.Quaternion().setFromAxisAngle(Y, srcFace - Math.atan2(sx, cz)), tracks = new Map([...pairs.keys()].map(b => [b, new Float32Array(n * 4)])), move = [], foot = [];
+    for (let i = 0; i < n; i++) { times[i] = clip.duration * i / (n - 1); mixer.setTime(Math.min(times[i], clip.duration - 1e-4)); src.updateMatrixWorld(true);
+      for (const b of bones) { const p = pairs.get(b); if (!p) continue; b.parent.updateWorldMatrix(true, false); const delta = quat(p.src).multiply(p.srcInv), want = C.clone().multiply(Rr).multiply(delta).multiply(Rr.clone().invert()).multiply(p.rest); b.quaternion.copy(quat(b.parent).invert().multiply(want)); b.quaternion.toArray(tracks.get(b), i * 4); }
+      move.push(pos(hipsS).sub(hipHome).multiplyScalar(k).applyQuaternion(C.clone().multiply(Rr))); foot.push(pos(find(src, 'foot_l')).sub(pos(hipsS))); }
+    const drift = move[n - 1].clone().sub(move[0]), mean = new THREE.Vector3(); move.forEach((m, i) => mean.add(m.clone().addScaledVector(drift, -i / (n - 1)))); mean.divideScalar(n);
+    const p = new Float32Array(n * 3); move.forEach((m, i) => { const q = m.clone().addScaledVector(drift, -i / (n - 1)); const w = home.clone().add(new THREE.Vector3(q.x - mean.x, m.y, q.z - mean.z)); hipsO.parent.worldToLocal(w).toArray(p, i * 3); });
+    for (const b of bones) { b.quaternion.copy(rest.get(b)[0]); b.position.copy(rest.get(b)[1]); } body.updateMatrixWorld(true);
+    const tr = [...[...tracks].map(([b, v]) => new THREE.QuaternionKeyframeTrack(b.name + '.quaternion', times, v)), new THREE.VectorKeyframeTrack('Hips.position', times, p)], ac = new THREE.AnimationClip(key, clip.duration, tr);
+    if (key === 'walk') { const xs = foot.map(f => f.x), zs = foot.map(f => f.z), R = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...zs) - Math.min(...zs)); ac.speedDonor = 2 * R / clip.duration * k; }
+    if (key === 'sitIdle') ac.sitY = p[1]; out[key] = ac; }
+  mixer.stopAllAction(); return out;
+}
 
 /* ───────── агенты ───────── */
-let GLB = null; const clock = new THREE.Clock();
-const aniName = { idle: 'Idle_Breathing', look: 'Idle_Look_Around', walk: 'Walk_Forward' };
-const seatPos = (r, i) => i === 0 ? new THREE.Vector3(r.cx + .3, 0, r.cz - 1.2) : new THREE.Vector3(r.cx + .2, 0, r.cz + 1.75);
-function makeAgent(def, room, seat) {
-  const mdl = SU.clone(GLB.scene), g = new THREE.Group(); g.add(mdl); mdl.scale.setScalar(2.05 / GLB.h);
-  const a = { id: Math.random().toString(36).slice(2), name: def.hero, role: def.role, css: def.css, base: def.base, tasks: def.tasks, out: { ...def.out }, room, seat, lv: 1, mode: 'work', path: [], cb: null, t: Math.random() * 3, dur: 6 + Math.random() * 3, g, mdl, sit: true, face: Math.PI, ph: Math.random() * 6, bub: null, think: 0, bubT: 2 + Math.random() * 4, anim: '', bones: {}, meshes: {} };
-  mdl.traverse(n => { if (n.isMesh) { n.castShadow = true; n.frustumCulled = false; a.meshes[n.name] = n; n.userData.mat0 = n.material; } if (n.isBone) a.bones[n.name] = n; });
-  a.mixer = new THREE.AnimationMixer(mdl); a.act = {}; for (const [k, nm] of Object.entries(aniName)) { const c = GLB.anims.find(x => x.name === nm); if (c) a.act[k] = a.mixer.clipAction(c); }
-  playAnim(a, 'idle'); dress(a); a.spot = seatPos(room, seat); g.position.copy(a.spot); g.rotation.y = Math.PI; world.add(g);
-  g.traverse(n => { n.userData.agent = a; }); a.tag = mkTag(a.name, a.role, true); a.tag.addEventListener('click', () => openAgent(a)); S.agents.push(a); return a;
-}
-function dress(a) {
-  const o = a.out, show = new Set(['Body_010', o.hair, o.hat, o.gl, o.top, o.bot, o.face, o.acc, 'Shoe_Sneakers_009', 'Socks_008'].filter(Boolean));
+function dress(t) {
+  const o = t.out, show = new Set(['Body_010', o.hair, o.hat, o.gl, o.top, o.bot, o.face, o.acc, 'Shoe_Sneakers_009', 'Socks_008'].filter(Boolean));
   if (o.top && o.top.startsWith('Costume')) { show.delete(o.bot); show.delete('Socks_008'); }
-  Object.entries(a.meshes).forEach(([n, m]) => { m.visible = show.has(n); });
-  ['T_Shirt_009', 'Outerwear_029', 'Outerwear_036', 'Hat_010', 'Hat_049', 'Hat_057', 'Costume_6_001', 'Costume_10_001'].forEach(n => { const m = a.meshes[n]; if (!m) return; if (o.tint) { const c = m.userData.mat0.clone(); c.color = new THREE.Color(o.tint); m.material = c; } else m.material = m.userData.mat0; });
+  Object.entries(t.meshes).forEach(([n, m]) => { m.visible = show.has(n); });
+  ['T_Shirt_009', 'Outerwear_029', 'Outerwear_036', 'Hat_010', 'Hat_049', 'Hat_057', 'Costume_6_001', 'Costume_10_001'].forEach(n => { const m = t.meshes[n]; if (!m) return; if (o.tint) { const c = m.userData.mat0.clone(); c.color = new THREE.Color(o.tint); m.material = c; } else m.material = m.userData.mat0; });
 }
-function playAnim(a, k) { if (a.anim === k) return; const n = a.act[k]; if (!n) return; const p = a.act[a.anim]; n.reset().play(); if (p) p.crossFadeTo(n, .25, false); a.anim = k; }
-function applySit(a) { const b = a.bones; if (a.sit && a.mode === 'work' && b.LeftUpLeg) { b.LeftUpLeg.rotation.x = b.RightUpLeg.rotation.x = -1.5; b.LeftLeg.rotation.x = b.RightLeg.rotation.x = 1.5; a.mdl.position.y = -.36; } else a.mdl.position.y = 0; }
+function cloneModel() { const mdl = SU.clone(GLB.scene), meshes = {}; mdl.traverse(n => { if (n.isMesh) { n.castShadow = true; n.frustumCulled = false; meshes[n.name] = n; n.userData.mat0 = n.material; } }); return { mdl, meshes }; }
+function makeAgent(def, room, seat) {
+  const m = cloneModel(), g = new THREE.Group(); g.add(m.mdl); m.mdl.scale.setScalar(AS);
+  const a = { id: Math.random().toString(36).slice(2), name: def.hero, role: def.role, css: def.css, base: def.base, tasks: def.tasks, out: { ...def.out }, room, seat, lv: 1, mode: 'seated', path: [], cb: null, t: Math.random() * 3, dur: 7 + Math.random() * 4, g, mdl: m.mdl, meshes: m.meshes, face: 0, bub: null, bubT: 6 + Math.random() * 10, anim: '', acts: {}, think: 0 };
+  a.mixer = new THREE.AnimationMixer(m.mdl); a.mixer.addEventListener('finished', () => { if (a.onFin) { const f = a.onFin; a.onFin = null; f(); } });
+  a.seatRef = room.seatInfo[seat]; dress(a); world.add(g); g.traverse(n => { n.userData.agent = a; });
+  a.tag = mkTag(a.name, a.role, true); S.agents.push(a); placeSeated(a); return a;
+}
+function placeSeated(a) { const s = a.seatRef; a.g.position.set(s.chair.x, 0, s.chair.z); a.g.rotation.y = a.face = s.yaw; a.mode = 'seated'; a.anim = ''; play(a, 'sitIdle'); }
+function play(a, key, fade = .25) { if (a.anim === key) return; const c = CLIPS[key]; if (!c) return; let n = a.acts[key]; if (!n) { n = a.acts[key] = a.mixer.clipAction(c); if (ONCE.has(key)) { n.setLoop(THREE.LoopOnce, 1); n.clampWhenFinished = true; } } const p = a.acts[a.anim]; n.reset().play(); if (p) p.crossFadeTo(n, fade, false); a.anim = key; }
 const say = (a, text, d = 2.8) => { if (a.bub) a.bub.el.remove(); const el = document.createElement('div'); el.className = 'bub'; el.textContent = tp(text); stageEl.appendChild(el); a.bub = { el, t: d }; };
-const doorX = r => r.cx - 2.35, doorZ = r => r.cz > 0 ? r.cz - 3 : r.cz + 3;
-function route(a, b) { const v = (x, z) => new THREE.Vector3(x, 0, z), pts = [], r = a.room, p = a.g.position; if (Math.abs(p.x - r.cx) < 3.1 && Math.abs(p.z - r.cz) < 3.1) pts.push(v(doorX(r), p.z), v(doorX(r), doorZ(r)), v(doorX(r), 0)); const tr = b.room; if (tr) pts.push(v(doorX(tr), 0), v(doorX(tr), doorZ(tr)), v(doorX(tr), b.pos.z), b.pos.clone()); else pts.push(v(b.pos.x, 0), b.pos.clone()); return pts; }
-const goTo = (a, target, cb) => { a.path = route(a, target); a.mode = 'walk'; a.cb = cb; a.sit = false; };
-const goSeat = a => goTo(a, { room: a.room, pos: seatPos(a.room, a.seat) }, () => { a.mode = 'work'; a.face = Math.PI; a.sit = true; a.t = 0; });
+const doorX = r => r.cx - 2.35, doorZ = r => r.cz > 0 ? r.cz - 3 : r.cz + 3, inZ = r => r.cz > 0 ? r.cz - 2.2 : r.cz + 2.2;
+const roomAt = p => S.rooms.find(r => Math.abs(p.x - r.cx) < 3.05 && Math.abs(p.z - r.cz) < 3.05) || null;
+function route(a, tgt) {
+  const v = (x, z) => new THREE.Vector3(x, 0, z), p = a.g.position, pts = [], ra = roomAt(p), tr = tgt.room || null;
+  if (ra && ra === tr) { pts.push(v(ra.cx, ra.cz), tgt.pos.clone()); return pts; }
+  if (ra) pts.push(v(ra.cx, ra.cz), v(doorX(ra), inZ(ra)), v(doorX(ra), doorZ(ra)), v(doorX(ra), 0));
+  if (tr) pts.push(v(doorX(tr), 0), v(doorX(tr), doorZ(tr)), v(doorX(tr), inZ(tr)), v(tr.cx, tr.cz), tgt.pos.clone()); else pts.push(v(tgt.pos.x, 0), tgt.pos.clone());
+  return pts;
+}
+function goTo(a, tgt, cb) { a.path = route(a, tgt); a.cb = cb; a.mode = 'walk'; play(a, 'walk'); }
+function standUp(a, then) { a.mode = 'exit'; play(a, 'sitExit', .15); const s = a.seatRef, to = s.approach.clone(), dur = CLIPS.sitExit ? CLIPS.sitExit.duration : .8; a.tween = { t: 0, dur, from: new THREE.Vector3(s.chair.x, 0, s.chair.z), to }; a.onFin = () => { a.tween = null; a.g.position.copy(to); then(); }; if (!CLIPS.sitExit) a.onFin(); }
+function toSeat(a) { const s = a.seatRef; goTo(a, { room: a.room, pos: s.approach.clone() }, () => { a.face = s.yaw; a.mode = 'turn'; a.tt = 0; }); }
+function sitDown(a) { const s = a.seatRef; a.mode = 'enter'; play(a, 'sitEnter', .12); const dur = CLIPS.sitEnter ? CLIPS.sitEnter.duration : .8; a.tween = { t: 0, dur, from: s.approach.clone(), to: new THREE.Vector3(s.chair.x, 0, s.chair.z) }; a.onFin = () => { a.tween = null; a.g.position.set(s.chair.x, 0, s.chair.z); a.mode = 'seated'; a.t = 0; play(a, 'sitIdle'); }; if (!CLIPS.sitEnter) a.onFin(); }
+const leaveSeat = (a, tgt, cb) => standUp(a, () => goTo(a, tgt, cb));
 
 /* ───────── панель ───────── */
-const logEl = $('#log');
+const side = $('#side'), logEl = document.createElement('ul'); logEl.className = 'log';
 function log(text, pts, col) { const li = document.createElement('li'); li.style.setProperty('--c', col || '#0B0B0D55'); li.innerHTML = `<span>${text}</span>${pts ? `<b>+${pts}</b>` : '<span></span>'}`; tpNode(li); logEl.prepend(li); while (logEl.children.length > 7) logEl.lastChild.remove(); }
-function mkTag(title, sub, ag) { const d = document.createElement('div'); d.className = 'tag' + (ag ? ' ag' : ''); d.innerHTML = `<b>${ag ? AIC : ''}<em style="font-style:normal">${title}</em></b>${sub ? `<span>${sub}</span>` : ''}`; tpNode(d); stageEl.appendChild(d); return d; }
-function refreshUI() {
-  $('#wal').textContent = money(S.pts); const n = urgentDocs().length;
-  $('#urgT').textContent = tp(n ? `${n} ${n === 1 ? 'документ' : n < 5 ? 'документа' : 'документов'} — сегодня до 18:00` : 'Срочного нет — всё разобрано'); $('#urg').classList.toggle('ok', !n); $('#urgB').style.display = n ? '' : 'none';
-  const team = $('#team'); team.innerHTML = ''; S.agents.filter(a => !a.draft).forEach(a => { const d = document.createElement('div'); d.className = 'mate' + (S.sel === a ? ' on' : ''); d.innerHTML = `<div class="av" style="background:${a.css};${a.css === '#F2B33D' ? 'color:#0B0B0D' : ''}">${a.name[0]}</div><div class="mt"><b>${a.name}</b><span>${a.role}</span></div><div class="lv">ур. ${a.lv}</div>`; d.onclick = () => { S.sel = a; openAgent(a); refreshUI(); }; team.appendChild(d); }); tpNode(team);
-  redrawScreens();
+function mkTag(title, sub, ag) { const d = document.createElement('div'); d.className = 'tag'; d.innerHTML = `<b>${ag ? AIC : ''}<em style="font-style:normal">${title}</em></b>${sub ? `<span>${sub}</span>` : ''}`; tpNode(d); stageEl.appendChild(d); return d; }
+function walletHTML() { const { l, nx } = lvl(), pr = nx ? Math.min(100, (S.earned - l.min) / (nx.min - l.min) * 100) : 100; return `<div class="card wal"><div class="tp"><img class="c" src="${COIN_URI}" alt=""><div class="nm"><span>Казна · А-баллы</span><b id="walN">${money(S.pts)}</b></div><div class="lvl"><img src="assets/loyalty/${l.img}.png" alt="">${l.n}</div></div><div class="pr"><i style="width:${pr}%"></i></div><div class="ln">${nx ? `До уровня «${nx.n}»: ${money(nx.min - S.earned)} баллов` : 'Максимальный уровень'}${l.b ? ` · награды +${Math.round(l.b * 100)} %` : ''}</div><div class="row"><button class="btn glass" id="bShop" type="button">Магазин</button><button class="btn glass" id="bHire" type="button">Нанять агента</button></div></div>`; }
+function urgentUI() { const n = urgentDocs().length; $('#urgT').textContent = tp(n ? `${n} ${n === 1 ? 'документ' : n < 5 ? 'документа' : 'документов'} — сегодня до 18:00` : 'Срочного нет — всё разобрано'); $('#urg').classList.toggle('ok', !n); $('#urgB').style.display = n ? '' : 'none'; }
+function renderSide() {
+  const scr = side.scrollTop; side.innerHTML = walletHTML();
+  if (S.view === 'edit' && S.sel) side.appendChild(editorEl()); else { const t = document.createElement('div'); t.className = 'card'; t.innerHTML = '<h3>Команда</h3><div id="team"></div>'; const team = t.querySelector('#team'); S.agents.filter(a => !a.draft).forEach(a => { const d = document.createElement('div'); d.className = 'mate' + (S.sel === a ? ' on' : ''); d.innerHTML = `<div class="av" style="background:${a.css};${a.css === '#F2B33D' ? 'color:#0B0B0D' : ''}">${a.name[0]}</div><div class="mt"><b>${a.name}</b><span>${a.role}</span></div><div class="lv">ур. ${a.lv}</div>`; d.onclick = () => { S.sel = a; S.view = 'edit'; S.tab = 'look'; renderSide(); }; team.appendChild(d); }); side.appendChild(t);
+    const lg = document.createElement('div'); lg.className = 'card'; lg.innerHTML = '<h3>Что происходит</h3>'; lg.appendChild(logEl); side.appendChild(lg); }
+  tpNode(side); side.scrollTop = scr; $('#bShop').onclick = () => openShop('dept'); $('#bHire').onclick = openHire; urgentUI();
+  if (S.view === 'edit' && S.sel) startPreview(S.sel); else stopPreview();
 }
+const refreshUI = () => { urgentUI(); redrawScreens(); if (S.view === 'team') renderSide(); else { const w = $('#walN'); if (w) w.textContent = money(S.pts); } };
+function pulseWallet() { const w = $('#walN'); if (!w) return; w.textContent = money(S.pts); w.classList.add('pulse'); setTimeout(() => w.classList.remove('pulse'), 260); }
 const v3 = new THREE.Vector3();
 const toScreen = (p, h = 0) => { v3.copy(p).setY(h).project(cam); const r = stageEl.getBoundingClientRect(); return { x: (v3.x * .5 + .5) * r.width, y: (-v3.y * .5 + .5) * r.height, gx: r.left + (v3.x * .5 + .5) * r.width, gy: r.top + (-v3.y * .5 + .5) * r.height }; };
-function flyText(text, p, h = 2) { const s = toScreen(p, h), d = document.createElement('div'); d.className = 'fl'; d.textContent = text; stageEl.appendChild(d); d.animate([{ opacity: 0, transform: `translate(${s.x}px,${s.y}px) translate(-50%,-100%)` }, { opacity: 1, offset: .15 }, { opacity: 0, transform: `translate(${s.x}px,${s.y - 54}px) translate(-50%,-100%)` }], { duration: 1400, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = () => d.remove(); }
-function coinsTo(p, n = 5) { const s = toScreen(p, 1.6), t = $('#wal').getBoundingClientRect(); for (let i = 0; i < n; i++) { const c = document.createElement('i'); c.className = 'coin'; document.body.appendChild(c); const dx = (Math.random() - .5) * 90, dy = -30 - Math.random() * 40; c.animate([{ transform: `translate(${s.gx}px,${s.gy}px) scale(.6)` }, { transform: `translate(${s.gx + dx}px,${s.gy + dy}px) scale(1)`, offset: .35 }, { transform: `translate(${t.left + 10}px,${t.top + 14}px) scale(.7)`, opacity: .9 }], { duration: 900 + i * 90, delay: i * 50, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = () => { c.remove(); if (i === n - 1) refreshUI(); }; } }
-function reward(a, base, text, at) { const v = Math.round(base * (1 + .25 * (a.lv - 1)) * (S.items.coffee ? 1.05 : 1)); S.pts += v; flyText('+' + v, at || a.g.position, 2.5); coinsTo(at || a.g.position, Math.min(8, 3 + Math.round(v / 40))); log(text, v, a.css); return v; }
+function flyText(text, p, h = 2) { const s = toScreen(p, h), d = document.createElement('div'); d.className = 'fl'; d.textContent = text; stageEl.appendChild(d); d.animate([{ opacity: 0, transform: `translate(${s.x}px,${s.y}px) translate(-50%,-100%)` }, { opacity: 1, offset: .15 }, { opacity: 0, transform: `translate(${s.x}px,${s.y - 54}px) translate(-50%,-100%)` }], { duration: 1500, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = () => d.remove(); }
+function coinsTo(p, n = 5) { const s = toScreen(p, 1.6), t = ($('.wal') || document.body).getBoundingClientRect(); for (let i = 0; i < n; i++) { const c = document.createElement('img'); c.src = COIN_URI; c.className = 'coin'; document.body.appendChild(c); const dx = (Math.random() - .5) * 90, dy = -30 - Math.random() * 40; c.animate([{ transform: `translate(${s.gx}px,${s.gy}px) scale(.6)` }, { transform: `translate(${s.gx + dx}px,${s.gy + dy}px) scale(1)`, offset: .35 }, { transform: `translate(${t.left + 38}px,${t.top + 38}px) scale(.7)`, opacity: .9 }], { duration: 900 + i * 90, delay: i * 60, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = () => { c.remove(); if (i === n - 1) pulseWallet(); }; } }
+function reward(a, base, text, at, fly) { const v = Math.round(base * (1 + .25 * (a.lv - 1)) * (S.items.coffee ? 1.05 : 1) * (1 + lvl().l.b)); S.pts += v; S.earned += v; log(text, v, a.css); if (fly) { flyText('+' + v, at || a.g.position, 2.5); coinsTo(at || a.g.position, 5); } else pulseWallet(); return v; }
 
-/* ───────── модалки ───────── */
-const modal = $('#modal'), mc = $('#mc'); let modalKind = '', modalRefresh = null, draftAgent = null;
-function openModal(html, kind, refresh, cls = '') { mc.className = 'mc ' + cls; mc.innerHTML = `<button class="mx" type="button" aria-label="Закрыть">×</button>` + html; tpNode(mc); modal.classList.add('on'); modalKind = kind; modalRefresh = refresh; mc.querySelector('.mx').onclick = closeModal; }
-function closeModal() { if (modalKind === 'hire-draft' && draftAgent) { removeAgent(draftAgent); draftAgent = null; } modal.classList.remove('on'); modalKind = ''; modalRefresh = null; }
+/* ───────── модалки (дашборды, магазин) ───────── */
+const modal = $('#modal'), mc = $('#mc'); let modalKind = '', modalRefresh = null;
+function openModal(html, kind, refresh) { mc.innerHTML = `<button class="mx" type="button" aria-label="Закрыть">×</button>` + html; tpNode(mc); modal.classList.add('on'); modalKind = kind; modalRefresh = refresh; mc.querySelector('.mx').onclick = closeModal; }
+function closeModal() { modal.classList.remove('on'); modalKind = ''; modalRefresh = null; }
 modal.addEventListener('mousedown', e => { if (e.target === modal) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('on')) closeModal(); });
 const rerender = () => { if (modalRefresh) { const sc = mc.scrollTop; modalRefresh(); mc.scrollTop = sc; } };
 const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = tp(t); mc.appendChild(d); setTimeout(() => d.remove(), 1800); };
-const spend = (n, what) => { if (S.pts < n) { toast('Не хватает А-баллов'); return false; } S.pts -= n; log(what, 0, '#EF3124'); refreshUI(); return true; };
-function removeAgent(a) { world.remove(a.g); a.tag.remove(); if (a.bub) a.bub.el.remove(); S.agents.splice(S.agents.indexOf(a), 1); refreshUI(); }
-
+const spend = (n, what) => { if (S.pts < n) { toast('Не хватает А-баллов'); return false; } S.pts -= n; log(what, 0, '#6E52D7'); pulseWallet(); return true; };
+function removeAgent(a) { world.remove(a.g); a.tag.remove(); if (a.bub) a.bub.el.remove(); S.agents.splice(S.agents.indexOf(a), 1); }
 function openBalance() { const f = fcData(), mn = Math.min(...f) * .9, mx = Math.max(...f); openModal(`<h2>Баланс</h2><p class="sub">Остаток на счетах и прогноз на 30 дней</p><div class="r" style="background:#0B0B0D;color:#fff"><div><span style="color:rgba(255,255,255,.55)">На счетах сейчас</span><b style="font:800 32px/40px 'Inter Tight'">${money(S.balance)} ₽</b></div></div><div class="rows" style="margin-top:8px"><div class="r"><div><b>Расчётный ··4512</b><span>3 счёта в рублях</span></div><span class="sum">${money(S.balance * .73)} ₽</span></div><div class="r"><div><b>Накопительный ··0930</b><span>16 % на остаток</span></div><span class="sum">${money(S.balance * .27)} ₽</span></div><div class="r"><div><b>Бизнес-карты</b><span>2 карты</span></div><span class="sum">Лимит 5 000 000 ₽</span></div></div><span class="lab">Прогноз остатка</span><div class="bars">${f.map((v, i) => `<i class="${i === 20 ? 'h' : ''}" style="height:${Math.round(20 + (v - mn) / (mx - mn) * 80)}%"></i>`).join('')}</div><div class="foot"><button class="btn dark" data-a="fc">Платежи по дням</button><button class="btn fill" data-a="cl">Закрыть</button></div>`, 'bal'); mc.querySelector('[data-a=fc]').onclick = openForecast; mc.querySelector('[data-a=cl]').onclick = closeModal; }
 function openForecast() { const ev = [['10 дек', 'Зарплата за ноябрь', -1850000], ['12 дек', 'Поступление от ООО «Ромашка»', 640000], ['15 дек', 'Аренда офиса', -180000], ['19 дек', 'ООО «Юнион Плей» и ИП Соколов', 183000], ['25 дек', 'Аванс и страховые взносы', -1150000], ['27 дек', 'НДС за IV квартал', -520000], ['30 дек', 'Поступление от ООО «Вектор»', 1200000]]; openModal(`<h2>Прогноз платежей</h2><p class="sub">Запланированные списания и поступления на 30 дней</p><div class="rows">${ev.map(e => `<div class="r"><div><b>${e[1]}</b><span>${e[0]}</span></div><span class="sum">${e[2] > 0 ? '+' : '−'}${money(Math.abs(e[2]))} ₽</span></div>`).join('')}</div>`, 'fc'); }
 function openTasks() {
   const draw = () => { const ds = S.docs.slice().sort((a, b) => (b.hot || 0) - (a.hot || 0)), n = urgentDocs().length; openModal(`<h2>Дела в работе</h2><p class="sub">${ds.length ? `${ds.length} в работе, срочных — ${n}` : 'Всё разобрано, новые документы приходят сами'}</p><div class="rows">${ds.map(d => `<div class="r ${d.hot ? 'hot' : ''}"><div><b>${d.who}</b><span>${d.hot ? 'Срочно · ' : ''}${d.due}</span></div><div class="act">${d.sum ? `<span class="sum">${money(d.sum)} ₽</span>` : ''}<button class="btn ${d.hot ? 'red' : 'dark'}" data-id="${d.id}">${VERB[d.kind]}</button></div></div>`).join('')}</div>${n ? `<div class="foot"><button class="btn red" data-a="rush">Поручить срочные Лёше</button></div>` : ''}`, 'tasks', draw); mc.querySelectorAll('[data-id]').forEach(b => b.onclick = () => { actDoc(+b.dataset.id, true); rerender(); }); const r = mc.querySelector('[data-a=rush]'); if (r) r.onclick = () => { rush(); closeModal(); }; };
   draw();
 }
-function actDoc(id, byPlayer) { const i = S.docs.findIndex(d => d.id === id); if (i < 0) return; const d = S.docs.splice(i, 1)[0]; if (d.sum && d.kind !== 'send') S.balance -= d.sum; const l = S.agents.find(a => a.room.k === 'desk' && !a.draft) || S.agents[0]; reward(l, d.hot ? 40 : 25, `${VERB[d.kind]} «${d.who}»${d.sum ? ` · −${money(d.sum)} ₽` : ''}`); if (byPlayer) say(l, rnd(['Принято, шеф!', 'Есть подпись!', 'Ушло в банк'])); if (!urgentDocs().length) S.rush = false; refreshUI(); }
+function actDoc(id, byPlayer) { const i = S.docs.findIndex(d => d.id === id); if (i < 0) return; const d = S.docs.splice(i, 1)[0]; if (d.sum && d.kind !== 'send') S.balance -= d.sum; const l = S.agents.find(a => a.room.k === 'desk' && !a.draft) || S.agents[0]; reward(l, d.hot ? 40 : 25, `${VERB[d.kind]} «${d.who}»${d.sum ? ` · −${money(d.sum)} ₽` : ''}`, l.g.position, byPlayer); if (byPlayer) say(l, rnd(['Принято, шеф!', 'Есть подпись!', 'Ушло в банк'])); if (!urgentDocs().length) S.rush = false; urgentUI(); redrawScreens(); }
 function rush() { S.rush = true; const l = S.agents.find(a => a.room.k === 'desk'); log('Срочные документы переданы Лёше', 0, '#EF3124'); if (l) say(l, 'Беру срочное в работу!'); }
 $('#urgB').onclick = rush;
 function openWidget() {
-  const draw = () => { openModal(`<h2>Альфа-Выгодно</h2><p class="sub">А-баллы копят агенты за закрытые дела и подарки банка</p><div class="r" style="background:linear-gradient(135deg,#FF6B5E,#EF3124);color:#fff"><div><span style="color:rgba(255,255,255,.8)">В казне офиса</span><b style="font:800 32px/40px 'Inter Tight'">${money(S.pts)} А-баллов</b></div></div><span class="lab">Потратить на сервисы банка</span><div class="rows">${[['Вывести рублями', 'Баллы → рубли на расчётный счёт', 3000, 'cash'], ['Бесплатные переводы на неделю', 'Услуга Альфа-Бизнеса', 600, 'free'], ['Оплатить почту и страховку', 'Сервисы партнёров банка', 1500, 'partner'], ['Сейф от банка', 'Забрать подарок прямо сейчас', 250, 'safe']].map(o => `<div class="cardc"><h4>${o[0]}</h4><p>${o[1]}</p><button class="btn dark" data-x="${o[3]}" data-c="${o[2]}" ${S.pts < o[2] ? 'disabled' : ''}>${money(o[2])} А</button></div>`).join('')}</div>`, 'wid', draw);
-    mc.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { const c = +b.dataset.c, k = b.dataset.x; if (!spend(c, ({ cash: 'Баллы выведены на счёт: +3 000 ₽', free: 'Бесплатные переводы на неделю подключены', partner: 'Оплачены сервисы партнёров баллами', safe: 'Куплен сейф от банка' })[k])) return; if (k === 'cash') S.balance += 3000; if (k === 'safe') spawnBox(true); refreshUI(); rerender(); }); };
+  const draw = () => { openModal(`<h2>Альфа-Выгодно</h2><p class="sub">А-баллы копят агенты за закрытые дела и сейфы банка</p><div class="r" style="background:linear-gradient(135deg,#A79EFF,#6E52D7);color:#fff"><div><span style="color:rgba(255,255,255,.8)">В казне офиса</span><b style="font:800 32px/40px 'Inter Tight'">${money(S.pts)} А-баллов</b></div></div><span class="lab">Потратить на сервисы банка</span><div class="rows">${[['Вывести рублями', 'Баллы → рубли на расчётный счёт', 3000, 'cash'], ['Бесплатные переводы на неделю', 'Услуга Альфа-Бизнеса', 600, 'free'], ['Оплатить почту и страховку', 'Сервисы партнёров банка', 1500, 'partner'], ['Сейф от банка', 'Забрать подарок прямо сейчас', 250, 'safe']].map(o => `<div class="cardc"><h4>${o[0]}</h4><p>${o[1]}</p><button class="btn dark" data-x="${o[3]}" data-c="${o[2]}" ${S.pts < o[2] ? 'disabled' : ''}>${money(o[2])} А</button></div>`).join('')}</div>`, 'wid', draw);
+    mc.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { const c = +b.dataset.c, k = b.dataset.x; if (!spend(c, ({ cash: 'Баллы выведены на счёт: +3 000 ₽', free: 'Бесплатные переводы на неделю подключены', partner: 'Оплачены сервисы партнёров баллами', safe: 'Куплен сейф от банка' })[k])) return; if (k === 'cash') S.balance += 3000; if (k === 'safe') spawnBox(true); redrawScreens(); rerender(); }); };
   draw();
 }
 function openShop(tab = 'dept') {
   const draw = () => { const tabs = [['dept', 'Отделы'], ['up', 'Прокачка'], ['dec', 'Офис']]; let body = '';
     if (tab === 'dept') body = Object.entries(DEPTS).filter(([k, d]) => d.cost).map(([k, d]) => { const own = S.rooms.some(r => r.k === k), full = S.rooms.length >= SLOTS.length; return `<div class="cardc"><h4>${d.name} · ${d.sub}</h4><p>Связан с сервисом «${d.svc}». Внутри работает агент ${d.hero}, ${d.role.toLowerCase()}.</p><button class="btn ${own ? 'fill' : 'dark'}" data-d="${k}" ${own || full || S.pts < d.cost ? 'disabled' : ''}>${own ? 'Открыт' : money(d.cost) + ' А'}</button></div>`; }).join('');
     if (tab === 'up') body = S.agents.filter(a => !a.draft).map(a => `<div class="cardc"><h4>${a.name} · уровень ${a.lv}</h4><p>Работает на ${12 * (a.lv - 1)} % быстрее, награды +${25 * (a.lv - 1)} %</p><button class="btn dark" data-u="${a.id}" ${S.pts < 100 * a.lv ? 'disabled' : ''}>${money(100 * a.lv)} А</button></div>`).join('') + S.rooms.map(r => `<div class="cardc"><h4>Второй стол в «${r.name}»</h4><p>${r.seats > 1 ? 'Стол уже стоит' : 'Можно нанять ещё одного агента'}</p><button class="btn ${r.seats > 1 ? 'fill' : 'dark'}" data-s="${r.k}" ${r.seats > 1 || S.pts < 250 ? 'disabled' : ''}>${r.seats > 1 ? 'Есть' : '250 А'}</button></div>`).join('');
-    if (tab === 'dec') body = [['coffee', 'Кофемашина', 'Агенты ходят на перерыв и болтают. Награды +5 %', 150], ['safe', 'Сейф от банка', 'Мгновенный подарок с бонусом', 250]].map(([k, t, d, c]) => `<div class="cardc"><h4>${t}</h4><p>${d}</p><button class="btn ${S.items[k] ? 'fill' : 'dark'}" data-i="${k}" ${(S.items[k] && k !== 'safe') || S.pts < c ? 'disabled' : ''}>${S.items[k] && k !== 'safe' ? 'Куплено' : c + ' А'}</button></div>`).join('');
+    if (tab === 'dec') body = [['coffee', 'Кофемашина', 'Агенты ходят на перерыв и болтают. Награды +5 %', 150], ['safe', 'Сейф от банка', 'Мгновенный подарок с бонусом', 250]].map(([k, t, d, c]) => `<div class="cardc"><h4>${t}</h4><p>${d}</p><button class="btn ${S.items[k] && k !== 'safe' ? 'fill' : 'dark'}" data-i="${k}" ${(S.items[k] && k !== 'safe') || S.pts < c ? 'disabled' : ''}>${S.items[k] && k !== 'safe' ? 'Куплено' : c + ' А'}</button></div>`).join('');
     openModal(`<h2>Магазин офиса</h2><p class="sub">Казна: ${money(S.pts)} А-баллов · гардероб — в карточке агента</p><div class="tabs">${tabs.map(([k, t]) => `<button class="${k === tab ? 'on' : ''}" data-t="${k}">${t}</button>`).join('')}</div><div class="rows">${body}</div>`, 'shop', draw);
     mc.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; rerender(); });
     mc.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const k = b.dataset.d, d = DEPTS[k]; if (!spend(d.cost, `Открыт отдел «${d.name}»`)) return; const sl = SLOTS[S.rooms.length]; S.rooms.push({ k, cx: sl[0], cz: sl[1], seats: 1, ...d }); buildWorld(); const ag = makeAgent(d, S.rooms[S.rooms.length - 1], 0); say(ag, 'Первый день! Что у нас по прогнозу?'); log(`В отделе «${d.name}» приступил к работе ${d.hero}`, 0, d.css); refreshUI(); rerender(); });
@@ -295,85 +402,104 @@ function openShop(tab = 'dept') {
   draw();
 }
 function openHire() {
-  const free = S.rooms.flatMap(r => Array.from({ length: r.seats }, (_, i) => [r, i]).filter(([rr, i]) => !S.agents.some(a => a.room === rr && a.seat === i)));
+  const free = S.rooms.flatMap(r => Array.from({ length: r.seats }, (_, i) => [r, i]).filter(([rr_, i]) => !S.agents.some(a => a.room === rr_ && a.seat === i)));
   openModal(`<h2>Нанять ИИ-агента</h2><p class="sub">Стоимость найма — 300 А. Выберите отдел со свободным столом</p><div class="rows">${free.length ? free.map(([r, i], n) => `<div class="cardc"><h4>${r.name} · ${r.sub}</h4><p>Свободный стол ${i + 1}</p><button class="btn dark" data-h="${n}">Выбрать</button></div>`).join('') : '<div class="cardc"><h4>Свободных столов нет</h4><p>Откройте отдел или купите второй стол</p><button class="btn dark" data-sh="1">Магазин</button></div>'}</div>`, 'hire');
-  mc.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const [r, i] = free[+b.dataset.h]; draftAgent = makeAgent({ hero: rnd(NAMES), role: ROLES[7], css: '#1F1F24', base: 20, tasks: ['разобрал входящие', 'подготовил отчёт', 'сверил реестр платежей'], out: { hair: rnd(['Hairstyle_male_010', 'Hairstyle_male_012']), top: 'T_Shirt_009', bot: 'Pants_010', face: 'Male_emotion_usual_001', tint: rnd(TINTS.slice(1)) } }, r, i); draftAgent.draft = true; openEditor(draftAgent, true); });
+  mc.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { const [r, i] = free[+b.dataset.h]; closeModal(); const ag = makeAgent({ hero: rnd(NAMES), role: ROLES[7], css: '#1F1F24', base: 20, tasks: ['разобрал входящие', 'подготовил отчёт', 'сверил реестр платежей'], out: { hair: rnd(['Hairstyle_male_010', 'Hairstyle_male_012']), top: 'T_Shirt_009', bot: 'Pants_010', face: 'Male_emotion_usual_001', tint: rnd(TINTS.slice(1)) } }, r, i); ag.draft = true; S.draft = ag; S.sel = ag; S.view = 'edit'; S.tab = 'look'; renderSide(); });
   const sh = mc.querySelector('[data-sh]'); if (sh) sh.onclick = () => openShop('up');
 }
-const openAgent = a => openEditor(a, false);
-function openEditor(a, hire) {
-  const draw = () => {
-    const row = (key, i, mesh) => { const owned = isFree(key, mesh, i), on = (a.out[key] || '') === mesh, price = (key === 'top' && /Costume/.test(mesh)) ? 120 : PRICE[key]; return `<button class="chip ${on ? 'on' : ''} ${owned ? '' : 'lock'}" data-k="${key}" data-m="${mesh}" data-i="${i}" data-p="${price}">${LAB[key][i]}${owned ? '' : ` · ${price} А`}</button>`; };
-    const grp = (key, title) => `<span class="lab">${title}</span><div class="chips">${PARTS[key].map((m, i) => row(key, i, m)).join('')}</div>`;
-    openModal(`<h2>${hire ? 'Новый агент' : a.name}</h2><p class="sub">${hire ? 'Настройте имя, должность и внешность, затем нанимайте' : `${a.role} · уровень ${a.lv}, отдел «${a.room.name}»`}</p><span class="lab">Имя</span><input class="inp" id="eName" maxlength="14" value="${a.name}"><span class="lab">Должность</span><div class="chips">${ROLES.map(r => `<button class="chip ${r === a.role ? 'on' : ''}" data-r="${r}">${r}</button>`).join('')}</div>${grp('hair', 'Причёска')}${grp('hat', 'Головной убор')}${grp('gl', 'Очки')}${grp('top', 'Верх')}${grp('bot', 'Низ')}${grp('face', 'Лицо')}${grp('acc', 'Аксессуар')}<span class="lab">Цвет акцента</span><div class="chips">${TINTS.map(c => `<button class="sw ${(a.out.tint || '') === c ? 'on' : ''}" data-t="${c}" style="background:${c || 'linear-gradient(135deg,#fff,#d5d8dd)'}" aria-label="Цвет"></button>`).join('')}</div><div class="foot">${hire ? '<button class="btn dark" data-a="ok">Нанять · 300 А</button><button class="btn fill" data-a="no">Отмена</button>' : `<button class="btn dark" data-a="up" ${S.pts < 100 * a.lv ? 'disabled' : ''}>Прокачать · ${100 * a.lv} А</button><button class="btn fill" data-a="no">Готово</button>`}</div>`, hire ? 'hire-draft' : 'agent', draw, 'side-ed');
-    const nm = mc.querySelector('#eName'); nm.oninput = () => { a.name = nm.value.trim() || a.name; a.tag.querySelector('em').textContent = a.name; refreshUI(); };
-    mc.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { a.role = b.dataset.r; a._st = ''; rerender(); refreshUI(); });
-    mc.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k, m = b.dataset.m, i = +b.dataset.i; if (!isFree(k, m, i)) { if (!spend(+b.dataset.p, 'Куплено в гардероб: ' + LAB[k][i])) return; S.owned.add(k + ':' + m); } a.out[k] = m; dress(a); rerender(); });
-    mc.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { a.out.tint = b.dataset.t; dress(a); rerender(); });
-    mc.querySelector('[data-a=no]').onclick = closeModal;
-    const ok = mc.querySelector('[data-a=ok]'); if (ok) ok.onclick = () => { if (S.pts < 300) return toast('Не хватает А-баллов'); S.pts -= 300; draftAgent = null; modalKind = ''; a.draft = false; a.css = a.out.tint || '#1F1F24'; log(`Нанят агент ${a.name}: ${a.role}`, 0, a.css); say(a, 'Всем привет! Где тут кофе?'); modal.classList.remove('on'); refreshUI(); };
-    const up = mc.querySelector('[data-a=up]'); if (up) up.onclick = () => { if (spend(100 * a.lv, `${a.name} прокачан до уровня ${a.lv + 1}`)) { a.lv++; say(a, 'Уровень выше!'); refreshUI(); rerender(); } };
-  };
-  draw();
+
+/* ───────── редактор агента в правой колонке + 3D-аватар ───────── */
+const PV = { ren: null, scene: null, cam: null, mdl: null, mix: null, canvas: null, rot: .5, drag: null, t: null };
+function initPV() { if (PV.ren) return; PV.canvas = document.createElement('canvas'); PV.ren = new THREE.WebGLRenderer({ canvas: PV.canvas, antialias: true, alpha: true }); PV.ren.setPixelRatio(Math.min(devicePixelRatio, 2)); PV.ren.outputColorSpace = THREE.SRGBColorSpace; PV.scene = new THREE.Scene(); PV.cam = new THREE.PerspectiveCamera(26, 1, .1, 50); PV.scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xCFD4DC, 1.25)); const d = new THREE.DirectionalLight(0xFFFFFF, 1.3); d.position.set(2, 3, 4); PV.scene.add(d); PV.canvas.addEventListener('pointerdown', e => { PV.drag = e.clientX; PV.canvas.setPointerCapture(e.pointerId); }); PV.canvas.addEventListener('pointermove', e => { if (PV.drag == null) return; PV.rot += (e.clientX - PV.drag) * .01; PV.drag = e.clientX; }); PV.canvas.addEventListener('pointerup', () => { PV.drag = null; }); }
+function startPreview(a) { initPV(); if (PV.mdl) PV.scene.remove(PV.mdl); const m = cloneModel(); PV.mdl = m.mdl; PV.meshes = m.meshes; PV.out = a.out; PV.mdl.scale.setScalar(AS * .95); PV.scene.add(PV.mdl); dress(PV); PV.mix = new THREE.AnimationMixer(PV.mdl); if (CLIPS.idle) PV.mix.clipAction(CLIPS.idle).play(); PV.t = a; const box = side.querySelector('.ed-av'); if (box) { box.prepend(PV.canvas); resizePV(); } }
+function stopPreview() { PV.t = null; }
+function resizePV() { const b = PV.canvas && PV.canvas.parentElement; if (!b) return; const w = b.clientWidth, h = b.clientHeight; PV.ren.setSize(w, h, false); PV.cam.aspect = w / h; PV.cam.updateProjectionMatrix(); PV.cam.position.set(0, 1.5, 7.4); PV.cam.lookAt(0, 1.15, 0); }
+function editorEl() {
+  const a = S.sel, hire = !!a.draft, el = document.createElement('div'); el.className = 'card ed';
+  const grp = k => `<div class="gl">${GTITLE[k]}</div><div class="og">${PARTS[k].map((m, i) => { const free = isFree(k, m, i), pr = priceOf(k, m); return `<button class="oc ${(a.out[k] || '') === m ? 'on' : ''}" data-k="${k}" data-m="${m}" data-i="${i}">${LAB[k][i]}${free ? '' : `<span class="pr">${COIN}${pr}</span>`}</button>`; }).join('')}</div>`;
+  const tab = TABS.find(t => t[0] === S.tab) || TABS[0];
+  el.innerHTML = `<div class="ed-top"><button class="btn fill" data-a="back" type="button">← ${hire ? 'Отмена' : 'Команда'}</button><b>${hire ? 'Новый агент' : 'Агент'}</b></div><div class="ed-av"><em>Потяните, чтобы повернуть</em></div><input class="inp" id="eName" maxlength="14" value="${a.name}" aria-label="Имя"><select class="sel" id="eRole" aria-label="Должность">${ROLES.map(r => `<option ${r === a.role ? 'selected' : ''}>${r}</option>`).join('')}</select><div class="tabs">${TABS.map(t => `<button class="${t[0] === S.tab ? 'on' : ''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>${tab[2].map(grp).join('')}${S.tab === 'color' ? `<div class="gl">Цвет акцента</div><div class="sws">${TINTS.map(c => `<button class="sw ${(a.out.tint || '') === c ? 'on' : ''}" data-c="${c}" style="background:${c || 'linear-gradient(135deg,#fff,#d5d8dd)'}" aria-label="Цвет"></button>`).join('')}</div>` : ''}<div class="foot">${hire ? `<button class="btn dark" data-a="ok" ${S.pts < 300 ? 'disabled' : ''}>Нанять · 300 А</button>` : `<button class="btn dark" data-a="up" ${S.pts < 100 * a.lv ? 'disabled' : ''}>Прокачать · ${100 * a.lv} А</button><button class="btn fill" data-a="back2">Готово</button>`}</div>`;
+  const nm = el.querySelector('#eName'); nm.oninput = () => { a.name = nm.value.trim() || a.name; a.tag.querySelector('em').textContent = a.name; };
+  el.querySelector('#eRole').onchange = e => { a.role = e.target.value; a.tag.querySelector('span').textContent = a.role; };
+  el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.tab = b.dataset.t; renderSide(); });
+  el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const k = b.dataset.k, m = b.dataset.m, i = +b.dataset.i; if (!isFree(k, m, i)) { if (S.pts < priceOf(k, m)) return; S.pts -= priceOf(k, m); log('Куплено в гардероб: ' + LAB[k][i], 0, '#6E52D7'); S.owned.add(k + ':' + m); } a.out[k] = m; dress(a); dress(PV); renderSide(); });
+  el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { a.out.tint = b.dataset.c; dress(a); dress(PV); renderSide(); });
+  el.querySelector('[data-a=back]').onclick = () => { if (a.draft) { removeAgent(a); S.draft = null; } S.view = 'team'; S.sel = null; renderSide(); };
+  const b2 = el.querySelector('[data-a=back2]'); if (b2) b2.onclick = () => { S.view = 'team'; renderSide(); };
+  const ok = el.querySelector('[data-a=ok]'); if (ok) ok.onclick = () => { if (S.pts < 300) return; S.pts -= 300; a.draft = false; S.draft = null; a.css = a.out.tint || '#1F1F24'; log(`Нанят агент ${a.name}: ${a.role}`, 0, a.css); say(a, 'Всем привет! Где тут кофе?'); S.view = 'team'; renderSide(); pulseWallet(); };
+  const up = el.querySelector('[data-a=up]'); if (up) up.onclick = () => { if (S.pts < 100 * a.lv) return; S.pts -= 100 * a.lv; a.lv++; log(`${a.name} прокачан до уровня ${a.lv}`, 0, '#6E52D7'); say(a, 'Уровень выше!'); renderSide(); };
+  return el;
 }
-$('#bShop').onclick = () => openShop('dept'); $('#bHire').onclick = openHire;
 
 /* ───────── поведение ───────── */
-function finishTask(a) { a.t = 0; if (a.room.k === 'desk' && S.rush && urgentDocs().length) { actDoc(urgentDocs()[0].id, false); a.dur = 2.2; } else if (a.room.k === 'desk' && Math.random() < .35 && S.docs.some(d => !d.hot)) { actDoc(S.docs.find(d => !d.hot).id, false); a.dur = 6; } else { reward(a, a.base, `${a.name} ${rnd(a.tasks)}`); a.dur = (5.5 + Math.random() * 3.5) / (1 + .12 * (a.lv - 1)); } a.think = 0; refreshUI(); }
-function sendFor(b) { if (b.busy) return; const free = S.agents.filter(x => !x.draft && !['open', 'chat'].includes(x.mode) && !x.box); let a = S.sel && free.includes(S.sel) ? S.sel : free.sort((p, q) => p.g.position.distanceTo(b.pos) - q.g.position.distanceTo(b.pos))[0]; if (!a) return; b.busy = true; S.sel = a; if (chat && (chat.a === a || chat.b === a)) chat = null; say(a, 'Бегу за подарком!'); goTo(a, { pos: new THREE.Vector3(b.pos.x, 0, b.pos.z + .95) }, () => { a.mode = 'open'; a.openT = 0; a.box = b; a.face = Math.atan2(b.pos.x - a.g.position.x, b.pos.z - a.g.position.z); }); refreshUI(); }
-function claim(a, b) { burst(b.pos); reward(a, 100 + Math.floor(Math.random() * 100), `${a.name} открыл сейф банка: ${b.bonus}`, b.pos); flyText(b.bonus, b.pos, 1.9); say(a, 'Ура, бонус!'); S.boxes.splice(S.boxes.indexOf(b), 1); b.tag.remove(); b.dying = 1; goSeat(a); }
-let chatT = 12, chat = null;
-function startChat() { const free = S.agents.filter(a => !a.draft && a.mode === 'work'); if (free.length < 2) return; const [x, y] = [...free].sort(() => Math.random() - .5), cx = S.items.coffee ? 1.8 : 0; chat = { a: x, b: y, stage: 0, t: 0, lines: rnd(CHAT) }; let n = 0; const done = () => { if (++n === 2) { chat.stage = 1; x.mode = y.mode = 'chat'; x.face = Math.PI / 2; y.face = -Math.PI / 2; } }; goTo(x, { pos: new THREE.Vector3(cx - .45, 0, 0) }, done); goTo(y, { pos: new THREE.Vector3(cx + .45, 0, 0) }, done); }
-function updChat(dt) { if (!chat) { chatT -= dt; if (chatT <= 0) { chatT = calmBox.checked ? 40 : 16 + Math.random() * 8; startChat(); } return; } if (chat.stage === 1) { chat.t += dt; if (chat.t > .2 && !chat.s1) { chat.s1 = 1; say(chat.a, chat.lines[0], 2.6); } if (chat.t > 2.9 && !chat.s2) { chat.s2 = 1; say(chat.b, chat.lines[1], 2.6); } if (chat.t > 5.6) { const { a, b } = chat; chat = null; goSeat(a); goSeat(b); } } }
-const statusOf = a => a.mode === 'walk' ? 'идёт' : a.mode === 'open' ? 'открывает сейф' : a.mode === 'chat' ? 'общается' : a.think > 0 ? 'думает…' : 'работает';
+function finishTask(a) { a.t = 0; if (a.room.k === 'desk' && S.rush && urgentDocs().length) { actDoc(urgentDocs()[0].id, false); a.dur = 3; } else if (a.room.k === 'desk' && Math.random() < .3 && S.docs.some(d => !d.hot)) { actDoc(S.docs.find(d => !d.hot).id, false); a.dur = 7; } else { reward(a, a.base, `${a.name} ${rnd(a.tasks)}`); a.dur = (8 + Math.random() * 5) / (1 + .12 * (a.lv - 1)); } a.think = 0; }
+function openSafeAnim(a, b) { a.mode = 'open'; a.openT = 0; a.box = b; a.face = Math.atan2(b.pos.x - a.g.position.x, b.pos.z - a.g.position.z); play(a, 'chest', .15); }
+function sendFor(b) {
+  if (b.busy) return; const free = S.agents.filter(x => !x.draft && ['seated', 'walk', 'chat'].includes(x.mode) && !x.box && !x.chestFor); let a = S.sel && free.includes(S.sel) ? S.sel : free.sort((p, q) => p.g.position.distanceTo(b.pos) - q.g.position.distanceTo(b.pos))[0]; if (!a) return;
+  b.busy = true; if (chat && (chat.a === a || chat.b === a)) { const o = chat.a === a ? chat.b : chat.a; chat = null; if (o.mode === 'chat' || o.mode === 'walk') toSeat(o); } say(a, 'Бегу за подарком!'); a.chestFor = b;
+  const tgt = { room: b.room, pos: b.room ? new THREE.Vector3(b.pos.x, 0, b.pos.z + (b.room.cz > 0 ? -.95 : .95)) : new THREE.Vector3(b.pos.x, 0, b.pos.z + .6) };
+  if (a.mode === 'seated') leaveSeat(a, tgt, () => openSafeAnim(a, b)); else goTo(a, tgt, () => openSafeAnim(a, b));
+}
+function claim(a, b) { burst(b.pos); reward(a, 100 + Math.floor(Math.random() * 100), `${a.name} открыл сейф банка: ${b.bonus}`, b.pos, true); flyText(b.bonus, b.pos, 2.3); say(a, 'Ура, бонус!'); S.boxes.splice(S.boxes.indexOf(b), 1); b.tag.remove(); b.dying = 1; a.chestFor = null; play(a, 'dance', .2); a.mode = 'dance'; a.danceT = 0; }
+let chatT = 14, chat = null;
+function startChat() { const free = S.agents.filter(a => !a.draft && a.mode === 'seated'); if (free.length < 2) return; const [x, y] = [...free].sort(() => Math.random() - .5), cx = S.items.coffee ? 1.8 : 0; chat = { a: x, b: y, stage: 0, t: 0, lines: rnd(CHAT) }; let n = 0; const done = () => { if (++n === 2) { chat.stage = 1; x.mode = y.mode = 'chat'; x.face = Math.PI / 2; y.face = -Math.PI / 2; play(x, 'talk'); play(y, 'talk'); } }; leaveSeat(x, { pos: new THREE.Vector3(cx - .5, 0, 0) }, done); leaveSeat(y, { pos: new THREE.Vector3(cx + .5, 0, 0) }, done); }
+function updChat(dt) { if (!chat) { chatT -= dt; if (chatT <= 0) { chatT = calmBox.checked ? 50 : 22 + Math.random() * 10; startChat(); } return; } if (chat.stage === 1) { chat.t += dt; if (chat.t > .3 && !chat.s1) { chat.s1 = 1; say(chat.a, chat.lines[0], 2.6); } if (chat.t > 3 && !chat.s2) { chat.s2 = 1; say(chat.b, chat.lines[1], 2.6); } if (chat.t > 6) { const { a, b } = chat; chat = null; toSeat(a); toSeat(b); } } }
 
-/* ввод */
-const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-function pick(e) { const r = cv.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam); for (const h of ray.intersectObjects(scene.children, true)) { let o = h.object; while (o) { if (o.userData.click) return { click: o.userData.click }; if (o.userData.box && !o.userData.box.dying) return { box: o.userData.box }; if (o.userData.agent) return { agent: o.userData.agent }; o = o.parent; } } return null; }
-cv.addEventListener('pointermove', e => { cv.style.cursor = pick(e) ? 'pointer' : 'default'; });
-cv.addEventListener('click', e => { if (drag && drag.moved > 6) return; const h = pick(e); if (!h) return; if (h.click) h.click(); else if (h.box) sendFor(h.box); else if (h.agent && !h.agent.draft) { S.sel = h.agent; openAgent(h.agent); refreshUI(); } });
-
-/* зум и перетаскивание камеры */
+/* ввод и наведение */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let hover = null, drag = null;
+function pick(e) { const r = cv.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, cam); let room = null; for (const h of ray.intersectObjects(scene.children, true)) { let o = h.object; while (o) { if (o.userData.click) return { click: o.userData.click }; if (o.userData.box && !o.userData.box.dying) return { box: o.userData.box }; if (o.userData.agent) return { agent: o.userData.agent }; if (o.userData.room && !room) room = o.userData.room; o = o.parent; } } return room ? { room } : null; }
+cv.addEventListener('pointermove', e => { const h = pick(e); hover = h; cv.style.cursor = h && !h.room ? 'pointer' : 'default'; });
+cv.addEventListener('pointerleave', () => { hover = null; });
+cv.addEventListener('click', e => { if (drag && drag.moved > 6) return; const h = pick(e); if (!h) return; if (h.click) h.click(); else if (h.box) sendFor(h.box); else if (h.agent && !h.agent.draft) { S.sel = h.agent; S.view = 'edit'; S.tab = 'look'; renderSide(); } });
 cv.addEventListener('wheel', e => { e.preventDefault(); camGoal.zm = Math.min(1.1, Math.max(.3, camGoal.zm * (e.deltaY > 0 ? 1.1 : .9))); }, { passive: false });
-let drag = null; cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; });
-addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy); if (camGoal.zm >= 1) return; const k = camGoal.hw * camGoal.zm * 2 / cv.clientWidth * .72; camGoal.px -= (dx - dy * .0) * k; camGoal.pz += dx * k; camGoal.px -= dy * k * 1.1; camGoal.pz -= dy * k * 1.1; });
+cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, moved: 0 }; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy); if (camGoal.zm >= 1) return; const k = camGoal.hw * camGoal.zm * 2 / cv.clientWidth * .72; camGoal.px -= dx * k + dy * k * 1.1; camGoal.pz += dx * k - dy * k * 1.1; });
 addEventListener('pointerup', () => { setTimeout(() => { drag = null; }, 0); });
 window.__zoom = v => { camGoal.zm = v; };
+
 /* ───────── цикл ───────── */
-let boxT = 3, docT = 22;
-function frame() {
-  requestAnimationFrame(frame); if (document.hidden) return; const dt = Math.min(clock.getDelta(), .05), calm = calmBox.checked;
-  boxT -= dt; if (boxT <= 0) { spawnBox(); boxT = calm ? 24 : 12 + Math.random() * 6; }
-  docT -= dt; if (docT <= 0) { docT = 24 + Math.random() * 10; if (S.docs.length < 7) { const [w, s, k] = rnd(NEWDOCS); S.docs.push({ id: S.nextDoc++, who: w, sum: s, kind: k, due: 'до ' + (8 + Math.floor(Math.random() * 6)) + ' дек' }); log(`Пришёл документ: ${w}`, 0, '#897EFF'); refreshUI(); if (modalKind === 'tasks') rerender(); } }
+let boxT = 5, docT = 22;
+function frameLoop() {
+  requestAnimationFrame(frameLoop); if (document.hidden) return; const dt = Math.min(clock.getDelta(), .05), calm = calmBox.checked;
+  boxT -= dt; if (boxT <= 0) { spawnBox(); boxT = calm ? 30 : 14 + Math.random() * 14; }
+  docT -= dt; if (docT <= 0) { docT = 24 + Math.random() * 10; if (S.docs.length < 7) { const [w, s, k] = rnd(NEWDOCS); S.docs.push({ id: S.nextDoc++, who: w, sum: s, kind: k, due: 'до ' + (8 + Math.floor(Math.random() * 6)) + ' дек' }); log(`Пришёл документ: ${w}`, 0, '#897EFF'); redrawScreens(); if (modalKind === 'tasks') rerender(); } }
   updChat(dt);
   S.agents.forEach(a => {
     const g = a.g; a.mixer.update(dt);
-    if (a.mode === 'walk') { const tgt = a.path[0]; if (!tgt) { const cb = a.cb; a.cb = null; if (cb) cb(); } else { const dx = tgt.x - g.position.x, dz = tgt.z - g.position.z, dist = Math.hypot(dx, dz), step = 2.4 * dt; if (dist <= step) { g.position.x = tgt.x; g.position.z = tgt.z; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); } } else { g.position.x += dx / dist * step; g.position.z += dz / dist * step; a.face = Math.atan2(dx, dz); } } playAnim(a, 'walk'); }
-    else if (a.mode === 'open') { a.openT += dt; playAnim(a, 'idle'); if (a.box) a.box.doorP.rotation.y = -Math.min(1, a.openT / .6) * 1.8; if (a.openT > .7 && a.box) { const b = a.box; a.box = null; claim(a, b); } }
-    else if (a.mode === 'chat') playAnim(a, 'idle');
-    else { const at = g.position.distanceTo(a.spot) < .06; if (at) { a.t += dt; a.think -= dt; if (a.think < -4 && Math.random() < .01) a.think = 2.6; playAnim(a, a.think > 0 ? 'look' : 'idle'); if (a.t >= a.dur) finishTask(a); } else playAnim(a, 'idle'); a.face = Math.PI; }
-    let d = a.face - g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); g.rotation.y += d * Math.min(1, dt * 12); applySit(a);
-    if (a.bub) { a.bub.t -= dt; if (a.bub.t <= 0) { a.bub.el.remove(); a.bub = null; } else { const s = toScreen(g.position, 2.15); a.bub.el.style.transform = `translate(${s.x - 16}px,${s.y}px) translate(0,-100%)`; } }
-    a.bubT -= dt; if (a.bubT <= 0 && a.mode === 'work' && !a.bub) { a.bubT = 7 + Math.random() * 8; say(a, rnd(LINES), 2.6); }
-    const sp = toScreen(g.position, 2.0), st = statusOf(a), sub = a.tag.querySelector('span'); if (a._st !== st + a.role) { a._st = st + a.role; sub.textContent = a.role + ' · ' + st; } a.tag.style.transform = `translate(${sp.x}px,${sp.y}px) translate(-50%,-100%)`;
+    if (a.mode === 'walk') { const tgt = a.path[0]; if (!tgt) { const cb = a.cb; a.cb = null; if (cb) cb(); else toSeat(a); } else { const dx = tgt.x - g.position.x, dz = tgt.z - g.position.z, dist = Math.hypot(dx, dz), step = WALK_SPEED * dt; if (dist <= step) { g.position.x = tgt.x; g.position.z = tgt.z; a.path.shift(); if (!a.path.length) { const cb = a.cb; a.cb = null; if (cb) cb(); } } else { g.position.x += dx / dist * step; g.position.z += dz / dist * step; a.face = Math.atan2(dx, dz); } } }
+    else if (a.mode === 'turn') { a.tt += dt; play(a, 'idle'); if (a.tt > .35) sitDown(a); }
+    else if (a.mode === 'enter' || a.mode === 'exit') { if (a.tween) { const tw = a.tween; tw.t = Math.min(1, tw.t + dt / tw.dur); const e = tw.t * tw.t * (3 - 2 * tw.t); g.position.lerpVectors(tw.from, tw.to, e); } a.face = a.seatRef.yaw; }
+    else if (a.mode === 'seated') { a.t += dt; a.think -= dt; if (a.think < -9 && Math.random() < .01) { a.think = 3; play(a, 'sitTalk'); } if (a.think <= 0 && a.think > -9 && a.anim === 'sitTalk') play(a, 'sitIdle'); a.face = a.seatRef.yaw; if (a.t >= a.dur) finishTask(a); }
+    else if (a.mode === 'open') { a.openT += dt; if (a.box && a.openT > .9) { const b = a.box; a.box = null; claim(a, b); } if (a.box) a.box.doorP.rotation.y = -Math.min(1, a.openT / .9) * 1.9; }
+    else if (a.mode === 'dance') { a.danceT += dt; if (a.danceT > 2.6) toSeat(a); }
+    let d = a.face - g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); g.rotation.y += d * Math.min(1, dt * 10);
+    if (a.bub) { a.bub.t -= dt; if (a.bub.t <= 0) { a.bub.el.remove(); a.bub = null; } else { const s = toScreen(g.position, 2.4); a.bub.el.style.transform = `translate(${s.x - 16}px,${s.y}px) translate(0,-100%)`; } }
+    a.bubT -= dt; if (a.bubT <= 0 && a.mode === 'seated' && !a.bub) { a.bubT = 14 + Math.random() * 16; say(a, rnd(LINES), 2.6); }
+    const show = (hover && hover.agent === a) || (S.view === 'edit' && S.sel === a); a.tag.classList.toggle('show', !!show); if (show) { const sp = toScreen(g.position, 2.4); a.tag.style.transform = `translate(${sp.x}px,${sp.y}px) translate(-50%,-100%)`; const sub = a.tag.querySelector('span'); if (sub) sub.textContent = a.role; }
   });
-  S.boxes.forEach(b => { b.t += dt; if (!b.busy) b.spin.rotation.y += dt * 1.1; if (!calm) b.g.position.y = Math.abs(Math.sin(b.t * 2.2)) * .1; b.glow.material.opacity = .1 + Math.sin(b.t * 3) * .05; const s = toScreen(b.pos, 1.3); b.tag.style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; });
+  S.boxes.forEach(b => { b.t += dt; if (!b.busy) b.spin.rotation.y += dt * 1.2; b.spin.position.y = .8 + (calm ? 0 : Math.sin(b.t * 2) * .08); b.ring.material.opacity = .35 + Math.sin(b.t * 3) * .2; b.ring.scale.setScalar(1 + Math.sin(b.t * 3) * .12); b.beam.material.opacity = .85 + Math.sin(b.t * 2.4) * .15; for (let i = 0; i < b.N; i++) { const ph = (b.t * .5 + i / b.N) % 1, an = i * 2.4 + b.t * .8; b.parr[i * 3] = Math.cos(an) * (.7 - ph * .5); b.parr[i * 3 + 1] = ph * 3.6; b.parr[i * 3 + 2] = Math.sin(an) * (.7 - ph * .5); } b.pt.geometry.attributes.position.needsUpdate = true;
+    const sh = hover && hover.box === b; b.tag.classList.toggle('show', !!sh); if (sh) { const s = toScreen(b.pos, 2.1); b.tag.style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; } });
+  S.boxes.filter(b => b.dying).forEach(b => { b.g.scale.multiplyScalar(.9); if (b.g.scale.x < .05) { world.remove(b.g); b.dying = 0; } });
   for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; p.v.y -= 9 * dt; p.m.position.addScaledVector(p.v, dt); p.m.rotation.x += dt * 8; p.m.scale.setScalar(Math.max(.01, p.life)); if (p.life <= 0 || p.m.position.y < 0) { scene.remove(p.m); parts.splice(i, 1); } }
-  world.children.filter(c => c.scale && c.userData.dyingGroup).forEach(() => { });
-  S.rooms.forEach(r => { if (!r.tag) { r.tag = mkTag(r.name, r.sub); r.tag.addEventListener('click', () => { const a = S.agents.find(x => x.room === r); if (a) openAgent(a); }); } const s = toScreen(r.tagPos, 0); r.tag.style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; });
+  S.rooms.forEach(r => { if (!r.tag) r.tag = mkTag(r.name, r.sub); const sh = hover && hover.room === r; r.tag.classList.toggle('show', !!sh); if (sh) { const s = toScreen(new THREE.Vector3(r.cx, 0, r.cz), 2.4); r.tag.style.transform = `translate(${s.x}px,${s.y}px) translate(-50%,-100%)`; } });
   const k = Math.min(1, dt * 4), z = camGoal.zm; camT.x += (camGoal.x + camGoal.px - camT.x) * k; camT.z += (camGoal.z + camGoal.pz - camT.z) * k; cam.left += (-camGoal.hw * z - cam.left) * k; cam.right += (camGoal.hw * z - cam.right) * k; cam.top += (camGoal.hh * z - cam.top) * k; cam.bottom += (-camGoal.hh * z - cam.bottom) * k; cam.updateProjectionMatrix();
-  cam.position.set(camT.x + 15, 14.5, camT.z + 15); cam.lookAt(camT.x, .4, camT.z); sun.position.set(camT.x + 10, 18, 6); sun.target.position.set(camT.x, 0, 0);
+  cam.position.set(camT.x + 15, 14.5, camT.z + 15); cam.lookAt(camT.x, .4, camT.z); sun.position.set(camT.x + 10, 18, camT.z + 6); sun.target.position.set(camT.x, 0, camT.z);
   renderer.render(scene, cam);
+  if (PV.t && PV.mdl && PV.canvas.isConnected) { PV.mix.update(dt); PV.mdl.rotation.y = PV.rot; PV.ren.render(PV.scene, PV.cam); }
 }
-const resize = () => { const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); fitCamera(Math.max(...S.rooms.map(r => r.cx)) + 3); };
+const resize = () => { const w = stageEl.clientWidth, h = stageEl.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); fitCamera(Math.max(...S.rooms.map(r => r.cx)) + 3); resizePV(); };
 new ResizeObserver(resize).observe(stageEl);
 
 /* ───────── старт ───────── */
-new GLTFLoader().load('assets/office/creative.glb', gltf => {
-  let bodyG = null; gltf.scene.traverse(n => { if (n.isMesh && n.name === 'Body_010') bodyG = n.geometry; }); bodyG.computeBoundingBox(); GLB = { scene: gltf.scene, anims: gltf.animations, h: bodyG.boundingBox.max.y - bodyG.boundingBox.min.y };
-  buildWorld(); resize(); S.rooms.forEach(r => makeAgent(DEPTS[r.k], r, 0)); log('Команда агентов на месте. Ждём первых задач.', 0); refreshUI(); frame(); setTimeout(spawnBox, 1500); tpNode(document.body);
-  window.__office = { S, makeAgent, buildWorld, sendFor, openShop, openHire, openTasks, openWidget, openBalance, openAgent, cam, GLB };
-}, undefined, e => { console.error(e); stageEl.insertAdjacentHTML('beforeend', '<div class="hint">Не удалось загрузить модель персонажей</div>'); });
+const load = u => new Promise((ok, no) => new GLTFLoader().load(u, ok, undefined, no));
+Promise.all([load('assets/office/creative.glb'), load('assets/office/anims1.glb'), load('assets/office/anims2.glb')]).then(([cr, a1, a2]) => {
+  let bodyG = null; cr.scene.traverse(n => { if (n.isMesh && n.name === 'Body_010') bodyG = n.geometry; }); bodyG.computeBoundingBox(); GLB = { scene: cr.scene, anims: cr.animations, h: bodyG.boundingBox.max.y - bodyG.boundingBox.min.y }; AS = 2.05 / GLB.h;
+  try { Object.assign(CLIPS, retarget(cr.scene, a1), retarget(cr.scene, a2)); } catch (e) { console.error('retarget', e); }
+  if (CLIPS.walk && CLIPS.walk.speedDonor) WALK_SPEED = Math.min(3.2, Math.max(.8, CLIPS.walk.speedDonor * AS));
+  if (CLIPS.sitIdle && CLIPS.sitIdle.sitY) SEAT_Y = Math.max(.35, CLIPS.sitIdle.sitY * AS - .1);
+  buildWorld(); resize(); S.rooms.forEach(r => makeAgent(DEPTS[r.k], r, 0)); log('Команда агентов на месте. Ждём первых задач.', 0); renderSide(); frameLoop(); setTimeout(spawnBox, 1500); tpNode(document.body);
+  window.__office = { S, CLIPS, get WALK_SPEED() { return WALK_SPEED; }, get SEAT_Y() { return SEAT_Y; }, AS, makeAgent, buildWorld, sendFor, openShop, openHire, openTasks, openWidget, openBalance, cam, GLB };
+}).catch(e => { console.error(e); stageEl.insertAdjacentHTML('beforeend', '<div class="hint">Не удалось загрузить модели</div>'); });
 </script>
 </body>
 </html>
