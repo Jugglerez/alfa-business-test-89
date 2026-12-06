@@ -143,7 +143,7 @@ const DEPTS = {
   tax: { name: 'Налоги', sub: 'Отчётность', hero: 'Виктор', role: 'Налоговый аналитик', css: '#C7261B', base: 25, cost: 500, cfg: { A: 'N', B: 'W', P: 'E', L: 'S' }, tasks: ['подготовил декларацию УСН', 'рассчитал НДС', 'отложил налог в копилку'], svc: 'Налоговая копилка', out: { hair: 'Hairstyle_male_012', top: 'T_Shirt_009', bot: 'Pants_010', face: 'Male_emotion_happy_002', tint: '#C7261B' } },
 };
 const SLOTS = [[-4, -4], [4, -4], [-4, 4], [4, 4], [12, -4], [12, 4], [20, -4], [20, 4]];
-S.rooms = ['cash', 'desk', 'shop', 'arch'].map((k, i) => ({ k, cx: SLOTS[i][0], cz: SLOTS[i][1], seats: 2, ...DEPTS[k] }));
+S.rooms = ['cash', 'desk', 'shop', 'arch'].map((k, i) => ({ k, cx: SLOTS[i][0], cz: SLOTS[i][1], seats: k === 'arch' ? 3 : 2, ...DEPTS[k] }));
 const PARTS = {
   hair: ['', 'Hairstyle_male_010', 'Hairstyle_male_012'], hat: ['', 'Hat_010', 'Hat_049', 'Hat_057'], gl: ['', 'Glasses_004', 'Glasses_006'],
   top: ['T_Shirt_009', 'Outerwear_029', 'Outerwear_036', 'Costume_6_001', 'Costume_10_001'], bot: ['Pants_010', 'Pants_014', 'Shorts_003'],
@@ -303,6 +303,10 @@ function furnish(r) {
     const sx = lx > 0 ? -1 : 1, chair = f.localToWorld(new THREE.Vector3(lx, 0, -1.45)), approach = f.localToWorld(new THREE.Vector3(lx + sx * .85, 0, -1.45));
     r.seatInfo.push({ chair, approach, yaw: SIDE_ROT[side] + Math.PI, side });
   });
+  if (r.k === 'arch' && r.seats >= 3) { const f = frame(r, 'N'), lx = -.9, zd = -1.55; deskMesh(f, lx, zd, 1.8); monitorMesh(f, lx - .35, zd, SCR.ui1); monitorMesh(f, lx + .5, zd, SCR.ui2); chairMesh(f, lx, zd + 1.0, redM);
+    bx(.3, .03, .22, white, lx + .55, DESK_H() + .02, zd + .2, f, false, .01); bx(.3, .03, .22, redM, lx + .57, DESK_H() + .05, zd + .2, f, false, .01); cyl(.07, .14, redM, lx - .6, DESK_H() + .1, zd + .25, f); cyl(.15, .34, grey2, lx + 1.25, .17, zd + .75, f);
+    [lx - .45, lx + .45].forEach(x => { const w = f.localToWorld(new THREE.Vector3(x, 0, zd)); S.obst.push({ x: w.x, z: w.z, r: .6 }); });
+    r.seatInfo.push({ chair: f.localToWorld(new THREE.Vector3(lx, 0, zd + 1.0)), approach: f.localToWorld(new THREE.Vector3(lx + .85, 0, zd + 1.0)), yaw: SIDE_ROT.N + Math.PI, side: 'N' }); }
 }
 const WALL_H = 4.3;
 const leafTex = {};
@@ -356,7 +360,6 @@ function buildWorld() {
   S.rooms.forEach(r => furnish(r));
   const pl = (type, x, z) => plant(type, x, z); const PK = { cash: 'palm', desk: 'monstera', shop: 'ficus', arch: 'flower' }, PC = ['palm', 'monstera', 'ficus', 'flower', 'snake'], PT = { cash: [-2.45, -2.4], desk: [2.45, -2.4], arch: [2.45, 2.4] };
   S.rooms.forEach((r, i) => { const kind = PK[r.k] || PC[i % PC.length], q = PT[r.k]; if (q) pl(kind, r.cx + q[0], r.cz + q[1]); else if (r.sofaPlant) pl(kind, r.sofaPlant.x, r.sofaPlant.z); else pl(kind, r.cx + 2.45, r.cz + (r.cz > 0 ? 2.4 : -2.4)); });
-  { const ar = S.rooms.find(q => q.k === 'arch'); if (ar) beanChair(world, ar.cx - .4, ar.cz - 1.5, 1.2, Math.PI / 4); }
   S.agents.forEach(a => { world.add(a.g); a.seatRef = a.room.seatInfo[a.seat]; if (a.mode === 'seated') placeSeated(a); }); S.boxes.forEach(b => world.add(b.g));
   fitCamera(maxX);
 }
@@ -750,7 +753,8 @@ Promise.all([load('assets/office/creative.glb'), load('assets/office/anims1.glb'
   [['cash', { hero: 'Гоша', role: 'Стажёр-аналитик', css: '#F2B33D', base: 12, tasks: ['сверил мелкие платежи', 'проверил курс валют', 'разложил чеки'], out: { hair: 'Hairstyle_male_010', top: 'T_Shirt_009', bot: 'Pants_010', face: 'Male_emotion_happy_002', fun: 'hotdog', tint: '#F2B33D' } }],
    ['desk', { hero: 'Дима', role: 'Помощник документоведа', css: '#FFD84A', base: 12, tasks: ['подшил акты', 'отсканировал договоры', 'отнёс бумаги на подпись'], out: { hair: 'Hairstyle_male_012', top: 'T_Shirt_009', bot: 'Pants_014', face: 'Male_emotion_happy_002', fun: 'duck', tint: '#FFD84A' } }],
    ['shop', { hero: 'Артём', role: 'Менеджер по продажам', css: '#1FA67A', base: 18, tasks: ['рассказал про кешбэк', 'оформил заявку на карту', 'подобрал тариф'], out: { hair: 'Hairstyle_male_012', gl: 'Glasses_006', top: 'Outerwear_036', bot: 'Pants_014', face: 'Male_emotion_happy_002', tint: '#1FA67A' } }],
-   ['arch', { hero: 'Руслан', role: 'Аудитор', css: '#F2784B', base: 16, tasks: ['проверил реестр', 'нашёл расхождение', 'подготовил справку'], out: { hair: 'Hairstyle_male_010', acc: 'Headphones_002', top: 'T_Shirt_009', bot: 'Shorts_003', face: 'Male_emotion_usual_001', tint: '#F2784B' } }]].forEach(([k, d]) => makeAgent(d, S.rooms.find(r => r.k === k), 1)); log('Команда агентов на месте. Ждём первых задач.', 0); renderSide(); frameLoop(); setTimeout(spawnBox, 1500); tpNode(document.body);
+   ['arch', { hero: 'Руслан', role: 'Аудитор', css: '#F2784B', base: 16, tasks: ['проверил реестр', 'нашёл расхождение', 'подготовил справку'], out: { hair: 'Hairstyle_male_010', acc: 'Headphones_002', top: 'T_Shirt_009', bot: 'Shorts_003', face: 'Male_emotion_usual_001', tint: '#F2784B' } }]].forEach(([k, d]) => makeAgent(d, S.rooms.find(r => r.k === k), 1));
+  makeAgent({ hero: 'Макс', role: 'Разработчик интеграций', css: '#7B61FF', base: 22, tasks: ['подключил выгрузку в 1С', 'проверил API банка', 'починил сверку'], out: { hair: 'Hairstyle_male_012', gl: 'Glasses_004', acc: 'Headphones_002', top: 'Outerwear_029', bot: 'Pants_010', face: 'Male_emotion_usual_001', tint: '#7B61FF' } }, S.rooms.find(r => r.k === 'arch'), 2); log('Команда агентов на месте. Ждём первых задач.', 0); renderSide(); frameLoop(); setTimeout(spawnBox, 1500); tpNode(document.body);
   window.__office = { spawnBox, openGift, GIFTS, clickAgent, S, CLIPS, get SEAT_Y() { return SEAT_Y; }, AS, makeAgent, buildWorld, sendFor, openShop, openHire, openTasks, openWidget, openBalance, cam, GLB };
 }).catch(e => { console.error(e); stageEl.insertAdjacentHTML('beforeend', '<div class="hint">Не удалось загрузить модели</div>'); });
 </script>
