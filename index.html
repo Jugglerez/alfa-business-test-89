@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=alfa-a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Песочница — объединение дел и онбординга</title>
+<!-- Шрифт продукта: Styrene UI из дизайн-системы Альфа-Банка (core-ds),
+     файлы лежат локально в assets/fonts. Inter убран. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700family=Inter+Tight:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══ Леса песочницы. Намеренно тёмные: при показе заказчику их нельзя
+     спутать с интерфейсом банка. ═══ -->
+<header class="lab" aria-label="Панель прототипа">
+  <div class="lab-head">
+    <div class="lab-title">
+      <b>Объединение «Дел в работе» и «Рекомендуем»</b>
+      <span>Кликабельный прототип · 6 вариантов · развилки внутри каждого</span>
+    </div>
+    <button class="lab-x" type="button" data-lab-close aria-label="Закрыть панель">×</button>
+  </div>
+
+  <a class="lab-compare" href="compare.html"><span class="lc-i"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M9 3v18M15 3v18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>Сводная таблица вариантов</b><em>Гипотезы, отличия и что проверять — начните отсюда</em></span><span class="lc-go">→</span></a>
+
+  <section class="lab-sec">
+    <h3 class="lab-h">Вариант</h3>
+    <div class="lab-list" role="tablist" aria-label="Варианты">
+      <p class="lab-grp"><b>По UI-киту Альфа-Банка</b><span>Только компоненты и токены дизайн-системы</span></p>
+      <button class="lab-tab on" data-concept="flow" role="tab"><i>1</i><span><b>Один поток</b><em>Дела и полезное — одним списком по срочности</em></span></button>
+      <button class="lab-tab" data-concept="inbox" role="tab"><i>2</i><span><b>Инбокс</b><em>Очередь слева, документ справа — разбор потоком</em></span></button>
+      <button class="lab-tab" data-concept="packs" role="tab"><i>3</i><span><b>Пакеты</b><em>Документы по смыслу: налоги, зарплата, поставщики</em></span></button>
+      <button class="lab-tab" data-concept="hub" role="tab"><i>4</i><span><b>Центр</b><em>Деньги, срочное и бусты на одном экране</em></span></button>
+      <p class="lab-grp is-free"><b>Свободные концепты</b><span>Вне дизайн-системы: поиск нового визуального языка</span></p>
+      <button class="lab-tab" data-concept="pulse" role="tab"><i>5</i><span><b>Пульс</b><em>Тёмный необанк: прогноз денег, ассистент, бусты</em></span></button>
+      <button class="lab-tab" data-concept="mono" role="tab"><i>6</i><span><b>Графит</b><em>Минимализм: чёрный, белый и размытые пятна цвета</em></span></button>
+    </div>
+  </section>
+
+  <section class="lab-sec">
+    <h3 class="lab-h">Геймификация · драфты</h3>
+    <div class="lab-list">
+      <p class="lab-grp"><b>Другие механики вместо коллекции</b><span>Отдельная песочница, черновики для обсуждения</span></p>
+      <a class="lab-tab" href="gami.html?s=kit"><i>G1</i><span><b>Сезонный маршрут · UI-кит</b><em>Квартал как путь из шагов к сроку, приз сезона</em></span></a>
+      <a class="lab-tab" href="gami.html?s=pulse"><i>G2</i><span><b>Здоровье бизнеса · Пульс</b><em>Индекс из пяти шкал: что защищено, где риск</em></span></a>
+      <a class="lab-tab" href="gami.html?s=mono"><i>G3</i><span><b>Сэкономлено и серии · Графит</b><em>Рубли и часы, которые сберёг банк, и серия без просрочек</em></span></a>
+    </div>
+  </section>
+
+  <section class="lab-sec">
+    <h3 class="lab-h">Идеи · надстройки</h3>
+    <div class="lab-list">
+      <p class="lab-grp"><b>Дашборд как игра</b><span>Отдельная страница, чистая идея, в варианты не встроена</span></p>
+      <a class="lab-tab" href="office.html"><i>О</i><span><b>Офис команды</b><em>Изометрический офис: сотрудники ведут блоки, копят баллы, ходят за подарками банка</em></span></a>
+    </div>
+  </section>
+
+  <section class="lab-sec lab-group ab" aria-label="Показ документов">
+    <h3 class="lab-h">Как открываются документы</h3>
+    <div class="lab-seg" role="tablist">
+      <button class="ab-tab on" data-ab="a" role="tab">A · раскрытие</button>
+      <button class="ab-tab" data-ab="b" role="tab">B · модалка</button>
+      <button class="ab-tab" data-ab="c" role="tab">C · таблица</button>
+    </div>
+    <p class="lab-hint">Развилка для теста: что быстрее при пачке — раскрыть под строкой, окно или таблица.</p>
+  </section>
+
+  <section class="lab-sec" aria-label="Цвет бонусов">
+    <h3 class="lab-h">Цвет бонусов</h3>
+    <div class="lab-seg">
+      <button class="theme-tab" data-theme="violet"><span class="lab-dot" style="background:#897EFF"></span>Фиолетовый</button>
+      <button class="theme-tab on" data-theme="red"><span class="lab-dot" style="background:#EF3124"></span>Красный</button>
+    </div>
+    <p class="lab-hint">Фиолетовый отделяет «бонус» от «дела» и красных действий банка. Но фиолетовые бонусы с монетами сейчас напоминают МТС Банк — поэтому есть вариант в фирменном красном. Логика та же, меняется только цвет.</p>
+  </section>
+
+  <section class="lab-sec" aria-label="Состояние данных">
+    <h3 class="lab-h">Состояние данных</h3>
+    <select id="state" hidden></select>
+    <div class="lab-states" role="radiogroup" aria-label="Состояние данных"></div>
+  </section>
+
+  <section class="lab-sec lab-metrics" aria-label="Метрики">
+    <h3 class="lab-h">Метрики: что считаем и как</h3>
+    <p class="lab-hint">Две цели сразу: дела закрываются быстрее, и чаще подключаются полезные решения банка. Вариант, который поднял подключения ценой просрочек, проигрывает.</p>
+    <details open><summary>Главная метрика</summary>
+      <p><b>Доля дел, закрытых в срок</b> = документы, подписанные или отправленные до срока ÷ все документы со сроком за неделю. Считаем на компанию (ИНН): руководитель и бухгалтер работают с одними делами.</p></details>
+    <details><summary>Дела: скорость и качество</summary><ul>
+      <li>Время до подписания срочных: медиана от <code>home_view</code> до <code>doc_sign</code> для документов со сроком «сегодня»</li>
+      <li>Документов за сессию; доля пакетных подписаний <code>doc_sign(batch)</code></li>
+      <li>Просрочки: документы после срока ÷ документы со сроком</li>
+      <li>Возвраты после подписания; раскрытие или окно перед подписью — по развилкам A / B / C</li></ul></details>
+    <details><summary>Бусты: воронка и ценность</summary><ul>
+      <li>CTR: <code>boost_open ÷ boost_impression</code> по месту — виджет, строка документа, «Ускорит раздел», витрина, тултип, каталог</li>
+      <li>Конверсия: <code>boost_connect ÷ boost_open</code>; атрибуция — 7 дней после показа</li>
+      <li>Бустов на компанию за 30 дней, время до первого буста, доля «Золотого льва»</li>
+      <li>Лига: доля вступивших, возврат на «Прокачку» через 7 и 28 дней, вывод баллов</li></ul></details>
+    <details><summary>Не должно ухудшиться</summary><ul>
+      <li>Время до подписания срочных — не больше +5 %</li>
+      <li>Скрытия предложений <code>offer_hide</code></li>
+      <li>Клики по «Предложениям банка»</li>
+      <li>Обращения в поддержку про баллы</li></ul></details>
+    <details><summary>Как провести тест</summary><ul>
+      <li>A/B/n: контроль и четыре варианта, деление по компании (ИНН)</li>
+      <li>Минимум 4 недели — два платёжных цикла; ищем эффект от 3 п. п.</li>
+      <li>Срезы: роль, документов в месяц, размер бизнеса, новый или старый клиент</li>
+      <li>Юзабилити: 5–7 руководителей и 5–7 бухгалтеров на одинаковых задачах</li></ul></details>
+    <details><summary>Чего ждём от вариантов</summary><ul>
+      <li><b>Один поток</b> — выше CTR бустов из списка дел, время на срочное как у контроля</li>
+      <li><b>Инбокс</b> — быстрее всего при пачке 20+ документов, бусты ниже</li>
+      <li><b>Пакеты</b> — лучшая конверсия бустов «по смыслу» из строки документа</li>
+      <li><b>Центр</b> — больше заходов на «Прокачку» и в лигу; риск — время до срочного</li></ul></details>
+  </section>
+
+  <section class="lab-sec lab-notes">
+    <div class="lab-note" id="note"></div>
+  </section>
+
+  <section class="lab-sec lab-total" aria-label="Итог">
+    <h2 class="lab-total-h">Итог</h2>
+    <p class="lab-total-lead">Это коробка с конструктором, в которой детали намеренно перемешаны. Я начинаю с хаоса идей: накидываю как можно больше гипотез и вариантов.</p>
+    <p class="lab-total-warn">Из такого хаоса можно вытащить интересные наработки и собрать из них плотный, чистый по структуре проект. Сначала широта, потом выбор и порядок.</p>
+    <h3 class="lab-total-s">Как двигаемся дальше</h3>
+    <ol class="lab-total-l">
+      <li>Генерируем максимум идей и вариантов, не отсекая заранее.</li>
+      <li>Проверяем на метриках и пользователях: что реально помогает закрывать дела и подключать решения банка.</li>
+      <li>Оставляем одно-два направления, остальное убираем.</li>
+      <li>Чистим вёрстку, тексты и плотность на выбранном.</li>
+    </ol>
+    <h3 class="lab-total-s">Что сделано</h3>
+    <ul class="lab-total-l">
+      <li><b>Четыре варианта по UI-киту:</b> «Один поток», «Инбокс», «Пакеты», «Центр». Два свободных концепта вне кита: «Пульс» и «Графит».</li>
+      <li><b>Развилка показа документов:</b> раскрытие под строкой, модалка или таблица (A / B / C). Метрики и план теста во вкладке выше.</li>
+      <li><b>Баллы и бусты:</b> единые фиолетовые А-баллы, виджеты, лига, коллекция наград.</li>
+      <li><b>Геймификация:</b> три драфта механик — «Сезонный маршрут», «Здоровье бизнеса», «Сэкономлено и серии».</li>
+      <li><b>Идея-надстройка «Офис команды»:</b> изометрический 3D-офис. Пять ИИ-агентов ведут блоки дашборда и копят баллы. Сейфы банка с наградами и конфетти, магазин отделов с превью комнат, кухня и гостевая, ковры, диалоги, смешные костюмы, «Дела в работе» как в дашборде.</li>
+      <li><b>Сводная таблица вариантов:</b> гипотезы и что проверять, на отдельной странице и в Figma.</li>
+      <li><b>Мобильная версия:</b> исправлены баги вёрстки в «Пакетах», «Инбоксе» и ленте операций, экраны в Figma пересняты на 375 px.</li>
+    </ul>
+  </section>
+</header>
+
+<!-- ═══ Контекст: упрощённый дашборд Альфа-Бизнеса. Раздел нельзя оценивать
+     в вакууме — он конкурирует за внимание с балансом и промо. ═══ -->
+<main class="shell">
+  <aside class="nav">
+    <!-- Размеры сняты с Figma: ширина 248, логотип 40×40, ячейка 48,
+         отступы 14/22, иконка 20, текст 16/20 medium -->
+    <div class="brand"><span class="brand-mark" data-ic="logo" data-ic-size="40"></span>Альфа-Бизнес</div>
+    <nav>
+      <a class="nav-item nav-services" data-ic="services" data-ic-size="20">Все сервисы</a>
+      <span class="nav-sep"></span>
+      <a class="nav-item" data-ic="newpay" data-ic-size="20">Новый платёж</a>
+      <a class="nav-item" data-ic="feed" data-ic-size="20">Лента операций</a>
+      <a class="nav-item" data-ic="inwork" data-ic-size="20">Платежи в работе</a>
+      <a class="nav-item" data-ic="import" data-ic-size="20">Импорт реестров</a>
+      <a class="nav-item" data-ic="statement" data-ic-size="20">Выписка</a>
+      <a class="nav-item" data-ic="bills" data-ic-size="20">Счета</a>
+      <a class="nav-item" data-ic="parties" data-ic-size="20">Контрагенты</a>
+      <a class="nav-item" data-ic="cards" data-ic-size="20">Карты</a>
+      <span class="nav-sep"></span>
+      <!-- Госзакупки в продукте стоят отдельно, со знаком в пунктирном круге -->
+      <a class="nav-item nav-ext" data-ic="procure" data-ic-size="20">Госзакупки</a>
+    </nav>
+    <a class="nav-item nav-foot" data-ic="gear" data-ic-size="20">Настроить меню</a>
+  </aside>
+
+  <div class="page">
+    <div class="topbar">
+      <!-- Шапка как в продукте: письма, уведомления, компания, выход.
+           Переключатель профиля стоит перед компанией — в пилоте банка
+           он «одной кнопкой» и является частью продукта. -->
+      <div class="who">
+        <div id="role"></div>
+        <button class="who-guide" type="button" data-guide="1" data-ic="QuestionCircleLine24Icon" data-ic-size="20" aria-label="Гид по бизнесу: подсказки по этой странице"><span class="wg-t">Гид по бизнесу</span></button>
+        <button class="who-ic" data-ic="mail" aria-label="Письма в банк"></button>
+        <button class="who-ic" data-ic="bell" aria-label="Уведомления"></button>
+        <span class="who-div"></span>
+        <span class="who-logo" aria-hidden="true">N</span>
+        <span class="who-text"><b>ООО «Город Нагатино»</b><i>Набоков И.Д.</i></span>
+        <span class="who-div"></span>
+        <button class="who-ic" data-ic="logout" aria-label="Выйти"></button>
+        <button class="who-burger" type="button" aria-label="Меню профиля" aria-expanded="false" aria-controls="whoMenu" data-who-menu="1"><i></i><i></i><i></i></button>
+      </div>
+      <div class="who-menu" id="whoMenu" role="menu" hidden>
+        <div class="wm-co"><span class="who-logo" aria-hidden="true">N</span><span><b>ООО «Город Нагатино»</b><i>Набоков И.Д.</i></span></div>
+        <button type="button" role="menuitem" class="wm-i" data-guide="1" data-ic="QuestionCircleLine24Icon" data-ic-size="20"><span>Гид по бизнесу</span></button>
+        <button type="button" role="menuitem" class="wm-i" data-ic="mail" data-ic-size="20"><span>Письма в банк</span></button>
+        <button type="button" role="menuitem" class="wm-i" data-ic="logout" data-ic-size="20"><span>Выйти</span></button>
+      </div>
+    </div>
+
+    <!-- Быстрые действия — отдельной строкой под шапкой, как в продукте -->
+    <div class="quick">
+      <button class="qbtn" data-ic="getstmt">Скачать выписку</button>
+      <button class="qbtn" data-ic="letterbank">Письмо в банк</button>
+      <button class="qbtn" data-ic="import">Импорт платежей</button>
+      <button class="qbtn" data-ic="create">Создать платёж</button>
+      <button class="qbtn" data-ic="self">Себе в Альфа-Банк</button>
+      <button class="qbtn qbtn-more">Ещё</button>
+      <button class="qbtn qbtn-hot" data-hot-open="1" data-ic="ClockAlarmLine24Icon" hidden><span class="qhot-t">Разобрать срочные</span></button>
+    </div>
+
+    <div class="money">
+      <div class="money-col">
+        <div class="money-card">
+          <div class="bal-head"><span class="bal-k">На счетах сейчас</span><div class="money-sum">12 570 880<span>,95 ₽</span></div><button type="button" class="bal-tog" data-bal-tog="1" aria-expanded="false" aria-label="Подробнее о балансе" data-ic="chevdown" data-ic-size="20"></button></div>
+
+          <!-- Предложение подключения: зелёный плюс, сумма, метка и крестик —
+               как в исходном макете. -->
+          <div class="offer">
+            <img class="offer-i" src="assets/figma/asset-plus.svg" alt="">
+            <span class="offer-b">
+              <span class="offer-top"><b>5 000 000 ₽</b><em>Доступно к подключению</em></span>
+              <span class="offer-sub">Переводите себе бесплатно</span>
+            </span>
+            <button class="offer-x" data-ic="cross" data-ic-size="16" aria-label="Скрыть предложение"></button>
+          </div>
+
+          <div class="assets">
+            <a class="asset">
+              <!-- Выгружено из Figma как есть: сквиркл 48×48 и знак, без перерисовки -->
+              <img class="asset-i" src="assets/figma/asset-accounts.svg" alt="">
+              <span><b>Счета</b><i>3 счёта в рублях</i></span>
+            </a>
+            <a class="asset">
+              <!-- Мини-изображение двух бизнес-карт из макета -->
+              <img class="asset-i" src="assets/figma/asset-cards.png" alt="">
+              <span><b>Бизнес-карты</b><i>2 карты</i></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Полоса вкладок живёт под карточкой, на фоне страницы -->
+        <div class="undertabs">
+          <button class="ut on">Реквизиты</button>
+          <button class="ut">Тарифы и подписки</button>
+        </div>
+      </div>
+
+      <!-- Фиолетовая область брифа: слот 294×384 между балансом и баннерами
+           («Сюда сделать логический блок»). Виджет баллов, зависит от роли. -->
+      <aside class="bonus" id="bonus" aria-label="Баллы Альфа-Выгодно"></aside>
+
+      <!-- Баннеры — коммерческий слот банка, как в продукте. Зависят от роли
+           и не повторяют то, что уже предлагает виджет баллов рядом. -->
+      <div class="money-side" id="banners"></div>
+    </div>
+
+    <!-- Объединённый раздел — та самая синяя область макета -->
+    <section id="unified" class="unified"></section>
+
+    <!-- Лента операций: колонки, фильтры, сворачивание по дням -->
+    <section id="ops" class="opswrap"></section>
+    <section id="grow" class="growwrap"></section>
+  </div>
+</main>
+
+<!-- Просмотр документа: панель или модалка, зависит от развилки -->
+<div class="viewer" id="viewer"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="icons.js"></script>
+<script src="alias.js"></script>
+<script src="data.js"></script>
+<script src="vendor/gsap.min.js"></script>
+  <script src="pulse.js"></script>
+<script src="app.js"></script>
+  <script src="tour.js"></script>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/jsm/", "three/examples/jsm/": "./vendor/jsm/", "three-mesh-bvh": "./vendor/three-mesh-bvh.module.js", "three-gpu-pathtracer": "./vendor/three-gpu-pathtracer.module.js" } }</script>
+  <script type="module" src="coin3d.js?v=3"></script>
+  <script type="module" src="medal3d.js"></script>
+  <script type="module" src="chars3d.js"></script>
+</body>
+</html>
